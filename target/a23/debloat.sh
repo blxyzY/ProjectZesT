@@ -27,6 +27,13 @@ system/priv-app/AppUpdaterCenter
 system/priv-app/EyeDropper
 "
 
+# Bixby Debload
+SYSTEM_DEBLOAT+="
+system/app/BixbyWakeup
+system/priv-app/Bixby
+system/priv-app/BixbyVisionFramework3.5
+"
+
 # LinkToWindows Debload
 SYSTEM_DEBLOAT+="
 system/priv-app/YourPhone_Stub
@@ -51,6 +58,6 @@ system/etc/default-permissions/default-permissions-com.google.android.euicc.xml
 
 # Usesles feature Debload
 SYSTEM_EXT_DEBLOAT+="
-system/system_ext/app/QCC
+system_ext/app/QCC
 "
 

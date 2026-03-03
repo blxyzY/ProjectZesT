@@ -116,10 +116,10 @@ fi
 
 LOG_STEP_OUT
 
-# Set AI Version to 20261
+# Set AI Version to 20263
 SET_FLOATING_FEATURE_CONFIG \
     "SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION" \
-    "20261"
+    "20263"
 
 ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/app/SketchBook/SketchBook.apk" \
@@ -168,38 +168,15 @@ LOG_STEP_OUT
 # Requires SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION >= 20251
 # or SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_AI_BRIEF_FOR_UT
 LOG_STEP_IN "- Adding Now brief feature"
-
-ADD_TO_WORK_DIR "m2qxxx" "system" \
-    "system/etc/default-permissions/default-permissions-com.samsung.android.app.moments.xml" \
-    0 0 644 "u:object_r:system_file:s0"
-
-ADD_TO_WORK_DIR "m2qxxx" "system" \
-    "system/etc/permissions/privapp-permissions-com.samsung.android.app.moments.xml" \
-    0 0 644 "u:object_r:system_file:s0"
-
-ADD_TO_WORK_DIR "m2qxxx" "system" \
-    "system/etc/sysconfig/moments.xml" \
-    0 0 644 "u:object_r:system_file:s0"
-
-ADD_TO_WORK_DIR "m2qxxx" "system" \
-    "system/priv-app/Moments/Moments.apk" \
-    0 0 644 "u:object_r:system_file:s0"
-
-LOG "- Copying Smart suggestions app with full-global-release flavor"
-
-LOCAL_SGTS_DIR="$MODPATH/system/SamsungSmartSuggestions"
-mkdir -p "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions"
-if ls "$LOCAL_SGTS_DIR/SamsungSmartSuggestions.apk."* 1> /dev/null 2>&1; then
-    LOG "- Found split parts of SamsungSmartSuggestions.apk, joining them..."
-    cat "$LOCAL_SGTS_DIR/SamsungSmartSuggestions.apk."* > "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
-else
-    LOCAL_SGTS_APK="$LOCAL_SGTS_DIR/SamsungSmartSuggestions.apk"
-    cp -f "$LOCAL_SGTS_APK" "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
-fi
-
-if [ ! -s "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" ]; then
-    ABORT "Local SamsungSmartSuggestions.apk is empty or failed to copy/join!"
-fi
+ADD_TO_WORK_DIR "m2sxxx" "system" \
+    "system/etc/default-permissions/default-permissions-com.samsung.android.app.moments.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2sxxx" "system" \
+    "system/etc/permissions/privapp-permissions-com.samsung.android.app.moments.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2sxxx" "system" \
+    "system/etc/sysconfig/moments.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2sxxx" "system" "system/priv-app/Moments/Moments.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH" "system" \
+    "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" 0 0 644 "u:object_r:system_file:s0"
 
 SET_FLOATING_FEATURE_CONFIG \
     "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_PERSONALIZED_DATA_CORE" \

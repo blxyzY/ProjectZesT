@@ -106,6 +106,14 @@ if [ -f "$WORK_DIR/system/system/cameradata/singletake/service-feature.xml" ]; t
                 ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" \
                     "etc/singletake/SmartCrop/SmartCrop.tflite" 0 0 644 "u:object_r:vendor_configs_file:s0"
             fi
+        else
+            # TODO handle this condition
+            # shellcheck disable=SC2034
+            SOURCE_SUPPORT_SMART_CROP=false
+            # shellcheck disable=SC2034
+            TARGET_SUPPORT_SMART_CROP=true
+            LOG_MISSING_PATCHES "SOURCE_SUPPORT_SMART_CROP" "TARGET_SUPPORT_SMART_CROP"
+            unset SOURCE_SUPPORT_SMART_CROP TARGET_SUPPORT_SMART_CROP
         fi
     else
         if [ -d "$WORK_DIR/vendor/etc/singletake/SmartCrop" ]; then
@@ -373,6 +381,21 @@ if [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "essi" ]]; then
         HEX_PATCH "$WORK_DIR/system/system/lib64/libobjectcapture_jni.arcsoft.so" \
             "e503162a47020094e022009121008052e203162a" "c500805247020094e022009121008052c2008052"
     fi
+fi
+
+# Fix mediaserver32 crash: FORTIFY fread overflow in ACodec::reconfigEncoder4OtherApps
+_SF="$WORK_DIR/system/system/lib/libstagefright.so"
+if [ -f "$_SF" ] && xxd -p -c 0 "$_SF" | grep -q "eace60388c543d464479fc2a59948918"; then
+    _OFF=$((0xa652c))
+    _B="$(xxd -s "$_OFF" -l 2 -p "$_SF")"
+    if [[ "$_B" == "2de9" || "${_B:2:2}" == "b5" ]]; then
+        LOG "- Patching 32-bit libstagefright reconfigEncoder4OtherApps"
+        printf '\x00\x20\x70\x47' | dd of="$_SF" bs=1 seek="$_OFF" conv=notrunc status=none
+    else
+        LOGW "- Skipping libstagefright fread patch (unexpected bytes at offset: $_B)"
+    fi
+else
+    LOGW "- Skipping libstagefright fread patch (build id not matched or file absent)"
 fi
 
 # Fix portrait mode
