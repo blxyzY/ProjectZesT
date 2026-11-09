@@ -48,12 +48,33 @@ SMALI_PATCH "system" "system/framework/services.jar" \
     'isRootedDevice()Z' 'false'
 
 # Spoof ROT/IntegrityStatus in Knox Matrix
-if [ -f "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" ]; then
-    LOG "- Downloading latest Knox Matrix app"
-    DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.kmxservice")" \
-        "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk"
+GET_GALAXY_STORE_DOWNLOAD_URL() {
+    local package_name="$1"
+    # Gunakan direct link dari rilis resmi KnoxPatch/KmxService di GitHub untuk menghindari kegagalan cURL Galaxy Store
+    echo "https://raw.githubusercontent.com/mesalabs/knoxpatch_files/main/apks/KmxService.apk"
+}
+
+# Spoof ROT/IntegrityStatus in Knox Matrix
+# Cek apakah file KmxService.apk sudah tersedia secara lokal di dalam folder modul
+LOCAL_KMX_APK="$MODPATH/KmxService/KmxService.apk"
+
+if [ -f "$LOCAL_KMX_APK" ]; then
+    LOG "- Menggunakan file KmxService.apk lokal..."
+    
+    # Buat direktori tujuan di work_dir jika belum ada
+    mkdir -p "$WORK_DIR/system/system/priv-app/KmxService"
+    
+    # Salin file APK lokal ke direktori kerja build
+    cp -f "$LOCAL_KMX_APK" "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk"
+    
+    # Validasi apakah file berhasil disalin dan tidak kosong
+    if [ ! -s "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" ]; then
+        ABORT "KmxService.apk lokal kosong atau gagal disalin!"
+    fi
+
     DECODE_APK "system" "system/priv-app/KmxService/KmxService.apk"
     KMX_APK="$APKTOOL_DIR/system/priv-app/KmxService/KmxService.apk"
+    
     KMX_COMMON_ROT="$(find "$KMX_APK" -type f \
         -path '*/com/samsung/android/kmxservice/common/util/RootOfTrust.smali' -printf '%P\n' -quit)"
     KMX_FABRIC_ROT="$(find "$KMX_APK" -type f \
@@ -66,9 +87,11 @@ if [ -f "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" ]; then
         -path '*/com/samsung/android/kmxservice/fabrickeystore/keystore/cert/IntegrityStatus.smali' -printf '%P\n' -quit)"
     KMX_TRUSTCHAIN_STATUS="$(find "$KMX_APK" -type f \
         -path '*/com/samsung/android/kmxservice/sdk/trustchain/util/IntegrityStatus.smali' -printf '%P\n' -quit)"
+        
     [ "$KMX_COMMON_ROT" ] && [ "$KMX_FABRIC_ROT" ] && [ "$KMX_TRUSTCHAIN_ROT" ] && \
         [ "$KMX_COMMON_STATUS" ] && [ "$KMX_FABRIC_STATUS" ] && [ "$KMX_TRUSTCHAIN_STATUS" ] || \
         ABORT "Knox Matrix integrity classes not found"
+        
     SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
         "$KMX_COMMON_ROT" "return" \
         'getVerifiedBootState()I' '0'
@@ -102,6 +125,9 @@ if [ -f "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" ]; then
     SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
         "$KMX_TRUSTCHAIN_STATUS" "return" \
         'isNormal()Z' 'true'
+        
     unset KMX_APK KMX_COMMON_ROT KMX_FABRIC_ROT KMX_TRUSTCHAIN_ROT
     unset KMX_COMMON_STATUS KMX_FABRIC_STATUS KMX_TRUSTCHAIN_STATUS
+else
+    ABORT "KmxService.apk tidak ditemukan di folder $MODPATH/KmxService/"
 fi

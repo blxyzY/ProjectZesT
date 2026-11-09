@@ -1,24 +1,33 @@
-From a7afd4e82aa6669c0a99c1e17af7d323a8cf8f66 Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Mon, 8 Sep 2025 22:22:19 +0200
+From 63a4660ee890c89234571283751ac3d06296a241 Mon Sep 17 00:00:00 2001
+From: ditternation <ditternation@outlook.com>
+Date: Wed, 30 Sep 2026 17:27:38 +0200
 Subject: [PATCH] Disable APE_SERVICE support
 
 ---
- .../settings/wifi/develop/ApePreferenceController.smali | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../settings/wifi/develop/ApePreferenceController.smali     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/smali_classes2/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali b/smali_classes2/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
-index 265a02314..04b5e0f09 100644
---- a/smali_classes2/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
-+++ b/smali_classes2/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali b/smali_classes4/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
+index 41bfa34..caec750 100644
+--- a/smali_classes4/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/develop/ApePreferenceController.smali
 @@ -6,7 +6,7 @@
  # static fields
  .field private static final SETTINGS_DEVELOPER_APE:Ljava/lang/String; = "sem_wifi_ape_enabled_labs"
-
+ 
 -.field private static final SUPPORT_APE_SERVICE:Z = true
 +.field private static final SUPPORT_APE_SERVICE:Z = false
  
  .field private static final TAG:Ljava/lang/String; = "ConfigureWifiSettings.Ape"
+ 
+@@ -29,7 +29,7 @@
+ 
+     const-string v0, "sem_wifi_ape_enabled_labs"
+ 
+-    const/4 v1, 0x1
++    const/4 v1, 0x0
+ 
+     invoke-static {p0, v0, v1}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
 @@ -57,7 +57,7 @@
  .method public getAvailabilityStatus()I
@@ -30,4 +39,4 @@ index 265a02314..04b5e0f09 100644
      return p0
  .end method
 -- 
-2.51.0
+2.53.0

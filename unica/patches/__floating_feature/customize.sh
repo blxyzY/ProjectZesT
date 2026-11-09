@@ -9,6 +9,7 @@ SEC_FLOATING_FEATURE_AUDIO_CONFIG_FMRADIO_EXTERNAL_DEVICE
 SEC_FLOATING_FEATURE_AUDIO_CONFIG_VOLUMEMONITOR_PHASE
 SEC_FLOATING_FEATURE_BATTERY_SUPPORT_WIRELESS_TX_5V_TA
 SEC_FLOATING_FEATURE_BIXBY_SUPPORT_USERKWD_WAKEUP
+SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_CLOCKPACK_ITEM
 SEC_FLOATING_FEATURE_COMMON_CONFIG_DEX_MODE
 SEC_FLOATING_FEATURE_COMMON_CONFIG_DUAL_IMS
 SEC_FLOATING_FEATURE_COMMON_SUPPORT_CONVENTIONAL_MODE
@@ -65,6 +66,7 @@ SEC_FLOATING_FEATURE_COMMON_CONFIG_SEP_CATEGORY
 SEC_FLOATING_FEATURE_COMMON_CONFIG_SMARTTUTOR_PACKAGES_PATH
 SEC_FLOATING_FEATURE_COMMON_DISABLE_NATIVE_AI
 SEC_FLOATING_FEATURE_COMMON_SUPPORT_AI_AGENT
+SEC_FLOATING_FEATURE_COMMON_SUPPORT_BIXBY
 SEC_FLOATING_FEATURE_COMMON_SUPPORT_DESKTOP_WINDOWING
 SEC_FLOATING_FEATURE_COMMON_SUPPORT_LTW_REMOTE_APP
 SEC_FLOATING_FEATURE_CONTEXTSERVICE_ENABLE_SURVEY_MODE
@@ -134,26 +136,6 @@ SEC_FLOATING_FEATURE_LCD_CONFIG_VIVIDNESS=0
 SEC_FLOATING_FEATURE_LCD_CONFIG_VIVIDPLUS=0
 "
 
-# Keep display-related values from a donor that already has the target
-# resolution/HFR implementation. This covers both the normal target merge and
-# the explicit target/*.sff.sh overrides, which otherwise would reintroduce
-# the y2s 48/96-Hz policy after the smali patches were disabled.
-IS_NATIVE_DISPLAY_FEATURE()
-{
-    case "$1" in
-        SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL|\
-        SEC_FLOATING_FEATURE_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS|\
-        SEC_FLOATING_FEATURE_LCD_CONFIG_DEFAULT_SCREEN_MODE|\
-        SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_*|\
-        SEC_FLOATING_FEATURE_LCD_CONFIG_SEAMLESS_*)
-            return 0
-            ;;
-    esac
-    return 1
-}
-
-PRESERVE_NATIVE_DISPLAY_STACK="${SOURCE_USE_NATIVE_DISPLAY_STACK:-false}"
-
 # [
 # shellcheck disable=SC2094
 APPLY_TARGET_FEATURE()
@@ -179,10 +161,6 @@ APPLY_TARGET_FEATURE()
         fi
 
         FEATURE="$(awk -F '<|>' '{print $2}' <<< "$l")"
-
-        if $PRESERVE_NATIVE_DISPLAY_STACK && IS_NATIVE_DISPLAY_FEATURE "$FEATURE"; then
-            continue
-        fi
 
         if grep -q -w "$FEATURE" <<< "$BLACKLIST"; then
             continue
@@ -214,10 +192,6 @@ APPLY_TARGET_FEATURE()
 
         FEATURE="$(awk -F '<|>' '{print $2}' <<< "$l")"
 
-        if $PRESERVE_NATIVE_DISPLAY_STACK && IS_NATIVE_DISPLAY_FEATURE "$FEATURE"; then
-            continue
-        fi
-
         if grep -q -w "$FEATURE" <<< "$BLACKLIST"; then
             continue
         fi
@@ -236,14 +210,10 @@ APPLY_CUSTOM_FEATURE()
         fi
 
         if [[ "$l" == "SEC_FLOATING_FEATURE_"*"="* ]]; then
-            FEATURE="$(cut -d "=" -f 1 <<< "$l")"
-            if $PRESERVE_NATIVE_DISPLAY_STACK && IS_NATIVE_DISPLAY_FEATURE "$FEATURE"; then
-                continue
-            fi
             if [ ! "$(cut -d "=" -f 2- <<< "$l")" ]; then
-                SET_FLOATING_FEATURE_CONFIG "$FEATURE" --delete
+                SET_FLOATING_FEATURE_CONFIG "$(cut -d "=" -f 1 <<< "$l")" --delete
             else
-                SET_FLOATING_FEATURE_CONFIG "$FEATURE" "$(cut -d "=" -f 2- <<< "$l")"
+                SET_FLOATING_FEATURE_CONFIG "$(cut -d "=" -f 1 <<< "$l")" "$(cut -d "=" -f 2- <<< "$l")"
             fi
         else
             ABORT "Malformed string in ${1//$SRC_DIR\//}: \"$l\""
@@ -268,18 +238,5 @@ if [ -f "$SRC_DIR/target/$TARGET_CODENAME/sff.sh" ]; then
     LOG_STEP_OUT
 fi
 
-# Never package a corrupted feature table. Duplicate tags are invalid and can
-# make SystemUI derive contradictory BasicRune values during early startup.
-DUPLICATE_FEATURES="$(awk -F '[<>]' '
-    /<SEC_FLOATING_FEATURE_/ { count[$2]++ }
-    END { for (feature in count) if (count[feature] > 1) print feature }
-' "$WORK_DIR/system/system/etc/floating_feature.xml")"
-if [ "$DUPLICATE_FEATURES" ]; then
-    LOGE "Duplicate entries in /system/system/etc/floating_feature.xml:"
-    LOGE "$DUPLICATE_FEATURES"
-    ABORT "Refusing to package a corrupted floating feature configuration."
-fi
-
 unset DEPRECATED BLACKLIST FALLBACK
-unset DUPLICATE_FEATURES
 unset -f APPLY_TARGET_FEATURE APPLY_CUSTOM_FEATURE

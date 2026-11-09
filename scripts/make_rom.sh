@@ -255,27 +255,7 @@ PRINT_USAGE()
 
 PREPARE_SCRIPT "$@"
 
-# apktool.sh is also invoked indirectly by patch modules. Exporting the cache
-# policy here lets every decode participate without changing module scripts.
-export APK_DECODE_CACHE_DIR
-if $USE_APK_CACHE; then
-    export APK_DECODE_CACHE_MODE="reuse"
-else
-    export APK_DECODE_CACHE_MODE="refresh"
-    rm -rf "$APK_DECODE_CACHE_DIR"
-fi
-
-# Every make_rom invocation starts from a pristine filesystem tree, regardless
-# of the selected options. APK/JAR caches are stored outside WORK_DIR and remain
-# available when -c/--use-apk-cache is used.
-if [ -d "$WORK_DIR" ]; then
-    LOG "- Cleaning previous work dir"
-    rm -rf "${WORK_DIR:?}"
-fi
-
-if $FORCE || ! $USE_APK_CACHE; then
-    # A regular invocation intentionally performs a clean ROM rebuild and
-    # refreshes the APK/JAR cache. Cache reuse is opt-in with -c.
+if $FORCE; then
     BUILD_ROM=true
 else
     if [ -f "$WORK_DIR/.completed" ]; then

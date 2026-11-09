@@ -1,22 +1,26 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: At30c <PabloAtsoc9993@outlook.com>
-Date: Sat, 30 Aug 2026 00:00:00 -0300
+From ed8028d83a6744462cda1881e5b7d7bfd4c58b50 Mon Sep 17 00:00:00 2001
+From: UN1CA y2slte <un1ca-y2slte@localhost>
+Date: Mon, 2 Nov 2026 19:24:04 +0800
 Subject: [PATCH] Allow custom CONNECTION_PERSONALIZATION value
 
 Replace S926B's source literal with a marker so the module can set the
 target-specific CONNECTION_PERSONALIZATION value after applying the patch.
 ---
- .../samsung/android/server/wifi/SemWifiInjector.smali | 2 +-
+ smali/com/samsung/android/server/wifi/SemWifiInjector.smali | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/smali/com/samsung/android/server/wifi/SemWifiInjector.smali b/smali/com/samsung/android/server/wifi/SemWifiInjector.smali
-index 1111111..2222222 100644
+index f8cc1fd..d44f4bb 100644
 --- a/smali/com/samsung/android/server/wifi/SemWifiInjector.smali
 +++ b/smali/com/samsung/android/server/wifi/SemWifiInjector.smali
-@@ -1869,3 +1869,3 @@
+@@ -1906,7 +1906,7 @@
+ 
+     iput-object v0, v4, Lcom/samsung/android/server/wifi/SemWifiInjector;->mWifiCoexManager:Lcom/samsung/android/server/wifi/SemWifiCoexManager;
+ 
 -    const-string v0, "2"
 +    const-string v0, "CONFIG_CONNECTION_PERSONALIZATION"
  
      invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ 
 -- 
-2.51.0
+2.54.0
