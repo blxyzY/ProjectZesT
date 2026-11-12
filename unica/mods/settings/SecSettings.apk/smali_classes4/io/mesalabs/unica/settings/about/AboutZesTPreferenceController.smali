@@ -1,6 +1,6 @@
-.class public Lio/mesalabs/unica/settings/about/AboutArtisanROMPreferenceController;
+.class public Lio/mesalabs/unica/settings/about/AboutZesTPreferenceController;
 .super Lcom/android/settings/core/BasePreferenceController;
-.source "AboutArtisanROMPreferenceController.java"
+.source "AboutZesTPreferenceController.java"
 
 
 # direct methods

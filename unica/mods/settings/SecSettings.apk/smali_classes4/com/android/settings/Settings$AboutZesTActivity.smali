@@ -1,4 +1,4 @@
-.class public Lcom/android/settings/Settings$AboutArtisanROMActivity;
+.class public Lcom/android/settings/Settings$AboutZesTActivity;
 .super Lio/mesalabs/unica/UnicaBaseSettingsActivity;
 .source "Settings.java"
 

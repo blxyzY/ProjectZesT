@@ -1,6 +1,6 @@
-.class public Lio/mesalabs/unica/settings/about/AboutArtisanROMFragment;
+.class public Lio/mesalabs/unica/settings/about/AboutZesTFragment;
 .super Lcom/android/settings/dashboard/DashboardFragment;
-.source "AboutArtisanROMFragment.java"
+.source "AboutZesTFragment.java"
 
 
 # static fields
@@ -15,7 +15,7 @@
 
     const-string v1, "xml"
 
-    const-string v2, "artisanrom_about_settings"
+    const-string v2, "zest_about_settings"
 
     invoke-static {v1, v2}, Lio/mesalabs/unica/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -23,7 +23,7 @@
 
     invoke-direct {v0, v1}, Lcom/android/settings/search/BaseSearchIndexProvider;-><init>(I)V
 
-    sput-object v0, Lio/mesalabs/unica/settings/about/AboutArtisanROMFragment;->SEARCH_INDEX_DATA_PROVIDER:Lcom/android/settings/search/BaseSearchIndexProvider;
+    sput-object v0, Lio/mesalabs/unica/settings/about/AboutZesTFragment;->SEARCH_INDEX_DATA_PROVIDER:Lcom/android/settings/search/BaseSearchIndexProvider;
 
     return-void
 .end method
@@ -41,7 +41,7 @@
 .method public final getLogTag()Ljava/lang/String;
     .locals 0
 
-    const-string p0, "AboutArtisanROMFragment"
+    const-string p0, "AboutZesTFragment"
 
     return-object p0
 .end method
@@ -59,7 +59,7 @@
 
     const-string p0, "xml"
 
-    const-string v0, "artisanrom_about_settings"
+    const-string v0, "zest_about_settings"
 
     invoke-static {p0, v0}, Lio/mesalabs/unica/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -73,7 +73,7 @@
 
     invoke-super {p0, p1}, Lcom/android/settings/dashboard/DashboardFragment;->onCreate(Landroid/os/Bundle;)V
 
-    invoke-direct {p0}, Lio/mesalabs/unica/settings/about/AboutArtisanROMFragment;->addMaintainers()V
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/about/AboutZesTFragment;->addMaintainers()V
 
     return-void
 .end method
