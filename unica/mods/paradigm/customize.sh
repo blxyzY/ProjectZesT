@@ -4,177 +4,28 @@ SKIPUNZIP=1
 if [ ! "$(GET_PROP "system" "ro.unica.codename")" ]; then
     LOG "- Patching /system/system/etc/selinux/plat_property_contexts"
     EVAL "echo \"ro.unica.codename u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
-    ROM_CODENAME="ProjectZesT"
     SET_PROP "system" "ro.unica.codename" "$ROM_CODENAME"
-    unset ROM_CODENAME
 fi
 
 # 2025 Audio Pack
-LOG_STEP_IN "- Adding 2025 Audio Pack"
-DELETE_FROM_WORK_DIR "system" "system/hidden/INTERNAL_SDCARD/Music/Samsung/Over_the_Horizon.m4a"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/hidden/INTERNAL_SDCARD/Music/Samsung/Over_the_Horizon.m4a" 0 0 644 "u:object_r:system_file:s0"
-DELETE_FROM_WORK_DIR "system" "system/media/audio/notifications"
-DELETE_FROM_WORK_DIR "system" "system/media/audio/ringtones"
-if $TARGET_AUDIO_SUPPORT_ACH_RINGTONE; then
-    ADD_TO_WORK_DIR "pa2qxxx" "system" "system/etc/ringtones_count_list.txt" 0 0 644 "u:object_r:system_file:s0"
-    ADD_TO_WORK_DIR "pa2qxxx" "system" "system/media/audio/notifications" 0 0 755 "u:object_r:system_file:s0"
-    ADD_TO_WORK_DIR "pa2qxxx" "system" "system/media/audio/ringtones" 0 0 755 "u:object_r:system_file:s0"
-    SET_PROP "vendor" "ro.config.ringtone" "ACH_Galaxy_Bells.ogg"
-    SET_PROP "vendor" "ro.config.notification_sound" "ACH_Brightline.ogg"
-    SET_PROP "vendor" "ro.config.alarm_alert" "ACH_Morning_Xylophone.ogg"
-    SET_PROP "vendor" "ro.config.media_sound" "Media_preview_Over_the_horizon.ogg"
-    SET_PROP "vendor" "ro.config.ringtone_2" "ACH_Atomic_Bell.ogg"
-    SET_PROP "vendor" "ro.config.notification_sound_2" "ACH_Three_Star.ogg"
-else
-    ADD_TO_WORK_DIR "a56xnaxx" "system" "system/etc/ringtones_count_list.txt" 0 0 644 "u:object_r:system_file:s0"
-    ADD_TO_WORK_DIR "a56xnaxx" "system" "system/media/audio/notifications" 0 0 755 "u:object_r:system_file:s0"
-    ADD_TO_WORK_DIR "a56xnaxx" "system" "system/media/audio/ringtones" 0 0 755 "u:object_r:system_file:s0"
-    SET_PROP "vendor" "ro.config.ringtone" "Galaxy_Bells.ogg"
-    SET_PROP "vendor" "ro.config.notification_sound" "Brightline.ogg"
-    SET_PROP "vendor" "ro.config.alarm_alert" "Morning_Xylophone.ogg"
-    SET_PROP "vendor" "ro.config.media_sound" "Media_preview_Over_the_horizon.ogg"
-    SET_PROP "vendor" "ro.config.ringtone_2" "Atomic_Bell.ogg"
-    SET_PROP "vendor" "ro.config.notification_sound_2" "Three_Star.ogg"
-fi
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/media/audio/ui/Media_preview_Over_the_horizon.ogg" 0 0 644 "u:object_r:system_file:s0"
-APPLY_PATCH "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" \
-    "$MODPATH/brandsound/SecSoundPicker.apk/0001-Enable-SUPPORT_SAMSUNG_BRAND_SOUND_ONEUI_7.patch"
-LOG_STEP_OUT
-
-# Adaptive colour tone
-LOG_STEP_IN "- Adding Adaptive colour tone feature"
-if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "36" ]; then
-    # Android 16 already ships its own EAD/mdnie integration. The legacy
-    # Paradigm port injects Kotlin SystemUI classes which no longer exist and
-    # would duplicate the brightness pipeline.
-    LOG "- Keeping native Android 16 adaptive display implementation"
-else
-ADD_TO_WORK_DIR "m2sxxx" "system" \
-    "system/etc/permissions/privapp-permissions-com.samsung.android.sead.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2sxxx" "system" \
-    "system/priv-app/EnvironmentAdaptiveDisplay/EnvironmentAdaptiveDisplay.apk" 0 0 644 "u:object_r:system_file:s0"
-APPLY_PATCH "system" "system/priv-app/EnvironmentAdaptiveDisplay/EnvironmentAdaptiveDisplay.apk" \
-    "$MODPATH/ead_app/EnvironmentAdaptiveDisplay.apk/0001-Fix-resource-IDs-mismatch.patch"
-if $TARGET_LCD_SUPPORT_MDNIE_HW; then
-    APPLY_PATCH "system" "system/framework/services.jar" \
-        "$MODPATH/ead/services.jar/0001-Add-Adaptive-color-tone-feature.patch"
-else
-    APPLY_PATCH "system" "system/framework/services.jar" \
-        "$MODPATH/ead_mdnie/services.jar/0001-Add-Adaptive-color-tone-feature.patch"
-fi
-if $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
-    if [ "$TARGET_PLATFORM_SDK_VERSION" -ge "36" ]; then
-        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-            "$MODPATH/ead_resolution/SecSettings.apk/0001-Add-Adaptive-color-tone-feature.patch"
-    else
-        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-            "$MODPATH/ead_resolution_legacy/SecSettings.apk/0001-Add-Adaptive-color-tone-feature.patch"
-    fi
-else
-    APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-        "$MODPATH/ead/SecSettings.apk/0001-Add-Adaptive-color-tone-feature.patch"
-fi
-APPLY_PATCH "system" "system/priv-app/SettingsProvider/SettingsProvider.apk" \
-    "$MODPATH/ead/SettingsProvider.apk/0001-Add-Adaptive-color-tone-feature.patch"
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/ead/SystemUI.apk/0001-Add-Adaptive-color-tone-toggle.patch"
-fi
-LOG_STEP_OUT
-
-# Set AI Version to 20253 (latest)
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION" "20253"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/app/SketchBook/SketchBook.apk" 0 0 644 "u:object_r:system_file:s0"
-
-# Media Context Analyzer
-LOG_STEP_IN "- Adding Media Context Analyzer feature"
-ADD_TO_WORK_DIR "a56xnaxx" "system" "system/etc/mediacontextanalyzer" 0 0 755 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "a56xnaxx" "system" "system/lib64/libcontextanalyzer_jni.media.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "a56xnaxx" "system" "system/lib64/libmediacontextanalyzer.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "a56xnaxx" "system" "system/lib64/libvideo-highlight-arm64-v8a.so" 0 0 644 "u:object_r:system_lib_file:s0"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MMFW_CONFIG_MEDIA_CONTEXT_ANALYZER_CORE" "GPU"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MMFW_SUPPORT_MEDIA_CONTEXT_ANALYZER" "TRUE"
-LOG_STEP_OUT
-
-# Audio eraser
-# Requires SEC_PRODUCT_FEATURE_MMFW_SUPPORT_MEDIA_CONTEXT_ANALYZER
-LOG_STEP_IN "- Adding Audio eraser feature"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/etc/audio_ae_intervals.conf" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/etc/fastScanner.tflite" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/etc/mss_v0.13.0_4ch.sorione" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/etc/public.libraries-audio.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/lib64/libmediasndk.mediacore.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/lib64/libmediasndk.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/lib64/libmultisourceseparator.audio.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/lib64/libmultisourceseparator.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/lib64/libsbs.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/lib64/libtensorflowlite_gpu_delegate.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/lib64/libveframework.videoeditor.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_CONFIG_MULTISOURCE_SEPARATOR" "{FastScanning_6, SourceSeparator_4, Version_1.3.0}"
-LOG_STEP_OUT
-
-# Now brief
-# Requires SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION >= 20251
-# or SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_AI_BRIEF_FOR_UT
-LOG_STEP_IN "- Adding Now brief feature"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/default-permissions/default-permissions-com.samsung.android.app.moments.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/permissions/privapp-permissions-com.samsung.android.app.moments.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/sysconfig/moments.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" "system/priv-app/Moments/Moments.apk" 0 0 644 "u:object_r:system_file:s0"
-LOG "- Downloading Smart suggestions app with full-global-release flavor"
-DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.smartsuggestions")" \
-    "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_PERSONALIZED_DATA_CORE" "TRUE"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NOW_NUDGE_VERSION" "2"
-LOG_STEP_OUT
-
-# Semantic search
-# Requires SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION >= 20251
-LOG_STEP_IN "- Adding Semantic search feature"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/default-permissions/default-permissions-com.samsung.mediasearch.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/mediasearch/data/dec_adaptor.tflite" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/mediasearch/data/dec_event.tflite" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/mediasearch/data/enc_image.tflite" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/mediasearch/data/enc_text.tflite" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/mediasearch/data/versioninfo.json" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/permissions/privapp-permissions-com.samsung.mediasearch.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/priv-app/MediaSearch/MediaSearch.apk" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/priv-app/SemanticSearchCore/SemanticSearchCore.apk" 0 0 644 "u:object_r:system_file:s0"
-DECODE_APK "system" "system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk"
-LOG "- Enabling Semantic search feature in /system/system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk"
-EVAL "cp -a \"$MODPATH/semanticsearch/SecSettingsIntelligence.apk/res/raw/\"* \"$APKTOOL_DIR/system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk/res/raw\""
-SMALI_PATCH "system" "system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk" \
-    "smali_classes2/com/samsung/android/settings/intelligence/Rune.smali" "replaceall" \
-    "const-string v1, \\\"\\\"" \
-    "const-string v1, \\\"400\\\"" \
-    > /dev/null
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MSCH_SUPPORT_NLSEARCH" "TRUE"
-LOG_STEP_OUT
+LOG_STEP_IN "- Fixing audio pack for Android 17"
+SET_PROP "vendor" "ro.config.ringtone" "ACH_Galaxy_Bells.ogg"
+SET_PROP "vendor" "ro.config.notification_sound" "ACH_Spaceline.ogg"
+SET_PROP "vendor" "ro.config.alarm_alert" "ACH_Homecoming.ogg"
+SET_PROP "vendor" "ro.config.media_sound" "Media_preview_Over_the_horizon.ogg"
+SET_PROP "vendor" "ro.config.ringtone_2" "ACH_Atomic_Bell.ogg"
+SET_PROP "vendor" "ro.config.notification_sound_2" "ACH_Signal.ogg"
 
 # Game Booster
 LOG "- Downloading latest Game Booster app"
-DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.game.gametools")" \
-    "$WORK_DIR/system/system/priv-app/GameTools_Dream/GameTools_Dream.apk"
-
-# Pet Detector in Galaxy AI
-LOG_STEP_IN "- Adding Pet Detector support in Galaxy AI features"
-if [ -d "$WORK_DIR/vendor/etc/petdetector/studio_pd" ]; then
-    DELETE_FROM_WORK_DIR "vendor" "etc/petdetector/studio_pd"
+GAME_TOOLS_APK="$WORK_DIR/system/system/priv-app/GameTools_Dream/GameTools_Dream.apk"
+GAME_TOOLS_URL="$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.game.gametools")" || true
+if [ "$GAME_TOOLS_URL" ]; then
+    DOWNLOAD_FILE "$GAME_TOOLS_URL" "$GAME_TOOLS_APK"
+elif [ -f "$GAME_TOOLS_APK" ]; then
+    LOG "- Galaxy Store download is unavailable; keeping Game Booster from the source firmware"
+else
+    LOGE "Game Booster is unavailable from both Galaxy Store and source firmware"
+    return 1
 fi
-ADD_TO_WORK_DIR "gts11xx" "vendor" "etc/petdetector/studio_pd/config_thresholds.json" 0 0 644 "u:object_r:vendor_configs_file:s0"
-ADD_TO_WORK_DIR "gts11xx" "vendor" "etc/petdetector/studio_pd/studio_pd_cnn.info" 0 0 644 "u:object_r:vendor_configs_file:s0"
-ADD_TO_WORK_DIR "gts11xx" "vendor" "etc/petdetector/studio_pd/studio_pd_cnn.tflite" 0 0 644 "u:object_r:vendor_configs_file:s0"
-LOG_STEP_OUT
+unset GAME_TOOLS_APK GAME_TOOLS_URL
