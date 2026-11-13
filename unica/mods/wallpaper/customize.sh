@@ -49,6 +49,8 @@ ENCODE_MP4()
 
     if $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
         RES="1440:-1"
+    elif [[ "$TARGET_CODENAME" == @(a23) ]]; then
+        RES="-1:1605"
     fi
 
     LOG "- Encoding $FILE_NAME"
@@ -57,13 +59,9 @@ ENCODE_MP4()
     CMD+=" -i \"$FILE_PATH/$FILE_NAME\""
     CMD+=" -c:v libx264 -c:a copy"
     CMD+=" -pix_fmt yuv420p -crf 18 -g 1"
-    # These are short, all-intra 1440p/60 wallpapers. The veryslow preset
-    # makes each clean build spend several minutes per clip for negligible
-    # visual benefit. Keep CRF/GOP/output compatibility and use all CPU cores
-    # with x264's substantially faster preset.
-    CMD+=" -preset fast -tune zerolatency"
+    CMD+=" -preset veryslow -tune zerolatency"
     CMD+=" -movflags use_metadata_tags -map_metadata 0"
-    CMD+=" -vf \"fps=60,scale=$RES,setsar=1:1\""
+    CMD+=" -vf \"fps=60,scale=$RES,crop=trunc(iw/2)*2:trunc(ih/2)*2,setsar=1:1\""
     CMD+=" -video_track_timescale 360000 -movie_timescale 90000"
     CMD+=" \"$FILE_PATH/temp.mp4\""
 
@@ -84,20 +82,13 @@ done
 for f in "$APKTOOL_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk/res/raw/video_"*.mp4; do
     ENCODE_MP4 "$f"
 done
-if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "36" ]; then
-    # Android 16's SpriteWallpaper no longer keeps transition timing in the
-    # old C1/b static field. It consumes the values from resources_info.json,
-    # so the stock app is compatible with the metadata patch below.
-    LOG "- Keeping native Android 16 Samsung Wallpaper app"
-else
-    LOG "- Downloading latest Samsung Wallpaper app"
-    DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "000008552712")" \
-        "$WORK_DIR/system/system/priv-app/SpriteWallpaper/SpriteWallpaper.apk"
-    APPLY_PATCH "system" "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" \
-        "$MODPATH/SpriteWallpaper.apk/0001-Force-Paradigm-wallpapers-motion-animator.patch"
-    APPLY_PATCH "system" "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" \
-        "$MODPATH/SpriteWallpaper.apk/0002-Adjust-motion-animator-for-60fps-video-files.patch"
-fi
+LOG "- Downloading latest Samsung Wallpaper app"
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "000008552712")" \
+    "$WORK_DIR/system/system/priv-app/SpriteWallpaper/SpriteWallpaper.apk"
+APPLY_PATCH "system" "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" \
+    "$MODPATH/SpriteWallpaper.apk/0001-Force-Paradigm-wallpapers-motion-animator.patch"
+APPLY_PATCH "system" "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" \
+    "$MODPATH/SpriteWallpaper.apk/0002-Adjust-motion-animator-for-60fps-video-files.patch"
 APPLY_PATCH "system" "system/priv-app/wallpaper-res/wallpaper-res.apk" \
     "$MODPATH/wallpaper-res.apk/0001-Adjust-metadata-for-60fps-video-files.patch"
 
