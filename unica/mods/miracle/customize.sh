@@ -185,15 +185,29 @@ ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/priv-app/Moments/Moments.apk" \
     0 0 644 "u:object_r:system_file:s0"
 
-LOG "- Downloading Smart suggestions app with full-global-release flavor"
+LOG "- Copying Smart suggestions app with full-global-release flavor"
 
-DOWNLOAD_FILE \
-    "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.smartsuggestions")" \
-    "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
+LOCAL_SGTS_DIR="$MODPATH/system/SamsungSmartSuggestions"
+mkdir -p "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions"
+if ls "$LOCAL_SGTS_DIR/SamsungSmartSuggestions.apk."* 1> /dev/null 2>&1; then
+    LOG "- Found split parts of SamsungSmartSuggestions.apk, joining them..."
+    cat "$LOCAL_SGTS_DIR/SamsungSmartSuggestions.apk."* > "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
+else
+    LOCAL_SGTS_APK="$LOCAL_SGTS_DIR/SamsungSmartSuggestions.apk"
+    cp -f "$LOCAL_SGTS_APK" "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
+fi
+
+if [ ! -s "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" ]; then
+    ABORT "Local SamsungSmartSuggestions.apk is empty or failed to copy/join!"
+fi
 
 SET_FLOATING_FEATURE_CONFIG \
     "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_PERSONALIZED_DATA_CORE" \
     "TRUE"
+
+SET_FLOATING_FEATURE_CONFIG \
+    "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NOW_NUDGE_VERSION" \
+    "2"
 
 LOG_STEP_OUT
 

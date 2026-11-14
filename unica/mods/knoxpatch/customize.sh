@@ -48,28 +48,15 @@ SMALI_PATCH "system" "system/framework/services.jar" \
     'isRootedDevice()Z' 'false'
 
 # Spoof ROT/IntegrityStatus in Knox Matrix
-GET_GALAXY_STORE_DOWNLOAD_URL() {
-    local package_name="$1"
-    # Gunakan direct link dari rilis resmi KnoxPatch/KmxService di GitHub untuk menghindari kegagalan cURL Galaxy Store
-    echo "https://raw.githubusercontent.com/mesalabs/knoxpatch_files/main/apks/KmxService.apk"
-}
-
-# Spoof ROT/IntegrityStatus in Knox Matrix
-# Cek apakah file KmxService.apk sudah tersedia secara lokal di dalam folder modul
 LOCAL_KMX_APK="$MODPATH/KmxService/KmxService.apk"
 
 if [ -f "$LOCAL_KMX_APK" ]; then
-    LOG "- Menggunakan file KmxService.apk lokal..."
-    
-    # Buat direktori tujuan di work_dir jika belum ada
+    LOG "- Using a local KmxService.apk file..."
+
     mkdir -p "$WORK_DIR/system/system/priv-app/KmxService"
-    
-    # Salin file APK lokal ke direktori kerja build
     cp -f "$LOCAL_KMX_APK" "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk"
-    
-    # Validasi apakah file berhasil disalin dan tidak kosong
     if [ ! -s "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" ]; then
-        ABORT "KmxService.apk lokal kosong atau gagal disalin!"
+        ABORT "Local KmxService.apk is empty or failed to copy!"
     fi
 
     DECODE_APK "system" "system/priv-app/KmxService/KmxService.apk"

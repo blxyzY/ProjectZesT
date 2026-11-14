@@ -21,14 +21,10 @@ system/lib64/vendor.samsung.hardware.security.hdcp.keyprovisioning@1.0.so
 
 # GameDriver
 SYSTEM_DEBLOAT+="
-system/priv-app/GameDriver-SM8450
-"
-
-# Bixby Debload
-SYSTEM_DEBLOAT+="
-system/app/BixbyWakeup
-system/priv-app/Bixby
-system/priv-app/BixbyVisionFramework3.5
+system/priv-app/GameDriver-SM8550
+system/priv-app/GpuWatchApp
+system/priv-app/AppUpdaterCenter
+system/priv-app/EyeDropper
 "
 
 # LinkToWindows Debload
@@ -57,3 +53,4 @@ system/etc/default-permissions/default-permissions-com.google.android.euicc.xml
 SYSTEM_EXT_DEBLOAT+="
 system/system_ext/app/QCC
 "
+
