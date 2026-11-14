@@ -56,8 +56,3 @@ system/etc/autoinstalls/autoinstalls-com.google.android.euicc
 system/etc/default-permissions/default-permissions-com.google.android.euicc.xml
 "
 
-# Usesles feature Debload
-SYSTEM_EXT_DEBLOAT+="
-system_ext/app/QCC
-"
-

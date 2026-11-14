@@ -3,7 +3,7 @@ TARGET_MULTIMEDIA_EDITOR_PLUGIN_PACKAGES="$(GET_FLOATING_FEATURE_CONFIG "$FW_DIR
 
 if [[ "$TARGET_MULTIMEDIA_EDITOR_PLUGIN_PACKAGES" != *"videoeditor"* ]]; then
     SMALI_PATCH "system" "system/app/VideoEditorLite_Dream_N/VideoEditorLite_Dream_N.apk" \
-        "smali/com/sec/android/app/ve/specification/ChipSet.smali" "replace" \
+        "smali_classes2/com/sec/android/app/ve/specification/ChipSet.smali" "replace" \
         'fetchName()Ljava/util/ArrayList;' \
         'ro.soc.model' \
         'ro.studio.soc.model'
