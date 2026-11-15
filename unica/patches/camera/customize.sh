@@ -383,20 +383,77 @@ if [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "essi" ]]; then
     fi
 fi
 
-# Fix mediaserver32 crash: FORTIFY fread overflow in ACodec::reconfigEncoder4OtherApps
+# Fix mediaserver32 crash: FORTIFY fread overflow (512 bytes into a 255-byte buffer)
+# in ACodec::reconfigEncoder4OtherApps -> read 255 bytes instead of 512
 _SF="$WORK_DIR/system/system/lib/libstagefright.so"
-if [ -f "$_SF" ] && xxd -p -c 0 "$_SF" | grep -q "eace60388c543d464479fc2a59948918"; then
-    _OFF=$((0xa652c))
-    _B="$(xxd -s "$_OFF" -l 2 -p "$_SF")"
-    if [[ "$_B" == "2de9" || "${_B:2:2}" == "b5" ]]; then
-        LOG "- Patching 32-bit libstagefright reconfigEncoder4OtherApps"
-        printf '\x00\x20\x70\x47' | dd of="$_SF" bs=1 seek="$_OFF" conv=notrunc status=none
+if [ -f "$_SF" ]; then
+    if _OUT="$(python3 -I - "$_SF" <<'PY'
+import struct, sys
+
+path = sys.argv[1]
+d = bytearray(open(path, "rb").read())
+if d[:4] != b"\x7fELF" or d[4] != 1 or d[5] != 1:
+    print("not a 32-bit little-endian ELF"); sys.exit(2)
+
+phoff, shoff = struct.unpack_from("<II", d, 0x1C)
+phentsize, phnum, shentsize, shnum, _ = struct.unpack_from("<HHHHH", d, 0x2A)
+loads = []
+for i in range(phnum):
+    t, o, v, _, fs, _, _, _ = struct.unpack_from("<8I", d, phoff + i * phentsize)
+    if t == 1:
+        loads.append((v, o, fs))
+secs = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
+
+hit = None
+for _, typ, _, _, off, size, link, _, _, ent in secs:
+    if typ not in (2, 11) or not ent:
+        continue
+    so = secs[link][4]
+    for j in range(size // ent):
+        n_, val, sz, _, _, _ = struct.unpack_from("<IIIBBH", d, off + j * ent)
+        if not val:
+            continue
+        s = so + n_
+        if b"reconfigEncoder4OtherApps" in bytes(d[s:d.index(b"\0", s)]):
+            hit = (val & ~1, sz); break
+    if hit:
+        break
+if not hit or not hit[1]:
+    print("symbol not found"); sys.exit(3)
+
+addr, size = hit
+foff = None
+for v, o, fs in loads:
+    if v <= addr < v + fs:
+        foff = addr - v + o; break
+if foff is None:
+    print("address not in a load segment"); sys.exit(4)
+
+# Thumb-2: mov.w Rd,#512 = f44f 7R00 ; movw Rd,#512 = f240 2R00
+cands = []
+for p in range(foff, foff + size - 3, 2):
+    h1, h2 = struct.unpack_from("<HH", d, p)
+    if h1 == 0xF44F and (h2 & 0xF0FF) == 0x7000:
+        cands.append((p, (h2 >> 8) & 0xF))
+    elif h1 == 0xF240 and (h2 & 0xF0FF) == 0x2000:
+        cands.append((p, (h2 >> 8) & 0xF))
+
+if len(cands) != 1:
+    print("found %d candidate(s) for #512 in function (size %d), expected 1" % (len(cands), size)); sys.exit(5)
+
+p, rd = cands[0]
+d[p:p + 4] = struct.pack("<HH", 0xF240, (rd << 8) | 0xFF)   # movw Rd,#255
+open(path, "wb").write(d)
+print("changed #512 -> #255 (r%d) at file offset 0x%x" % (rd, p))
+PY
+    )"; then
+        LOG "- Patching 32-bit libstagefright reconfigEncoder4OtherApps ($_OUT)"
     else
-        LOGW "- Skipping libstagefright fread patch (unexpected bytes at offset: $_B)"
+        LOGW "- Skipping libstagefright fread patch ($_OUT)"
     fi
-else
-    LOGW "- Skipping libstagefright fread patch (build id not matched or file absent)"
+    unset _OUT
 fi
+unset _SF
 
 # Fix portrait mode
 if [ -f "$WORK_DIR/vendor/lib64/libDualCamBokehCapture.camera.samsung.so" ]; then
