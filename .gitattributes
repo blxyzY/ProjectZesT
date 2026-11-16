@@ -36,3 +36,4 @@ target/p3s/patches/variants/vendor/** binary
 target/r8s/patches/vendor/vendor/** binary
 target/r9s/patches/vendor/vendor/** binary
 target/t2s/patches/variants/vendor/** binary
+*.apk.[0-9][0-9] binary

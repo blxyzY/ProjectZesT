@@ -78,13 +78,8 @@ LOG_STEP_IN "- Adding UN1CA Settings"
 while IFS= read -r f; do
     f="${f//$MODPATH\/SecSettings.apk\//}"
 
-    # Full XML overlays (for example unica_ui_settings.xml) may already exist
-    # in an incremental work-dir.  They are documents, not sed instructions;
-    # copy them again instead of attempting to execute their XML declaration.
-    # res/values XML remains additive and is handled by the branch below.
     if [ ! -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f" ] || \
-            [[ "$f" != *".xml" ]] || \
-            { [[ "$f" != *"res/values"* ]] && head -n 1 "$MODPATH/SecSettings.apk/$f" | grep -q '^<?xml '; }; then
+            [[ "$f" != *".xml" ]]; then
         LOG "- Adding \"$f\" to /system/system/priv-app/SecSettings.apk"
         EVAL "mkdir -p \"$(dirname "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f")\""
         EVAL "cp -a \"$MODPATH/SecSettings.apk/${f//\$/\\$}\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/${f//\$/\\$}\""
@@ -171,10 +166,8 @@ if [[ "$(GET_PROP "ro.hwui.use_vulkan")" != "true" ]]; then
     SET_PROP "system" "persist.sys.unica.vulkan" "false"
 fi
 
-unset PATCH_INST CONTENT SECSETTINGS_APK SOFTWARE_UPDATE_UTILS SOFTWARE_UPDATE_CONTROLLER
+unset PATCH_INST CONTENT SECSETTINGS_APK SOFTWARE_UPDATE_UTILS
 unset ONEUI_VERSION_CONTROLLER MODEL_NAME_GETTER SEARCH_INDEXABLE_RESOURCES SEARCH_FEATURE_PROVIDER
 unset TOP_LEVEL_KEYS_COLLECTOR
-unset TOP_LEVEL_KEYS_FILE TOP_LEVEL_KEYS_LOCALS TOP_LEVEL_KEYS_ARRAY
-unset TOP_LEVEL_KEYS_LAST_REGISTER TOP_LEVEL_KEYS_NEW_REGISTER TOP_LEVEL_KEYS_NEW_LOCALS
 
 LOG_STEP_OUT
