@@ -1,60 +1,22 @@
-name: CI
+name: Build
 
 on:
   workflow_dispatch:
-    branches:
-      - 'sixteen'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  shellcheck:
-    name: Shellcheck
-    runs-on: ubuntu-24.04
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v7
-
-      - name: Run shellcheck
-        run: |
-          CODE=0
-          while IFS= read -r f; do
-            shellcheck -e SC1090,SC1091 -s bash "$f" || CODE=1
-          done < <(find platform scripts target unica -name "*.sh" -not -name "*ssi.sh" -not -name "config.sh" -not -name "sff.sh")
-          exit $CODE
-
-  generate-matrix:
-    name: Generate matrix
-    needs: shellcheck
-    runs-on: ubuntu-24.04
-
-    outputs:
-      matrix: ${{ steps.generate-matrix.outputs.matrix }}
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v7
-
-      - name: Generate CI matrix
-        id: generate-matrix
-        run: |
-          matrix="$(find target -mindepth 1 -maxdepth 1 -type d -printf '%f\n' \
-            | sort | jq -R -s -c 'split("\n") | map(select(length > 0))')"
-          echo "$matrix"
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-
   build:
-    name: Build
-    needs: [shellcheck, generate-matrix]
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
 
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(needs.generate-matrix.outputs.matrix) }}
+        target: [a23]
 
     steps:
       - name: Checkout repo
@@ -81,42 +43,41 @@ jobs:
       - name: Set up build environment
         run: |
           sudo apt update
+          sudo apt upgrade -y
           DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
-            attr ccache clang ffmpeg libbrotli-dev libbz2-dev \
-            libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
-            libzstd-dev linux-modules-extra-$(uname -r) lld protobuf-compiler webp
-          sudo modprobe erofs f2fs
+            7zip attr ccache clang ffmpeg jq \
+            libbrotli-dev libbz2-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
+            libzstd-dev lld protobuf-compiler webp openjdk-17-jdk
+          if ! (sudo modprobe erofs && sudo modprobe f2fs) 2> /dev/null; then
+            if apt-cache show "linux-modules-extra-$(uname -r)" > /dev/null 2>&1; then
+              sudo apt install -yq "linux-modules-extra-$(uname -r)"
+            fi
+            sudo modprobe erofs || echo "::warning::erofs kernel module unavailable, relying on fuse.erofs"
+            sudo modprobe f2fs || echo "::warning::f2fs kernel module unavailable"
+          fi
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo -n "${{ secrets.PLATFORM_KEY_PK8 }}" | base64 --decode > security/unica_platform.pk8
           echo -n "${{ secrets.PLATFORM_KEY_PEM }}" | base64 --decode > security/unica_platform.x509.pem
+          echo -n "${{ secrets.OTA_KEY_PK8 }}" | base64 --decode > security/unica_ota.pk8
+          echo -n "${{ secrets.OTA_KEY_PEM }}" | base64 --decode > security/unica_ota.x509.pem
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
           cache: 'gradle'
 
-      - name: Generate build config
-        run: |
-          source ./buildenv.sh ${{ matrix.target }}
-          {
-            echo "DEBUG=$DEBUG"
-            echo "SRC_DIR=$SRC_DIR"
-            echo "OUT_DIR=$OUT_DIR"
-            echo "ODIN_DIR=$ODIN_DIR"
-            echo "FW_DIR=$FW_DIR"
-            echo "TOOLS_DIR=$TOOLS_DIR"
-            echo "APKTOOL_DIR=$APKTOOL_DIR"
-            echo "WORK_DIR=$WORK_DIR"
-            echo "TMP_DIR=$TMP_DIR"
-          } >> "$GITHUB_ENV"
-          sed -e "/Automatically/d" -e "s/\"//g" "$OUT_DIR/config.sh" >> "$GITHUB_ENV"
-          echo "$TOOLS_DIR/bin" >> "$GITHUB_PATH"
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
 
       - name: Build dependencies
-        run: ./scripts/build_dependencies.sh
+        shell: bash
+        run: |
+          set -e
+          source ./buildenv.sh "${{ matrix.target }}"
+          ./scripts/build_dependencies.sh
 
       - name: Download stock firmwares
         uses: nick-fields/retry@v4
@@ -124,10 +85,68 @@ jobs:
           timeout_minutes: 60
           max_attempts: 3
           retry_on: error
-          command: ./scripts/download_fw.sh
+          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ matrix.target }}" && ./scripts/download_fw.sh'
 
       - name: Extract stock firmwares
-        run: ./scripts/extract_fw.sh
+        shell: bash
+        run: |
+          set -e
+          source ./buildenv.sh "${{ matrix.target }}"
+          ./scripts/extract_fw.sh
+
+      - name: Add swapspace
+        uses: pierotofy/set-swap-space@v1.0
+        with:
+          swap-size-gb: 12
 
       - name: Build ROM
-        run: ./scripts/make_rom.sh
+        run: |
+          source ./buildenv.sh ${{ matrix.target }}
+          ./scripts/make_rom.sh
+
+      - name: Build flashable zip
+        shell: bash
+        run: |
+          set -eo pipefail
+          source ./buildenv.sh "${{ matrix.target }}"
+          set -u
+          TARGET_FILES_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "${{ matrix.target }}_*-target_files.zip" -print -quit)"
+          if [ -z "$TARGET_FILES_ZIP" ] || [ ! -f "$TARGET_FILES_ZIP" ]; then
+            echo "Error: target-files zip not found in $OUT_DIR" >&2
+            exit 1
+          fi
+          ./scripts/build_flashable_zip.sh "$TARGET_FILES_ZIP"
+
+      - name: Upload to Pixeldrain
+        shell: bash
+        env:
+          PIXELDRAIN_API_KEY: ${{ secrets.PD_API }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -eo pipefail
+          if [ -z "$PIXELDRAIN_API_KEY" ]; then
+            echo "::error::Secret PD_API is not set"
+            exit 1
+          fi
+
+          shopt -s nullglob
+          FILES=(out/UN1CA_*"$TARGET"*.zip)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "::error::No flashable ZIP found in out/"
+            ls -la out || true
+            exit 1
+          fi
+
+          for file in "${FILES[@]}"; do
+            FILE_NAME=$(basename "$file")
+            echo "Uploading $FILE_NAME to Pixeldrain..."
+            RESPONSE=$(curl -sS --fail -T "$file" -u ":$PIXELDRAIN_API_KEY" https://pixeldrain.com/api/file/)
+            FILE_ID=$(echo "$RESPONSE" | jq -r '.id')
+            if [ -z "$FILE_ID" ] || [ "$FILE_ID" = "null" ]; then
+              echo "::error::Pixeldrain upload failed: $RESPONSE"
+              exit 1
+            fi
+            PIXEL_URL="https://pixeldrain.com/u/$FILE_ID"
+            echo "Pixeldrain URL: $PIXEL_URL"
+            echo "- [$FILE_NAME]($PIXEL_URL)" >> "$GITHUB_STEP_SUMMARY"
+          done
