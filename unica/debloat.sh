@@ -205,8 +205,8 @@ system/etc/permissions/signature-permissions-com.samsung.android.offline.languag
 system/priv-app/OfflineLanguageModel_stub
 "
 
-# Google Messages
-PRODUCT_DEBLOAT+="
+# Samsung Messages
+SYSTEM_DEBLOAT+="
 system/priv-app/SamsungMessages
 "
 
@@ -258,7 +258,6 @@ system/priv-app/SamsungCarKeyFw
 SYSTEM_EXT_DEBLOAT+="
 framework/org.carconnectivity.android.digitalkey.rangingintent.jar
 framework/org.carconnectivity.android.digitalkey.secureelement.jar
-app/QCC
 "
 
 # Search engine selector

@@ -2,17 +2,6 @@ name: Build
 
 on:
   workflow_dispatch:
-    inputs:
-      build_type:
-        description: 'Build type (debug = Pixeldrain only, test = + GitHub release, release = + OTA XML)'
-        type: choice
-        options:
-          - debug
-          - test
-          - release
-        default: debug
-    branches:
-      - 'sixteen'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -21,11 +10,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
 
     strategy:
       fail-fast: false
       matrix:
-        target: [c2s, c1s, x1s, y2slte, y2s, z3s, r8s]
+        target: [a23]
 
     steps:
       - name: Checkout repo
@@ -51,17 +42,25 @@ jobs:
 
       - name: Set up build environment
         run: |
-          sudo apt update && sudo apt install -yq attr bc bison build-essential python3-pip 7zip brotli patchelf openjdk-21-jdk ccache clang curl ffmpeg flex g++ g++-aarch64-linux-gnu gcc-aarch64-linux-gnu curl git git-lfs gnupg gperf imagemagick kmod lld lib32readline-dev lib32z1-dev libbrotli-dev libbz2-dev libgtest-dev liblz4-dev liblz4-tool libncurses5-dev libpcre2-dev libprotobuf-dev libssl-dev libunwind-dev libxml2 libxml2-utils libzstd-dev linux-modules-extra-$(uname -r) libsdl1.2-dev lzop pngcrush protobuf-compiler python-is-python3 rsync schedtool squashfs-tools webp wget xsltproc zip zlib1g-dev
-          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-          source "$HOME/.cargo/env"
-          wget https://raw.githubusercontent.com/kdrag0n/kramflash/refs/heads/master/mkbootimg.py && sudo ln -sf $(pwd)/mkbootimg.py /usr/bin/mkbootimg && chmod +x /usr/bin/mkbootimg
-          sudo modprobe erofs f2fs
-          pip3 install gdown --break-system-packages
-
+          sudo apt update
+          sudo apt upgrade -y
+          DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
+            7zip attr ccache clang ffmpeg jq \
+            libbrotli-dev libbz2-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
+            libzstd-dev lld protobuf-compiler webp openjdk-17-jdk
+          if ! (sudo modprobe erofs && sudo modprobe f2fs) 2> /dev/null; then
+            if apt-cache show "linux-modules-extra-$(uname -r)" > /dev/null 2>&1; then
+              sudo apt install -yq "linux-modules-extra-$(uname -r)"
+            fi
+            sudo modprobe erofs || echo "::warning::erofs kernel module unavailable, relying on fuse.erofs"
+            sudo modprobe f2fs || echo "::warning::f2fs kernel module unavailable"
+          fi
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo -n "${{ secrets.PLATFORM_KEY_PK8 }}" | base64 --decode > security/unica_platform.pk8
           echo -n "${{ secrets.PLATFORM_KEY_PEM }}" | base64 --decode > security/unica_platform.x509.pem
+          echo -n "${{ secrets.OTA_KEY_PK8 }}" | base64 --decode > security/unica_ota.pk8
+          echo -n "${{ secrets.OTA_KEY_PEM }}" | base64 --decode > security/unica_ota.x509.pem
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -70,15 +69,14 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
-      - name: Build dependencies and download oneui9 beta
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build dependencies
+        shell: bash
         run: |
-          mkdir -p out/odin
-          cd out/odin
-          gdown https://drive.google.com/uc\?id\=1vmVtu542y3ORsmj_yNsWA0k2Z5x77JDI
-          unzip S24+_ONEUI9_ZZHL-ZZI4_BY_@miguelbarretoo.zip
-          rm S24+_ONEUI9_ZZHL-ZZI4_BY_@miguelbarretoo.zip 
-          cd ../..
-          source ./buildenv.sh ${{ matrix.target }}
+          set -e
+          source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/build_dependencies.sh
 
       - name: Download stock firmwares
@@ -87,148 +85,63 @@ jobs:
           timeout_minutes: 60
           max_attempts: 3
           retry_on: error
-          command: source ./buildenv.sh ${{ matrix.target }} && ./scripts/download_fw.sh
+          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ matrix.target }}" && ./scripts/download_fw.sh'
 
       - name: Extract stock firmwares
+        shell: bash
         run: |
-          source ./buildenv.sh ${{ matrix.target }}
+          set -e
+          source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/extract_fw.sh
 
-      - name: Add swap space
-        run: |
-          SWAP_FILE=$(swapon --show=NAME | tail -n 1)
-
-          if [ -n "$SWAP_FILE" ]; then
-            echo "Existing swap found: $SWAP_FILE"
-            sudo swapoff "$SWAP_FILE"
-            sudo rm -f "$SWAP_FILE"
-          else
-            SWAP_FILE="/swapfile"
-            echo "No existing swap found. Creating $SWAP_FILE"
-          fi
-
-          sudo fallocate -l 12G "$SWAP_FILE"
-          sudo chmod 600 "$SWAP_FILE"
-          sudo mkswap "$SWAP_FILE"
-          sudo swapon "$SWAP_FILE"
-
-          echo "Swap configured:"
-          free -h
-          swapon --show
-      
       - name: Build ROM
         run: |
           source ./buildenv.sh ${{ matrix.target }}
           ./scripts/make_rom.sh
-          
-      - name: Upload to Pixeldrain, GitHub Release, Split, XML
-        if: github.event_name == 'workflow_dispatch'
+
+      - name: Build flashable zip
+        shell: bash
+        run: |
+          set -eo pipefail
+          source ./buildenv.sh "${{ matrix.target }}"
+          set -u
+          TARGET_FILES_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "${{ matrix.target }}_*-target_files.zip" -print -quit)"
+          if [ -z "$TARGET_FILES_ZIP" ] || [ ! -f "$TARGET_FILES_ZIP" ]; then
+            echo "Error: target-files zip not found in $OUT_DIR" >&2
+            exit 1
+          fi
+          ./scripts/build_flashable_zip.sh "$TARGET_FILES_ZIP"
+
+      - name: Upload to Pixeldrain
+        shell: bash
         env:
           PIXELDRAIN_API_KEY: ${{ secrets.PD_API }}
-          GH_TOKEN: ${{ secrets.PAT }}
-          RELEASE_REPO: "ArtisanROM/rom_resources"
-          BUILD_TYPE: ${{ github.event.inputs.build_type }}
+          TARGET: ${{ matrix.target }}
         run: |
-          mkdir -p split_tmp
+          set -eo pipefail
+          if [ -z "$PIXELDRAIN_API_KEY" ]; then
+            echo "::error::Secret PD_API is not set"
+            exit 1
+          fi
 
-          for file in out/*.zip; do
-            if [ ! -f "$file" ]; then
-              echo "No ZIP files found to upload."
-              continue
-            fi
+          shopt -s nullglob
+          FILES=(out/UN1CA_*"$TARGET"*.zip)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "::error::No flashable ZIP found in out/"
+            ls -la out || true
+            exit 1
+          fi
 
+          for file in "${FILES[@]}"; do
             FILE_NAME=$(basename "$file")
-            FILE_SIZE=$(stat -c%s "$file")
-            FILE_MD5=$(md5sum "$file" | awk '{print $1}')
-            VERSION=$(echo "$FILE_NAME" | grep -oP '\d+\.\d+\.\d+')
-            BUILD_DATE=$(date +%Y-%m-%d)
-
-            # Always upload to Pixeldrain
             echo "Uploading $FILE_NAME to Pixeldrain..."
-            RESPONSE=$(curl -s -T "$file" -u :$PIXELDRAIN_API_KEY https://pixeldrain.com/api/file/)
+            RESPONSE=$(curl -sS --fail -T "$file" -u ":$PIXELDRAIN_API_KEY" https://pixeldrain.com/api/file/)
             FILE_ID=$(echo "$RESPONSE" | jq -r '.id')
+            if [ -z "$FILE_ID" ] || [ "$FILE_ID" = "null" ]; then
+              echo "::error::Pixeldrain upload failed: $RESPONSE"
+              exit 1
+            fi
             PIXEL_URL="https://pixeldrain.com/u/$FILE_ID"
             echo "Pixeldrain URL: $PIXEL_URL"
-
-            # Split + GitHub Release for release + test
-            PART_LINKS=()
-            if [ "$BUILD_TYPE" = "release" ] || [ "$BUILD_TYPE" = "test" ]; then
-              echo "Splitting $FILE_NAME into 6 parts..."
-              cd split_tmp
-              split -d -n 6 "../$file" "${FILE_NAME}.part_"
-              cd ..
-
-              TAG_NAME="v$VERSION-${{ matrix.target }}"
-              RELEASE_NAME="${VERSION}-${{ matrix.target }}-${BUILD_DATE}"
-
-              echo "Creating GitHub Release: $RELEASE_NAME"
-
-              RELEASE_DATA=$(jq -n \
-                --arg tag "$TAG_NAME" \
-                --arg name "$RELEASE_NAME" \
-                '{ tag_name: $tag, name: $name, draft: false, prerelease: false }')
-
-              RELEASE_RESPONSE=$(curl -s -X POST \
-                -H "Authorization: token $GH_TOKEN" \
-                -H "Content-Type: application/json" \
-                -d "$RELEASE_DATA" \
-                https://api.github.com/repos/$RELEASE_REPO/releases)
-
-              RELEASE_ID=$(echo "$RELEASE_RESPONSE" | jq -r '.id')
-              if [ "$RELEASE_ID" = "null" ]; then
-                echo "ERROR: Release not created. Check GH_TOKEN and permissions."
-                exit 1
-              fi
-              echo "Release created: $RELEASE_ID"
-
-              # Upload all split parts
-              for part in split_tmp/*; do
-                PART_NAME=$(basename "$part")
-                UPLOAD_RESPONSE=$(curl -s -X POST \
-                  -H "Authorization: token $GH_TOKEN" \
-                  -H "Content-Type: application/octet-stream" \
-                  --data-binary @"$part" \
-                  "https://uploads.github.com/repos/$RELEASE_REPO/releases/$RELEASE_ID/assets?name=$PART_NAME")
-                PART_URL=$(echo "$UPLOAD_RESPONSE" | jq -r '.browser_download_url')
-                PART_LINKS+=("$PART_URL")
-              done
-            fi
-
-            # Generate OTA XML for release only
-            if [ "$BUILD_TYPE" = "release" ]; then
-              echo "Generating OTA XML..."
-              git clone --single-branch --branch main https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} updater_repo
-              cd updater_repo
-              git checkout main
-              mkdir -p updater
-              XML_FILE="updater/v2/${{ matrix.target }}.xml"
-
-              {
-                echo '<?xml version="1.0" encoding="UTF-8"?>'
-                echo '<roms>'
-                echo '  <rom channel="stable">'
-                echo "    <version>$VERSION</version>"
-                echo "    <date>$BUILD_DATE</date>"
-                echo "    <filename>$FILE_NAME</filename>"
-              } > $XML_FILE
-
-              INDEX=1
-              for url in "${PART_LINKS[@]}"; do
-                echo "    <part$INDEX>$url</part$INDEX>" >> $XML_FILE
-                INDEX=$((INDEX+1))
-              done
-
-              {
-                echo "    <md5>$FILE_MD5</md5>"
-                echo "    <size>$FILE_SIZE</size>"
-                echo '  </rom>'
-                echo '</roms>'
-              } >> $XML_FILE
-
-              git add $XML_FILE
-              git commit -m "updater: v2: ${{ matrix.target }}.xml: Update to $VERSION" || true
-              git pull --rebase origin main
-              git push origin main
-              cd ..
-            fi
+            echo "- [$FILE_NAME]($PIXEL_URL)" >> "$GITHUB_STEP_SUMMARY"
           done
