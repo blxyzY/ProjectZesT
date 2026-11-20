@@ -19,29 +19,26 @@ jobs:
         target: [a23]
 
     steps:
-      # Must run BEFORE checkout: merges the free space of / and /mnt into one big
-      # volume mounted at the workspace (the target_files zip alone is ~7.5 GB and
-      # the build keeps several full images next to it).
-      - name: Maximize build space
-        uses: easimon/maximize-build-space@master
-        with:
-          root-reserve-mb: 4096
-          temp-reserve-mb: 1024
-          swap-size-mb: 1024
-          remove-dotnet: 'true'
-          remove-android: 'true'
-          remove-haskell: 'true'
-          remove-codeql: 'true'
-          remove-docker-images: 'true'
-          build-mount-path: ${{ github.workspace }}
-
       - name: Checkout repo
         uses: actions/checkout@v7
         with:
           submodules: 'recursive'
 
-      - name: Disk usage (start)
-        run: df -h / /mnt "$GITHUB_WORKSPACE" || true
+      - name: Free disk space (1/3)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          sudo docker builder prune -a
+
+      - name: Free disk space (2/3)
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+
+      - name: Free disk space (3/3)
+        uses: rokibhasansagar/slimhub_actions@main
+        with:
+          retain: 'compiler_cmake'
 
       - name: Set up build environment
         run: |
@@ -97,25 +94,31 @@ jobs:
           source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/extract_fw.sh
 
-      - name: Drop downloaded firmware archives
-        shell: bash
-        run: |
-          source ./buildenv.sh "${{ matrix.target }}"
-          df -h "$GITHUB_WORKSPACE" || true
-          du -sh "$OUT_DIR"/* 2> /dev/null | sort -h | tail -15 || true
-          # extract_fw.sh already unpacked everything; the raw archives are dead weight now
-          find "${FW_DIR:-$OUT_DIR/fw}" -maxdepth 2 -type f \( -name '*.zip' -o -name '*.tar' -o -name '*.tar.md5' -o -name '*.md5' -o -name '*.7z' \) -print -delete 2> /dev/null || true
-          df -h "$GITHUB_WORKSPACE" || true
+      - name: Add swapspace
+        uses: pierotofy/set-swap-space@v1.0
+        with:
+          swap-size-gb: 12
 
       - name: Build ROM
         run: |
           source ./buildenv.sh ${{ matrix.target }}
           ./scripts/make_rom.sh
 
-      - name: Disk usage (after ROM)
-        if: always()
-        run: df -h "$GITHUB_WORKSPACE" || true
-
+      - name: Free disk space before packaging
+        shell: bash
+        run: |
+          set -eo pipefail
+          source ./buildenv.sh "${{ matrix.target }}"
+          set -u
+          TARGET_FILES_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "${{ matrix.target }}_*-target_files.zip" -print -quit)"
+          if [ -z "$TARGET_FILES_ZIP" ] || [ ! -f "$TARGET_FILES_ZIP" ]; then
+            echo "Error: target-files zip not found in $OUT_DIR" >&2
+            exit 1
+          fi
+          df -h / | tail -n 1
+          rm -rf "${FW_DIR:?}" "${ODIN_DIR:?}" "${WORK_DIR:?}" "${APKTOOL_DIR:?}" "${TMP_DIR:?}"
+          df -h / | tail -n 1
+          
       - name: Build flashable zip
         shell: bash
         run: |
