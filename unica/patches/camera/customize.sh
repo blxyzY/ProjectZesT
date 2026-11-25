@@ -118,26 +118,6 @@ else
     fi
 fi
 
-# SEC_PRODUCT_FEATURE_CAMERA_CONFIG_ACTION_CLASSIFIER
-SOURCE_CAMERA_CONFIG_ACTION_CLASSIFIER="$(GET_FLOATING_FEATURE_CONFIG "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/etc/floating_feature.xml" "SEC_FLOATING_FEATURE_CAMERA_CONFIG_ACTION_CLASSIFIER")"
-TARGET_CAMERA_CONFIG_ACTION_CLASSIFIER="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_ACTION_CLASSIFIER")"
-if [ "$SOURCE_CAMERA_CONFIG_ACTION_CLASSIFIER" ]; then
-    if [ "$TARGET_CAMERA_CONFIG_ACTION_CLASSIFIER" ]; then
-        if [ -d "$WORK_DIR/vendor/etc/singletake/dynamic_viewing" ]; then
-            DELETE_FROM_WORK_DIR "vendor" "etc/singletake/dynamic_viewing"
-        fi
-        ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "etc/singletake/dynamic_viewing" 0 2000 755 "u:object_r:vendor_configs_file:s0"
-    else
-        DELETE_FROM_WORK_DIR "system" "system/lib64/libVideoClassifier.camera.samsung.so"
-        DELETE_FROM_WORK_DIR "system" "system/lib64/libtensorflowLite2_11_0_dynamic_camera.so"
-    fi
-else
-    if [ "$TARGET_CAMERA_CONFIG_ACTION_CLASSIFIER" ]; then
-        # TODO handle this condition
-        LOG_MISSING_PATCHES "SOURCE_CAMERA_CONFIG_ACTION_CLASSIFIER" "TARGET_CAMERA_CONFIG_ACTION_CLASSIFIER"
-    fi
-fi
-
 # SEC_PRODUCT_FEATURE_CAMERA_CONFIG_GPPM_SOLUTIONS
 SOURCE_CAMERA_CONFIG_GPPM_SOLUTIONS="$(GET_FLOATING_FEATURE_CONFIG "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/etc/floating_feature.xml" "SEC_FLOATING_FEATURE_CAMERA_CONFIG_GPPM_SOLUTIONS")"
 TARGET_CAMERA_CONFIG_GPPM_SOLUTIONS="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_GPPM_SOLUTIONS")"
@@ -170,38 +150,6 @@ if [[ "$SOURCE_CAMERA_CONFIG_GPPM_SOLUTIONS" != "$TARGET_CAMERA_CONFIG_GPPM_SOLU
             # TODO handle this condition
             LOG_MISSING_PATCHES "SOURCE_CAMERA_CONFIG_GPPM_SOLUTIONS" "TARGET_CAMERA_CONFIG_GPPM_SOLUTIONS"
         fi
-    fi
-fi
-
-# SEC_PRODUCT_FEATURE_CAMERA_SUPPORT_SDK_SERVICE
-if $SOURCE_CAMERA_SUPPORT_SDK_SERVICE; then
-    if ! $TARGET_CAMERA_SUPPORT_SDK_SERVICE; then
-        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/cameraservice.xml"
-        DELETE_FROM_WORK_DIR "system" "system/framework/scamera_sep.jar"
-        DELETE_FROM_WORK_DIR "system" "system/priv-app/SCameraSDKService"
-    fi
-else
-    if $TARGET_CAMERA_SUPPORT_SDK_SERVICE; then
-        # TODO handle this condition
-        LOG_MISSING_PATCHES "SOURCE_CAMERA_SUPPORT_SDK_SERVICE" "TARGET_CAMERA_SUPPORT_SDK_SERVICE"
-    fi
-fi
-
-# SEC_PRODUCT_FEATURE_CAMERA_SUPPORT_CAMERAX_EXTENSION
-if $SOURCE_CAMERA_SUPPORT_CAMERAX_EXTENSION; then
-    if ! $TARGET_CAMERA_SUPPORT_CAMERAX_EXTENSION; then
-        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/sec_camerax_impl.xml"
-        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/sec_camerax_service.xml"
-        DELETE_FROM_WORK_DIR "system" "system/framework/sec_camerax_impl.jar"
-        DELETE_FROM_WORK_DIR "system" "system/lib/libsec_camerax_util_jni.camera.samsung.so"
-        DELETE_FROM_WORK_DIR "system" "system/lib64/libsec_camerax_util_jni.camera.samsung.so"
-        DELETE_FROM_WORK_DIR "system" "system/priv-app/sec_camerax_service"
-        SET_PROP "system" "ro.camerax.extensions.enabled" --delete
-    fi
-else
-    if $TARGET_CAMERA_SUPPORT_CAMERAX_EXTENSION; then
-        # TODO handle this condition
-        LOG_MISSING_PATCHES "SOURCE_CAMERA_SUPPORT_CAMERAX_EXTENSION" "TARGET_CAMERA_SUPPORT_CAMERAX_EXTENSION"
     fi
 fi
 
@@ -349,14 +297,39 @@ fi
 while IFS= read -r f; do
     HEX_PATCH "$f" "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
 done < <(grep -r -w -l "ro.product.model" "$WORK_DIR/vendor" | grep "camera")
-HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
-    "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
-HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-    "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
+if [ -f "$WORK_DIR/system/system/lib/libstagefright.so" ]; then
+    HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
+        "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
+else
+    # Android 16 source firmware (for example S926B) is arm64-only and does
+    # not ship the legacy 32-bit stagefright library.
+    LOG "- Skipping 32-bit libstagefright model patch (library is absent)"
+fi
+if [ -f "$WORK_DIR/system/system/lib64/libstagefright.so" ]; then
+    HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+        "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
+    # Fix the ARM64 __fread_chk buffer overflow in
+    # ACodec::reconfigEncoder4OtherApps.
+    # Source platform's ACodec reads 512 bytes into a 255-byte buffer via __fread_chk,
+    # causing SIGABRT in mediaserver when third-party apps (WhatsApp/Telegram) use
+    # the video encoder. Patch the read size from 0x200 to 0xff to match the buffer.
+    if xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -qi "02408052e30314aae41f8052"; then
+        HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+            "02408052e30314aae41f8052" "e21f8052e30314aae41f8052"
+    else
+        LOG "- Skipping 64-bit libstagefright __fread_chk patch (already safe / pattern not found)"
+    fi
+else
+    LOG "- Skipping 64-bit libstagefright model patch (library is absent)"
+fi
 
 # Fix object capture
 if [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "essi" ]]; then
-    if {
+    if [[ "$TARGET_PLATFORM" == "exynos990" ]] && \
+            cmp -s "$WORK_DIR/system/system/lib64/libobjectcapture_jni.arcsoft.so" \
+                "$SRC_DIR/platform/exynos990/patches/camera/system/lib64/libobjectcapture_jni.arcsoft.so"; then
+        LOG "- Object capture already uses the Exynos 990 target-compatible blob"
+    elif {
         [[ "$(GET_PROP "system" "ro.product.device")" =~ r0|g0|b0 ]] && \
             ! [[ "$(GET_PROP "vendor" "ro.product.vendor.device")" =~ r0|g0|b0 ]]
     } || {
@@ -411,6 +384,22 @@ if [ ! "$(find "$WORK_DIR/product/overlay" -maxdepth 1 -type f -name "SystemUI*"
         fi
         EVAL "sed -i \"s/config_enableDisplayCutoutProtection\\\">$SOURCE_CAMERA_SUPPORT_CUTOUT_PROTECTION/config_enableDisplayCutoutProtection\\\">$TARGET_CAMERA_SUPPORT_CUTOUT_PROTECTION/\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/res/values/bools.xml\""
     fi
+fi
+
+# Make sure every path under vendor/etc/singletake has fs_config/file_contexts metadata
+# (otherwise mkfs.erofs fails: "failed to find vendor/etc/singletake in canned fs_config")
+if [ -d "$WORK_DIR/vendor/etc/singletake" ]; then
+    while IFS= read -r _P; do
+        _REL="${_P#"$WORK_DIR"/vendor/}"
+        if ! grep -q "^vendor/$_REL " "$WORK_DIR/configs/fs_config-vendor" 2> /dev/null; then
+            if [ -d "$_P" ]; then
+                SET_METADATA "vendor" "$_REL" 0 2000 755 "u:object_r:vendor_configs_file:s0"
+            else
+                SET_METADATA "vendor" "$_REL" 0 0 644 "u:object_r:vendor_configs_file:s0"
+            fi
+        fi
+    done < <(find "$WORK_DIR/vendor/etc/singletake" | sort)
+    unset _P _REL
 fi
 
 unset SOURCE_FIRMWARE_PATH TARGET_FIRMWARE_PATH \
