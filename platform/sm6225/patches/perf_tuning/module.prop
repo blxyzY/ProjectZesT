@@ -1,0 +1,4 @@
+id=perf_tuning
+name=Galaxy A23 ART/dexopt tuning
+author=Zest
+description=Dexopt policy for a build whose system apps lose their build-time odex: compile apps that ship a profile (Samsung's, regenerated, plus the target's own text profiles) with speed-profile at the first boot after a flash instead of leaving them verify-only until background dexopt; disable the userfaultfd GC flag
