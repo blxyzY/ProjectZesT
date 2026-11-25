@@ -80,26 +80,6 @@
     <string name="unica_camera_feature_summary">Edit Samsung Camera feature flags and values.</string>
     <string name="unica_camera_feature_title">Camera Feature</string>
     <string name="unica_camera_feature_values_title">camera-feature.xml values</string>
-    <string name="unica_ioneui_title">iOneUi Animations</string>
-    <string name="unica_ioneui_summary">Configure Genie, app transition, wallpaper, and unlock animations</string>
-    <string name="unica_ioneui_master_title">Enable iOneUi Animations</string>
-    <string name="unica_ioneui_master_summary">Master switch for all iOneUi launcher and unlock animations</string>
-    <string name="unica_ioneui_genie_title">Genie App Transition</string>
-    <string name="unica_ioneui_genie_summary">Fluid iOS-style Genie open and close deformation</string>
-    <string name="unica_ioneui_unlock_title">Unlock Icon Fly-In</string>
-    <string name="unica_ioneui_unlock_summary">Staggered home screen icon fly-in on unlock</string>
-    <string name="unica_ioneui_app_unlock_title">App Unlock Zoom</string>
-    <string name="unica_ioneui_app_unlock_summary">Smooth zoom-in transition when unlocking into an app</string>
-    <string name="unica_ioneui_home_icon_title">Home Icon Animation</string>
-    <string name="unica_ioneui_home_icon_summary">Scale and motion curve for home screen icons during transitions</string>
-    <string name="unica_ioneui_wallpaper_title">Wallpaper Zoom Sync</string>
-    <string name="unica_ioneui_wallpaper_summary">Synchronized wallpaper zoom during app open and close</string>
-    <string name="unica_ioneui_notarget_title">No-Target Close Animation</string>
-    <string name="unica_ioneui_notarget_summary">Smooth fade and scale when closing apps without a home icon</string>
-    <string name="unica_ioneui_pacing_title">Frame Pacing &amp; Smoothness</string>
-    <string name="unica_ioneui_pacing_summary">Adaptive frame pacing and spring coalescing</string>
-    <string name="unica_ioneui_ba31k_title">Ba31k Spring Physics</string>
-    <string name="unica_ioneui_ba31k_summary">Alternative high-bounce spring physics preset</string>
     <string name="zest_sysapp_title">System app manager</string>
     <string name="zest_sysapp_summary">Disable, enable, or uninstall system apps</string>
 </resources>
