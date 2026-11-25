@@ -1,0 +1,136 @@
+From: UN1CA <noreply@unica.local>
+Subject: [PATCH] Limit screen resolution to FHD+ and HD+ on A23
+
+diff --git a/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali b/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
+index db558d9..3b9c949 100644
+--- a/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
++++ b/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
+@@ -526,7 +526,7 @@
+ 
+     iget-object v8, p0, Lcom/samsung/android/settings/display/ScreenResolutionFragment;->mStrBtnWQHD:Ljava/lang/String;
+ 
+-    filled-new-array {v6, v7, v8}, [Ljava/lang/String;
++    filled-new-array {v6, v7}, [Ljava/lang/String;
+ 
+     move-result-object v6
+ 
+@@ -661,7 +661,7 @@
+     :goto_3
+     iget-object v5, p0, Lcom/samsung/android/settings/display/ScreenResolutionFragment;->mSubTitleList:Ljava/util/ArrayList;
+ 
+-    filled-new-array {p1, v4, v2}, [Ljava/lang/String;
++    filled-new-array {p1, v4}, [Ljava/lang/String;
+ 
+     move-result-object p1
+ 
+@@ -685,7 +685,7 @@
+ 
+     move-result-object v3
+ 
+-    filled-new-array {v0, v2, v3}, [Ljava/lang/String;
++    filled-new-array {v0, v2}, [Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali b/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
+index bfbb2f9..7defbff 100644
+--- a/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
++++ b/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
+@@ -6180,6 +6180,8 @@
+     invoke-static {v4, v6}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     :goto_2
++    goto :goto_5
++
+     const-string v6, "clearForcedDisplaySize  callers="
+ 
+     const/4 v7, 0x5
+@@ -6288,6 +6290,8 @@
+ 
+     move-result p1
+ 
++    move v9, p1
++
+     const-string p2, "getInitialDisplaySize() size : "
+ 
+     const-string v3, "using preChangeDisplaySize : "
+@@ -6621,6 +6625,36 @@
+     :cond_e
+     invoke-static {p0, p1}, Lcom/samsung/android/settings/display/SecDisplayUtils;->applyForcedDisplayDensity(Landroid/content/Context;I)V
+ 
++    :try_start_a23_res
++    invoke-static {}, Landroid/view/WindowManagerGlobal;->getWindowManagerService()Landroid/view/IWindowManager;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    if-nez v9, :cond_a23_fhd
++
++    iget v2, v6, Landroid/graphics/Point;->x:I
++
++    mul-int/lit8 v2, v2, 0x2
++
++    div-int/lit8 v2, v2, 0x3
++
++    iget v3, v6, Landroid/graphics/Point;->y:I
++
++    mul-int/lit8 v3, v3, 0x2
++
++    div-int/lit8 v3, v3, 0x3
++
++    invoke-interface {v0, v1, v2, v3}, Landroid/view/IWindowManager;->setForcedDisplaySize(III)V
++
++    goto :goto_a
++
++    :cond_a23_fhd
++    invoke-interface {v0, v1}, Landroid/view/IWindowManager;->clearForcedDisplaySize(I)V
++    :try_end_a23_res
++    .catch Landroid/os/RemoteException; {:try_start_a23_res .. :try_end_a23_res} :catch_3
++
+     goto :goto_a
+ 
+     :catch_3
+diff --git a/smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali b/smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
+index b16a099..bff3677 100644
+--- a/smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
++++ b/smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
+@@ -210,10 +210,6 @@
+ 
+     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+-    iget-object v1, p0, Lcom/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController;->mEntries:Ljava/util/ArrayList;
+-
+-    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+     iget-object v1, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+ 
+     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+@@ -437,10 +433,6 @@
+ 
+     invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+-    iget-object p0, p0, Lcom/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController;->mSubEntries:Ljava/util/ArrayList;
+-
+-    invoke-virtual {p0, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+     return-void
+ 
+     :catch_0
+@@ -476,16 +468,6 @@
+ 
+     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+-    iget-object p0, p0, Lcom/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController;->mEntryValues:Ljava/util/ArrayList;
+-
+-    const/4 v0, 0x2
+-
+-    invoke-static {v0}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {p0, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+     return-void
+ .end method
+ 
