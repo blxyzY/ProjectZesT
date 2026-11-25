@@ -12,4 +12,7 @@ SEC_FLOATING_FEATURE_LCD_SUPPORT_EXTRA_BRIGHTNESS=TRUE
 # Enable Dolby Atmos without Headsets feature
 SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION=eq_knob,eq_custom,uhq_switch,uhq_level,adapt,spk_stereo,dvfs_860000,tube,concert
 
+# Disable GalaxyAI
+SEC_FLOATING_FEATURE_COMMON_DISABLE_NATIVE_AI=TRUE
+
 
