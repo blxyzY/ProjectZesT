@@ -1,16 +1,31 @@
 # shellcheck disable=SC2034
 SKIPUNZIP=1
 
-if ! $ROM_IS_OFFICIAL; then
-    LOG "\033[0;33m! Build is not official. Skipping\033[0m"
-    return 0
-fi
-
 ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
+
+BUILDER="$(git -C "$SRC_DIR" config --get remote.origin.url | sed -nE \
+    's#^(https://github\.com/|git@github\.com:)([^/]+)/.*#\2#p')"
+
+LOG_STEP_IN "- Forcing ChoiDujour to fetch OTA metadata from BlxyzY's repository"
+SMALI_PATCH "system" \
+    "system/priv-app/ChoiDujour/ChoiDujour.apk" \
+    "smali/t81.smali" \
+    "replace" \
+    "b(Z)V" \
+    "const-wide v4, 0x5c18d946d5d38297L" \
+    "    const-string v3, \"https://raw.githubusercontent.com/BlxyzY/static_resources/refs/heads/seventeen/updates/manifest${BUILD_TYPE}.json\"\n\n    const-wide v4, 0x5c18d946d5d38297L"
+SMALI_PATCH "system" \
+    "system/priv-app/ChoiDujour/ChoiDujour.apk" \
+    "smali/io/mesalabs/choidujour/activity/WhatsNewActivity.smali" \
+    "replace" \
+    "onCreate(Landroid/os/Bundle;)V" \
+    "invoke-direct {v2, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V" \
+    "    const-string v9, \"https://raw.githubusercontent.com/BlxyzY/static_resources/refs/heads/seventeen/updates/\"\n\n    invoke-direct {v2, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V"
+LOG_STEP_OUT
 
 LOG "- Patching /system/system/etc/security/otacerts.zip"
 EVAL "rm \"$WORK_DIR/system/system/etc/security/otacerts.zip\""
-EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/unica_ota.x509.pem\""
+EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/aosp_testkey.x509.pem\""
 
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 
@@ -18,9 +33,16 @@ APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     "$MODPATH/suggestions/SecSettings.apk/0001-Launch-UN1CA-Updates-from-suggestions.patch"
 
 # Disable stock OTA references
-SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes3/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali" "return" \
-    "isOTAUpgradeAllowed(Landroid/content/Context;)Z" "false"
+if grep -q -F '.method public static isOTAUpgradeAllowed(Landroid/content/Context;)Z' \
+        "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes3/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali" 2> /dev/null; then
+    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "smali_classes3/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali" "return" \
+        "isOTAUpgradeAllowed(Landroid/content/Context;)Z" "false"
+else
+    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "smali_classes3/com/samsung/android/settings/homepage/TopLevelSoftwareUpdatePreferenceController.smali" "return" \
+        "getAvailabilityStatus()I" "3"
+fi
 
 # Dynamically patch SecSettings
 # - Add missing/non-xml files in place
@@ -50,4 +72,4 @@ while IFS= read -r f; do
     fi
 done < <(find "$MODPATH/SecSettings.apk" -type f)
 
-unset PATCH_INST CONTENT
+unset BUILDER PATCH_INST CONTENT
