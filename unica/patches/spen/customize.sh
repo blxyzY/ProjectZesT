@@ -31,7 +31,24 @@ if ! $SOURCE_HAS_SPEN; then
     fi
 else
     if ! $TARGET_HAS_SPEN; then
-        ABORT "Missing patch for condition (SOURCE_HAS_SPEN: [$SOURCE_HAS_SPEN], TARGET_HAS_SPEN: [$TARGET_HAS_SPEN]). Aborting"
+        LOG "- Removing S Pen blobs from source firmware"
+        DELETE_FROM_WORK_DIR "system" "system/app/AirGlance"
+        DELETE_FROM_WORK_DIR "system" "system/app/LiveDrawing"
+        DELETE_FROM_WORK_DIR "system" "system/etc/default-permissions/default-permissions-com.samsung.android.service.aircommand.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.app.readingglass.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.service.aircommand.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.service.airviewdictionary.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/sysconfig/airviewdictionaryservice.xml"
+        DELETE_FROM_WORK_DIR "system" "system/etc/public.libraries-smps.samsung.txt"
+        DELETE_FROM_WORK_DIR "system" "system/lib/libsmpsft.smps.samsung.so"
+        DELETE_FROM_WORK_DIR "system" "system/lib64/libsmpsft.smps.samsung.so"
+        DELETE_FROM_WORK_DIR "system" "system/media/audio/pensounds"
+        DELETE_FROM_WORK_DIR "system" "system/priv-app/AirCommand"
+        DELETE_FROM_WORK_DIR "system" "system/priv-app/AirReadingGlass"
+        DELETE_FROM_WORK_DIR "system" "system/priv-app/SmartEye"
+        find "$WORK_DIR/system/system/etc/permissions" -type f -name "com.sec.feature.spen_usp*.xml" -delete
+    else
+        LOG "\033[0;33m! Nothing to do\033[0m"
     fi
 fi
 
