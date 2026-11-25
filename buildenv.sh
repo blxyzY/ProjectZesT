@@ -89,6 +89,7 @@ run_cmd()
 }
 
 alias unica=run_cmd
+alias aether="./scripts/make_rom.sh"
 # ]
 
 SRC_DIR="$(_GET_SRC_DIR)"
@@ -105,6 +106,15 @@ export OUT_DIR="$SRC_DIR/out"
 export ODIN_DIR="$OUT_DIR/odin"
 export FW_DIR="$OUT_DIR/fw"
 export TOOLS_DIR="$OUT_DIR/tools"
+
+# Gradle may otherwise select the system Java runtime, which does not
+# necessarily include javac (Ubuntu's OpenJDK 25 JRE is one such case).
+# UN1CA's Android tooling builds reliably with the installed JDK 17.
+if [ -x "/usr/lib/jvm/java-17-openjdk-amd64/bin/javac" ]; then
+    export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+    export PATH="$JAVA_HOME/bin:$PATH"
+fi
+
 if [[ ":$PATH:" != *":$TOOLS_DIR/bin:"* ]]; then
     export PATH="$TOOLS_DIR/bin:$PATH"
 fi
@@ -162,8 +172,18 @@ set -o allexport; source "$OUT_DIR/config.sh"; set +o allexport
 
 unset TARGETS SELECTED_TARGET
 
-echo "=============================="
+echo "===================================================="
 sed "/Automatically/d" "$OUT_DIR/config.sh"
-echo "=============================="
-
+echo "===================================================="
+cat <<'EOF'
+    ____                   _                __   ______               ______
+   / __ \  _____  ____    (_) ___   _____  / /_ /__  /   ___   _____ /_  __/
+  / /_/ / / ___/ / __ \  / / / _ \ / ___/ / __/   / /   / _ \ / ___/   / /
+ / ____/ / /    / /_/ / / / /  __// /__  / /_    / /__ /  __/(__  )   / /
+/_/     /_/     \____/ / /  \___/ \___/  \__/   /____/ \___/ /____/  /_/
+                    __/ /
+                   /___/
+EOF
+echo "Thanks for building ProjectZesT! <3"
+echo "===================================================="
 return 0

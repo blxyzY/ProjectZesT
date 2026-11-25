@@ -1,0 +1,147 @@
+name: Build
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [a23]
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          submodules: 'recursive'
+
+      - name: Free disk space (1/3)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          sudo docker builder prune -a
+
+      - name: Free disk space (2/3)
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+
+      - name: Free disk space (3/3)
+        uses: rokibhasansagar/slimhub_actions@main
+        with:
+          retain: 'compiler_cmake'
+
+      - name: Set up build environment
+        run: |
+          sudo apt update
+          sudo apt upgrade -y
+          DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
+            7zip attr ccache clang ffmpeg jq \
+            libbrotli-dev libbz2-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
+            libzstd-dev lld protobuf-compiler webp openjdk-17-jdk
+          if ! (sudo modprobe erofs && sudo modprobe f2fs) 2> /dev/null; then
+            if apt-cache show "linux-modules-extra-$(uname -r)" > /dev/null 2>&1; then
+              sudo apt install -yq "linux-modules-extra-$(uname -r)"
+            fi
+            sudo modprobe erofs || echo "::warning::erofs kernel module unavailable, relying on fuse.erofs"
+            sudo modprobe f2fs || echo "::warning::f2fs kernel module unavailable"
+          fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo -n "${{ secrets.PLATFORM_KEY_PK8 }}" | base64 --decode > security/unica_platform.pk8
+          echo -n "${{ secrets.PLATFORM_KEY_PEM }}" | base64 --decode > security/unica_platform.x509.pem
+          echo -n "${{ secrets.OTA_KEY_PK8 }}" | base64 --decode > security/unica_ota.pk8
+          echo -n "${{ secrets.OTA_KEY_PEM }}" | base64 --decode > security/unica_ota.x509.pem
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build dependencies
+        shell: bash
+        run: |
+          set -e
+          source ./buildenv.sh "${{ matrix.target }}"
+          ./scripts/build_dependencies.sh
+
+      - name: Download stock firmwares
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 60
+          max_attempts: 3
+          retry_on: error
+          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ matrix.target }}" && ./scripts/download_fw.sh'
+
+      - name: Extract stock firmwares
+        shell: bash
+        run: |
+          set -e
+          source ./buildenv.sh "${{ matrix.target }}"
+          ./scripts/extract_fw.sh
+
+      - name: Build ROM
+        run: |
+          source ./buildenv.sh ${{ matrix.target }}
+          ./scripts/make_rom.sh
+
+      - name: Build flashable zip
+        shell: bash
+        run: |
+          set -eo pipefail
+          source ./buildenv.sh "${{ matrix.target }}"
+          set -u
+          TARGET_FILES_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "${{ matrix.target }}_*-target_files.zip" -print -quit)"
+          if [ -z "$TARGET_FILES_ZIP" ] || [ ! -f "$TARGET_FILES_ZIP" ]; then
+            echo "Error: target-files zip not found in $OUT_DIR" >&2
+            exit 1
+          fi
+          ./scripts/build_flashable_zip.sh "$TARGET_FILES_ZIP"
+
+      - name: Upload to Pixeldrain
+        shell: bash
+        env:
+          PIXELDRAIN_API_KEY: ${{ secrets.PD_API }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -eo pipefail
+          if [ -z "$PIXELDRAIN_API_KEY" ]; then
+            echo "::error::Secret PD_API is not set"
+            exit 1
+          fi
+
+          shopt -s nullglob
+          FILES=(out/UN1CA_*"$TARGET"*.zip)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "::error::No flashable ZIP found in out/"
+            ls -la out || true
+            exit 1
+          fi
+
+          for file in "${FILES[@]}"; do
+            FILE_NAME=$(basename "$file")
+            echo "Uploading $FILE_NAME to Pixeldrain..."
+            RESPONSE=$(curl -sS --fail -T "$file" -u ":$PIXELDRAIN_API_KEY" https://pixeldrain.com/api/file/)
+            FILE_ID=$(echo "$RESPONSE" | jq -r '.id')
+            if [ -z "$FILE_ID" ] || [ "$FILE_ID" = "null" ]; then
+              echo "::error::Pixeldrain upload failed: $RESPONSE"
+              exit 1
+            fi
+            PIXEL_URL="https://pixeldrain.com/u/$FILE_ID"
+            echo "Pixeldrain URL: $PIXEL_URL"
+            echo "- [$FILE_NAME]($PIXEL_URL)" >> "$GITHUB_STEP_SUMMARY"
+          done
