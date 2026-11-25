@@ -29,6 +29,8 @@ SMALI_PATCH "system" "system/framework/samsungkeystoreutils.jar" \
     'isVerifiableIntegrity()Z' 'true'
 APPLY_PATCH "system" "system/framework/services.jar" \
     "$MODPATH/services.jar/0001-Bypass-ICD-verification.patch"
+APPLY_PATCH "system" "system/framework/services.jar" \
+    "$MODPATH/services.jar/0002-Test-bypass-Knox-key-installability.patch"
 
 # Disable SAK in DarManagerService
 SMALI_PATCH "system" "system/framework/services.jar" \
@@ -45,42 +47,52 @@ SMALI_PATCH "system" "system/framework/services.jar" \
     "smali/com/android/server/StorageManagerService.smali" "return" \
     'isRootedDevice()Z' 'false'
 
-# Spoof ROT/IntegrityStatus in Knox Matrix
+# Spoof ROT/IntegrityStatus in Knox Matrix (uses the KmxService.apk bundled in this module)
+LOCAL_KMX_APK="$MODPATH/KmxService/KmxService.apk"
 if [ -f "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" ]; then
-    LOG "- Downloading latest Knox Matrix app"
-    DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.kmxservice")" \
-        "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk"
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/common/util/RootOfTrust.smali" "return" \
-        'getVerifiedBootState()I' '0'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/common/util/RootOfTrust.smali" "return" \
-        'isDeviceLocked()Z' 'true'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/fabrickeystore/keystore/cert/RootOfTrust.smali" "return" \
-        'getVerifiedBootState()I' '0'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/fabrickeystore/keystore/cert/RootOfTrust.smali" "return" \
-        'isDeviceLocked()Z' 'true'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/sdk/trustchain/util/RootOfTrust.smali" "return" \
-        'getVerifiedBootState()I' '0'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/sdk/trustchain/util/RootOfTrust.smali" "return" \
-        'isDeviceLocked()Z' 'true'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/common/util/IntegrityStatus.smali" "return" \
-        'getStatus()I' '0'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/common/util/IntegrityStatus.smali" "return" \
-        'isNormal()Z' 'true'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/fabrickeystore/keystore/cert/IntegrityStatus.smali" "return" \
-        'isNormal()Z' 'true'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/sdk/trustchain/util/IntegrityStatus.smali" "return" \
-        'getStatus()I' '0'
-    SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-        "smali/com/samsung/android/kmxservice/sdk/trustchain/util/IntegrityStatus.smali" "return" \
-        'isNormal()Z' 'true'
+    if [ -s "$LOCAL_KMX_APK" ]; then
+        LOG "- Using local KmxService.apk"
+        EVAL "cp -f \"$LOCAL_KMX_APK\" \"$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk\""
+        DECODE_APK "system" "system/priv-app/KmxService/KmxService.apk"
+        KMX_APK="$APKTOOL_DIR/system/priv-app/KmxService/KmxService.apk"
+        KMX_COMMON_ROT="$(find "$KMX_APK" -type f \
+            -path '*/com/samsung/android/kmxservice/common/util/RootOfTrust.smali' -printf '%P\n' -quit)"
+        KMX_FABRIC_ROT="$(find "$KMX_APK" -type f \
+            -path '*/com/samsung/android/kmxservice/fabrickeystore/keystore/cert/RootOfTrust.smali' -printf '%P\n' -quit)"
+        KMX_TRUSTCHAIN_ROT="$(find "$KMX_APK" -type f \
+            -path '*/com/samsung/android/kmxservice/sdk/trustchain/util/RootOfTrust.smali' -printf '%P\n' -quit)"
+        KMX_COMMON_STATUS="$(find "$KMX_APK" -type f \
+            -path '*/com/samsung/android/kmxservice/common/util/IntegrityStatus.smali' -printf '%P\n' -quit)"
+        KMX_FABRIC_STATUS="$(find "$KMX_APK" -type f \
+            -path '*/com/samsung/android/kmxservice/fabrickeystore/keystore/cert/IntegrityStatus.smali' -printf '%P\n' -quit)"
+        KMX_TRUSTCHAIN_STATUS="$(find "$KMX_APK" -type f \
+            -path '*/com/samsung/android/kmxservice/sdk/trustchain/util/IntegrityStatus.smali' -printf '%P\n' -quit)"
+        if [ "$KMX_COMMON_ROT" ] && [ "$KMX_FABRIC_ROT" ] && [ "$KMX_TRUSTCHAIN_ROT" ] && \
+            [ "$KMX_COMMON_STATUS" ] && [ "$KMX_FABRIC_STATUS" ] && [ "$KMX_TRUSTCHAIN_STATUS" ]; then
+            for _C in "$KMX_COMMON_ROT" "$KMX_FABRIC_ROT" "$KMX_TRUSTCHAIN_ROT"; do
+                SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
+                    "$_C" "return" 'getVerifiedBootState()I' '0'
+                SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
+                    "$_C" "return" 'isDeviceLocked()Z' 'true'
+            done
+            SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
+                "$KMX_COMMON_STATUS" "return" 'getStatus()I' '0'
+            SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
+                "$KMX_COMMON_STATUS" "return" 'isNormal()Z' 'true'
+            SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
+                "$KMX_FABRIC_STATUS" "return" 'isNormal()Z' 'true'
+            SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
+                "$KMX_TRUSTCHAIN_STATUS" "return" 'getStatus()I' '0'
+            SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
+                "$KMX_TRUSTCHAIN_STATUS" "return" 'isNormal()Z' 'true'
+            unset _C
+        else
+            LOGW "- Knox Matrix integrity classes not found, skipping spoof"
+        fi
+        unset KMX_APK KMX_COMMON_ROT KMX_FABRIC_ROT KMX_TRUSTCHAIN_ROT
+        unset KMX_COMMON_STATUS KMX_FABRIC_STATUS KMX_TRUSTCHAIN_STATUS
+    else
+        LOGW "- $LOCAL_KMX_APK not found or empty, skipping Knox Matrix spoof"
+    fi
 fi
+unset LOCAL_KMX_APK
