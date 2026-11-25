@@ -5,8 +5,8 @@
     <string name="unica_asks_title">禁用ASKS</string>
     <string name="unica_boot_sound_title">开机音效</string>
     <string name="unica_device_name_title">设备名称</string>
-    <string name="unica_dialog_reboot_msg">应用这些更改，需要重新启动。</string>
-    <string name="unica_dialog_reboot_negative">现在不</string>
+    <string name="unica_dialog_reboot_msg">要应用这些更改，需要重新启动。</string>
+    <string name="unica_dialog_reboot_negative">以后再说</string>
     <string name="unica_dialog_reboot_positive">重启</string>
     <string name="unica_dialog_reboot_title">需要重启</string>
     <string name="unica_extra_settings_title">更多设置</string>
@@ -36,7 +36,6 @@
     <string name="unica_menu_item_reboot_recovery_title">重启到Recovery</string>
     <string name="unica_menu_item_reboot_title">重启</string>
     <string name="unica_menu_reboot_title">重启选项</string>
-    <string name="unica_native_blur_title">启用实时模糊</string>
     <string name="unica_pif_custom_title">从文件导入自定义PIF props</string>
     <string name="unica_pif_summary">伪造您的设备以通过 Google Play 认证。</string>
     <string name="unica_pif_title">Play Integrity Fix</string>
@@ -49,11 +48,19 @@
     <string name="unica_pif_update_title">更新Play Integrity Fix</string>
     <string name="unica_rom_version_title">ROM版本</string>
     <string name="unica_secure_ss_title">强制截屏</string>
-    <string name="unica_settings_title">UN1CA设置</string>
+    <string name="unica_settings_title">ProjectZesT设置</string>
     <string name="unica_ss_detection_title">禁用屏幕截图检测</string>
     <string name="unica_spoof_settings_title">伪装设置</string>
     <string name="unica_ui_settings_title">界面设置</string>
     <string name="unica_updates_title">UN1CA更新</string>
     <string name="unica_vulkan_summary">此功能不稳定，可能会导致问题！</string>
     <string name="unica_vulkan_title">启用 Vulkan 渲染器</string>
+    <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
+    <string name="zest_exclusive_summary">受 PIN 保护的专属功能</string>
+    <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
+    <string name="zest_exclusive_pin_dialog_msg">输入 PIN 以访问专属功能。</string>
+    <string name="zest_exclusive_pin_hint">输入 PIN</string>
+    <string name="zest_exclusive_pin_unlock">解锁</string>
+    <string name="zest_exclusive_pin_cancel">取消</string>
+    <string name="zest_exclusive_pin_wrong">PIN 不正确。</string>
 </resources>

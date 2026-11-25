@@ -1,0 +1,3 @@
+/one_ui_version/i
+    <com.android.settingslib.widget.LayoutPreference android:layout="@layout/logo" android:selectable="false" android:key="rom_logo" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />

@@ -36,7 +36,6 @@
     <string name="unica_menu_item_reboot_recovery_title">Riavvia in Recovery</string>
     <string name="unica_menu_item_reboot_title">Riavvia</string>
     <string name="unica_menu_reboot_title">Opzioni riavvio</string>
-    <string name="unica_native_blur_title">Abilita effetto sfocatura nativo</string>
     <string name="unica_pif_custom_title">Importa configurazione PIF da file</string>
     <string name="unica_pif_summary">Consente di passare i controlli di attestazione di Google Play.</string>
     <string name="unica_pif_title">Play Integrity Fix</string>
@@ -49,11 +48,19 @@
     <string name="unica_pif_update_title">Aggiorna Play Integrity Fix</string>
     <string name="unica_rom_version_title">Versione ROM</string>
     <string name="unica_secure_ss_title">Disattiva criteri di protezione screenshot</string>
-    <string name="unica_settings_title">Impostazioni UN1CA</string>
+    <string name="unica_settings_title">Impostazioni ProjectZesT</string>
     <string name="unica_ss_detection_title">Disattiva rilevamento cattura schermo</string>
     <string name="unica_spoof_settings_title">Opzioni spoofing</string>
     <string name="unica_ui_settings_title">Opzioni interfaccia</string>
     <string name="unica_updates_title">Aggiornamenti UN1CA</string>
     <string name="unica_vulkan_summary">Potrebbe causare problemi!</string>
     <string name="unica_vulkan_title">Abilita renderer Vulkan</string>
+    <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
+    <string name="zest_exclusive_summary">Funzioni esclusive protette da PIN</string>
+    <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
+    <string name="zest_exclusive_pin_dialog_msg">Inserisci il PIN per accedere alle funzioni esclusive.</string>
+    <string name="zest_exclusive_pin_hint">Inserisci PIN</string>
+    <string name="zest_exclusive_pin_unlock">Sblocca</string>
+    <string name="zest_exclusive_pin_cancel">Annulla</string>
+    <string name="zest_exclusive_pin_wrong">PIN non corretto.</string>
 </resources>

@@ -12,15 +12,22 @@
     <string name="unica_games_spoof_title">ปลดล็อค FPS ที่สูงขี้นในเกม</string>
     <string name="unica_keybox_toast_error">มีปัญหาบางอย่างเกิดขึ้น</string>
     <string name="unica_max_refresh_rate_title">บังคับให้รีเฟรชเรทหน้าจอสูงตลอด</string>
-    <string name="unica_native_blur_title">เปิดใช้งาน live blur</string>
     <string name="unica_pif_toast_checking">กำลังตรวจสอบอัพเดท</string>
     <string name="unica_pif_toast_error">มีปัญหาบางอย่างเกิดขึ้น</string>
     <string name="unica_pif_toast_up_to_date">"คุณกำลังใช้เวอร์ชั่นล่าสุด"</string>
     <string name="unica_pif_toast_updated">อัพเดทเสร็จสมบูรณ์</string>
     <string name="unica_rom_version_title">เวอรชั่นรอม</string>
     <string name="unica_secure_ss_title">อนุญาตให้ถ่ายภาพหน้าจอในแอพที่ไม่อนุญาต</string>
-    <string name="unica_settings_title">การตั้งค่า UN1CA</string>
+    <string name="unica_settings_title">การตั้งค่า ProjectZesT</string>
     <string name="unica_spoof_settings_title">การตั้งค่าสปูฟ</string>
     <string name="unica_ui_settings_title">การตั้งค่า UI</string>
     <string name="unica_updates_title">อัพเดท UN1CA</string>
+    <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
+    <string name="zest_exclusive_summary">ฟีเจอร์พิเศษที่ป้องกันด้วย PIN</string>
+    <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
+    <string name="zest_exclusive_pin_dialog_msg">ป้อน PIN เพื่อเข้าถึงฟีเจอร์พิเศษ</string>
+    <string name="zest_exclusive_pin_hint">ป้อน PIN</string>
+    <string name="zest_exclusive_pin_unlock">ปลดล็อก</string>
+    <string name="zest_exclusive_pin_cancel">ยกเลิก</string>
+    <string name="zest_exclusive_pin_wrong">PIN ไม่ถูกต้อง</string>
 </resources>
