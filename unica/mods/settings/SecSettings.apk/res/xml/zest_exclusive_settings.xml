@@ -4,4 +4,5 @@
     <Preference android:icon="@drawable/ic_settings_enable" android:title="@string/unica_dynamic_island_title" android:key="unica_dynamic_island" android:summary="@string/unica_dynamic_island_summary" settings:controller="io.mesalabs.unica.island.DynamicIslandPreferenceController">
         <intent android:targetPackage="com.android.settings" android:targetClass="dev.android.dynamicisland.settings.SettingsActivity" />
     </Preference>
+    <SecPreference android:icon="@drawable/ic_settings_enable" android:title="@string/zest_sysapp_title" android:key="zest_sysapp_manager" android:summary="@string/zest_sysapp_summary" android:fragment="io.mesalabs.unica.settings.exclusive.SystemAppManagerFragment" />
 </PreferenceScreen>
