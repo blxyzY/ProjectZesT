@@ -65,7 +65,12 @@ SMALI_PATCH()
     fi
 
     if [[ "$OPERATION" == "replace" ]]; then
-        _CHECK_NON_EMPTY_PARAM "VALUE" "$6" || return 1
+        # An empty string is a valid smali literal (`const-string ..., ""`).
+        # Check that the argument was supplied instead of rejecting its value.
+        if [ "$#" -lt 7 ]; then
+            LOGE 'Parameter "VALUE" not supplied'
+            return 1
+        fi
         local VALUE="$6"
         local REPLACEMENT="$7"
     fi
@@ -337,12 +342,48 @@ SMALI_PATCH()
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE "Failed to replace return value of method \"$METHOD\" in /$PARTITION/$FILE/$SMALI to \"$VALUE\""
-            return 1
+            # The decoded cache may already contain the canonical method body
+            # produced above. Since the method was found and successfully
+            # rewritten, identical output means the requested return value is
+            # already applied rather than a patch failure.
+            LOG "- Return value of method \"$METHOD\" is already patched; skipping"
+            return 0
         fi
     # Replace a string with another string inside the method
     # or Replace a line with another line inside the method
     elif [[ "$OPERATION" == "replace" ]]; then
+        local METHOD_CONTENT
+        METHOD_CONTENT="$(awk -v FN="$METHOD" '
+            /^\.method/ && index($0, FN) { inside = 1 }
+            inside { print }
+            inside && /^\.end method/ { exit }
+        ' "$FILE_PATH/$SMALI")"
+
+        # Decoded-cache entries may already contain a patch from an earlier
+        # build. Check complete smali literals/instructions: a plain substring
+        # check would mistake values such as string "2" for an unrelated 0x2.
+        local VALUE_PRESENT=false
+        local REPLACEMENT_PRESENT=false
+        local METHOD_LINE
+        local METHOD_LINE_TRIMMED
+        while IFS= read -r METHOD_LINE; do
+            if [[ "$METHOD_LINE" =~ ^[[:space:]]*const-string(/jumbo)?[[:space:]] ]]; then
+                [[ "$METHOD_LINE" == *\"$VALUE\"* ]] && VALUE_PRESENT=true
+                [[ "$METHOD_LINE" == *\"$REPLACEMENT\"* ]] && REPLACEMENT_PRESENT=true
+            else
+                METHOD_LINE_TRIMMED="$METHOD_LINE"
+                METHOD_LINE_TRIMMED="${METHOD_LINE_TRIMMED#"${METHOD_LINE_TRIMMED%%[![:space:]]*}"}"
+                METHOD_LINE_TRIMMED="${METHOD_LINE_TRIMMED%"${METHOD_LINE_TRIMMED##*[![:space:]]}"}"
+                [[ "$METHOD_LINE_TRIMMED" == "$VALUE" ]] && VALUE_PRESENT=true
+                [[ "$METHOD_LINE_TRIMMED" == "$REPLACEMENT" ]] && REPLACEMENT_PRESENT=true
+            fi
+        done <<< "$METHOD_CONTENT"
+
+        if ! $VALUE_PRESENT && $REPLACEMENT_PRESENT; then
+            LOG "- Value in method \"$METHOD\" is already patched; skipping"
+            return 0
+        fi
+
         LOG "- Replacing value \"$VALUE\" of method \"$METHOD\" in /$PARTITION/$FILE/$SMALI with \"$REPLACEMENT\""
 
         awk -v FN="$METHOD" -v STR="$VALUE" -v REP="$REPLACEMENT" '
@@ -356,12 +397,23 @@ SMALI_PATCH()
                         next
                     }
                 } else if ($0 ~ /^[[:space:]]*const-string(\/jumbo)?/) {
-                    sub("\"" STR "\"", "\"" REP "\"")
+                    # STR is a literal smali string, not an awk regular
+                    # expression. Rebuild the line around the exact match so
+                    # characters such as (, ), [, + and . remain literal.
+                    needle = "\"" STR "\""
+                    pos = index($0, needle)
+                    if (pos) {
+                        $0 = substr($0, 1, pos - 1) "\"" REP "\"" \
+                            substr($0, pos + length(needle))
+                    }
                 } else {
                     line = $0
                     gsub(/^[ \t]+|[ \t]+$/, "", line)
 
-                    if (line == STR) {
+                    # An empty STR is used to replace a literal such as
+                    # `const-string v0, ""`. It must never match formatting-only
+                    # blank lines in the method body.
+                    if (STR != "" && line == STR) {
                         match($0, /^[ \t]+/)
                         indent = substr($0, RSTART, RLENGTH)
                         $0 = indent REP

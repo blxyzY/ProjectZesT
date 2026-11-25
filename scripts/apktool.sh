@@ -27,12 +27,63 @@ BUILD()
 
     LOG "- Building ${INPUT_FILE//$WORK_DIR/}"
 
-    # Copy original META-INF
-    mkdir -p "$OUTPUT_PATH/build/apk"
-    cp -a "$OUTPUT_PATH/original/META-INF" "$OUTPUT_PATH/build/apk/META-INF"
+    local RETRY=0
+    local MAX_RETRIES=5
+    local BUILD_LOG
+    mkdir -p "$TMP_DIR"
+    BUILD_LOG="$(mktemp "$TMP_DIR/apktool-build.XXXXXX")"
 
-    # Build APK with --shorten-resource-paths (https://developer.android.com/tools/aapt2#optimize_options)
-    EVAL "apktool -JXmx${HEAP_SIZE}m b -j \"$THREAD_COUNT\" -p \"$FRAMEWORK_DIR\" -srp \"$OUTPUT_PATH\"" || exit 1
+    while true; do
+        # Copy original META-INF
+        rm -rf "$OUTPUT_PATH/build"
+        mkdir -p "$OUTPUT_PATH/build/apk"
+        cp -a "$OUTPUT_PATH/original/META-INF" "$OUTPUT_PATH/build/apk/META-INF"
+
+        # Build APK with --shorten-resource-paths (https://developer.android.com/tools/aapt2#optimize_options)
+        if apktool -JXmx${HEAP_SIZE}m b -j "$THREAD_COUNT" -p "$FRAMEWORK_DIR" -srp "$OUTPUT_PATH" > "$BUILD_LOG" 2>&1; then
+            rm -f "$BUILD_LOG"
+            break
+        fi
+
+        if [ "$RETRY" -lt "$MAX_RETRIES" ] && \
+                grep -q "Unsigned short value out of range: 65536" "$BUILD_LOG" && \
+                grep -q "Could not smali folder: " "$BUILD_LOG"; then
+            local OVERFLOW_DIR
+            OVERFLOW_DIR="$(sed -n 's/.*Could not smali folder: \([^[:space:]]*\).*/\1/p' "$BUILD_LOG" | head -n 1)"
+            if [ -n "$OVERFLOW_DIR" ] && [ -d "$OUTPUT_PATH/$OVERFLOW_DIR" ]; then
+                local MAX_DEX=1
+                local d num
+                for d in "$OUTPUT_PATH"/smali_classes*; do
+                    [ -d "$d" ] || continue
+                    num="${d##*smali_classes}"
+                    [[ "$num" =~ ^[0-9]+$ ]] && [ "$num" -gt "$MAX_DEX" ] && MAX_DEX="$num"
+                done
+                local TARGET_DIR="smali_classes$((MAX_DEX + 1))"
+
+                local TOTAL_FILES MOVE_COUNT
+                TOTAL_FILES="$(find "$OUTPUT_PATH/$OVERFLOW_DIR" -type f -name '*.smali' | wc -l)"
+                MOVE_COUNT=$((TOTAL_FILES / 5))
+                [ "$MOVE_COUNT" -lt 1 ] && MOVE_COUNT=1
+
+                LOGW "DEX 64K limit exceeded in $OVERFLOW_DIR; moving $MOVE_COUNT classes to $TARGET_DIR and retrying"
+                mkdir -p "$OUTPUT_PATH/$TARGET_DIR"
+
+                while IFS= read -r rel_file; do
+                    mkdir -p "$OUTPUT_PATH/$TARGET_DIR/$(dirname "$rel_file")"
+                    mv "$OUTPUT_PATH/$OVERFLOW_DIR/$rel_file" "$OUTPUT_PATH/$TARGET_DIR/$rel_file"
+                done < <(find "$OUTPUT_PATH/$OVERFLOW_DIR" -type f -name '*.smali' -printf '%P\n' | LC_ALL=C sort | tail -n "$MOVE_COUNT")
+
+                RETRY=$((RETRY + 1))
+                continue
+            fi
+        fi
+
+        LOGE "Command returned a non-zero exit code"
+        printf '\napktool -JXmx%sm b -j "%s" -p "%s" -srp "%s"\n\n' "$HEAP_SIZE" "$THREAD_COUNT" "$FRAMEWORK_DIR" "$OUTPUT_PATH" >&2
+        cat "$BUILD_LOG" >&2
+        rm -f "$BUILD_LOG"
+        exit 1
+    done
 
     local FILE_NAME
     FILE_NAME="$(basename "$INPUT_FILE")"
@@ -67,6 +118,10 @@ BUILD()
 
 DECODE()
 {
+    local CACHE_KEY=""
+    local CACHE_PATH=""
+    local EXPECTED_CLASS_COUNT="0"
+
     if [ ! -f "$INPUT_FILE" ]; then
         LOGE "File not found: ${INPUT_FILE//$WORK_DIR/}"
         exit 1
@@ -84,6 +139,70 @@ DECODE()
         exit 1
     fi
 
+    # Every DEX class definition must produce exactly one smali file. Besides
+    # detecting interrupted cache writes, this catches decoded trees that were
+    # accidentally cached while apktool was still processing another DEX.
+    while IFS= read -r dex; do
+        local DEX_TEMP
+        local DEX_VERSION
+        local DEX_OFFSET="0"
+        local DEX_FILE_SIZE
+        local DEX_CONTAINER_SIZE
+        local DEX_CLASS_COUNT
+
+        mkdir -p "$TMP_DIR"
+        DEX_TEMP="$(mktemp "$TMP_DIR/dex-header.XXXXXX")"
+        if ! unzip -p "$INPUT_FILE" "$dex" > "$DEX_TEMP"; then
+            rm -f "$DEX_TEMP"
+            LOGE "Failed to inspect $dex in ${INPUT_FILE//$WORK_DIR/}"
+            exit 1
+        fi
+
+        DEX_VERSION="$(dd if="$DEX_TEMP" status=none bs=1 skip=4 count=3)"
+        DEX_CONTAINER_SIZE="$(stat -c %s "$DEX_TEMP")"
+        while [ "$DEX_OFFSET" -lt "$DEX_CONTAINER_SIZE" ]; do
+            DEX_CLASS_COUNT="$(od -An -tu4 --endian=little \
+                -j $((DEX_OFFSET + 96)) -N 4 "$DEX_TEMP" | tr -d ' ')"
+            [ "$DEX_CLASS_COUNT" ] || DEX_CLASS_COUNT="0"
+            EXPECTED_CLASS_COUNT=$((EXPECTED_CLASS_COUNT + DEX_CLASS_COUNT))
+
+            # DEX 041 may store multiple logical dex files in one container.
+            # file_size points to the next embedded header; older versions
+            # contain only one logical dex per ZIP entry.
+            [ "$DEX_VERSION" = "041" ] || break
+            DEX_FILE_SIZE="$(od -An -tu4 --endian=little \
+                -j $((DEX_OFFSET + 32)) -N 4 "$DEX_TEMP" | tr -d ' ')"
+            [ "$DEX_FILE_SIZE" -gt "0" ] || break
+            DEX_OFFSET=$((DEX_OFFSET + DEX_FILE_SIZE))
+        done
+        rm -f "$DEX_TEMP"
+    done < <(zipinfo -1 "$INPUT_FILE" | grep -E '^classes([0-9]+)?\.dex$')
+
+    # Cache only the pristine apktool output. Patch modules run after this
+    # function returns, so cached trees never contain changes from an older
+    # build. The key ties the tree to both the input and framework version.
+    if [ -n "$APK_DECODE_CACHE_DIR" ]; then
+        CACHE_KEY="$({
+            sha256sum "$INPUT_FILE"
+            sha256sum "$FRAMEWORK_DIR/1-$FRAMEWORK_TAG.apk"
+            printf '%s\n' "$FRAMEWORK_TAG" "unica-apktool-decode-v1"
+        } | sha256sum | cut -d " " -f 1)"
+        CACHE_PATH="$APK_DECODE_CACHE_DIR/$CACHE_KEY"
+
+        if [ "$APK_DECODE_CACHE_MODE" = "reuse" ] && [ -f "$CACHE_PATH/.complete" ] && \
+                [ "$(cat "$CACHE_PATH/.class_count" 2> /dev/null)" = "$EXPECTED_CLASS_COUNT" ]; then
+            local CACHED_CLASS_COUNT
+            CACHED_CLASS_COUNT="$(find "$CACHE_PATH/tree" -type f -name '*.smali' | wc -l)"
+            if [ "$CACHED_CLASS_COUNT" = "$EXPECTED_CLASS_COUNT" ]; then
+                LOG "- Restoring decoded cache for ${INPUT_FILE//$WORK_DIR/}"
+                mkdir -p "$OUTPUT_PATH"
+                cp -a --reflink=auto "$CACHE_PATH/tree/." "$OUTPUT_PATH/" || exit 1
+                return 0
+            fi
+            LOGW "Decoded cache is incomplete for ${INPUT_FILE//$WORK_DIR/}; regenerating"
+        fi
+    fi
+
     LOG "- Decoding ${INPUT_FILE//$WORK_DIR/}"
 
     # Decode APK with --no-debug-info, which will disassemble DEX file with the following flags:
@@ -92,6 +211,24 @@ DECODE()
     # - Use .locals directive instead of the .registers one
     # - Use a sequential numbering scheme for labels
     EVAL "apktool -JXmx${HEAP_SIZE}m d --no-debug-info -j \"$THREAD_COUNT\" -o \"$OUTPUT_PATH\" -p \"$FRAMEWORK_DIR\" -t \"$FRAMEWORK_TAG\" \"$INPUT_FILE\"" || exit 1
+
+    if [ -n "$CACHE_PATH" ]; then
+        local DECODED_CLASS_COUNT
+        DECODED_CLASS_COUNT="$(find "$OUTPUT_PATH" -type f -name '*.smali' | wc -l)"
+        if [ "$DECODED_CLASS_COUNT" != "$EXPECTED_CLASS_COUNT" ]; then
+            LOGE "Incomplete decode for ${INPUT_FILE//$WORK_DIR/}: expected $EXPECTED_CLASS_COUNT classes, found $DECODED_CLASS_COUNT"
+            exit 1
+        fi
+
+        local CACHE_TMP="$CACHE_PATH.tmp.$$"
+        rm -rf "$CACHE_TMP"
+        mkdir -p "$CACHE_TMP/tree"
+        cp -a --reflink=auto "$OUTPUT_PATH/." "$CACHE_TMP/tree/" || exit 1
+        printf '%s\n' "$EXPECTED_CLASS_COUNT" > "$CACHE_TMP/.class_count"
+        touch "$CACHE_TMP/.complete"
+        rm -rf "$CACHE_PATH"
+        mv "$CACHE_TMP" "$CACHE_PATH"
+    fi
 }
 
 PREPARE_SCRIPT()
