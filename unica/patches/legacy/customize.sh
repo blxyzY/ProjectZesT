@@ -139,8 +139,10 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
     fi
 fi
 
-# Android 17 defaults to AIDL gnss. Remove to use HIDL one.
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
+# Android 17 defaults to AIDL gnss. Remove to use HIDL one when vendor lacks ILocAidlGnss.
+if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ] || \
+        ! grep -rq "vendor\.qti\.gnss\.ILocAidlGnss" "$WORK_DIR/vendor/etc/vintf" 2> /dev/null; then
+    PATCHED=true
     DELETE_FROM_WORK_DIR "system_ext" "etc/init/loc_sys_service.rc"
     DELETE_FROM_WORK_DIR "system_ext" "bin/loc_sys_service"
 fi
