@@ -1,0 +1,74 @@
+From: UN1CA <noreply@unica.local>
+Subject: [PATCH] Disable SUPPORT_MDNIE_BLUE_FILTER support
+
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/CentralSurfacesImpl.smali b/smali_classes3/com/android/systemui/statusbar/phone/CentralSurfacesImpl.smali
+index d968472..7f279ef 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/CentralSurfacesImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/CentralSurfacesImpl.smali
+@@ -264,6 +264,8 @@
+ 
+ .field public mReportRejectedTouch:Landroid/view/View;
+ 
++.field public final mSBlueLightFilterTileSWLazy:Ldagger/Lazy;
++
+ .field public final mScreenLifecycle:Lcom/android/systemui/keyguard/ScreenLifecycle;
+ 
+ .field public final mScreenObserver:Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl$9;
+@@ -1269,6 +1271,9 @@
+     iput-object p2, p0, Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl;->mKeyguardFoldController:Lcom/android/systemui/keyguard/KeyguardFoldController;
+ 
+     :cond_5
++    move-object/from16 p2, p110
++
++    iput-object p2, p0, Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl;->mSBlueLightFilterTileSWLazy:Ldagger/Lazy;
+     sget-boolean p2, Lcom/android/systemui/BasicRune;->AI_AGENT_EFFECT:Z
+ 
+     if-eqz p2, :cond_6
+@@ -5580,6 +5585,47 @@
+ 
+     invoke-virtual {v3, v4, v0, v14, v5}, Lcom/android/systemui/broadcast/BroadcastDispatcher;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/util/concurrent/Executor;Landroid/os/UserHandle;)V
+ 
++    iget-object v4, v1, Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl;->mSBlueLightFilterTileSWLazy:Ldagger/Lazy;
++
++    if-eqz v4, :cond_unica_blf_done
++
++    iget-object v5, v1, Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl;->mCommandQueue:Lcom/android/systemui/statusbar/CommandQueue;
++
++    invoke-interface {v4}, Ldagger/Lazy;->get()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lcom/android/systemui/statusbar/CommandQueue$Callbacks;
++
++    invoke-virtual {v5, v0}, Lcom/android/systemui/statusbar/CommandQueue;->removeCallback(Lcom/android/systemui/statusbar/CommandQueue$Callbacks;)V
++
++    invoke-interface {v4}, Ldagger/Lazy;->get()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lcom/android/systemui/statusbar/CommandQueue$Callbacks;
++
++    invoke-virtual {v5, v0}, Lcom/android/systemui/statusbar/CommandQueue;->addCallback(Lcom/android/systemui/statusbar/CommandQueue$Callbacks;)V
++
++    const-string/jumbo v0, "persist.sys.is_in_maintenance_mode"
++
++    const/4 v3, 0x0
++
++    invoke-static {v0, v3}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    if-nez v0, :cond_unica_blf_done
++
++    invoke-interface {v4}, Ldagger/Lazy;->get()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
++
++    invoke-virtual {v0}, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->setBlueLightFilterMode()V
++
++    :cond_unica_blf_done
+     move-object/from16 v3, v30
+ 
+     iget-object v0, v3, Lcom/android/systemui/shade/NotificationShadeWindowControllerImpl;->mShadeWindowLayoutParams:Landroid/view/WindowManager$LayoutParams;

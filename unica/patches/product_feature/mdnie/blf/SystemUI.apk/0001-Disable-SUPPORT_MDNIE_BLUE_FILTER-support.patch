@@ -1,0 +1,400 @@
+From: UN1CA <noreply@unica.local>
+Subject: [PATCH] Disable SUPPORT_MDNIE_BLUE_FILTER support
+
+diff --git a/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1.smali b/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1.smali
+new file mode 100644
+index 0000000..4b9eeb1
+--- /dev/null
++++ b/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1.smali
+@@ -0,0 +1,81 @@
++.class public final Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;
++.super Ljava/lang/Object;
++.source "SBlueLightFilterSWTile.java"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# instance fields
++.field public final synthetic this$0:Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
++
++
++# direct methods
++.method public constructor <init>(Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;)V
++    .locals 0
++
++    iput-object p1, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;->this$0:Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .locals 2
++
++    iget-object v0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;->this$0:Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
++
++    iget-object v0, v0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    if-eqz v0, :cond_2
++
++    invoke-virtual {v0}, Landroid/widget/FrameLayout;->isAttachedToWindow()Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    return-void
++
++    :cond_0
++    iget-object v0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;->this$0:Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
++
++    iget-object v0, v0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    if-eqz v0, :cond_1
++
++    const/4 v1, 0x4
++
++    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
++
++    :cond_1
++    iget-object v0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;->this$0:Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
++
++    iget-object v0, v0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->context:Landroid/content/Context;
++
++    const-string/jumbo v1, "window"
++
++    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/view/WindowManager;
++
++    iget-object v1, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;->this$0:Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
++
++    iget-object v1, v1, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    invoke-interface {v0, v1}, Landroid/view/WindowManager;->removeView(Landroid/view/View;)V
++
++    iget-object p0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;->this$0:Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
++
++    const/4 v0, 0x0
++
++    iput-object v0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    :cond_2
++    return-void
++.end method
+diff --git a/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile.smali b/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile.smali
+index abdf5d9..0773b6d 100644
+--- a/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile.smali
++++ b/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile.smali
+@@ -11,6 +11,12 @@
+ 
+ 
+ # instance fields
++.field public final context:Landroid/content/Context;
++
++.field public mBLFView:Landroid/widget/FrameLayout;
++
++.field public final mainThreadHandler$delegate:Lkotlin/Lazy;
++
+ .field private final settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+ 
+ 
+@@ -28,17 +34,205 @@
+ .end method
+ 
+ .method public constructor <init>(Landroid/content/Context;Lcom/android/systemui/util/SettingsHelper;)V
+-    .locals 0
++    .locals 1
+ 
+     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+ 
+-    new-instance p1, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$$ExternalSyntheticLambda0;
++    new-instance v0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$$ExternalSyntheticLambda0;
++
++    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
++
++    invoke-static {v0}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
++
++    move-result-object v0
+ 
+-    invoke-direct {p1}, Ljava/lang/Object;-><init>()V
++    iput-object v0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mainThreadHandler$delegate:Lkotlin/Lazy;
+ 
+-    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
++    iput-object p1, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->context:Landroid/content/Context;
+ 
+     iput-object p2, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+ 
+     return-void
+ .end method
++
++
++# virtual methods
++.method public final setBlueLightFilter(ZI)V
++    .locals 8
++
++    const v0, 0x7e030094
++
++    if-eqz p1, :cond_1
++
++    new-instance v2, Landroid/view/WindowManager$LayoutParams;
++
++    const/4 v4, -0x1
++
++    const/16 v5, 0x7df
++
++    const/4 v3, -0x1
++
++    const/16 v6, 0x538
++
++    const/4 v7, -0x3
++
++    invoke-direct/range {v2 .. v7}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
++
++    iget v3, v2, Landroid/view/WindowManager$LayoutParams;->privateFlags:I
++
++    const v4, 0x100010
++
++    or-int/2addr v3, v4
++
++    iput v3, v2, Landroid/view/WindowManager$LayoutParams;->privateFlags:I
++
++    const/4 v3, 0x1
++
++    iput v3, v2, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
++
++    iget-object v3, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    if-nez v3, :cond_2
++
++    new-instance v3, Landroid/widget/FrameLayout;
++
++    iget-object v4, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->context:Landroid/content/Context;
++
++    invoke-direct {v3, v4}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
++
++    iput-object v3, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    const/16 v4, 0x200
++
++    invoke-virtual {v3, v4}, Landroid/widget/FrameLayout;->setSystemUiVisibility(I)V
++
++    iget-object v3, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->context:Landroid/content/Context;
++
++    invoke-virtual {v3}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v3
++
++    invoke-virtual {v3, v0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
++
++    move-result-object v3
++
++    if-ltz p2, :cond_0
++
++    array-length v4, v3
++
++    if-ge p2, v4, :cond_0
++
++    aget-object v3, v3, p2
++
++    iget-object v4, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    if-eqz v4, :cond_0
++
++    invoke-static {v3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
++
++    move-result v3
++
++    invoke-virtual {v4, v3}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
++
++    :cond_0
++    iget-object v3, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->context:Landroid/content/Context;
++
++    const-string/jumbo v4, "window"
++
++    invoke-virtual {v3, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Landroid/view/WindowManager;
++
++    iget-object v4, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    invoke-interface {v3, v4, v2}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    goto :goto_0
++
++    :cond_1
++    iget-object v2, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mainThreadHandler$delegate:Lkotlin/Lazy;
++
++    invoke-interface {v2}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Landroid/os/Handler;
++
++    new-instance v3, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;
++
++    invoke-direct {v3, p0}, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$removeBlueLightFilterWindow$1;-><init>(Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;)V
++
++    invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++
++    :cond_2
++    :goto_0
++    if-eqz p1, :cond_3
++
++    iget-object p1, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->context:Landroid/content/Context;
++
++    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object p1
++
++    invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
++
++    move-result-object p1
++
++    if-ltz p2, :cond_3
++
++    array-length v0, p1
++
++    if-ge p2, v0, :cond_3
++
++    aget-object p1, p1, p2
++
++    iget-object p0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mBLFView:Landroid/widget/FrameLayout;
++
++    if-eqz p0, :cond_3
++
++    invoke-static {p1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
++
++    move-result p1
++
++    invoke-virtual {p0, p1}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
++
++    :cond_3
++    return-void
++.end method
++
++.method public final setBlueLightFilterMode()V
++    .locals 4
++
++    iget-object v0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->context:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "blue_light_filter"
++
++    const/4 v2, 0x0
++
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    const/4 v2, 0x1
++
++    :cond_0
++    const-string v1, "blue_light_filter_opacity"
++
++    const/4 v3, 0x5
++
++    invoke-static {v0, v1, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v0
++
++    invoke-virtual {p0, v2, v0}, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->setBlueLightFilter(ZI)V
++
++    return-void
++.end method
+diff --git a/smali_classes3/com/android/systemui/statusbar/CommandQueue$Callbacks.smali b/smali_classes3/com/android/systemui/statusbar/CommandQueue$Callbacks.smali
+index 3613056..709a7cd 100644
+--- a/smali_classes3/com/android/systemui/statusbar/CommandQueue$Callbacks.smali
++++ b/smali_classes3/com/android/systemui/statusbar/CommandQueue$Callbacks.smali
+@@ -334,6 +334,12 @@
+     return-void
+ .end method
+ 
++.method public setBlueLightFilter(ZI)V
++    .locals 0
++
++    return-void
++.end method
++
+ .method public setIcon(Ljava/lang/String;Lcom/android/internal/statusbar/StatusBarIcon;)V
+     .locals 0
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/CommandQueue$H.smali b/smali_classes3/com/android/systemui/statusbar/CommandQueue$H.smali
+index ee32201..ef7082b 100644
+--- a/smali_classes3/com/android/systemui/statusbar/CommandQueue$H.smali
++++ b/smali_classes3/com/android/systemui/statusbar/CommandQueue$H.smali
+@@ -453,31 +453,48 @@
+ 
+     :goto_e
+     :sswitch_a
+-    iget-object p1, p0, Lcom/android/systemui/statusbar/CommandQueue;->mCallbacks:Ljava/util/List;
++    const/4 v0, 0x0
+ 
+-    check-cast p1, Ljava/util/concurrent/CopyOnWriteArrayList;
++    :goto_blf_loop
++    iget-object v3, p0, Lcom/android/systemui/statusbar/CommandQueue;->mCallbacks:Ljava/util/List;
+ 
+-    invoke-virtual {p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->size()I
++    check-cast v3, Ljava/util/concurrent/CopyOnWriteArrayList;
+ 
+-    move-result p1
++    invoke-virtual {v3}, Ljava/util/concurrent/CopyOnWriteArrayList;->size()I
+ 
+-    if-ge v1, p1, :cond_24
++    move-result v3
+ 
+-    iget-object p1, p0, Lcom/android/systemui/statusbar/CommandQueue;->mCallbacks:Ljava/util/List;
++    if-ge v0, v3, :cond_24
+ 
+-    check-cast p1, Ljava/util/concurrent/CopyOnWriteArrayList;
++    iget-object v3, p0, Lcom/android/systemui/statusbar/CommandQueue;->mCallbacks:Ljava/util/List;
+ 
+-    invoke-virtual {p1, v1}, Ljava/util/concurrent/CopyOnWriteArrayList;->get(I)Ljava/lang/Object;
++    check-cast v3, Ljava/util/concurrent/CopyOnWriteArrayList;
+ 
+-    move-result-object p1
++    invoke-virtual {v3, v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->get(I)Ljava/lang/Object;
+ 
+-    check-cast p1, Lcom/android/systemui/statusbar/CommandQueue$Callbacks;
++    move-result-object v3
+ 
+-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++    check-cast v3, Lcom/android/systemui/statusbar/CommandQueue$Callbacks;
+ 
+-    add-int/lit8 v1, v1, 0x1
++    iget v4, p1, Landroid/os/Message;->arg1:I
++
++    if-eqz v4, :cond_blf_false
++
++    move v4, v2
++
++    goto :goto_blf_call
++
++    :cond_blf_false
++    move v4, v1
++
++    :goto_blf_call
++    iget v5, p1, Landroid/os/Message;->arg2:I
++
++    invoke-interface {v3, v4, v5}, Lcom/android/systemui/statusbar/CommandQueue$Callbacks;->setBlueLightFilter(ZI)V
++
++    add-int/lit8 v0, v0, 0x1
+ 
+-    goto :goto_e
++    goto :goto_blf_loop
+ 
+     :goto_f
+     :sswitch_b
