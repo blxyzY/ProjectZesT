@@ -1,17 +1,11 @@
-From c004d8bedb53106da4faf1e31087e9d0f098de9f Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Wed, 15 Oct 2025 00:46:38 +0200
+From: UN1CA <noreply@unica.local>
 Subject: [PATCH] Allow unlimited storage for Google Photos
 
----
- .../app/ApplicationPackageManager.smali       | 75 ++++++++++++++++---
- 1 file changed, 66 insertions(+), 9 deletions(-)
-
 diff --git a/smali/android/app/ApplicationPackageManager.smali b/smali/android/app/ApplicationPackageManager.smali
-index b3b5a4dd..57833ded 100644
+index 6e4fdf7..dd856fe 100644
 --- a/smali/android/app/ApplicationPackageManager.smali
 +++ b/smali/android/app/ApplicationPackageManager.smali
-@@ -30,6 +30,8 @@
+@@ -36,6 +36,8 @@
  
  .field private static final greylist-max-o DEFAULT_EPHEMERAL_COOKIE_MAX_SIZE_BYTES:I = 0x4000
  
@@ -20,7 +14,7 @@ index b3b5a4dd..57833ded 100644
  .field private static final blacklist HAS_SYSTEM_FEATURE_API:Ljava/lang/String; = "has_system_feature"
  
  .field public static final blacklist PERMISSION_CONTROLLER_RESOURCE_PACKAGE:Ljava/lang/String; = "com.android.permissioncontroller"
-@@ -255,6 +257,22 @@
+@@ -237,6 +239,22 @@
  
      sput-object v0, Landroid/app/ApplicationPackageManager;->mHasSystemFeatureCache:Landroid/app/PropertyInvalidatedCache;
  
@@ -43,7 +37,151 @@ index b3b5a4dd..57833ded 100644
      new-instance v0, Landroid/app/ApplicationPackageManager$3;
  
      new-instance v1, Landroid/app/PropertyInvalidatedCache$Args;
-@@ -10449,26 +10467,65 @@
+@@ -9060,6 +9078,10 @@
+     goto :goto_0
+ 
+     :cond_1
++    invoke-static {v2}, Landroid/app/ApplicationPackageManager;->unicaPatchSystemFeatures([Landroid/content/pm/FeatureInfo;)[Landroid/content/pm/FeatureInfo;
++
++    move-result-object v2
++
+     return-object v2
+ 
+     :catch_0
+@@ -9072,6 +9094,132 @@
+     throw p0
+ .end method
+ 
++.method private static blacklist unicaPatchSystemFeatures([Landroid/content/pm/FeatureInfo;)[Landroid/content/pm/FeatureInfo;
++    .locals 7
++
++    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_ret
++
++    const-string/jumbo v1, "persist.sys.unica.gphotos"
++
++    const/4 v2, 0x1
++
++    invoke-static {v1, v2}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_ret
++
++    const-string v1, "com.google.android.apps.photos"
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_ret
++
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    new-instance v1, Ljava/util/HashSet;
++
++    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
++
++    array-length v2, p0
++
++    const/4 v3, 0x0
++
++    :loop_orig
++    if-ge v3, v2, :cond_add_nexus
++
++    aget-object v4, p0, v3
++
++    if-eqz v4, :cond_next_orig
++
++    iget-object v5, v4, Landroid/content/pm/FeatureInfo;->name:Ljava/lang/String;
++
++    if-eqz v5, :cond_keep_orig
++
++    const-string v6, "PIXEL_201"
++
++    invoke-virtual {v5, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v6
++
++    if-nez v6, :cond_next_orig
++
++    const-string v6, "PIXEL_202"
++
++    invoke-virtual {v5, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v6
++
++    if-nez v6, :cond_next_orig
++
++    invoke-virtual {v1, v5}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
++
++    :cond_keep_orig
++    invoke-virtual {v0, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    :cond_next_orig
++    add-int/lit8 v3, v3, 0x1
++
++    goto :loop_orig
++
++    :cond_add_nexus
++    sget-object v2, Landroid/app/ApplicationPackageManager;->FEATURES_NEXUS:[Ljava/lang/String;
++
++    array-length v3, v2
++
++    const/4 v4, 0x0
++
++    :loop_nexus
++    if-ge v4, v3, :cond_to_array
++
++    aget-object v5, v2, v4
++
++    invoke-virtual {v1, v5}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
++
++    move-result v6
++
++    if-nez v6, :cond_next_nexus
++
++    new-instance v6, Landroid/content/pm/FeatureInfo;
++
++    invoke-direct {v6}, Landroid/content/pm/FeatureInfo;-><init>()V
++
++    iput-object v5, v6, Landroid/content/pm/FeatureInfo;->name:Ljava/lang/String;
++
++    invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    :cond_next_nexus
++    add-int/lit8 v4, v4, 0x1
++
++    goto :loop_nexus
++
++    :cond_to_array
++    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
++
++    move-result v1
++
++    new-array v1, v1, [Landroid/content/pm/FeatureInfo;
++
++    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, [Landroid/content/pm/FeatureInfo;
++
++    return-object v0
++
++    :cond_ret
++    return-object p0
++.end method
++
+ .method public blacklist getSystemCaptionsServicePackageName()Ljava/lang/String;
+     .locals 0
+ 
+@@ -10103,26 +10251,89 @@
  .end method
  
  .method public whitelist hasSystemFeature(Ljava/lang/String;I)Z
@@ -70,11 +208,11 @@ index b3b5a4dd..57833ded 100644
 +    const-string v1, "com.google.android.apps.photos"
 +
 +    invoke-virtual {v0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
- 
-     move-result v0
- 
-     if-eqz v0, :cond_0
- 
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
 +    sget-object v0, Landroid/app/ApplicationPackageManager;->FEATURES_NEXUS:[Ljava/lang/String;
 +
 +    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
@@ -85,9 +223,33 @@ index b3b5a4dd..57833ded 100644
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :cond_unica_gphotos_block
 +
 +    return v2
++
++    :cond_unica_gphotos_block
++    if-eqz p1, :cond_0
++
++    const-string v0, "PIXEL_201"
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_unica_gphotos_false
++
++    const-string v0, "PIXEL_202"
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+ 
+     move-result v0
+ 
+     if-eqz v0, :cond_0
+ 
++    :cond_unica_gphotos_false
++    const/4 v0, 0x0
++
++    return v0
 +
 +    :cond_0
 +    invoke-static {p1}, Lcom/samsung/android/core/pm/mm/MaintenanceModeUtils;->isMaintenanceModeFeature(Ljava/lang/String;)Z
@@ -113,7 +275,7 @@ index b3b5a4dd..57833ded 100644
  
      invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
  
-@@ -10476,10 +10533,10 @@
+@@ -10130,10 +10341,10 @@
  
      return p0
  
@@ -126,7 +288,7 @@ index b3b5a4dd..57833ded 100644
  
      invoke-static {}, Landroid/content/pm/SystemFeaturesCache;->getInstance()Landroid/content/pm/SystemFeaturesCache;
  
-@@ -10489,7 +10546,7 @@
+@@ -10143,7 +10354,7 @@
  
      move-result-object p0
  
@@ -135,7 +297,7 @@ index b3b5a4dd..57833ded 100644
  
      invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
  
-@@ -10497,7 +10554,7 @@
+@@ -10151,7 +10362,7 @@
  
      return p0
  
@@ -144,5 +306,3 @@ index b3b5a4dd..57833ded 100644
      sget-object p0, Landroid/app/ApplicationPackageManager;->mHasSystemFeatureCache:Landroid/app/PropertyInvalidatedCache;
  
      new-instance v0, Landroid/app/ApplicationPackageManager$HasSystemFeatureQuery;
--- 
-2.51.1
