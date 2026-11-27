@@ -19,5 +19,12 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/0001-Add-native-iOS-27-status-icons-renderer.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/0002-Connect-native-iOS-27-status-icons-to-SystemUI.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/0003-Add-Kotlin-Intrinsics-and-RangesKt-helpers.patch" || return 1
 EVAL "cp -a \"$MODPATH/SystemUI.apk/smali_classes6/dev/flexy/pixelstatusicons/\"*.smali \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes6/dev/flexy/pixelstatusicons/\""
+# Rebalance smali_classes3 -> smali_classes7 to avoid 65535 DEX ref overflow after SystemUI hooks
+if [ -d "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes3/com/android/systemui/statusbar/policy" ]; then
+    EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes7/com/android/systemui/statusbar\""
+    EVAL "mv \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes3/com/android/systemui/statusbar/policy\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes7/com/android/systemui/statusbar/policy\""
+fi
 SET_PROP "system" "ro.unica.status_icons" "true"

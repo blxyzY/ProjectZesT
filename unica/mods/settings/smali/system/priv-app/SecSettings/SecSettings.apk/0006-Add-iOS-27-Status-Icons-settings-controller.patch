@@ -1334,7 +1334,7 @@ diff --git a/smali_classes6/dev/flexy/pixelstatusicons/NativeSettingsBridge.smal
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/pixelstatusicons/NativeSettingsBridge.smali
-@@ -0,0 +1,379 @@
+@@ -0,0 +1,394 @@
 +.class public final Ldev/flexy/pixelstatusicons/NativeSettingsBridge;
 +.super Ljava/lang/Object;
 +
@@ -1565,13 +1565,20 @@ new file mode 100644
 +
 +    invoke-static {p0, v1}, Ldev/flexy/pixelstatusicons/SbResumeCb;->call0(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
-+    move-result-object v0
++    move-result-object v1
 +
-+    check-cast v0, Landroid/content/Context;
++    check-cast v1, Landroid/content/Context;
++
++    move-object v0, v1
 +    :try_end_0
 +    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 +
++    goto :cond_call
++
 +    :catchall_0
++    const/4 v0, 0x0
++
++    :cond_call
 +    invoke-static {v0}, Ldev/flexy/pixelstatusicons/NativeSettingsBridge;->isEnabled(Landroid/content/Context;)Z
 +
 +    move-result v0
@@ -1605,17 +1612,21 @@ new file mode 100644
 +
 +    if-eqz v1, :cond_call
 +
-+    move-object v0, p0
++    move-object v1, p0
 +
-+    check-cast v0, Landroidx/preference/Preference;
++    check-cast v1, Landroidx/preference/Preference;
 +
-+    invoke-virtual {v0}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
++    invoke-virtual {v1}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
 +
 +    move-result-object v0
 +    :try_end_0
 +    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 +
++    goto :cond_call
++
 +    :catchall_0
++    const/4 v0, 0x0
++
 +    :cond_call
 +    invoke-static {v0}, Ldev/flexy/pixelstatusicons/NativeSettingsBridge;->isEnabled(Landroid/content/Context;)Z
 +
@@ -1646,17 +1657,21 @@ new file mode 100644
 +
 +    if-eqz v0, :cond_call
 +
-+    move-object v1, p0
++    move-object v0, p0
 +
-+    check-cast v1, Landroidx/preference/Preference;
++    check-cast v0, Landroidx/preference/Preference;
 +
-+    invoke-virtual {v1}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
++    invoke-virtual {v0}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
 +
 +    move-result-object v1
 +    :try_end_0
 +    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 +
++    goto :cond_call
++
 +    :catchall_0
++    const/4 v1, 0x0
++
 +    :cond_call
 +    invoke-static {v1}, Ldev/flexy/pixelstatusicons/NativeSettingsBridge;->isEnabled(Landroid/content/Context;)Z
 +

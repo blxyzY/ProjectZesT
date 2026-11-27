@@ -36,7 +36,7 @@ SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "f
 
 # Install boot-completed kernel VM / I/O / schedutil init rc
 cp -f "$MODPATH/init.sm6225.perf.rc" "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"
-chmod 0644 "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"
+SET_METADATA "system" "system/etc/init/init.sm6225.perf.rc" 0 0 644 "u:object_r:system_file:s0"
 
 # The source enables ART's userfaultfd GC; has no userfaultfd support, odrefresh logs
 # "Userfaultfd GC check failed ... kernel_supports_uffd: false" on every run and falls back to the CC collector.

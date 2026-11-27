@@ -214,7 +214,7 @@ index 3f9a0c3e..09d89d0b 100644
 diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy.smali b/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
 --- a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
 +++ b/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
-@@ -57,6 +57,16 @@
+@@ -57,9 +57,18 @@
  .method public blacklist deleteKey(Landroid/system/keystore2/KeyDescriptor;)V
      .locals 3
      .annotation system Ldalvik/annotation/Throws;
@@ -233,7 +233,7 @@ diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy
 +
 +    :kb_delete_key
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
-@@ -301,6 +311,16 @@
+@@ -301,9 +311,18 @@
  .method public blacklist getKeyEntry(Landroid/system/keystore2/KeyDescriptor;)Landroid/system/keystore2/KeyEntryResponse;
      .locals 3
      .annotation system Ldalvik/annotation/Throws;
@@ -252,7 +252,7 @@ diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy
 +
 +    :kb_get_key_entry
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
-@@ -379,6 +399,20 @@
+@@ -379,9 +399,22 @@
  .method public blacklist getNumberOfEntries(IJ)I
      .locals 3
      .annotation system Ldalvik/annotation/Throws;
@@ -275,7 +275,7 @@ diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy
 +
 +    :kb_num_entries
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
-@@ -618,6 +652,16 @@
+@@ -618,9 +652,18 @@
  .method public blacklist grant(Landroid/system/keystore2/KeyDescriptor;II)Landroid/system/keystore2/KeyDescriptor;
      .locals 3
      .annotation system Ldalvik/annotation/Throws;
@@ -294,7 +294,7 @@ diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy
 +
 +    :kb_grant
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
-@@ -700,6 +744,16 @@
+@@ -700,12 +744,21 @@
  .method public blacklist listEntries(IJ)[Landroid/system/keystore2/KeyDescriptor;
      .locals 3
      .annotation system Ldalvik/annotation/Throws;
@@ -316,7 +316,7 @@ diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy
 +
 +    :kb_list_entries
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
-@@ -774,6 +828,16 @@
+@@ -774,9 +828,18 @@
  .method public blacklist listEntriesBatched(IJLjava/lang/String;)[Landroid/system/keystore2/KeyDescriptor;
      .locals 3
      .annotation system Ldalvik/annotation/Throws;
@@ -335,7 +335,7 @@ diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy
 +
 +    :kb_list_batched
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
-@@ -856,6 +920,16 @@
+@@ -856,9 +920,18 @@
  .method public blacklist ungrant(Landroid/system/keystore2/KeyDescriptor;I)V
      .locals 3
      .annotation system Ldalvik/annotation/Throws;
@@ -353,8 +353,8 @@ diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy
 +    return-void
 +
 +    :kb_ungrant
-     invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy.asBinder()Landroid/os/IBinder;
-@@ -928,6 +1002,16 @@
+     invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
+@@ -928,9 +1002,18 @@
  .method public blacklist updateSubcomponent(Landroid/system/keystore2/KeyDescriptor;[B[B)V
      .locals 3
      .annotation system Ldalvik/annotation/Throws;

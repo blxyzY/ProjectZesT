@@ -1,0 +1,94 @@
+From: ProjectZesT <noreply@projectzest.local>
+Subject: [PATCH] Add Kotlin Intrinsics and RangesKt helpers to SystemUI
+
+diff --git a/smali_classes5/kotlin/jvm/internal/Intrinsics.smali b/smali_classes5/kotlin/jvm/internal/Intrinsics.smali
+--- a/smali_classes5/kotlin/jvm/internal/Intrinsics.smali
++++ b/smali_classes5/kotlin/jvm/internal/Intrinsics.smali
+@@ -82,6 +82,62 @@
+     return p0
+ .end method
+ 
++.method public static checkNotNull(Ljava/lang/Object;)V
++    .locals 0
++
++    if-nez p0, :cond_0
++
++    invoke-static {}, Lkotlin/jvm/internal/Intrinsics;->throwNpe()V
++
++    :cond_0
++    return-void
++.end method
++
++.method public static checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
++    .locals 1
++
++    if-nez p0, :cond_0
++
++    new-instance v0, Ljava/lang/NullPointerException;
++
++    invoke-direct {v0, p1}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++
++    :cond_0
++    return-void
++.end method
++
++.method public static checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
++    .locals 1
++
++    if-nez p0, :cond_0
++
++    new-instance v0, Ljava/lang/NullPointerException;
++
++    invoke-direct {v0, p1}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++
++    :cond_0
++    return-void
++.end method
++
++.method public static checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
++    .locals 1
++
++    if-nez p0, :cond_0
++
++    new-instance v0, Ljava/lang/NullPointerException;
++
++    invoke-direct {v0, p1}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++
++    :cond_0
++    return-void
++.end method
++
+ .method public static compare(II)I
+     .locals 0
+ 
+diff --git a/smali_classes5/kotlin/ranges/RangesKt.smali b/smali_classes5/kotlin/ranges/RangesKt.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes5/kotlin/ranges/RangesKt.smali
+@@ -0,0 +1,20 @@
++.class public final Lkotlin/ranges/RangesKt;
++.super Ljava/lang/Object;
++
++
++# direct methods
++.method public static coerceIn(III)I
++    .locals 0
++
++    if-ge p0, p1, :cond_0
++
++    return p1
++
++    :cond_0
++    if-le p0, p2, :cond_1
++
++    return p2
++
++    :cond_1
++    return p0
++.end method

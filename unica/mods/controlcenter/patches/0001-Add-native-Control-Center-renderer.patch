@@ -319264,7 +319264,7 @@ diff --git a/smali_classes6/dev/flexy/controlcenter/SystemBlur.smali b/smali_cla
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/SystemBlur.smali
-@@ -0,0 +1,4293 @@
+@@ -0,0 +1,4295 @@
 +.class final Ldev/flexy/controlcenter/SystemBlur;
 +.super Ljava/lang/Object;
 +.source "SystemBlur.java"
@@ -319487,7 +319487,7 @@ new file mode 100644
 +    sput-object v0, Ldev/flexy/controlcenter/SystemBlur;->NO_ARGS:[Ljava/lang/Object;
 +
 +    .line 161
-+    const/4 v0, 0x2
++    const/4 v0, 0x1
 +
 +    sput v0, Ldev/flexy/controlcenter/SystemBlur;->mode:I
 +
@@ -320059,7 +320059,7 @@ new file mode 100644
 +    .prologue
 +    const/4 v2, 0x0
 +
-+    const/4 v1, 0x2
++    const/4 v1, 0x1
 +
 +    .line 494
 +    sget-boolean v0, Ldev/flexy/controlcenter/SystemBlur;->userLegacy:Z
@@ -320067,6 +320067,8 @@ new file mode 100644
 +    if-eqz v0, :cond_0
 +
 +    .line 496
++    const/4 v1, 0x2
++
 +    const-string v0, "chosen in the settings"
 +
 +    .line 530
