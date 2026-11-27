@@ -102,6 +102,8 @@
     <string name="unica_ioneui_pacing_summary">Adaptive frame pacing and spring coalescing</string>
     <string name="unica_ioneui_ba31k_title">Ba31k Spring Physics</string>
     <string name="unica_ioneui_ba31k_summary">Alternative high-bounce spring physics preset</string>
+    <string name="zest_galaxyai_title">Full Galaxy AI</string>
+    <string name="zest_galaxyai_summary">Enable or disable full Galaxy AI features (requires reboot)</string>
     <string name="zest_sysapp_title">System app manager</string>
     <string name="zest_sysapp_summary">Disable, enable, or uninstall system apps</string>
 </resources>
