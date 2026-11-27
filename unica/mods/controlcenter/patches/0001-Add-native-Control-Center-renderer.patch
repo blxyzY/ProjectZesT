@@ -22112,7 +22112,7 @@ new file mode 100644
 +
 +    .line 2878
 +    :cond_d
-+    const v4, 0x3f5c28f6    # 0.86f
++    const v4, 0x3f000000    # 0.5f
 +
 +    goto/16 :goto_5
 +
@@ -319319,7 +319319,7 @@ new file mode 100644
 +
 +.field static final SOLID:I = 0x1
 +
-+.field static final SOLID_DIM:F = 0.86f
++.field static final SOLID_DIM:F = 0.5f
 +
 +.field static final SYSTEM:I
 +
