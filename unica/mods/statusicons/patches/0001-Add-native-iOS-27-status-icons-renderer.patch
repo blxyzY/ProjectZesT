@@ -2055,10 +2055,16 @@ new file mode 100644
 index 000000000..2b12f7bd8
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/pixelstatusicons/BatteryMode.smali
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,88 @@
 +.class public final Ldev/flexy/pixelstatusicons/BatteryMode;
 +.super Ljava/lang/Object;
 +.source "BatteryMode.java"
++
++
++# static fields
++.field private static sCached:Z
++
++.field private static sCachedAt:J
 +
 +
 +# direct methods
@@ -2071,7 +2077,34 @@ index 000000000..2b12f7bd8
 +.end method
 +
 +.method public static iconOnly()Z
-+    .locals 3
++    .locals 6
++
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v0
++
++    sget-wide v2, Ldev/flexy/pixelstatusicons/BatteryMode;->sCachedAt:J
++
++    const-wide/16 v4, 0x0
++
++    cmp-long v4, v2, v4
++
++    if-eqz v4, :cond_refresh
++
++    sub-long v2, v0, v2
++
++    const-wide/16 v4, 0x7d0
++
++    cmp-long v2, v2, v4
++
++    if-gez v2, :cond_refresh
++
++    sget-boolean v0, Ldev/flexy/pixelstatusicons/BatteryMode;->sCached:Z
++
++    return v0
++
++    :cond_refresh
++    sput-wide v0, Ldev/flexy/pixelstatusicons/BatteryMode;->sCachedAt:J
 +
 +    :try_start_0
 +    invoke-static {}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->app()Landroid/app/Application;
@@ -2092,19 +2125,22 @@ index 000000000..2b12f7bd8
 +
 +    const/4 v0, 0x1
 +
-+    return v0
++    goto :goto_1
 +
 +    :cond_0
 +    const/4 v0, 0x0
 +
-+    return v0
++    :goto_1
++    sput-boolean v0, Ldev/flexy/pixelstatusicons/BatteryMode;->sCached:Z
 +    :try_end_0
 +    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 +
-+    :catchall_0
-+    move-exception v0
++    return v0
 +
++    :catchall_0
 +    const/4 v0, 0x0
++
++    sput-boolean v0, Ldev/flexy/pixelstatusicons/BatteryMode;->sCached:Z
 +
 +    return v0
 +.end method
@@ -15654,11 +15690,36 @@ new file mode 100644
 index 000000000..3384d7d2a
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/pixelstatusicons/xp/XpHelpers.smali
-@@ -0,0 +1,349 @@
+@@ -0,0 +1,427 @@
 +.class public final Ldev/flexy/pixelstatusicons/xp/XpHelpers;
 +.super Ljava/lang/Object;
 +
++
++# static fields
++.field private static final sFieldCache:Ljava/util/concurrent/ConcurrentHashMap;
++
++.field private static final sMethodCache:Ljava/util/concurrent/ConcurrentHashMap;
++
++
 +# direct methods
++.method static constructor <clinit>()V
++    .locals 1
++
++    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
++
++    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
++
++    sput-object v0, Ldev/flexy/pixelstatusicons/xp/XpHelpers;->sFieldCache:Ljava/util/concurrent/ConcurrentHashMap;
++
++    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
++
++    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
++
++    sput-object v0, Ldev/flexy/pixelstatusicons/xp/XpHelpers;->sMethodCache:Ljava/util/concurrent/ConcurrentHashMap;
++
++    return-void
++.end method
++
 +.method public static findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
 +    .locals 2
 +    if-nez p1, :cond_0
@@ -15687,15 +15748,34 @@ index 000000000..3384d7d2a
 +.end method
 +
 +.method private static findField(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
-+    .locals 2
++    .locals 4
++    new-instance v2, Ljava/lang/StringBuilder;
++    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
++    move-result-object v3
++    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    const/16 v3, 0x23
++    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
++    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    move-result-object v2
++    sget-object v3, Ldev/flexy/pixelstatusicons/xp/XpHelpers;->sFieldCache:Ljava/util/concurrent/ConcurrentHashMap;
++    invoke-virtual {v3, v2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    move-result-object v1
++    check-cast v1, Ljava/lang/reflect/Field;
++    if-eqz v1, :cond_miss
++    return-object v1
++    :cond_miss
 +    move-object v0, p0
 +    :goto_0
 +    if-eqz v0, :cond_0
 +    :try_start_0
 +    invoke-virtual {v0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 +    move-result-object v1
-+    const/4 p0, 0x1
-+    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++    const/4 v3, 0x1
++    invoke-virtual {v1, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++    sget-object v3, Ldev/flexy/pixelstatusicons/xp/XpHelpers;->sFieldCache:Ljava/util/concurrent/ConcurrentHashMap;
++    invoke-virtual {v3, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +    return-object v1
 +    :try_end_0
 +    .catch Ljava/lang/NoSuchFieldException; {:try_start_0 .. :try_end_0} :catch_0
@@ -15799,7 +15879,37 @@ index 000000000..3384d7d2a
 +.end method
 +
 +.method private static findMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/reflect/Method;
-+    .locals 6
++    .locals 7
++    if-nez p2, :cond_arglen
++    const/4 v6, 0x0
++    goto :goto_arglen
++    :cond_arglen
++    array-length v6, p2
++    :goto_arglen
++    new-instance v0, Ljava/lang/StringBuilder;
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
++    move-result-object v1
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    const/16 v1, 0x23
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    move-result-object v6
++    sget-object v0, Ldev/flexy/pixelstatusicons/xp/XpHelpers;->sMethodCache:Ljava/util/concurrent/ConcurrentHashMap;
++    invoke-virtual {v0, v6}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    move-result-object v4
++    check-cast v4, Ljava/lang/reflect/Method;
++    if-eqz v4, :cond_m_miss
++    invoke-virtual {v4}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
++    move-result-object v5
++    invoke-static {v5, p2}, Ldev/flexy/pixelstatusicons/xp/XpHelpers;->matches([Ljava/lang/Class;[Ljava/lang/Object;)Z
++    move-result v5
++    if-eqz v5, :cond_m_miss
++    return-object v4
++    :cond_m_miss
 +    move-object v0, p0
 +    :goto_0
 +    if-eqz v0, :cond_2
@@ -15822,6 +15932,8 @@ index 000000000..3384d7d2a
 +    if-eqz v5, :cond_0
 +    const/4 v0, 0x1
 +    invoke-virtual {v4, v0}, Ljava/lang/reflect/Method;->setAccessible(Z)V
++    sget-object v0, Ldev/flexy/pixelstatusicons/xp/XpHelpers;->sMethodCache:Ljava/util/concurrent/ConcurrentHashMap;
++    invoke-virtual {v0, v6, v4}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +    return-object v4
 +    :cond_0
 +    add-int/lit8 v3, v3, 0x1
@@ -15850,6 +15962,8 @@ index 000000000..3384d7d2a
 +    if-eqz v5, :cond_3
 +    const/4 v0, 0x1
 +    invoke-virtual {v4, v0}, Ljava/lang/reflect/Method;->setAccessible(Z)V
++    sget-object v0, Ldev/flexy/pixelstatusicons/xp/XpHelpers;->sMethodCache:Ljava/util/concurrent/ConcurrentHashMap;
++    invoke-virtual {v0, v6, v4}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +    return-object v4
 +    :cond_3
 +    add-int/lit8 v3, v3, 0x1
