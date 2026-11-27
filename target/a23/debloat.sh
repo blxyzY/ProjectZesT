@@ -113,15 +113,3 @@ PRODUCT_DEBLOAT+="
 overlay/UwbRROverlay.apk
 "
 
-# Debload GalaxyAI
-SYSTEM_DEBLOAT+="
-system/app/AppSearchAiSealConfig
-system/app/SketchBook
-system/app/MoaiApc
-system/priv-app/AIOSKernelService
-system/priv-app/AirCommand
-system/priv-app/AirReadingGlass
-system/priv-app/Moments
-system/priv-app/SamsungSmartSuggestions
-system/priv-app/SmartEye
-"
