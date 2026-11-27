@@ -3429,7 +3429,7 @@
 
     const/high16 v0, 0x3f800000    # 1.0f
 
-    const/high16 v2, 0x40d00000    # 6.5f
+    const/high16 v2, 0x40400000    # 3.0f
 
     mul-float/2addr v1, v2
 
