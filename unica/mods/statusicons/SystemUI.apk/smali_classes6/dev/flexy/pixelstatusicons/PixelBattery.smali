@@ -2066,7 +2066,11 @@
     .line 133
     sget-object v3, Ldev/flexy/pixelstatusicons/PixelBattery;->paint:Landroid/graphics/Paint;
 
-    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v11}, Ldev/flexy/pixelstatusicons/PixelBattery$Colors;->getFill()I
+
+    move-result v5
+
+    invoke-virtual {v3, v5}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 134
     sget-object v3, Ldev/flexy/pixelstatusicons/PixelBattery;->cap:Landroid/graphics/Path;
