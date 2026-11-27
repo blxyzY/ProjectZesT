@@ -665,7 +665,7 @@ diff --git a/smali_classes3/com/android/systemui/statusbar/policy/HotspotControl
 diff --git a/smali_classes3/com/android/systemui/statusbar/policy/KeyguardStateControllerImpl.smali b/smali_classes3/com/android/systemui/statusbar/policy/KeyguardStateControllerImpl.smali
 --- a/smali_classes3/com/android/systemui/statusbar/policy/KeyguardStateControllerImpl.smali
 +++ b/smali_classes3/com/android/systemui/statusbar/policy/KeyguardStateControllerImpl.smali
-@@ -152,6 +152,8 @@
+@@ -152,7 +152,9 @@
      invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->update(Z)V
  
 +    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
