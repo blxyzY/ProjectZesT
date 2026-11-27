@@ -67,29 +67,29 @@ diff --git a/smali_classes2/com/android/server/pm/UserManagerService.smali b/sma
 index 896ef2e1..2502c10f 100644
 --- a/smali_classes2/com/android/server/pm/UserManagerService.smali
 +++ b/smali_classes2/com/android/server/pm/UserManagerService.smali
-@@ -7079,22 +7079,6 @@
+@@ -7182,22 +7182,6 @@
  
-     invoke-direct {v8, v0, v9}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
+     invoke-direct {v6, v0, v11}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
  
--    const-class v9, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;
+-    const-class v11, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;
 -
--    const-string/jumbo v13, "mVerifiableIntegrity"
+-    const-string/jumbo v12, "mVerifiableIntegrity"
 -
--    invoke-virtual {v9, v13}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+-    invoke-virtual {v11, v12}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 -
--    move-result-object v9
+-    move-result-object v11
 -
--    const/4 v13, 0x1
+-    const/4 v12, 0x1
 -
--    invoke-virtual {v9, v13}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+-    invoke-virtual {v11, v12}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 -
--    sget-object v13, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+-    sget-object v12, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 -
--    invoke-virtual {v9, v8, v13}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+-    invoke-virtual {v11, v6, v12}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 -
-     invoke-virtual {v8}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->build()Lcom/samsung/android/security/keystore/AttestParameterSpec;
+     invoke-virtual {v6}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->build()Lcom/samsung/android/security/keystore/AttestParameterSpec;
  
-     move-result-object v8
+     move-result-object v6
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali b/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali
 index b7ff4552..43fef60b 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali
