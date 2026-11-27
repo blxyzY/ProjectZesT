@@ -841,11 +841,21 @@ if [[ "$SOURCE_RIL_FEATURES" != "$TARGET_RIL_FEATURES" ]]; then
             "smali_classes6/com/android/internal/telephony/TelephonyFeatures.smali" "replaceall" \
             "$SOURCE_RIL_FEATURES" \
             "${TARGET_RIL_FEATURES//none/}"
-        SMALI_PATCH "system" "system/framework/telephony-common.jar" \
-            "smali/com/android/internal/telephony/TelephonyLogger.smali" "replace" \
-            "dump(Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V" \
-            "${SOURCE_RIL_FEATURES//\"/}" \
-            "${TARGET_RIL_FEATURES//none/}"
+        DECODE_APK "system" "system/framework/telephony-common.jar"
+        if grep -q " Feature=SecProductFeatures: (${SOURCE_RIL_FEATURES//\"/}), PackageManager: (" \
+                "$APKTOOL_DIR/system/framework/telephony-common.jar/smali/com/android/internal/telephony/TelephonyLogger.smali"; then
+            SMALI_PATCH "system" "system/framework/telephony-common.jar" \
+                "smali/com/android/internal/telephony/TelephonyLogger.smali" "replace" \
+                "dump(Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V" \
+                " Feature=SecProductFeatures: (${SOURCE_RIL_FEATURES//\"/}), PackageManager: (" \
+                " Feature=SecProductFeatures: (${TARGET_RIL_FEATURES//none/}), PackageManager: ("
+        else
+            SMALI_PATCH "system" "system/framework/telephony-common.jar" \
+                "smali/com/android/internal/telephony/TelephonyLogger.smali" "replace" \
+                "dump(Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V" \
+                "${SOURCE_RIL_FEATURES//\"/}" \
+                "${TARGET_RIL_FEATURES//none/}"
+        fi
         SMALI_PATCH "system" "system/priv-app/TeleService/TeleService.apk" \
             "smali/com/samsung/telephony/model/feature/SamsungFeatureSatellite.smali" "replaceall" \
             "$SOURCE_RIL_FEATURES" \
