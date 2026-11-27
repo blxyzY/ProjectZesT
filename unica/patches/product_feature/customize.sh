@@ -568,6 +568,9 @@ if [[ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_PRIVACY_DI
         "<clinit>()V" \
         "sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_SUPPORT_PRIVACY_DISPLAY:Z" \
         "sput-boolean v2, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_SUPPORT_PRIVACY_DISPLAY:Z"
+    DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
+    sed -i 's|<bool name="config_pd_enable">true</bool>|<bool name="config_pd_enable">false</bool>|g' \
+        "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/values/bools.xml"
 fi
 
 # SEC_PRODUCT_FEATURE_LCD_CONFIG_SEAMLESS_BRT
