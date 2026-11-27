@@ -905,17 +905,28 @@
 
     if-ne v11, v5, :cond_f
 
-    if-eqz v20, :cond_f
+    or-int v20, v20, v21
 
-    if-eqz v21, :cond_f
+    if-eqz v20, :cond_f
 
     :cond_b
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v5
 
+    if-eqz v5, :cond_rkp_has_ec
+
+    invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v5
+
     if-nez v5, :cond_e
 
+    move-object v0, v4
+
+    goto :cond_c
+
+    :cond_rkp_has_ec
     invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v5

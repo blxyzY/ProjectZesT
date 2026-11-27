@@ -13,45 +13,27 @@ SET_PROP "system" "pm.dexopt.post-boot" "verify"
 # Match the target (A23 stock has it off) so the runtime and odrefresh agree from the start.
 SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
 
-# SurfaceFlinger & compositor tuning (Adreno 610 / 90Hz FHD+)
-SET_PROP "system" "ro.surface_flinger.enable_frame_rate_override" "true"
-SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "true"
-SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
-SET_PROP "system" "ro.surface_flinger.set_idle_timer_ms" "800"
-SET_PROP "system" "ro.surface_flinger.set_touch_timer_ms" "300"
-SET_PROP "system" "debug.sf.latch_unsignaled" "1"
-SET_PROP "system" "debug.sf.enable_gl_backpressure" "1"
-SET_PROP "system" "debug.sf.disable_backpressure" "0"
+# Native ARM64 binary hexpatches for SurfaceFlinger (Adreno 610 / 90Hz FHD+)
+# - max_frame_buffer_acquired_buffers default: 2 -> 3 (mov w0, #3)
+# - set_touch_timer_ms default: 200 -> 300 (mov w8, #300)
+# - set_idle_timer_ms default: 0 -> 800 (mov w0, #800)
+HEX_PATCH "$WORK_DIR/system/system/bin/surfaceflinger" \
+    "4000805209e11e395c860e94" "6000805209e11e395c860e94"
+HEX_PATCH "$WORK_DIR/system/system/bin/surfaceflinger" \
+    "081980521f00007200119f1a" "882580521f00007200119f1a"
+HEX_PATCH "$WORK_DIR/system/system/bin/surfaceflinger" \
+    "93000035e0031f2a2c4f0e94" "93000035006480522c4f0e94"
 
-# HWUI / Skia cache sizing for 4-6 GB RAM (reduces per-app GPU/RAM footprint vs S26 Ultra defaults)
-SET_PROP "system" "ro.hwui.texture_cache_size" "48"
-SET_PROP "system" "ro.hwui.layer_cache_size" "32"
-SET_PROP "system" "ro.hwui.r_buffer_cache_size" "4"
-SET_PROP "system" "ro.hwui.path_cache_size" "16"
-SET_PROP "system" "ro.hwui.gradient_cache_size" "1"
-SET_PROP "system" "ro.hwui.drop_shadow_cache_size" "4"
-SET_PROP "system" "ro.hwui.texture_cache_flushrate" "0.4"
-SET_PROP "system" "ro.hwui.text_small_cache_width" "1024"
-SET_PROP "system" "ro.hwui.text_small_cache_height" "1024"
-SET_PROP "system" "ro.hwui.text_large_cache_width" "2048"
-SET_PROP "system" "ro.hwui.text_large_cache_height" "1024"
-
-# LMKD PSI tuning & background process limits for 4-6 GB RAM
-SET_PROP "system" "ro.lmk.use_psi" "true"
-SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "70"
-SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "400"
-SET_PROP "system" "ro.lmk.thrashing_limit" "50"
-SET_PROP "system" "ro.lmk.thrashing_limit_decay" "25"
-SET_PROP "system" "ro.lmk.swap_free_low_percentage" "20"
-SET_PROP "system" "ro.lmk.kill_timeout_ms" "100"
-SET_PROP "system" "ro.config.max_starting_bg" "4"
-
-# ART / Dalvik heap & dexopt thread tuning + HW thumbnail decode
-SET_PROP "system" "dalvik.vm.heapgrowthlimit" "256m"
-SET_PROP "system" "dalvik.vm.heapsize" "512m"
-SET_PROP "system" "dalvik.vm.heapminfree" "2m"
-SET_PROP "system" "dalvik.vm.heapmaxfree" "8m"
-SET_PROP "system" "dalvik.vm.heaptargetutilization" "0.75"
-SET_PROP "system" "dalvik.vm.dex2oat-threads" "4"
-SET_PROP "system" "dalvik.vm.boot-dex2oat-threads" "4"
-SET_PROP "system" "media.stagefright.thumbnail.prefer_hw_codecs" "true"
+# Native ARM64 binary hexpatches for LMKD (4-6 GB RAM PSI/swap responsiveness)
+# - swap_free_low_percentage default: 10 -> 20 (mov w1, #20)
+# - psi_complete_stall_ms default: 700 -> 400 (mov w1, #400)
+# - slmk.psi_critical default: 120 -> 70 (mov w1, #70)
+# - slmk.psi_real_critical default: 700 -> 400 (mov w1, #400)
+HEX_PATCH "$WORK_DIR/system/system/bin/lmkd" \
+    "410180520961073956018052" "810280520961073956018052"
+HEX_PATCH "$WORK_DIR/system/system/bin/lmkd" \
+    "8157805200e101b960ffffb0" "0132805200e101b960ffffb0"
+HEX_PATCH "$WORK_DIR/system/system/bin/lmkd" \
+    "010f805237360094e103002a" "c108805237360094e103002a"
+HEX_PATCH "$WORK_DIR/system/system/bin/lmkd" \
+    "815780522e360094e103002a" "013280522e360094e103002a"

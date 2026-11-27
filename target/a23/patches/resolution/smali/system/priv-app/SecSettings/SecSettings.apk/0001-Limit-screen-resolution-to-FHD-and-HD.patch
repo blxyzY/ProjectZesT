@@ -54,7 +54,7 @@ index bfbb2f9..7defbff 100644
      const-string p2, "getInitialDisplaySize() size : "
  
      const-string v3, "using preChangeDisplaySize : "
-@@ -6621,6 +6625,36 @@
+@@ -6621,6 +6625,42 @@
      :cond_e
      invoke-static {p0, p1}, Lcom/samsung/android/settings/display/SecDisplayUtils;->applyForcedDisplayDensity(Landroid/content/Context;I)V
  
@@ -67,13 +67,19 @@ index bfbb2f9..7defbff 100644
 +
 +    if-nez v9, :cond_a23_fhd
 +
-+    iget v2, v6, Landroid/graphics/Point;->x:I
++    new-instance v2, Landroid/graphics/Point;
++
++    invoke-direct {v2}, Landroid/graphics/Point;-><init>()V
++
++    invoke-interface {v0, v1, v2}, Landroid/view/IWindowManager;->getInitialDisplaySize(ILandroid/graphics/Point;)V
++
++    iget v3, v2, Landroid/graphics/Point;->y:I
++
++    iget v2, v2, Landroid/graphics/Point;->x:I
 +
 +    mul-int/lit8 v2, v2, 0x2
 +
 +    div-int/lit8 v2, v2, 0x3
-+
-+    iget v3, v6, Landroid/graphics/Point;->y:I
 +
 +    mul-int/lit8 v3, v3, 0x2
 +

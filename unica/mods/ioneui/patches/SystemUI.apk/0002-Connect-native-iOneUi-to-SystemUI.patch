@@ -1,0 +1,82 @@
+From: Antigravity <antigravity@unica>
+Subject: [PATCH] Connect native iOneUi 1.0 hooks to SystemUI
+
+diff --git a/smali_classes2/com/android/systemui/keyguard/KeyguardSecLegacyUnlockAnimationControllerImpl.smali b/smali_classes2/com/android/systemui/keyguard/KeyguardSecLegacyUnlockAnimationControllerImpl.smali
+--- a/smali_classes2/com/android/systemui/keyguard/KeyguardSecLegacyUnlockAnimationControllerImpl.smali
++++ b/smali_classes2/com/android/systemui/keyguard/KeyguardSecLegacyUnlockAnimationControllerImpl.smali
+@@ -3023,6 +3023,30 @@
+ .end method
+ 
+ .method public final playAppUnlockAnimation()V
++    .registers 7
++
++    const-string v0, "com.android.systemui.keyguard.KeyguardSecLegacyUnlockAnimationControllerImpl#playAppUnlockAnimation"
++    move-object/from16 v1, v6
++    const/4 v2, 0x0
++    invoke-static {v0, v1, v2}, Lio/orvex/oneui/xposed/NativeBridge;->beforeCall(Ljava/lang/String;Ljava/lang/Object;[Ljava/lang/Object;)Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;
++    move-result-object v0
++    if-eqz v0, :call_orig
++    iget-boolean v3, v0, Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;->returnEarly:Z
++    if-eqz v3, :write_args
++    invoke-virtual {v0}, Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;->getResult()Ljava/lang/Object;
++    move-result-object v3
++    return-void
++    :write_args
++    :call_orig
++    invoke-direct/range {v6 .. v6}, Lcom/android/systemui/keyguard/KeyguardSecLegacyUnlockAnimationControllerImpl;->ioneui$orig$playAppUnlockAnimation()V
++    if-eqz v0, :done_void
++    const/4 v3, 0x0
++    invoke-static {v0, v3}, Lio/orvex/oneui/xposed/NativeBridge;->afterCall(Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;Ljava/lang/Object;)Ljava/lang/Object;
++    :done_void
++    return-void
++.end method
++
++.method private final ioneui$orig$playAppUnlockAnimation()V
+     .locals 6
+ 
+     const-string v0, "playAppUnlockAnimation"
+@@ -4664,6 +4688,44 @@
+ .end method
+ 
+ .method public final updateLeashAlpha(F)V
++    .registers 8
++
++    const-string v0, "com.android.systemui.keyguard.KeyguardSecLegacyUnlockAnimationControllerImpl#updateLeashAlpha"
++    move-object/from16 v1, v6
++    const/16 v2, 0x1
++    new-array v2, v2, [Ljava/lang/Object;
++    invoke-static {v7}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
++    move-result-object v3
++    const/16 v4, 0x0
++    aput-object v3, v2, v4
++    invoke-static {v0, v1, v2}, Lio/orvex/oneui/xposed/NativeBridge;->beforeCall(Ljava/lang/String;Ljava/lang/Object;[Ljava/lang/Object;)Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;
++    move-result-object v0
++    if-eqz v0, :call_orig
++    iget-boolean v3, v0, Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;->returnEarly:Z
++    if-eqz v3, :write_args
++    invoke-virtual {v0}, Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;->getResult()Ljava/lang/Object;
++    move-result-object v3
++    return-void
++    :write_args
++    iget-object v2, v0, Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
++    if-eqz v2, :call_orig
++    const/16 v3, 0x0
++    aget-object v3, v2, v3
++    if-eqz v3, :skip_arg_0
++    check-cast v3, Ljava/lang/Float;
++    invoke-virtual {v3}, Ljava/lang/Float;->floatValue()F
++    move-result v7
++    :skip_arg_0
++    :call_orig
++    invoke-direct/range {v6 .. v7}, Lcom/android/systemui/keyguard/KeyguardSecLegacyUnlockAnimationControllerImpl;->ioneui$orig$updateLeashAlpha(F)V
++    if-eqz v0, :done_void
++    const/4 v3, 0x0
++    invoke-static {v0, v3}, Lio/orvex/oneui/xposed/NativeBridge;->afterCall(Lio/orvex/oneui/xposed/shim/XC_MethodHook$MethodHookParam;Ljava/lang/Object;)Ljava/lang/Object;
++    :done_void
++    return-void
++.end method
++
++.method private final ioneui$orig$updateLeashAlpha(F)V
+     .locals 3
+ 
+     iget-object v0, p0, Lcom/android/systemui/keyguard/KeyguardSecLegacyUnlockAnimationControllerImpl;->curTransaction:Landroid/view/SurfaceControl$Transaction;

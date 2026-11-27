@@ -1,0 +1,616 @@
+From 0000000000000000000000000000000000000000 Mon Sep 0 00:00:00 2001
+From: UN1CA <unica@local>
+Subject: [PATCH] Connect iOS 27 status icons to native SystemUI hooks with stock fallback
+
+Upstream: flexy IOS 27 Status Icons v96 (dev.flexy.pixelstatusicons)
+Native integration generated for UN1CA.
+
+diff --git a/smali/androidx/compose/ui/platform/AndroidComposeView.smali b/smali/androidx/compose/ui/platform/AndroidComposeView.smali
+--- a/smali/androidx/compose/ui/platform/AndroidComposeView.smali
++++ b/smali/androidx/compose/ui/platform/AndroidComposeView.smali
+@@ -2179,6 +2179,8 @@
+ .method public final dispatchDraw(Landroid/graphics/Canvas;)V
+     .locals 5
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onComposeDispatchDrawStart(Landroid/view/View;)V
++
+     invoke-virtual {p0}, Landroid/view/ViewGroup;->isAttachedToWindow()Z
+ 
+     move-result v0
+@@ -2342,11 +2344,15 @@
+ 
+     iput p1, p0, Landroidx/compose/ui/platform/AndroidComposeView;->currentFrameRateCategory:F
+ 
++    invoke-static {}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onComposeDispatchDrawEnd()V
++
+     return-void
+ 
+     :catchall_0
+     move-exception p0
+ 
++    invoke-static {}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onComposeDispatchDrawEnd()V
++
+     invoke-static {}, Landroid/os/Trace;->endSection()V
+ 
+     throw p0
+diff --git a/smali/androidx/compose/ui/res/PainterResources_androidKt.smali b/smali/androidx/compose/ui/res/PainterResources_androidKt.smali
+--- a/smali/androidx/compose/ui/res/PainterResources_androidKt.smali
++++ b/smali/androidx/compose/ui/res/PainterResources_androidKt.smali
+@@ -7,6 +7,10 @@
+ .method public static final painterResource(ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/painter/Painter;
+     .locals 9
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/IconRemap;->remap(I)I
++
++    move-result p0
++
+     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+ 
+     move-result v0
+diff --git a/smali/com/android/settingslib/graph/SignalDrawable.smali b/smali/com/android/settingslib/graph/SignalDrawable.smali
+--- a/smali/com/android/settingslib/graph/SignalDrawable.smali
++++ b/smali/com/android/settingslib/graph/SignalDrawable.smali
+@@ -141,6 +141,10 @@
+ 
+     move-result v1
+ 
++    invoke-static {v1}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->getDarkIconSingleTone(I)I
++
++    move-result v1
++
+     const v2, 0x7e06035c
+ 
+     invoke-static {v2, p1}, Lcom/android/settingslib/Utils;->getColorStateListDefaultColor(ILandroid/content/Context;)I
+diff --git a/smali/com/android/systemui/DualToneHandler.smali b/smali/com/android/systemui/DualToneHandler.smali
+--- a/smali/com/android/systemui/DualToneHandler.smali
++++ b/smali/com/android/systemui/DualToneHandler.smali
+@@ -73,6 +73,8 @@
+ 
+     iput-object p1, p0, Lcom/android/systemui/DualToneHandler;->lightColor:Lcom/android/systemui/DualToneHandler$Color;
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onDualToneHandlerInit(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali b/smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali
+--- a/smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali
++++ b/smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali
+@@ -385,7 +385,9 @@
+     const-wide/16 v2, 0x1000
+ 
+     invoke-direct {v0, v1, v2, v3}, Landroid/util/TimingsTraceLog;-><init>(Ljava/lang/String;J)V
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onAppCreate(Landroid/app/Application;)V
++
+     const-string v1, "DependencyInjection"
+ 
+     invoke-virtual {v0, v1}, Landroid/util/TimingsTraceLog;->traceBegin(Ljava/lang/String;)V
+diff --git a/smali/com/android/systemui/battery/BatteryLayoutState.smali b/smali/com/android/systemui/battery/BatteryLayoutState.smali
+--- a/smali/com/android/systemui/battery/BatteryLayoutState.smali
++++ b/smali/com/android/systemui/battery/BatteryLayoutState.smali
+@@ -137,6 +137,8 @@
+ 
+     iput-boolean p1, p0, Lcom/android/systemui/battery/BatteryLayoutState;->shouldShowBackground:Z
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onBatteryLayoutStateInit(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali/com/android/systemui/battery/BatteryMeterView.smali b/smali/com/android/systemui/battery/BatteryMeterView.smali
+--- a/smali/com/android/systemui/battery/BatteryMeterView.smali
++++ b/smali/com/android/systemui/battery/BatteryMeterView.smali
+@@ -1034,6 +1034,8 @@
+ 
+     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+ 
++    move-object v1, p0
++
+     iget-object v0, p0, Lcom/android/systemui/battery/BatteryMeterView;->mSamsungDrawable:Lcom/android/systemui/battery/SamsungBatteryMeterDrawable;
+ 
+     if-eqz v0, :cond_3
+@@ -1043,6 +1045,8 @@
+     invoke-virtual {p0, v0}, Landroid/widget/ImageView;->invalidateDrawable(Landroid/graphics/drawable/Drawable;)V
+ 
+     :cond_3
++    invoke-static {v1}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onScaleBatteryMeterView(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -1335,3 +1339,13 @@
+     :cond_5
+     return-void
+ .end method
++
++.method public final onAttachedToWindow()V
++    .locals 0
++
++    invoke-super {p0}, Landroid/widget/LinearLayout;->onAttachedToWindow()V
++
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onBatteryMeterAttached(Landroid/view/View;)V
++
++    return-void
++.end method
+diff --git a/smali/com/android/systemui/battery/SamsungBatteryKt.smali b/smali/com/android/systemui/battery/SamsungBatteryKt.smali
+--- a/smali/com/android/systemui/battery/SamsungBatteryKt.smali
++++ b/smali/com/android/systemui/battery/SamsungBatteryKt.smali
+@@ -7,6 +7,8 @@
+ .method public static final SamsungBattery(Lcom/android/systemui/battery/SamsungBatteryViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/android/systemui/battery/BatteryTheme;Lcom/android/systemui/statusbar/pipeline/shared/ui/viewmodel/HomeStatusBarViewModel;Landroidx/compose/runtime/Composer;II)V
+     .locals 56
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onSamsungBatteryEnter(Ljava/lang/Object;)V
++
+     move-object/from16 v0, p0
+ 
+     move-object/from16 v1, p1
+diff --git a/smali/com/android/systemui/battery/SamsungBatteryMeasurePolicy.smali b/smali/com/android/systemui/battery/SamsungBatteryMeasurePolicy.smali
+--- a/smali/com/android/systemui/battery/SamsungBatteryMeasurePolicy.smali
++++ b/smali/com/android/systemui/battery/SamsungBatteryMeasurePolicy.smali
+@@ -26,6 +26,8 @@
+ .method public final measure-3p2s80s(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;
+     .locals 7
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onMeasureBattery(Ljava/lang/Object;)V
++
+     iget-object p0, p0, Lcom/android/systemui/battery/SamsungBatteryMeasurePolicy;->state:Lcom/android/systemui/battery/BatteryLayoutState;
+ 
+     iget v1, p0, Lcom/android/systemui/battery/BatteryLayoutState;->totalWidthPx:I
+diff --git a/smali/com/android/systemui/battery/SamsungBatteryMeterDrawable.smali b/smali/com/android/systemui/battery/SamsungBatteryMeterDrawable.smali
+--- a/smali/com/android/systemui/battery/SamsungBatteryMeterDrawable.smali
++++ b/smali/com/android/systemui/battery/SamsungBatteryMeterDrawable.smali
+@@ -846,6 +846,15 @@
+ .method public final draw(Landroid/graphics/Canvas;)V
+     .locals 19
+ 
++    invoke-static/range {p0 .. p1}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onDrawLegacyBattery(Ljava/lang/Object;Landroid/graphics/Canvas;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_stock_draw
++
++    return-void
++
++    :cond_stock_draw
+     move-object/from16 v0, p0
+ 
+     iget-object v1, v0, Lcom/android/systemui/battery/SamsungBatteryMeterDrawable;->batteryState:Lcom/android/systemui/battery/SamsungBatteryState;
+@@ -2556,16 +2565,34 @@
+ .end method
+ 
+ .method public final getIntrinsicHeight()I
+-    .locals 0
++    .locals 1
++
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->getLegacyBatteryHeight(Ljava/lang/Object;)I
++
++    move-result v0
+ 
++    if-lez v0, :cond_stock_h
++
++    return v0
++
++    :cond_stock_h
+     iget p0, p0, Lcom/android/systemui/battery/SamsungBatteryMeterDrawable;->intrinsicHeight:I
+ 
+     return p0
+ .end method
+ 
+ .method public final getIntrinsicWidth()I
+-    .locals 0
++    .locals 1
++
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->getLegacyBatteryWidth(Ljava/lang/Object;)I
++
++    move-result v0
++
++    if-lez v0, :cond_stock_w
++
++    return v0
+ 
++    :cond_stock_w
+     iget p0, p0, Lcom/android/systemui/battery/SamsungBatteryMeterDrawable;->intrinsicWidth:I
+ 
+     return p0
+diff --git a/smali/com/android/systemui/battery/view/SamsungBatteryComposeViewKt$$ExternalSyntheticLambda0.smali b/smali/com/android/systemui/battery/view/SamsungBatteryComposeViewKt$$ExternalSyntheticLambda0.smali
+--- a/smali/com/android/systemui/battery/view/SamsungBatteryComposeViewKt$$ExternalSyntheticLambda0.smali
++++ b/smali/com/android/systemui/battery/view/SamsungBatteryComposeViewKt$$ExternalSyntheticLambda0.smali
+@@ -38,6 +38,18 @@
+ 
+     check-cast v5, Landroidx/compose/ui/graphics/drawscope/DrawScope;
+ 
++    invoke-static {v2, v5}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onDrawComposeBattery(Ljava/lang/Object;Ljava/lang/Object;)Z
++
++    move-result v6
++
++    if-eqz v6, :cond_stock_draw
++
++    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
++
++    return-object v0
++
++    :cond_stock_draw
++
+     invoke-interface {v5}, Landroidx/compose/ui/graphics/drawscope/DrawScope;->getSize-NH-jbRc()J
+ 
+     move-result-wide v6
+diff --git a/smali/com/android/systemui/battery/view/SamsungBatteryComposeViewKt.smali b/smali/com/android/systemui/battery/view/SamsungBatteryComposeViewKt.smali
+--- a/smali/com/android/systemui/battery/view/SamsungBatteryComposeViewKt.smali
++++ b/smali/com/android/systemui/battery/view/SamsungBatteryComposeViewKt.smali
+@@ -7,6 +7,8 @@
+ .method public static final SamsungBatteryComposeView(Lcom/android/systemui/battery/BatteryLayoutState;Lcom/android/systemui/battery/SamsungBatteryViewModel;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V
+     .locals 20
+ 
++    invoke-static/range {p0 .. p1}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onSamsungBatteryComposeView(Ljava/lang/Object;Ljava/lang/Object;)V
++
+     move-object/from16 v0, p0
+ 
+     move-object/from16 v1, p1
+diff --git a/smali_classes2/com/android/systemui/common/ui/binder/IconViewBinder.smali b/smali_classes2/com/android/systemui/common/ui/binder/IconViewBinder.smali
+--- a/smali_classes2/com/android/systemui/common/ui/binder/IconViewBinder.smali
++++ b/smali_classes2/com/android/systemui/common/ui/binder/IconViewBinder.smali
+@@ -62,6 +62,10 @@
+ 
+     iget p0, p0, Lcom/android/systemui/common/shared/model/Icon$Resource;->resId:I
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/IconRemap;->remap(I)I
++
++    move-result p0
++
+     invoke-virtual {p1, p0}, Landroid/widget/ImageView;->setImageResource(I)V
+ 
+     return-void
+diff --git a/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali b/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
+--- a/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
++++ b/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
+@@ -523,7 +523,7 @@
+     :cond_4
+     iget-object p1, p1, Lcom/android/internal/statusbar/StatusBarIcon;->icon:Landroid/graphics/drawable/Icon;
+ 
+-    invoke-virtual {p1, v0, v2}, Landroid/graphics/drawable/Icon;->loadDrawableAsUser(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
++    invoke-static {p1, v0, v2}, Ldev/flexy/pixelstatusicons/IconRemap;->loadIconDrawable(Landroid/graphics/drawable/Icon;Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+ 
+     move-result-object p1
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/events/SamsungBatteryStatusChip.smali b/smali_classes3/com/android/systemui/statusbar/events/SamsungBatteryStatusChip.smali
+--- a/smali_classes3/com/android/systemui/statusbar/events/SamsungBatteryStatusChip.smali
++++ b/smali_classes3/com/android/systemui/statusbar/events/SamsungBatteryStatusChip.smali
+@@ -171,6 +171,8 @@
+ 
+     invoke-virtual {p0, p1}, Landroid/widget/FrameLayout;->setOutlineProvider(Landroid/view/ViewOutlineProvider;)V
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onChargingChipInit(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -2295,6 +2297,8 @@
+ 
+     invoke-virtual {p2}, Landroid/widget/ImageView;->invalidate()V
+ 
++    move-object v0, p0
++
+     iget-object p0, p0, Lcom/android/systemui/statusbar/events/SamsungBatteryStatusChip;->batteryLevelText:Lcom/android/systemui/statusbar/events/BatteryStatusChipClearTextView;
+ 
+     iget-object p2, p0, Lcom/android/systemui/statusbar/events/BatteryStatusChipClearTextView;->textPaint:Landroid/graphics/Paint;
+@@ -2303,6 +2307,8 @@
+ 
+     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
+ 
++    invoke-static {v0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onChargingChipDarkChanged(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/layout/LetterboxAppearanceCalculator.smali b/smali_classes3/com/android/systemui/statusbar/layout/LetterboxAppearanceCalculator.smali
+--- a/smali_classes3/com/android/systemui/statusbar/layout/LetterboxAppearanceCalculator.smali
++++ b/smali_classes3/com/android/systemui/statusbar/layout/LetterboxAppearanceCalculator.smali
+@@ -44,6 +44,10 @@
+ 
+     move-result p1
+ 
++    invoke-static {p1}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->getDarkIconSingleTone(I)I
++
++    move-result p1
++
+     iput p1, p0, Lcom/android/systemui/statusbar/layout/LetterboxAppearanceCalculator;->lightAppearanceIconColor:I
+ 
+     check-cast p2, Lcom/android/systemui/dump/DumpManagerImpl;
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/DarkIconDispatcherImpl.smali b/smali_classes3/com/android/systemui/statusbar/phone/DarkIconDispatcherImpl.smali
+--- a/smali_classes3/com/android/systemui/statusbar/phone/DarkIconDispatcherImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/DarkIconDispatcherImpl.smali
+@@ -80,6 +80,10 @@
+ 
+     const/high16 v0, -0x4d000000
+ 
++    invoke-static {v0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->getDarkIconSingleTone(I)I
++
++    move-result v0
++
+     iput v0, p0, Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;->mDarkModeIconColorSingleTone:I
+ 
+     iput p2, p0, Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;->mLightModeIconColorSingleTone:I
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/KeyguardStatusBarView.smali b/smali_classes3/com/android/systemui/statusbar/phone/KeyguardStatusBarView.smali
+--- a/smali_classes3/com/android/systemui/statusbar/phone/KeyguardStatusBarView.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/KeyguardStatusBarView.smali
+@@ -264,6 +264,8 @@
+ 
+     iput-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardStatusBarView;->mUserSwitcherContainer:Lcom/android/systemui/statusbar/phone/userswitcher/StatusBarUserSwitcherContainer;
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onKeyguardStatusBarInflated(Landroid/view/View;)V
++
+     iget-object p0, p0, Landroid/widget/RelativeLayout;->mContext:Landroid/content/Context;
+ 
+     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+@@ -621,6 +623,14 @@
+ 
+     move-result v2
+ 
++    if-gez v1, :cond_kg_light
++
++    invoke-static {v2}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->getDarkIconSingleTone(I)I
++
++    move-result v2
++
++    :cond_kg_light
++
+     const/high16 v4, -0x1000000
+ 
+     const v7, -0x12000001
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali b/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
+--- a/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
+@@ -282,6 +282,8 @@
+     invoke-virtual {v0, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+ 
+     :cond_1
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onStatusBarViewInflated(Landroid/view/View;)V
++
+     invoke-virtual {p0}, Landroid/widget/FrameLayout;->getResources()Landroid/content/res/Resources;
+ 
+     move-result-object p0
+diff --git a/smali_classes7/com/android/systemui/statusbar/phone/StatusIconContainer.smali b/smali_classes7/com/android/systemui/statusbar/phone/StatusIconContainer.smali
+--- a/smali_classes7/com/android/systemui/statusbar/phone/StatusIconContainer.smali
++++ b/smali_classes7/com/android/systemui/statusbar/phone/StatusIconContainer.smali
+@@ -305,6 +305,8 @@
+ 
+     invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onStatusIconContainerAttached(Landroid/view/View;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/phone/ui/StatusBarIconList.smali b/smali_classes7/com/android/systemui/statusbar/phone/ui/StatusBarIconList.smali
+--- a/smali_classes7/com/android/systemui/statusbar/phone/ui/StatusBarIconList.smali
++++ b/smali_classes7/com/android/systemui/statusbar/phone/ui/StatusBarIconList.smali
+@@ -27,6 +27,10 @@
+ 
+     iput-object v0, p0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;->mViewOnlySlots:Ljava/util/List;
+ 
++    invoke-static {p1}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->reorderStatusBarSlots([Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object p1
++
+     array-length v0, p1
+ 
+     const/4 v1, 0x0
+diff --git a/smali_classes7/com/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt.smali b/smali_classes7/com/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt.smali
+--- a/smali_classes7/com/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt.smali
++++ b/smali_classes7/com/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt.smali
+@@ -7,6 +7,10 @@
+ .method public static final BatteryWithEstimate-lVb_Clg(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel$Factory;Lkotlin/jvm/functions/Function0;JZLandroidx/compose/ui/Modifier;ZLcom/android/systemui/battery/SamsungBatteryViewModel$Factory;Lcom/android/systemui/battery/BatteryTheme;Landroidx/compose/runtime/Composer;II)V
+     .locals 27
+ 
++    const/4 v0, 0x1
++
++    invoke-static {v0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->setShadeFlag(Z)V
++
+     move-object/from16 v0, p0
+ 
+     move-object/from16 v2, p1
+@@ -1023,5 +1027,9 @@
+     invoke-interface {v2, v5}, Landroidx/compose/runtime/ScopeUpdateScope;->updateScope(Lkotlin/jvm/functions/Function2;)V
+ 
+     :cond_2c
++    const/4 v0, 0x0
++
++    invoke-static {v0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->setShadeFlag(Z)V
++
+     return-void
+ .end method
+diff --git a/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/binder/StackedMobileIconBinder.smali b/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/binder/StackedMobileIconBinder.smali
+--- a/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/binder/StackedMobileIconBinder.smali
++++ b/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/binder/StackedMobileIconBinder.smali
+@@ -31,6 +31,8 @@
+ .method public static bind(Lcom/android/systemui/statusbar/pipeline/shared/ui/view/SingleBindableStatusBarComposeIconView;Ldagger/Lazy;Lcom/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/StackedMobileIconViewModelImpl$Factory;Lcom/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/StackedMobileIconViewModelKairos$Factory;Lcom/android/systemui/statusbar/phone/StatusBarLocation;Lcom/android/systemui/statusbar/pipeline/mobile/ui/util/MobileSignalIconResource;Lcom/android/systemui/statusbar/phone/IndicatorScaleGardener;)Lcom/android/systemui/statusbar/pipeline/shared/ui/view/SingleBindableStatusBarComposeIconView$Companion$withDefaultBinding$2;
+     .locals 9
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onStackedMobileBind(Ljava/lang/Object;)V
++
+     sget-object v0, Lcom/android/systemui/statusbar/pipeline/shared/ui/view/SingleBindableStatusBarComposeIconView;->Companion:Lcom/android/systemui/statusbar/pipeline/shared/ui/view/SingleBindableStatusBarComposeIconView$Companion;
+ 
+     invoke-interface {p1}, Ldagger/Lazy;->get()Ljava/lang/Object;
+diff --git a/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/view/ModernStatusBarMobileView.smali b/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/view/ModernStatusBarMobileView.smali
+--- a/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/view/ModernStatusBarMobileView.smali
++++ b/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/view/ModernStatusBarMobileView.smali
+@@ -93,6 +93,8 @@
+ 
+     invoke-virtual {p1, p0, p3, p2}, Lcom/android/systemui/statusbar/pipeline/mobile/ui/MobileViewLogger;->logNewViewBinding(Landroid/view/View;Ljava/lang/Object;Ljava/lang/String;)V
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onMobileViewInflated(Landroid/view/View;)V
++
+     return-object p0
+ .end method
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/CellularIconViewModel.smali b/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/CellularIconViewModel.smali
+--- a/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/CellularIconViewModel.smali
++++ b/smali_classes7/com/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/CellularIconViewModel.smali
+@@ -882,6 +882,15 @@
+ 
+     const/4 p0, 0x0
+ 
++    if-nez p2, :cond_0_check
++
++    return-object p0
++
++    :cond_0_check
++    invoke-static {p2}, Ldev/flexy/pixelstatusicons/IconRemap;->remap(I)I
++
++    move-result p2
++
+     if-nez p2, :cond_0
+ 
+     return-object p0
+diff --git a/smali_classes7/com/android/systemui/statusbar/pipeline/shared/ui/composable/StackedMobileIconKt.smali b/smali_classes7/com/android/systemui/statusbar/pipeline/shared/ui/composable/StackedMobileIconKt.smali
+--- a/smali_classes7/com/android/systemui/statusbar/pipeline/shared/ui/composable/StackedMobileIconKt.smali
++++ b/smali_classes7/com/android/systemui/statusbar/pipeline/shared/ui/composable/StackedMobileIconKt.smali
+@@ -684,6 +684,10 @@
+ 
+     const/4 v5, 0x0
+ 
++    invoke-static {v4}, Ldev/flexy/pixelstatusicons/IconRemap;->remapStacked(I)I
++
++    move-result v4
++
+     invoke-static {v4, v12, v5}, Landroidx/compose/ui/res/PainterResources_androidKt;->painterResource(ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/painter/Painter;
+ 
+     move-result-object v4
+@@ -1406,6 +1410,10 @@
+ 
+     and-int/lit8 v11, v11, 0xe
+ 
++    invoke-static {v9}, Ldev/flexy/pixelstatusicons/IconRemap;->remapStacked(I)I
++
++    move-result v9
++
+     invoke-static {v9, v8, v11}, Landroidx/compose/ui/res/PainterResources_androidKt;->painterResource(ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/painter/Painter;
+ 
+     move-result-object v19
+@@ -1639,6 +1647,10 @@
+ 
+     const/4 v12, 0x0
+ 
++    invoke-static {v4}, Ldev/flexy/pixelstatusicons/IconRemap;->remapStacked(I)I
++
++    move-result v4
++
+     invoke-static {v4, v8, v12}, Landroidx/compose/ui/res/PainterResources_androidKt;->painterResource(ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/painter/Painter;
+ 
+     move-result-object v16
+@@ -1709,6 +1721,10 @@
+ 
+     const/4 v12, 0x0
+ 
++    invoke-static {v4}, Ldev/flexy/pixelstatusicons/IconRemap;->remapStacked(I)I
++
++    move-result v4
++
+     invoke-static {v4, v8, v12}, Landroidx/compose/ui/res/PainterResources_androidKt;->painterResource(ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/painter/Painter;
+ 
+     move-result-object v16
+@@ -1766,6 +1782,10 @@
+ 
+     const/4 v12, 0x0
+ 
++    invoke-static {v15}, Ldev/flexy/pixelstatusicons/IconRemap;->remapStacked(I)I
++
++    move-result v15
++
+     invoke-static {v15, v8, v12}, Landroidx/compose/ui/res/PainterResources_androidKt;->painterResource(ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/painter/Painter;
+ 
+     move-result-object v16
+@@ -1940,6 +1960,10 @@
+ 
+     const/4 v12, 0x0
+ 
++    invoke-static {v4}, Ldev/flexy/pixelstatusicons/IconRemap;->remapStacked(I)I
++
++    move-result v4
++
+     invoke-static {v4, v8, v12}, Landroidx/compose/ui/res/PainterResources_androidKt;->painterResource(ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/painter/Painter;
+ 
+     move-result-object v16
+diff --git a/smali_classes7/com/android/systemui/statusbar/pipeline/wifi/ui/view/ModernStatusBarWifiView.smali b/smali_classes7/com/android/systemui/statusbar/pipeline/wifi/ui/view/ModernStatusBarWifiView.smali
+--- a/smali_classes7/com/android/systemui/statusbar/pipeline/wifi/ui/view/ModernStatusBarWifiView.smali
++++ b/smali_classes7/com/android/systemui/statusbar/pipeline/wifi/ui/view/ModernStatusBarWifiView.smali
+@@ -65,6 +65,8 @@
+ 
+     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/statusbar/pipeline/shared/ui/view/ModernStatusBarView;->initView(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onWifiViewInflated(Landroid/view/View;)V
++
+     return-object p0
+ .end method
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/pipeline/wifi/ui/viewmodel/LocationBasedWifiViewModel.smali b/smali_classes7/com/android/systemui/statusbar/pipeline/wifi/ui/viewmodel/LocationBasedWifiViewModel.smali
+--- a/smali_classes7/com/android/systemui/statusbar/pipeline/wifi/ui/viewmodel/LocationBasedWifiViewModel.smali
++++ b/smali_classes7/com/android/systemui/statusbar/pipeline/wifi/ui/viewmodel/LocationBasedWifiViewModel.smali
+@@ -46,6 +46,10 @@
+ .method public static getShadowDrawable(Landroid/view/View;I)Lcom/android/systemui/statusbar/phone/DoubleShadowStatusBarIconDrawable;
+     .locals 4
+ 
++    invoke-static {p1}, Ldev/flexy/pixelstatusicons/IconRemap;->remap(I)I
++
++    move-result p1
++
+     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+ 
+     move-result-object v0
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/QSClock.smali b/smali_classes7/com/android/systemui/statusbar/policy/QSClock.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/QSClock.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/QSClock.smali
+@@ -78,6 +78,29 @@
+ 
+ 
+ # virtual methods
++.method public setTypeface(Landroid/graphics/Typeface;)V
++    .locals 0
++
++    invoke-static {p0, p1}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->resolveClockTypeface(Landroid/widget/TextView;Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
++
++    move-result-object p1
++
++    invoke-super {p0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
++
++    return-void
++.end method
++
++.method public setFontVariationSettings(Ljava/lang/String;)Z
++    .locals 0
++
++    invoke-super {p0, p1}, Landroid/widget/TextView;->setFontVariationSettings(Ljava/lang/String;)Z
++
++    move-result p1
++
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onClockAttached(Landroid/widget/TextView;)V
++
++    return p1
++.end method
+ .method public calculateVisibility()Z
+     .locals 0
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/QSClockIndicatorView.smali b/smali_classes7/com/android/systemui/statusbar/policy/QSClockIndicatorView.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/QSClockIndicatorView.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/QSClockIndicatorView.smali
+@@ -88,6 +88,10 @@
+ 
+     const/high16 p2, -0x67000000
+ 
++    invoke-static {p2}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->getClockDarkTint(I)I
++
++    move-result p2
++
+     iput p2, p0, Lcom/android/systemui/statusbar/policy/QSClockIndicatorView;->ICON_DARK_COLOR_TINT:I
+ 
+     iput p1, p0, Lcom/android/systemui/statusbar/policy/QSClockIndicatorView;->recentColor:I
+@@ -550,6 +554,8 @@
+ 
+     invoke-virtual {p0, v0}, Landroid/widget/TextView;->post(Ljava/lang/Runnable;)Z
+ 
++    invoke-static {p0}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onClockAttached(Landroid/widget/TextView;)V
++
+     return-void
+ .end method
+ 

@@ -1,0 +1,784 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: UN1CA <unica@local>
+Subject: [PATCH] Connect Control Center to native SystemUI events with stock fallback
+
+Upstream: flexy ControlCenter 2.24 (dev.flexy.controlcenter)
+Native integration generated for UN1CA.
+
+diff --git a/smali/com/android/keyguard/KeyguardUpdateMonitor.smali b/smali/com/android/keyguard/KeyguardUpdateMonitor.smali
+--- a/smali/com/android/keyguard/KeyguardUpdateMonitor.smali
++++ b/smali/com/android/keyguard/KeyguardUpdateMonitor.smali
+@@ -886,6 +886,8 @@
+ 
+     iput-object p2, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mTimeFormatChangeObserver:Lcom/android/keyguard/KeyguardUpdateMonitor$17;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onKeyguardUpdateMonitorConstructed(Ljava/lang/Object;)V
++
+     return-void
+ 
+     :cond_1
+diff --git a/smali/com/android/settingslib/notification/modes/ZenModesBackend.smali b/smali/com/android/settingslib/notification/modes/ZenModesBackend.smali
+--- a/smali/com/android/settingslib/notification/modes/ZenModesBackend.smali
++++ b/smali/com/android/settingslib/notification/modes/ZenModesBackend.smali
+@@ -39,6 +39,8 @@
+ 
+     iput-object p2, p0, Lcom/android/settingslib/notification/modes/ZenModesBackend;->mNotificationManager:Landroid/app/NotificationManager;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali/com/android/systemui/back/domain/interactor/BackActionInteractor.smali b/smali/com/android/systemui/back/domain/interactor/BackActionInteractor.smali
+--- a/smali/com/android/systemui/back/domain/interactor/BackActionInteractor.smali
++++ b/smali/com/android/systemui/back/domain/interactor/BackActionInteractor.smali
+@@ -81,7 +81,7 @@
+ 
+ 
+ # virtual methods
+-.method public final onBackRequested()Z
++.method public final nativeOriginal_onBackRequested()Z
+     .locals 9
+ 
+     iget-object v0, p0, Lcom/android/systemui/back/domain/interactor/BackActionInteractor;->notificationPanelViewController:Lcom/android/systemui/shade/NotificationPanelViewController;
+@@ -317,6 +317,21 @@
+     return v6
+ .end method
+ 
++.method public final onBackRequested()Z
++    .locals 1
++
++    invoke-static {p0}, Ldev/flexy/controlcenter/NativeBridge;->onBackRequested(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :cond_stock
++    const/4 v0, 0x1
++    return v0
++
++    :cond_stock
++    invoke-virtual {p0}, Lcom/android/systemui/back/domain/interactor/BackActionInteractor;->nativeOriginal_onBackRequested()Z
++    move-result v0
++    return v0
++.end method
++
+ .method public final start()V
+     .locals 5
+ 
+diff --git a/smali_classes2/com/android/systemui/blur/domain/interactor/SecPanelWindowBlurInteractor.smali b/smali_classes2/com/android/systemui/blur/domain/interactor/SecPanelWindowBlurInteractor.smali
+--- a/smali_classes2/com/android/systemui/blur/domain/interactor/SecPanelWindowBlurInteractor.smali
++++ b/smali_classes2/com/android/systemui/blur/domain/interactor/SecPanelWindowBlurInteractor.smali
+@@ -144,7 +144,7 @@
+ 
+ 
+ # virtual methods
+-.method public final getSemBlurInfoBuilder(I)Landroid/view/SemBlurInfo$Builder;
++.method public final nativeOriginal_getSemBlurInfoBuilder(I)Landroid/view/SemBlurInfo$Builder;
+     .locals 7
+ 
+     new-instance v0, Landroid/view/SemBlurInfo$Builder;
+@@ -288,3 +288,12 @@
+ 
+     return-object v0
+ .end method
++
++.method public final getSemBlurInfoBuilder(I)Landroid/view/SemBlurInfo$Builder;
++    .locals 1
++
++    invoke-virtual {p0, p1}, Lcom/android/systemui/blur/domain/interactor/SecPanelWindowBlurInteractor;->nativeOriginal_getSemBlurInfoBuilder(I)Landroid/view/SemBlurInfo$Builder;
++    move-result-object v0
++    invoke-static {p0, p1, v0}, Ldev/flexy/controlcenter/NativeBridge;->onGetSemBlurInfoBuilder(Ljava/lang/Object;ILjava/lang/Object;)V
++    return-object v0
++.end method
+diff --git a/smali_classes2/com/android/systemui/blur/ui/viewbinder/SecPanelWindowBlurBinder.smali b/smali_classes2/com/android/systemui/blur/ui/viewbinder/SecPanelWindowBlurBinder.smali
+--- a/smali_classes2/com/android/systemui/blur/ui/viewbinder/SecPanelWindowBlurBinder.smali
++++ b/smali_classes2/com/android/systemui/blur/ui/viewbinder/SecPanelWindowBlurBinder.smali
+@@ -95,6 +95,8 @@
+ 
+     invoke-virtual {p1, p2, p0}, Lcom/android/systemui/logging/PanelScreenShotLogger;->addLogProvider(Ljava/lang/String;Lcom/android/systemui/logging/PanelScreenShotLogger$LogProvider;)V
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -356,7 +358,7 @@
+     return p0
+ .end method
+ 
+-.method public final setFraction(FLcom/android/systemui/blur/di/SecPanelBlurBinding$BlurType;)V
++.method public final nativeOriginal_setFraction(FLcom/android/systemui/blur/di/SecPanelBlurBinding$BlurType;)V
+     .locals 5
+ 
+     sget-boolean p2, Lcom/android/systemui/QpRune;->QUICK_PANEL_CODE_FOR_POP_OVER:Z
+@@ -505,6 +507,14 @@
+     return-void
+ .end method
+ 
++.method public final setFraction(FLcom/android/systemui/blur/di/SecPanelBlurBinding$BlurType;)V
++    .locals 0
++
++    invoke-virtual {p0, p1, p2}, Lcom/android/systemui/blur/ui/viewbinder/SecPanelWindowBlurBinder;->nativeOriginal_setFraction(FLcom/android/systemui/blur/di/SecPanelBlurBinding$BlurType;)V
++    invoke-static {p0, p1, p2}, Ldev/flexy/controlcenter/NativeBridge;->onBlurFraction(Ljava/lang/Object;FLjava/lang/Object;)V
++    return-void
++.end method
++
+ .method public final updateConfigurationChanged()V
+     .locals 3
+ 
+diff --git a/smali_classes2/com/android/systemui/globalactions/GlobalActionsComponent.smali b/smali_classes2/com/android/systemui/globalactions/GlobalActionsComponent.smali
+--- a/smali_classes2/com/android/systemui/globalactions/GlobalActionsComponent.smali
++++ b/smali_classes2/com/android/systemui/globalactions/GlobalActionsComponent.smali
+@@ -48,6 +48,8 @@
+ 
+     iput-object p4, p0, Lcom/android/systemui/globalactions/GlobalActionsComponent;->mStatusBarKeyguardViewManager:Lcom/android/systemui/statusbar/phone/StatusBarKeyguardViewManager;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/qrcodescanner/controller/QRCodeScannerController.smali b/smali_classes3/com/android/systemui/qrcodescanner/controller/QRCodeScannerController.smali
+--- a/smali_classes3/com/android/systemui/qrcodescanner/controller/QRCodeScannerController.smali
++++ b/smali_classes3/com/android/systemui/qrcodescanner/controller/QRCodeScannerController.smali
+@@ -116,6 +116,8 @@
+ 
+     invoke-interface {p2, p1}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/qs/SecQSTileInstanceManager.smali b/smali_classes3/com/android/systemui/qs/SecQSTileInstanceManager.smali
+--- a/smali_classes3/com/android/systemui/qs/SecQSTileInstanceManager.smali
++++ b/smali_classes3/com/android/systemui/qs/SecQSTileInstanceManager.smali
+@@ -65,6 +65,8 @@
+ 
+     iput-object p6, p0, Lcom/android/systemui/qs/SecQSTileInstanceManager;->mQSPipelineLogger:Lcom/android/systemui/qs/pipeline/shared/logging/QSPipelineLogger;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/qs/SecQuickStatusBarHeader.smali b/smali_classes3/com/android/systemui/qs/SecQuickStatusBarHeader.smali
+--- a/smali_classes3/com/android/systemui/qs/SecQuickStatusBarHeader.smali
++++ b/smali_classes3/com/android/systemui/qs/SecQuickStatusBarHeader.smali
+@@ -451,7 +451,7 @@
+     return-void
+ .end method
+ 
+-.method public final onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
++.method public final nativeOriginal_onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 5
+ 
+     iget-object v0, p0, Lcom/android/systemui/qs/SecQuickStatusBarHeader;->mExpansionInteractor:Lcom/android/systemui/shade/domain/interactor/SecPanelExpansionStateInteractor;
+@@ -529,6 +529,21 @@
+     return p0
+ .end method
+ 
++.method public final onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
++    .locals 1
++
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onHeaderInterceptTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
++    move-result v0
++    if-eqz v0, :cond_stock
++    const/4 v0, 0x1
++    return v0
++
++    :cond_stock
++    invoke-virtual {p0, p1}, Lcom/android/systemui/qs/SecQuickStatusBarHeader;->nativeOriginal_onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
++    move-result v0
++    return v0
++.end method
++
+ .method public final onPanelExpansionStateChanged(Z)V
+     .locals 3
+ 
+diff --git a/smali_classes3/com/android/systemui/qs/animator/PanelSplitOpenAnimator.smali b/smali_classes3/com/android/systemui/qs/animator/PanelSplitOpenAnimator.smali
+--- a/smali_classes3/com/android/systemui/qs/animator/PanelSplitOpenAnimator.smali
++++ b/smali_classes3/com/android/systemui/qs/animator/PanelSplitOpenAnimator.smali
+@@ -517,7 +517,7 @@
+     return-void
+ .end method
+ 
+-.method public final setOverScrollAmount(F)V
++.method public final nativeOriginal_setOverScrollAmount(F)V
+     .locals 3
+ 
+     invoke-virtual {p0}, Lcom/android/systemui/qs/animator/PanelSplitOpenAnimator;->isThereNoView()Z
+@@ -581,6 +581,15 @@
+     return-void
+ .end method
+ 
++.method public final setOverScrollAmount(F)V
++    .locals 0
++
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onOverScrollAmount(Ljava/lang/Object;F)F
++    move-result p1
++    invoke-virtual {p0, p1}, Lcom/android/systemui/qs/animator/PanelSplitOpenAnimator;->nativeOriginal_setOverScrollAmount(F)V
++    return-void
++.end method
++
+ .method public final setPosition$1(F)V
+     .locals 6
+ 
+diff --git a/smali_classes3/com/android/systemui/qs/external/CustomTile.smali b/smali_classes3/com/android/systemui/qs/external/CustomTile.smali
+--- a/smali_classes3/com/android/systemui/qs/external/CustomTile.smali
++++ b/smali_classes3/com/android/systemui/qs/external/CustomTile.smali
+@@ -557,6 +557,8 @@
+     invoke-virtual/range {p0 .. p6}, Lcom/android/systemui/broadcast/BroadcastDispatcher;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/util/concurrent/Executor;Landroid/os/UserHandle;ILjava/lang/String;)V
+ 
+     :cond_6
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/qs/panels/data/repository/StockTilesRepository.smali b/smali_classes3/com/android/systemui/qs/panels/data/repository/StockTilesRepository.smali
+--- a/smali_classes3/com/android/systemui/qs/panels/data/repository/StockTilesRepository.smali
++++ b/smali_classes3/com/android/systemui/qs/panels/data/repository/StockTilesRepository.smali
+@@ -171,5 +171,7 @@
+     :cond_5
+     iput-object p1, p0, Lcom/android/systemui/qs/panels/data/repository/StockTilesRepository;->stockTiles:Ljava/util/List;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+diff --git a/smali_classes3/com/android/systemui/qs/tileimpl/QSFactoryImpl.smali b/smali_classes3/com/android/systemui/qs/tileimpl/QSFactoryImpl.smali
+--- a/smali_classes3/com/android/systemui/qs/tileimpl/QSFactoryImpl.smali
++++ b/smali_classes3/com/android/systemui/qs/tileimpl/QSFactoryImpl.smali
+@@ -37,6 +37,8 @@
+ 
+     iput-object p3, p0, Lcom/android/systemui/qs/tileimpl/QSFactoryImpl;->mTileMap:Ljava/util/Map;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/qs/tileimpl/QSTileImpl.smali b/smali_classes3/com/android/systemui/qs/tileimpl/QSTileImpl.smali
+--- a/smali_classes3/com/android/systemui/qs/tileimpl/QSTileImpl.smali
++++ b/smali_classes3/com/android/systemui/qs/tileimpl/QSTileImpl.smali
+@@ -489,6 +489,8 @@
+     iput-object p1, p0, Lcom/android/systemui/qs/tileimpl/QSTileImpl;->mSubscreenContext:Landroid/content/Context;
+ 
+     :cond_0
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onQSTileConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -2854,7 +2856,7 @@
+     return-void
+ .end method
+ 
+-.method public setTileSpec(Ljava/lang/String;)V
++.method public nativeOriginal_setTileSpec(Ljava/lang/String;)V
+     .locals 1
+ 
+     iput-object p1, p0, Lcom/android/systemui/qs/tileimpl/QSTileImpl;->mTileSpec:Ljava/lang/String;
+@@ -2870,6 +2872,14 @@
+     return-void
+ .end method
+ 
++.method public setTileSpec(Ljava/lang/String;)V
++    .locals 0
++
++    invoke-virtual {p0, p1}, Lcom/android/systemui/qs/tileimpl/QSTileImpl;->nativeOriginal_setTileSpec(Ljava/lang/String;)V
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onSetTileSpec(Ljava/lang/Object;Ljava/lang/String;)V
++    return-void
++.end method
++
+ .method public showItPolicyToast()V
+     .locals 3
+ 
+diff --git a/smali_classes3/com/android/systemui/qs/tiles/detail/MediaOutputDetailAdapter.smali b/smali_classes3/com/android/systemui/qs/tiles/detail/MediaOutputDetailAdapter.smali
+--- a/smali_classes3/com/android/systemui/qs/tiles/detail/MediaOutputDetailAdapter.smali
++++ b/smali_classes3/com/android/systemui/qs/tiles/detail/MediaOutputDetailAdapter.smali
+@@ -49,6 +49,8 @@
+ 
+     iput-object p1, p0, Lcom/android/systemui/qs/tiles/detail/MediaOutputDetailAdapter;->targetMediaType:Lcom/android/systemui/media/MediaType;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/samsung/quicksetting/SecQSPanelCompose.smali b/smali_classes3/com/android/systemui/samsung/quicksetting/SecQSPanelCompose.smali
+--- a/smali_classes3/com/android/systemui/samsung/quicksetting/SecQSPanelCompose.smali
++++ b/smali_classes3/com/android/systemui/samsung/quicksetting/SecQSPanelCompose.smali
+@@ -372,7 +372,7 @@
+     return-void
+ .end method
+ 
+-.method public final attachComposeView()V
++.method public final nativeOriginal_attachComposeView()V
+     .locals 6
+ 
+     new-instance v1, Landroidx/appcompat/view/ContextThemeWrapper;
+@@ -442,6 +442,14 @@
+     return-void
+ .end method
+ 
++.method public final attachComposeView()V
++    .locals 0
++
++    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/SecQSPanelCompose;->nativeOriginal_attachComposeView()V
++    invoke-static {p0}, Ldev/flexy/controlcenter/NativeBridge;->onAttachComposeView(Ljava/lang/Object;)V
++    return-void
++.end method
++
+ .method public final getView()Landroid/view/View;
+     .locals 0
+ 
+diff --git a/smali_classes3/com/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter.smali b/smali_classes3/com/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter.smali
+--- a/smali_classes3/com/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter.smali
++++ b/smali_classes3/com/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter.smali
+@@ -918,7 +918,7 @@
+     return-void
+ .end method
+ 
+-.method public final setSlideFraction(F)V
++.method public final nativeOriginal_setSlideFraction(F)V
+     .locals 2
+ 
+     new-instance v0, Ljava/lang/StringBuilder;
+@@ -950,6 +950,14 @@
+     return-void
+ .end method
+ 
++.method public final setSlideFraction(F)V
++    .locals 0
++
++    invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->nativeOriginal_setSlideFraction(F)V
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onSetSlideFraction(Ljava/lang/Object;F)V
++    return-void
++.end method
++
+ .method public final updateWindowInsets()V
+     .locals 3
+ 
+diff --git a/smali_classes3/com/android/systemui/samsung/quicksetting/ui/details/MediaOutputScene.smali b/smali_classes3/com/android/systemui/samsung/quicksetting/ui/details/MediaOutputScene.smali
+--- a/smali_classes3/com/android/systemui/samsung/quicksetting/ui/details/MediaOutputScene.smali
++++ b/smali_classes3/com/android/systemui/samsung/quicksetting/ui/details/MediaOutputScene.smali
+@@ -136,6 +136,8 @@
+ 
+     invoke-virtual {p1, p2, p0, p3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/samsung/quicksetting/view/SecQSPanelComposeRoot.smali b/smali_classes3/com/android/systemui/samsung/quicksetting/view/SecQSPanelComposeRoot.smali
+--- a/smali_classes3/com/android/systemui/samsung/quicksetting/view/SecQSPanelComposeRoot.smali
++++ b/smali_classes3/com/android/systemui/samsung/quicksetting/view/SecQSPanelComposeRoot.smali
+@@ -262,7 +262,7 @@
+     return-void
+ .end method
+ 
+-.method public final setVisibility(I)V
++.method public final nativeOriginal_setVisibility(I)V
+     .locals 4
+ 
+     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/view/SecQSPanelComposeRoot;->quickPanelLogger:Lcom/android/systemui/log/QuickPanelLogger;
+@@ -297,3 +297,11 @@
+ 
+     return-void
+ .end method
++
++.method public final setVisibility(I)V
++    .locals 0
++
++    invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/view/SecQSPanelComposeRoot;->nativeOriginal_setVisibility(I)V
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onRootVisibility(Landroid/view/View;I)V
++    return-void
++.end method
+diff --git a/smali_classes3/com/android/systemui/screenshot/TakeScreenshotService$$ExternalSyntheticLambda0.smali b/smali_classes3/com/android/systemui/screenshot/TakeScreenshotService$$ExternalSyntheticLambda0.smali
+--- a/smali_classes3/com/android/systemui/screenshot/TakeScreenshotService$$ExternalSyntheticLambda0.smali
++++ b/smali_classes3/com/android/systemui/screenshot/TakeScreenshotService$$ExternalSyntheticLambda0.smali
+@@ -11,7 +11,7 @@
+ 
+ 
+ # virtual methods
+-.method public final handleMessage(Landroid/os/Message;)Z
++.method public final nativeOriginal_handleMessage(Landroid/os/Message;)Z
+     .locals 19
+ 
+     move-object/from16 v0, p0
+@@ -1108,3 +1108,18 @@
+     :goto_10
+     return v6
+ .end method
++
++.method public final handleMessage(Landroid/os/Message;)Z
++    .locals 1
++
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onScreenshotMessage(Ljava/lang/Object;Landroid/os/Message;)Z
++    move-result v0
++    if-eqz v0, :cond_stock
++    const/4 v0, 0x1
++    return v0
++
++    :cond_stock
++    invoke-virtual {p0, p1}, Lcom/android/systemui/screenshot/TakeScreenshotService$$ExternalSyntheticLambda0;->nativeOriginal_handleMessage(Landroid/os/Message;)Z
++    move-result v0
++    return v0
++.end method
+diff --git a/smali_classes3/com/android/systemui/screenshot/TakeScreenshotService.smali b/smali_classes3/com/android/systemui/screenshot/TakeScreenshotService.smali
+--- a/smali_classes3/com/android/systemui/screenshot/TakeScreenshotService.smali
++++ b/smali_classes3/com/android/systemui/screenshot/TakeScreenshotService.smali
+@@ -87,6 +87,8 @@
+ 
+     iput-object p5, p0, Lcom/android/systemui/screenshot/TakeScreenshotService;->mScreenshotErrorController:Lcom/android/systemui/screenshot/sep/ScreenshotErrorController;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/shade/SecPanelSplitHelper.smali b/smali_classes3/com/android/systemui/shade/SecPanelSplitHelper.smali
+--- a/smali_classes3/com/android/systemui/shade/SecPanelSplitHelper.smali
++++ b/smali_classes3/com/android/systemui/shade/SecPanelSplitHelper.smali
+@@ -1982,7 +1982,7 @@
+     return v5
+ .end method
+ 
+-.method public final onPanelExpansionChanged(Lcom/android/systemui/shade/ShadeExpansionChangeEvent;)V
++.method public final nativeOriginal_onPanelExpansionChanged(Lcom/android/systemui/shade/ShadeExpansionChangeEvent;)V
+     .locals 2
+ 
+     iget-boolean p1, p1, Lcom/android/systemui/shade/ShadeExpansionChangeEvent;->expanded:Z
+@@ -2044,6 +2044,14 @@
+     return-void
+ .end method
+ 
++.method public final onPanelExpansionChanged(Lcom/android/systemui/shade/ShadeExpansionChangeEvent;)V
++    .locals 0
++
++    invoke-virtual {p0, p1}, Lcom/android/systemui/shade/SecPanelSplitHelper;->nativeOriginal_onPanelExpansionChanged(Lcom/android/systemui/shade/ShadeExpansionChangeEvent;)V
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onPanelExpansionChanged(Ljava/lang/Object;Ljava/lang/Object;)V
++    return-void
++.end method
++
+ .method public final onStateChanged(I)V
+     .locals 1
+ 
+@@ -3351,7 +3359,7 @@
+     return-void
+ .end method
+ 
+-.method public final updatePanelVisibility()V
++.method public final nativeOriginal_updatePanelVisibility()V
+     .locals 5
+ 
+     iget v0, p0, Lcom/android/systemui/shade/SecPanelSplitHelper;->currentState:I
+@@ -3449,6 +3457,14 @@
+     return-void
+ .end method
+ 
++.method public final updatePanelVisibility()V
++    .locals 0
++
++    invoke-virtual {p0}, Lcom/android/systemui/shade/SecPanelSplitHelper;->nativeOriginal_updatePanelVisibility()V
++    invoke-static {p0}, Ldev/flexy/controlcenter/NativeBridge;->onUpdatePanelVisibility(Ljava/lang/Object;)V
++    return-void
++.end method
++
+ .method public final updateState(I)V
+     .locals 5
+ 
+diff --git a/smali_classes3/com/android/systemui/shade/ShadeControllerImpl.smali b/smali_classes3/com/android/systemui/shade/ShadeControllerImpl.smali
+--- a/smali_classes3/com/android/systemui/shade/ShadeControllerImpl.smali
++++ b/smali_classes3/com/android/systemui/shade/ShadeControllerImpl.smali
+@@ -145,6 +145,8 @@
+ 
+     iput-object p1, p0, Lcom/android/systemui/shade/ShadeControllerImpl;->mHeadsUpManager:Lcom/android/systemui/statusbar/notification/headsup/HeadsUpManager;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/shade/ShadeExpansionStateManager.smali b/smali_classes3/com/android/systemui/shade/ShadeExpansionStateManager.smali
+--- a/smali_classes3/com/android/systemui/shade/ShadeExpansionStateManager.smali
++++ b/smali_classes3/com/android/systemui/shade/ShadeExpansionStateManager.smali
+@@ -204,7 +204,7 @@
+     return-void
+ .end method
+ 
+-.method public final updateStateInternal(I)V
++.method public final nativeOriginal_updateStateInternal(I)V
+     .locals 5
+ 
+     iget v0, p0, Lcom/android/systemui/shade/ShadeExpansionStateManager;->state:I
+@@ -262,3 +262,11 @@
+     :cond_1
+     return-void
+ .end method
++
++.method public final updateStateInternal(I)V
++    .locals 0
++
++    invoke-virtual {p0, p1}, Lcom/android/systemui/shade/ShadeExpansionStateManager;->nativeOriginal_updateStateInternal(I)V
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onShadeState(Ljava/lang/Object;I)V
++    return-void
++.end method
+diff --git a/smali_classes3/com/android/systemui/shade/ShadeHeaderController.smali b/smali_classes3/com/android/systemui/shade/ShadeHeaderController.smali
+--- a/smali_classes3/com/android/systemui/shade/ShadeHeaderController.smali
++++ b/smali_classes3/com/android/systemui/shade/ShadeHeaderController.smali
+@@ -291,6 +291,8 @@
+ 
+     invoke-direct {p1, p0}, Lcom/android/systemui/shade/ShadeHeaderController$nextAlarmCallback$1;-><init>(Lcom/android/systemui/shade/ShadeHeaderController;)V
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/StatusBarStateControllerImpl.smali b/smali_classes3/com/android/systemui/statusbar/StatusBarStateControllerImpl.smali
+--- a/smali_classes3/com/android/systemui/statusbar/StatusBarStateControllerImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/StatusBarStateControllerImpl.smali
+@@ -154,6 +154,8 @@
+     goto :goto_0
+ 
+     :cond_0
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -808,7 +810,7 @@
+     return-void
+ .end method
+ 
+-.method public final setState(IZ)Z
++.method public final nativeOriginal_setState(IZ)Z
+     .locals 8
+ 
+     sget-boolean v0, Lcom/android/systemui/scene/shared/flag/SceneContainerFlag;->isEnabledOnVariant:Z
+@@ -1133,6 +1135,15 @@
+     return v0
+ .end method
+ 
++.method public final setState(IZ)Z
++    .locals 1
++
++    invoke-virtual {p0, p1, p2}, Lcom/android/systemui/statusbar/StatusBarStateControllerImpl;->nativeOriginal_setState(IZ)Z
++    move-result v0
++    invoke-static {p0, p1, p2}, Ldev/flexy/controlcenter/NativeBridge;->onStatusBarState(Ljava/lang/Object;IZ)V
++    return v0
++.end method
++
+ .method public final start()V
+     .locals 4
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/connectivity/AccessPointControllerImpl.smali b/smali_classes3/com/android/systemui/statusbar/connectivity/AccessPointControllerImpl.smali
+--- a/smali_classes3/com/android/systemui/statusbar/connectivity/AccessPointControllerImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/connectivity/AccessPointControllerImpl.smali
+@@ -180,6 +180,8 @@
+ 
+     iput-object p1, p0, Lcom/android/systemui/statusbar/connectivity/AccessPointControllerImpl;->mSemWifiManager:Lcom/samsung/android/wifi/SemWifiManager;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/ActivityStarterImpl.smali b/smali_classes3/com/android/systemui/statusbar/phone/ActivityStarterImpl.smali
+--- a/smali_classes3/com/android/systemui/statusbar/phone/ActivityStarterImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/ActivityStarterImpl.smali
+@@ -62,6 +62,8 @@
+ 
+     iput-object p1, p0, Lcom/android/systemui/statusbar/phone/ActivityStarterImpl;->activityStarterInternal$delegate:Lkotlin/Lazy;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali b/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
+--- a/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
+@@ -352,7 +352,7 @@
+     return p0
+ .end method
+ 
+-.method public final onTouchEvent(Landroid/view/MotionEvent;)Z
++.method public final nativeOriginal_onTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 6
+ 
+     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
+@@ -595,6 +595,15 @@
+     return v1
+ .end method
+ 
++.method public final onTouchEvent(Landroid/view/MotionEvent;)Z
++    .locals 1
++
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onStatusBarTouch(Landroid/view/View;Landroid/view/MotionEvent;)V
++    invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/phone/PhoneStatusBarView;->nativeOriginal_onTouchEvent(Landroid/view/MotionEvent;)Z
++    move-result v0
++    return v0
++.end method
++
+ .method public final setHiddenByKnox(Z)V
+     .locals 0
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/CastControllerImpl.smali b/smali_classes7/com/android/systemui/statusbar/policy/CastControllerImpl.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/CastControllerImpl.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/CastControllerImpl.smali
+@@ -383,6 +383,8 @@
+ 
+     invoke-virtual {p3, p1, p0}, Lcom/android/systemui/dump/DumpManagerImpl;->registerNormalDumpable(Ljava/lang/String;Lcom/android/systemui/Dumpable;)V
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/FlashlightControllerImpl.smali b/smali_classes7/com/android/systemui/statusbar/policy/FlashlightControllerImpl.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/FlashlightControllerImpl.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/FlashlightControllerImpl.smali
+@@ -270,6 +270,8 @@
+ 
+     iput-object v0, p0, Lcom/android/systemui/statusbar/policy/FlashlightControllerImpl;->mSecFlashlightController:Lcom/android/systemui/statusbar/policy/SecFlashlightControllerImpl;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/HotspotControllerImpl.smali b/smali_classes7/com/android/systemui/statusbar/policy/HotspotControllerImpl.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/HotspotControllerImpl.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/HotspotControllerImpl.smali
+@@ -229,6 +229,8 @@
+ 
+     invoke-virtual {p5, p1, p0}, Lcom/android/systemui/dump/DumpManagerImpl;->registerDumpable(Ljava/lang/String;Lcom/android/systemui/Dumpable;)V
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/KeyguardStateControllerImpl.smali b/smali_classes7/com/android/systemui/statusbar/policy/KeyguardStateControllerImpl.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/KeyguardStateControllerImpl.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/KeyguardStateControllerImpl.smali
+@@ -154,6 +154,8 @@
+ 
+     sget-boolean p0, Landroid/os/Build;->IS_DEBUGGABLE:Z
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -381,7 +383,7 @@
+     return-void
+ .end method
+ 
+-.method public final notifyKeyguardState(ZZ)V
++.method public final nativeOriginal_notifyKeyguardState(ZZ)V
+     .locals 3
+ 
+     iget-boolean v0, p0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->mShowing:Z
+@@ -464,6 +466,14 @@
+     return-void
+ .end method
+ 
++.method public final notifyKeyguardState(ZZ)V
++    .locals 0
++
++    invoke-virtual {p0, p1, p2}, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->nativeOriginal_notifyKeyguardState(ZZ)V
++    invoke-static {p0, p1, p2}, Ldev/flexy/controlcenter/NativeBridge;->onNotifyKeyguardState(Ljava/lang/Object;ZZ)V
++    return-void
++.end method
++
+ .method public final removeCallback(Ljava/lang/Object;)V
+     .locals 1
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/SBluetoothControllerImpl.smali b/smali_classes7/com/android/systemui/statusbar/policy/SBluetoothControllerImpl.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/SBluetoothControllerImpl.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/SBluetoothControllerImpl.smali
+@@ -216,6 +216,8 @@
+ 
+     invoke-interface {p8, p7}, Lcom/android/systemui/util/DesktopManager;->setDesktopBluetoothCallback(Lcom/android/systemui/statusbar/policy/SBluetoothControllerImpl$BluetoothDesktopCallback;)V
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/SecFlashlightControllerImpl.smali b/smali_classes7/com/android/systemui/statusbar/policy/SecFlashlightControllerImpl.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/SecFlashlightControllerImpl.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/SecFlashlightControllerImpl.smali
+@@ -482,6 +482,8 @@
+ 
+     iput-boolean v0, v1, Lcom/android/systemui/statusbar/policy/SecFlashlightControllerImpl;->mIsCameraFlashNotiOn:Z
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ 
+     :goto_3
+diff --git a/smali_classes7/com/android/systemui/statusbar/policy/ZenModeControllerImpl.smali b/smali_classes7/com/android/systemui/statusbar/policy/ZenModeControllerImpl.smali
+--- a/smali_classes7/com/android/systemui/statusbar/policy/ZenModeControllerImpl.smali
++++ b/smali_classes7/com/android/systemui/statusbar/policy/ZenModeControllerImpl.smali
+@@ -175,6 +175,8 @@
+ 
+     invoke-virtual {p4, p1, p0}, Lcom/android/systemui/dump/DumpManagerImpl;->registerDumpable(Ljava/lang/String;Lcom/android/systemui/Dumpable;)V
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -298,7 +300,7 @@
+     return-void
+ .end method
+ 
+-.method public fireConfigChanged(Landroid/service/notification/ZenModeConfig;)V
++.method public nativeOriginal_fireConfigChanged(Landroid/service/notification/ZenModeConfig;)V
+     .locals 2
+ 
+     new-instance v0, Lcom/android/systemui/statusbar/policy/ZenModeControllerImpl$$ExternalSyntheticLambda0;
+@@ -316,6 +318,14 @@
+     return-void
+ .end method
+ 
++.method public fireConfigChanged(Landroid/service/notification/ZenModeConfig;)V
++    .locals 0
++
++    invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/policy/ZenModeControllerImpl;->nativeOriginal_fireConfigChanged(Landroid/service/notification/ZenModeConfig;)V
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onZenConfigChanged(Ljava/lang/Object;Ljava/lang/Object;)V
++    return-void
++.end method
++
+ .method public final fireSafeChange(Ljava/util/function/Consumer;)V
+     .locals 3
+ 
+@@ -503,7 +513,7 @@
+     return-void
+ .end method
+ 
+-.method public updateZenMode(I)V
++.method public nativeOriginal_updateZenMode(I)V
+     .locals 2
+ 
+     iput p1, p0, Lcom/android/systemui/statusbar/policy/ZenModeControllerImpl;->mZenMode:I
+@@ -517,6 +527,14 @@
+     return-void
+ .end method
+ 
++.method public updateZenMode(I)V
++    .locals 0
++
++    invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/policy/ZenModeControllerImpl;->nativeOriginal_updateZenMode(I)V
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onUpdateZenMode(Ljava/lang/Object;I)V
++    return-void
++.end method
++
+ .method public updateZenModeConfig()V
+     .locals 3
+ 
