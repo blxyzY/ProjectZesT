@@ -457,6 +457,14 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
                     "<clinit>()V" \
                     "sput-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z" \
                     "sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z"
+                if grep -q "sput-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z" \
+                        "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali/com/android/systemui/LsRune.smali"; then
+                    SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                        "smali/com/android/systemui/LsRune.smali" "replace" \
+                        "<clinit>()V" \
+                        "sput-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z" \
+                        "sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z"
+                fi
 
                 SYSUI_DEVICE_TYPE="$(find "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk" \
                     -path '*/com/android/systemui/util/DeviceType.smali' \
