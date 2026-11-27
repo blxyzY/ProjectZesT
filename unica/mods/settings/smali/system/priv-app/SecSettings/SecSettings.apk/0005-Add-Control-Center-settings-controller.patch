@@ -331323,7 +331323,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/controlcenter/ControlCenterPrefere
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/controlcenter/ControlCenterPreferenceController.smali
-@@ -0,0 +1,260 @@
+@@ -0,0 +1,287 @@
 +.class public Lio/mesalabs/unica/controlcenter/ControlCenterPreferenceController;
 +.super Lcom/android/settings/core/TogglePreferenceController;
 +.source "ControlCenterPreferenceController.java"
@@ -331479,6 +331479,33 @@ new file mode 100644
 +    move-exception v1
 +
 +    return v0
++.end method
++
++.method public handlePreferenceTreeClick(Landroidx/preference/Preference;)Z
++    .registers 4
++
++    iget-object v0, p0, Lio/mesalabs/unica/controlcenter/ControlCenterPreferenceController;->context:Landroid/content/Context;
++
++    invoke-virtual {p0}, Lcom/android/settings/core/BasePreferenceController;->getPreferenceKey()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-static {v0, p1, v1}, Lio/mesalabs/unica/colorcc/ColorCCConflictHelper;->interceptIfColorCcActive(Landroid/content/Context;Landroidx/preference/Preference;Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_cc_pass
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_cc_pass
++    invoke-super {p0, p1}, Lcom/android/settings/core/TogglePreferenceController;->handlePreferenceTreeClick(Landroidx/preference/Preference;)Z
++
++    move-result p1
++
++    return p1
 +.end method
 +
 +.method public isChecked()Z

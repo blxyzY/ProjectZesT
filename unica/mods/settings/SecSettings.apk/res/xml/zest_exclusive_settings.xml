@@ -7,6 +7,7 @@
     <Preference android:icon="@drawable/ic_settings_enable" android:title="@string/unica_control_center_title" android:key="unica_control_center" android:summary="@string/unica_control_center_summary" settings:controller="io.mesalabs.unica.controlcenter.ControlCenterPreferenceController">
         <intent android:targetPackage="com.android.settings" android:targetClass="dev.flexy.controlcenter.SettingsActivity" />
     </Preference>
+    <SecSwitchPreference android:icon="@drawable/ic_settings_enable" android:title="@string/unica_colorcc_title" android:key="unica_colorcc" android:summary="@string/unica_colorcc_summary" settings:controller="io.mesalabs.unica.colorcc.ColorCCPreferenceController" />
     <SecSwitchPreference android:icon="@drawable/ic_settings_enable" android:title="@string/unica_status_icons_title" android:key="unica_status_icons" android:summary="@string/unica_status_icons_summary" settings:controller="io.mesalabs.unica.statusicons.StatusIconsPreferenceController" />
     <SecPreference android:icon="@drawable/ic_settings_enable" android:title="@string/unica_ioneui_title" android:key="unica_ioneui" android:summary="@string/unica_ioneui_summary" android:fragment="io.mesalabs.unica.settings.exclusive.IoOneUiSettingsFragment" />
     <SecPreference android:icon="@drawable/ic_settings_enable" android:title="@string/unica_camera_feature_title" android:key="unica_camera_feature" android:summary="@string/unica_camera_feature_summary" android:fragment="io.mesalabs.unica.settings.spoof.CameraFeatureFragment" />
