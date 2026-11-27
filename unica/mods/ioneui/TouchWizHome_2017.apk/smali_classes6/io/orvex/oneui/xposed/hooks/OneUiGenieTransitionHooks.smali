@@ -11297,7 +11297,7 @@
     .line 3408
     const-string v3, "app_tilt_reference_strength"
 
-    const/16 v5, 0x8c
+    const/16 v5, 0x82
 
     invoke-static {v3, v5}, Lio/orvex/oneui/settings/ModulePrefs;->getInt(Ljava/lang/String;I)I
 
@@ -11324,6 +11324,8 @@
 
     .line 3412
     const-string v3, "app_genie_open_speed"
+
+    const/16 v5, 0x55
 
     invoke-static {v3, v5}, Lio/orvex/oneui/settings/ModulePrefs;->getInt(Ljava/lang/String;I)I
 
@@ -11354,6 +11356,8 @@
 
     .line 3417
     const-string v3, "app_genie_close_speed"
+
+    const/16 v5, 0x52
 
     invoke-static {v3, v5}, Lio/orvex/oneui/settings/ModulePrefs;->getInt(Ljava/lang/String;I)I
 
