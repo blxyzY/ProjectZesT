@@ -24,7 +24,7 @@ index a3cc237d..bf046cf2 100644
  
      const-string/jumbo v2, "persist.dm.passive.ambient_brightness"
  
--    const-string v3, "102,104"
+-    const-string v3, "89,91"
 -
 -    const-string v4, "260,2500"
 +    const-string v3, ""
@@ -32,7 +32,7 @@ index a3cc237d..bf046cf2 100644
 -    invoke-direct {v0, v3, v4, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 +    invoke-direct {v0, v3, v3, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
  
-     const-string v1, "20"
+     const-string v1, "2"
  
 -- 
 2.54.0
