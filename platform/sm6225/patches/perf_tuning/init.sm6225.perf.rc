@@ -1,0 +1,16 @@
+# Galaxy A23 (sm6225 / Snapdragon 680 / Adreno 610) boot & runtime performance tuning
+on property:sys.boot_completed=1
+    # ZRAM & VM responsiveness (eliminate 8-page swap read-ahead faults)
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/vfs_cache_pressure 60
+    write /proc/sys/vm/dirty_ratio 15
+    write /proc/sys/vm/dirty_background_ratio 5
+
+    # UFS block queue tuning (lower random-read latency for app cold starts)
+    write /sys/block/sda/queue/read_ahead_kb 128
+    write /sys/block/sda/queue/iostats 0
+
+    # Big cluster (Cortex-A73) schedutil fast ramp-up on touch/render bursts
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 20000
