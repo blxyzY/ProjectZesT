@@ -9616,7 +9616,7 @@ new file mode 100644
 index 00000000..c6bc67e8
 --- /dev/null
 +++ b/smali_classes7/io/mesalabs/unica/KeyboxUtils.smali
-@@ -0,0 +1,2445 @@
+@@ -0,0 +1,2453 @@
 +.class final Lio/mesalabs/unica/KeyboxUtils;
 +.super Ljava/lang/Object;
 +.source "KeyboxUtils.java"
@@ -10780,6 +10780,7 @@ index 00000000..c6bc67e8
 +        :pswitch_1
 +        :pswitch_1
 +        :pswitch_0
++        :pswitch_0
 +    .end packed-switch
 +.end method
 +
@@ -11102,6 +11103,7 @@ index 00000000..c6bc67e8
 +        :pswitch_1
 +        :pswitch_1
 +        :pswitch_0
++        :pswitch_0
 +    .end packed-switch
 +.end method
 +
@@ -11178,6 +11180,11 @@ index 00000000..c6bc67e8
 +
 +    return v0
 +
++    :pswitch_4
++    const v0, 0x29810
++
++    return v0
++
 +    :pswitch_0
 +    const v0, 0x27100
 +
@@ -11206,6 +11213,7 @@ index 00000000..c6bc67e8
 +        :pswitch_2
 +        :pswitch_1
 +        :pswitch_0
++        :pswitch_4
 +    .end packed-switch
 +.end method
 +
