@@ -677,7 +677,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$charging(Ldev/flexy/pixelstatusicons/BatteryHook;Ljava/lang/Object;)Z
 +    .locals 1
 +
-+    invoke-direct {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->charging(Ljava/lang/Object;)Z
++    invoke-virtual {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->charging(Ljava/lang/Object;)Z
 +
 +    move-result v0
 +
@@ -687,7 +687,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$drawCompose(Ldev/flexy/pixelstatusicons/BatteryHook;Ljava/lang/Object;Ljava/lang/Object;)V
 +    .locals 0
 +
-+    invoke-direct {p0, p1, p2}, Ldev/flexy/pixelstatusicons/BatteryHook;->drawCompose(Ljava/lang/Object;Ljava/lang/Object;)V
++    invoke-virtual {p0, p1, p2}, Ldev/flexy/pixelstatusicons/BatteryHook;->drawCompose(Ljava/lang/Object;Ljava/lang/Object;)V
 +
 +    return-void
 +.end method
@@ -695,7 +695,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$isLight(Ldev/flexy/pixelstatusicons/BatteryHook;I)Z
 +    .locals 1
 +
-+    invoke-direct {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->isLight(I)Z
++    invoke-virtual {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->isLight(I)Z
 +
 +    move-result v0
 +
@@ -705,7 +705,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$level(Ldev/flexy/pixelstatusicons/BatteryHook;Ljava/lang/Object;)I
 +    .locals 1
 +
-+    invoke-direct {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->level(Ljava/lang/Object;)I
++    invoke-virtual {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->level(Ljava/lang/Object;)I
 +
 +    move-result v0
 +
@@ -715,7 +715,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$powerSave(Ldev/flexy/pixelstatusicons/BatteryHook;)Z
 +    .locals 1
 +
-+    invoke-direct {p0}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave()Z
++    invoke-virtual {p0}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave()Z
 +
 +    move-result v0
 +
@@ -725,7 +725,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$powerSave(Ldev/flexy/pixelstatusicons/BatteryHook;Ljava/lang/Object;)Z
 +    .locals 1
 +
-+    invoke-direct {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave(Ljava/lang/Object;)Z
++    invoke-virtual {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave(Ljava/lang/Object;)Z
 +
 +    move-result v0
 +
@@ -735,7 +735,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$px(Ldev/flexy/pixelstatusicons/BatteryHook;Ljava/lang/Object;F)I
 +    .locals 1
 +
-+    invoke-direct {p0, p1, p2}, Ldev/flexy/pixelstatusicons/BatteryHook;->px(Ljava/lang/Object;F)I
++    invoke-virtual {p0, p1, p2}, Ldev/flexy/pixelstatusicons/BatteryHook;->px(Ljava/lang/Object;F)I
 +
 +    move-result v0
 +
@@ -745,7 +745,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$resize(Ldev/flexy/pixelstatusicons/BatteryHook;Ljava/lang/Object;)V
 +    .locals 0
 +
-+    invoke-direct {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->resize(Ljava/lang/Object;)V
++    invoke-virtual {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->resize(Ljava/lang/Object;)V
 +
 +    return-void
 +.end method
@@ -753,7 +753,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$showPercent(Ldev/flexy/pixelstatusicons/BatteryHook;Ljava/lang/Object;)Z
 +    .locals 1
 +
-+    invoke-direct {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->showPercent(Ljava/lang/Object;)Z
++    invoke-virtual {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->showPercent(Ljava/lang/Object;)Z
 +
 +    move-result v0
 +
@@ -763,7 +763,7 @@ index 000000000..e4ee59be9
 +.method public static final synthetic access$tint(Ldev/flexy/pixelstatusicons/BatteryHook;Ljava/lang/Object;)I
 +    .locals 1
 +
-+    invoke-direct {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->tint(Ljava/lang/Object;)I
++    invoke-virtual {p0, p1}, Ldev/flexy/pixelstatusicons/BatteryHook;->tint(Ljava/lang/Object;)I
 +
 +    move-result v0
 +
@@ -995,7 +995,7 @@ index 000000000..e4ee59be9
 +
 +    move-result v7
 +
-+    invoke-direct {p0}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave()Z
++    invoke-virtual {p0}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave()Z
 +
 +    move-result v9
 +
@@ -1053,7 +1053,7 @@ index 000000000..e4ee59be9
 +
 +    move-object v6, v11
 +
-+    invoke-direct {p0, v10}, Ldev/flexy/pixelstatusicons/BatteryHook;->isLight(I)Z
++    invoke-virtual {p0, v10}, Ldev/flexy/pixelstatusicons/BatteryHook;->isLight(I)Z
 +
 +    move-result v11
 +
@@ -1109,13 +1109,13 @@ index 000000000..e4ee59be9
 +
 +    nop
 +
-+    invoke-direct {p0}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave()Z
++    invoke-virtual {p0}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave()Z
 +
 +    move-result v9
 +
 +    nop
 +
-+    invoke-direct {p0, v10}, Ldev/flexy/pixelstatusicons/BatteryHook;->isLight(I)Z
++    invoke-virtual {p0, v10}, Ldev/flexy/pixelstatusicons/BatteryHook;->isLight(I)Z
 +
 +    move-result v11
 +
@@ -1679,11 +1679,11 @@ index 000000000..e4ee59be9
 +
 +    sget-object v5, Ldev/flexy/pixelstatusicons/PixelBattery;->INSTANCE:Ldev/flexy/pixelstatusicons/PixelBattery;
 +
-+    invoke-direct {p0, v1}, Ldev/flexy/pixelstatusicons/BatteryHook;->charging(Ljava/lang/Object;)Z
++    invoke-virtual {p0, v1}, Ldev/flexy/pixelstatusicons/BatteryHook;->charging(Ljava/lang/Object;)Z
 +
 +    move-result v6
 +
-+    invoke-direct {p0, v1}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave(Ljava/lang/Object;)Z
++    invoke-virtual {p0, v1}, Ldev/flexy/pixelstatusicons/BatteryHook;->powerSave(Ljava/lang/Object;)Z
 +
 +    move-result v7
 +
@@ -1691,7 +1691,7 @@ index 000000000..e4ee59be9
 +
 +    move-result v8
 +
-+    invoke-direct {p0, v1}, Ldev/flexy/pixelstatusicons/BatteryHook;->level(Ljava/lang/Object;)I
++    invoke-virtual {p0, v1}, Ldev/flexy/pixelstatusicons/BatteryHook;->level(Ljava/lang/Object;)I
 +
 +    move-result v9
 +
