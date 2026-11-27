@@ -181,8 +181,29 @@
     .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_0
 
     :catch_2
-    if-ge v1, v0, :cond_0
+    if-lt v1, v0, :cond_do_update
 
+    const-string v2, "persist.sys.pif.fingerprint"
+
+    const-string v3, ""
+
+    invoke-static {v2, v3}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "FINGERPRINT"
+
+    invoke-virtual {p0, v3, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    :cond_do_update
     :try_start_2
     invoke-static {p0}, Lio/mesalabs/unica/settings/pif/PIFUtils;->setPIFProps(Lorg/json/JSONObject;)V
 
@@ -236,6 +257,30 @@
 
 .method static synthetic lambda$updatePIF$2(Landroid/os/Handler;Landroid/content/Context;Landroidx/preference/Preference;)V
     .locals 5
+
+    :try_start_auto
+    invoke-static {}, Lio/mesalabs/unica/settings/pif/GoogleAutoPif;->fetchLatest()Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    new-instance v1, Lio/mesalabs/unica/settings/pif/PIFUtils$$ExternalSyntheticLambda0;
+
+    invoke-direct {v1, v0, p1, p2}, Lio/mesalabs/unica/settings/pif/PIFUtils$$ExternalSyntheticLambda0;-><init>(Lorg/json/JSONObject;Landroid/content/Context;Landroidx/preference/Preference;)V
+
+    invoke-virtual {p0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    :try_end_auto
+    .catch Ljava/lang/Exception; {:try_start_auto .. :try_end_auto} :catch_auto
+
+    return-void
+
+    :catch_auto
+    move-exception v0
+
+    const-string v1, "PIFUtils"
+
+    const-string v2, "GoogleAutoPif failed, falling back to static URL: "
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     :try_start_0
     new-instance v0, Ljava/net/URL;
