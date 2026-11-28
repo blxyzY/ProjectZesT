@@ -44,27 +44,3 @@ SET_METADATA "system" "system/etc/init/init.sm6225.perf.rc" 0 0 644 "u:object_r:
 # Match the target (A23 stock has it off) so the runtime and odrefresh agree from the start.
 SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
 
-# Native ARM64 binary hexpatches for SurfaceFlinger (Adreno 610 / 90Hz FHD+)
-# - max_frame_buffer_acquired_buffers default: 2 -> 3 (mov w0, #3)
-# - set_touch_timer_ms default: 200 -> 300 (mov w8, #300)
-# - set_idle_timer_ms default: 0 -> 800 (mov w0, #800)
-HEX_PATCH "$WORK_DIR/system/system/bin/surfaceflinger" \
-    "4000805209e11e395c860e94" "6000805209e11e395c860e94"
-HEX_PATCH "$WORK_DIR/system/system/bin/surfaceflinger" \
-    "081980521f00007200119f1a" "882580521f00007200119f1a"
-HEX_PATCH "$WORK_DIR/system/system/bin/surfaceflinger" \
-    "93000035e0031f2a2c4f0e94" "93000035006480522c4f0e94"
-
-# Native ARM64 binary hexpatches for LMKD (4-6 GB RAM PSI/swap responsiveness)
-# - swap_free_low_percentage default: 10 -> 20 (mov w1, #20)
-# - psi_complete_stall_ms default: 700 -> 400 (mov w1, #400)
-# - slmk.psi_critical default: 120 -> 70 (mov w1, #70)
-# - slmk.psi_real_critical default: 700 -> 400 (mov w1, #400)
-HEX_PATCH "$WORK_DIR/system/system/bin/lmkd" \
-    "410180520961073956018052" "810280520961073956018052"
-HEX_PATCH "$WORK_DIR/system/system/bin/lmkd" \
-    "8157805200e101b960ffffb0" "0132805200e101b960ffffb0"
-HEX_PATCH "$WORK_DIR/system/system/bin/lmkd" \
-    "010f805237360094e103002a" "c108805237360094e103002a"
-HEX_PATCH "$WORK_DIR/system/system/bin/lmkd" \
-    "815780522e360094e103002a" "013280522e360094e103002a"
