@@ -14,7 +14,9 @@ SET_PROP "system" "dalvik.vm.image-dex2oat-threads" "8"
 SET_PROP "system" "dalvik.vm.dex2oat-threads" "6"
 
 # Disable background Perfetto tracing daemon to save boot time, CPU & RAM
+# Also remove A366B's vsock relay port (kernel 4.19 lacks AF_VSOCK -> traced crashes with errno 97 every 5s)
 SET_PROP "system" "persist.traced.enable" "0"
+SET_PROP "product" "traced.relay_producer_port" --delete
 
 # HWUI SkiaGL cache sizing for 1080x2408 FHD+ / Adreno 610
 SET_PROP "system" "ro.hwui.texture_cache_size" "96"
