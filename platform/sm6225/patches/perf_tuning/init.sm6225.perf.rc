@@ -11,6 +11,8 @@ on property:sys.boot_completed=1
     write /sys/block/sda/queue/read_ahead_kb 128
     write /sys/block/sda/queue/iostats 0
 
-    # Big cluster (Cortex-A73) schedutil fast ramp-up on touch/render bursts
+    # Both clusters (Cortex-A53 + Cortex-A73) schedutil fast ramp-up on touch/render/camera bursts
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 20000
     write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 500
     write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 20000

@@ -28,10 +28,11 @@ SET_PROP "system" "ro.hwui.text_small_cache_height" "1024"
 SET_PROP "system" "ro.hwui.text_large_cache_width" "2048"
 SET_PROP "system" "ro.hwui.text_large_cache_height" "2048"
 
-# SurfaceFlinger smooth 90Hz frame pacing (Adreno 610)
+# SurfaceFlinger smooth 90Hz frame pacing & triple-buffered preview/transitions (Adreno 610)
 SET_PROP "system" "debug.sf.latch_unsignaled" "1"
 SET_PROP "system" "debug.sf.auto_latch_unsignaled" "true"
 SET_PROP "system" "debug.sf.enable_gl_backpressure" "1"
+SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
 SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "false"
 
 # Install boot-completed kernel VM / I/O / schedutil init rc
