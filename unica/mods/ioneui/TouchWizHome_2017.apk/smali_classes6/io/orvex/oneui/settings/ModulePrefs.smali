@@ -24,7 +24,7 @@
 
 .field public static final DEF_ANIM_TIMEOUT_TRIM:Z = false
 
-.field public static final DEF_ANIM_TIME_DILATE:Z = true
+.field public static final DEF_ANIM_TIME_DILATE:Z = false
 
 .field public static final DEF_ANIM_WATCHDOG:Z = true
 
@@ -904,11 +904,11 @@
 
     move-result v0
 
+    const/4 v1, 0x0
+
     if-eqz v0, :cond_0
 
     const-string v0, "anim_time_dilate"
-
-    const/4 v1, 0x1
 
     invoke-static {v0, v1}, Lio/orvex/oneui/settings/ModulePrefs;->getBoolean(Ljava/lang/String;Z)Z
 
@@ -916,12 +916,9 @@
 
     if-eqz v0, :cond_0
 
-    goto :goto_0
+    const/4 v1, 0x1
 
     :cond_0
-    const/4 v1, 0x0
-
-    :goto_0
     return v1
 .end method
 
