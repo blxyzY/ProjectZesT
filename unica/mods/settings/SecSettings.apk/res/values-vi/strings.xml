@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">Không ổn định và có thể gây ra vấn đề!</string>
     <string name="unica_vulkan_title">Bật trình kết xuất Vulkan</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">Tính năng độc quyền được bảo vệ bằng mã PIN</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Nhập mã PIN để truy cập các tính năng độc quyền.</string>
     <string name="zest_exclusive_pin_hint">Nhập mã PIN</string>

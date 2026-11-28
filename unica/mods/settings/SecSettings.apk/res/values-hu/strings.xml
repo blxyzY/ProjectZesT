@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">Ez instabil és problémákat okozhat!</string>
     <string name="unica_vulkan_title">Vulkan renderer engedélyezése</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">PIN-kóddal védett exkluzív funkciók</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Adja meg a PIN-kódot az exkluzív funkciók eléréséhez.</string>
     <string name="zest_exclusive_pin_hint">PIN-kód megadása</string>

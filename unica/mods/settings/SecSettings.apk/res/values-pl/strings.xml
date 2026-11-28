@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">Niestabilne i może powodować problemy!</string>
     <string name="unica_vulkan_title">Włącz renderowanie Vulkan</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">Ekskluzywne funkcje chronione kodem PIN</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Wprowadź kod PIN, aby uzyskać dostęp do ekskluzywnych funkcji.</string>
     <string name="zest_exclusive_pin_hint">Wprowadź PIN</string>

@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">این گزینه پایدار نیست و ممکن است باعث مشکل شود!</string>
     <string name="unica_vulkan_title">فعال کردن پردازش Vulkan</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">ویژگی‌های انحصاری محافظت‌شده با پین</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">برای دسترسی به ویژگی‌های انحصاری، پین را وارد کنید.</string>
     <string name="zest_exclusive_pin_hint">پین را وارد کنید</string>

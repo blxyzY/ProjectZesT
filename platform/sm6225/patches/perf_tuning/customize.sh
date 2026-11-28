@@ -37,6 +37,9 @@ SET_PROP "system" "debug.sf.enable_gl_backpressure" "1"
 SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
 SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "false"
 
+# Use HighEnd launcher animation profile so app close-to-icon & iOneUi Genie close animations run
+SET_PROP "system" "persist.sys.unica.launcher_anim_type" "0"
+
 # Install boot-completed kernel VM / I/O / schedutil init rc
 cp -f "$MODPATH/init.sm6225.perf.rc" "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"
 SET_METADATA "system" "system/etc/init/init.sm6225.perf.rc" 0 0 644 "u:object_r:system_file:s0"

@@ -12,3 +12,6 @@ SEC_FLOATING_FEATURE_LCD_SUPPORT_EXTRA_BRIGHTNESS=TRUE
 # Enable Dolby Atmos without Headsets feature
 SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION=eq_knob,eq_custom,uhq_switch,uhq_level,adapt,spk_stereo,dvfs_860000,tube,concert
 
+# Enable HighEnd launcher animations (required for app close-to-icon & iOneUi close transitions)
+SEC_FLOATING_FEATURE_LAUNCHER_CONFIG_ANIMATION_TYPE=HighEnd
+

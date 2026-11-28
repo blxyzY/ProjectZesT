@@ -23,7 +23,7 @@
     <string name="unica_ui_settings_title">การตั้งค่า UI</string>
     <string name="unica_updates_title">ProjectZesT Update</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">ฟีเจอร์พิเศษที่ป้องกันด้วย PIN</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">ป้อน PIN เพื่อเข้าถึงฟีเจอร์พิเศษ</string>
     <string name="zest_exclusive_pin_hint">ป้อน PIN</string>

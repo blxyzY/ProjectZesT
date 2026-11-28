@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">هذا غير مستقر وقد يسبب مشاكل!</string>
     <string name="unica_vulkan_title">تمكين مُصيِّر Vulkan</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">ميزات حصرية محمية برقم PIN</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">أدخل رقم PIN للوصول إلى الميزات الحصرية.</string>
     <string name="zest_exclusive_pin_hint">أدخل رقم PIN</string>

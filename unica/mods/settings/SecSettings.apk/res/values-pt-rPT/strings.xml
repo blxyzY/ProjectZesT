@@ -35,7 +35,7 @@
     <string name="unica_ui_settings_title">Definições da interface</string>
     <string name="unica_updates_title">ProjectZesT Update</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">Funcionalidades exclusivas protegidas por PIN</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Introduza o PIN para aceder às funcionalidades exclusivas.</string>
     <string name="zest_exclusive_pin_hint">Introduzir PIN</string>

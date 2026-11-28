@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">Це нестабільно і може спричинити проблеми!</string>
     <string name="unica_vulkan_title">Увімкнути рендерер Vulkan</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">Ексклюзивні функції, захищені PIN-кодом</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Введіть PIN-код для доступу до ексклюзивних функцій.</string>
     <string name="zest_exclusive_pin_hint">Введіть PIN-код</string>

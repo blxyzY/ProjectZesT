@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">Acesta este instabil și poate cauza probleme!</string>
     <string name="unica_vulkan_title">Activați randarea prin Vulkan</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">Funcții exclusive protejate cu PIN</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Introduceți codul PIN pentru a accesa funcțiile exclusive.</string>
     <string name="zest_exclusive_pin_hint">Introduceți codul PIN</string>

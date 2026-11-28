@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">Αυτή η επιλογή είναι ασταθής και μπορεί να προκαλέσει προβλήματα!</string>
     <string name="unica_vulkan_title">Ενεργοποίηση Vulkan renderer</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">Αποκλειστικές λειτουργίες με προστασία PIN</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Εισαγάγετε PIN για πρόσβαση στις αποκλειστικές λειτουργίες.</string>
     <string name="zest_exclusive_pin_hint">Εισαγωγή PIN</string>

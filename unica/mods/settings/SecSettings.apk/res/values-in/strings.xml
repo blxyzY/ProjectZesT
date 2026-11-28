@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">Ini tidak stabil dan mungkin menyebabkan masalah!</string>
     <string name="unica_vulkan_title">Aktifkan perender Vulkan</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">Fitur eksklusif dilindungi PIN</string>
+    <string name="zest_exclusive_summary">Fitur eksklusif ZesT</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Masukkan PIN untuk mengakses fitur eksklusif.</string>
     <string name="zest_exclusive_pin_hint">Masukkan PIN</string>

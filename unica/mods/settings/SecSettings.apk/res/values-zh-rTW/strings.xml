@@ -57,7 +57,7 @@
     <string name="unica_vulkan_summary">這不穩定，可能會出現問題！</string>
     <string name="unica_vulkan_title">啟用 Vulkan 算繪器</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">受 PIN 保護的專屬功能</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">輸入 PIN 以存取專屬功能。</string>
     <string name="zest_exclusive_pin_hint">輸入 PIN</string>

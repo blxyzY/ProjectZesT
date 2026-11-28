@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">यह अस्थिर है और इससे समस्याएं उत्पन्न हो सकती हैं!</string>
     <string name="unica_vulkan_title">वल्कन रेंडरर सक्षम करें</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">पिन से सुरक्षित एक्सक्लूसिव फ़ीचर</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">एक्सक्लूसिव फ़ीचर एक्सेस करने के लिए पिन दर्ज करें।</string>
     <string name="zest_exclusive_pin_hint">पिन दर्ज करें</string>

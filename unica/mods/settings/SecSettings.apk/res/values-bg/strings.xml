@@ -56,7 +56,7 @@
     <string name="unica_vulkan_summary">Това е нестабилно и може да причини проблеми!</string>
     <string name="unica_vulkan_title">Активиране на Vulkan renderer</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
-    <string name="zest_exclusive_summary">Ексклузивни функции, защитени с ПИН</string>
+    <string name="zest_exclusive_summary">Exclusive ZesT features</string>
     <string name="zest_exclusive_pin_dialog_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_pin_dialog_msg">Въведете ПИН за достъп до ексклузивните функции.</string>
     <string name="zest_exclusive_pin_hint">Въведете ПИН</string>
