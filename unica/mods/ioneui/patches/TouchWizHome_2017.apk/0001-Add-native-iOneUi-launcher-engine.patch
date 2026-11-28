@@ -2020,7 +2020,7 @@ diff --git a/smali_classes6/io/orvex/oneui/xposed/NativeBridge.smali b/smali_cla
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes6/io/orvex/oneui/xposed/NativeBridge.smali
-@@ -0,0 +1,385 @@
+@@ -0,0 +1,425 @@
 +.class public final Lio/orvex/oneui/xposed/NativeBridge;
 +.super Ljava/lang/Object;
 +.source "NativeBridge.java"
@@ -2060,6 +2060,7 @@ new file mode 100644
 +    sput-boolean v0, Lio/orvex/oneui/xposed/NativeBridge;->initialized:Z
 +    :try_start_0
 +    sput-object p0, Lio/orvex/oneui/xposed/NativeBridge;->appContext:Landroid/content/Context;
++    invoke-static {p0}, Lio/orvex/oneui/xposed/NativeBridge;->seedDefaultsIfMissing(Landroid/content/Context;)V
 +    invoke-static {p0}, Lio/orvex/oneui/xposed/NativeBridge;->registerSettingsObserver(Landroid/content/Context;)V
 +    invoke-virtual {p0}, Landroid/app/Application;->getClassLoader()Ljava/lang/ClassLoader;
 +    move-result-object v0
@@ -2072,6 +2073,45 @@ new file mode 100644
 +    const-string v1, "iOneUi"
 +    const-string v2, "initLauncher failed"
 +    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++    return-void
++.end method
++
++.method private static seedDefaultsIfMissing(Landroid/content/Context;)V
++    .locals 3
++    if-nez p0, :cond_0
++    return-void
++    :cond_0
++    :try_start_0
++    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    move-result-object v0
++    if-eqz v0, :cond_1
++    const-string v1, "ioneui_app_tilt_enabled"
++    invoke-static {v0, v1}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v2
++    if-nez v2, :cond_1
++    const/4 v2, 0x0
++    const-string v1, "ioneui_ba31k_enabled"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_thermal_pacing"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_frame_pacing_thermal_throttle"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const/4 v2, 0x1
++    const-string v1, "ioneui_app_tilt_enabled"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_app_genie_droplet"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_app_tilt_open"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_app_tilt_close"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_app_genie_trajectory"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {}, Lio/orvex/oneui/xposed/NativeBridge;->bumpSettingsVersion()V
++    :cond_1
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++    :catchall_0
 +    return-void
 +.end method
 +
