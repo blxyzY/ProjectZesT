@@ -40,6 +40,27 @@ SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "f
 # Use HighEnd launcher animation profile so app close-to-icon & iOneUi Genie close animations run
 SET_PROP "system" "persist.sys.unica.launcher_anim_type" "0"
 
+# System responsiveness, USAP fast app launch, SkiaGL & LMKD PSI tuning (4-6GB RAM / Adreno 610)
+SET_PROP "system" "persist.sys.usap_pool_enabled" "true"
+SET_PROP "system" "ro.config.max_starting_bg" "4"
+SET_PROP "system" "debug.hwui.renderer" "skiagl"
+SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "70"
+SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "400"
+SET_PROP "system" "ro.lmk.swap_free_low_percentage" "20"
+SET_PROP "system" "ro.lmk.kill_timeout_ms" "50"
+SET_PROP "system" "ro.lmk.debug" "false"
+SET_PROP "system" "persist.sys.lmk.reportkills" "false"
+
+# Remove heavy ArcSoft object capture libs (71MB) to eliminate multi-second wallpaper picker/apply stalls
+DELETE_FROM_WORK_DIR "system" "system/lib64/libobjectcapture.arcsoft.so"
+DELETE_FROM_WORK_DIR "system" "system/lib64/libobjectcapture_jni.arcsoft.so"
+if [ -f "$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt" ]; then
+    sed -i '/libobjectcapture/d' "$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt"
+fi
+if [ -f "$WORK_DIR/system/system/etc/irremovable_list.txt" ]; then
+    sed -i '/libobjectcapture/d' "$WORK_DIR/system/system/etc/irremovable_list.txt"
+fi
+
 # Install boot-completed kernel VM / I/O / schedutil init rc
 cp -f "$MODPATH/init.sm6225.perf.rc" "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"
 SET_METADATA "system" "system/etc/init/init.sm6225.perf.rc" 0 0 644 "u:object_r:system_file:s0"
