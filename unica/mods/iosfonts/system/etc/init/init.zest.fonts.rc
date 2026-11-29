@@ -1,0 +1,8 @@
+# ProjectZesT iOS Emoji & SF Pro Font switcher (bind-mount before Zygote loads fonts)
+on post-fs-data && property:persist.sys.zest.ios_emoji=true
+    mount none /system/etc/zest_fonts/iOSColorEmoji.ttf /system/fonts/SamsungColorEmoji.ttf bind
+    mount none /system/etc/zest_fonts/iOSColorEmoji.ttf /system/fonts/NotoColorEmoji.ttf bind
+
+on post-fs-data && property:persist.sys.zest.ios_font=true
+    mount none /system/etc/zest_fonts/iOSFont.ttf /system/fonts/OneUISans-VF.ttf bind
+    mount none /system/etc/zest_fonts/iOSFont.ttf /system/fonts/Roboto-Regular.ttf bind
