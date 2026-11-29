@@ -51,15 +51,14 @@ SET_PROP "system" "ro.lmk.kill_timeout_ms" "50"
 SET_PROP "system" "ro.lmk.debug" "false"
 SET_PROP "system" "persist.sys.lmk.reportkills" "false"
 
-# Remove heavy ArcSoft object capture libs (71MB) to eliminate multi-second wallpaper picker/apply stalls
-DELETE_FROM_WORK_DIR "system" "system/lib64/libobjectcapture.arcsoft.so"
-DELETE_FROM_WORK_DIR "system" "system/lib64/libobjectcapture_jni.arcsoft.so"
-if [ -f "$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt" ]; then
-    sed -i '/libobjectcapture/d' "$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt"
+# Patch DressRoom to use StubObjectCaptureImpl instead of slow CPU ArcSoftObjectCaptureImpl
+# Keeps libobjectcapture*.arcsoft.so intact for Gallery Image Clipper while making wallpaper changes instant
+DECODE_APK "system" "system/priv-app/DressRoom/DressRoom.apk"
+DRESSROOM_OCP="$(find "$APKTOOL_DIR/system/priv-app/DressRoom/DressRoom.apk" -type f -path '*/deepsky/objectcapture/ObjectCaptureProvider.smali' -quit)"
+if [ -n "$DRESSROOM_OCP" ]; then
+    sed -i 's|ArcSoftObjectCaptureImpl|StubObjectCaptureImpl|g' "$DRESSROOM_OCP"
 fi
-if [ -f "$WORK_DIR/system/system/etc/irremovable_list.txt" ]; then
-    sed -i '/libobjectcapture/d' "$WORK_DIR/system/system/etc/irremovable_list.txt"
-fi
+unset DRESSROOM_OCP
 
 # Install boot-completed kernel VM / I/O / schedutil init rc
 cp -f "$MODPATH/init.sm6225.perf.rc" "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"
