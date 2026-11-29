@@ -66,6 +66,32 @@
 
     invoke-virtual {p1, v1}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
+    :try_start_0
+    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment$SliderListener;->mContext:Landroid/content/Context;
+
+    const-string v1, "activity"
+
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/app/ActivityManager;
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "com.sec.android.app.launcher"
+
+    invoke-virtual {v0, v1}, Landroid/app/ActivityManager;->forceStopPackage(Ljava/lang/String;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception v0
+
+    :cond_0
+    :goto_0
     const/4 v0, 0x1
 
     return v0
