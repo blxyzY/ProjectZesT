@@ -6,15 +6,23 @@
 # static fields
 .field private static final HOOKS:[Ldev/colorcc/MethodHook;
 
+.field private static volatile sAdapter:Ljava/lang/Object;
+
 .field private static volatile sAttached:Z
 
 .field private static volatile sCachedEnabled:Z
+
+.field private static volatile sHost:Ljava/lang/Object;
 
 .field private static volatile sInitialized:Z
 
 .field private static volatile sLastCheckMs:J
 
 .field private static volatile sQsContainer:Landroid/view/ViewGroup;
+
+.field private static volatile sSceneVM:Ljava/lang/Object;
+
+.field private static volatile sSplitHelper:Ljava/lang/Object;
 
 
 # direct methods
@@ -303,6 +311,44 @@
     const/4 v1, 0x1
 
     sput-boolean v1, Ldev/colorcc/NativeBridge;->sInitialized:Z
+
+    # Replay any constructor references captured while ColorCC was OFF
+    sget-object v1, Ldev/colorcc/NativeBridge;->sHost:Ljava/lang/Object;
+
+    if-eqz v1, :cond_sync1
+
+    const/4 v2, 0x3
+
+    invoke-static {v2, v1}, Ldev/colorcc/NativeBridge;->dispatchConstructed(ILjava/lang/Object;)V
+
+    :cond_sync1
+    sget-object v1, Ldev/colorcc/NativeBridge;->sAdapter:Ljava/lang/Object;
+
+    if-eqz v1, :cond_sync2
+
+    const/4 v2, 0x4
+
+    invoke-static {v2, v1}, Ldev/colorcc/NativeBridge;->dispatchConstructed(ILjava/lang/Object;)V
+
+    :cond_sync2
+    sget-object v1, Ldev/colorcc/NativeBridge;->sSplitHelper:Ljava/lang/Object;
+
+    if-eqz v1, :cond_sync3
+
+    const/4 v2, 0x5
+
+    invoke-static {v2, v1}, Ldev/colorcc/NativeBridge;->dispatchConstructed(ILjava/lang/Object;)V
+
+    :cond_sync3
+    sget-object v1, Ldev/colorcc/NativeBridge;->sSceneVM:Ljava/lang/Object;
+
+    if-eqz v1, :cond_sync4
+
+    const/16 v2, 0xc
+
+    invoke-static {v2, v1}, Ldev/colorcc/NativeBridge;->dispatchConstructed(ILjava/lang/Object;)V
+
+    :cond_sync4
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
@@ -398,6 +444,16 @@
 
     if-eqz v1, :cond_3
 
+    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+
+    move-result-object v2
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v3
+
+    if-ne v2, v3, :cond_3
+
     const/4 v2, 0x1
 
     sput-boolean v2, Ldev/colorcc/NativeBridge;->sAttached:Z
@@ -415,49 +471,75 @@
 .method public static onQSHost(Ljava/lang/Object;)V
     .locals 1
 
+    sput-object p0, Ldev/colorcc/NativeBridge;->sHost:Ljava/lang/Object;
+
+    sget-boolean v0, Ldev/colorcc/NativeBridge;->sInitialized:Z
+
+    if-eqz v0, :cond_0
+
     const/4 v0, 0x3
 
-    invoke-static {v0, p0}, Ldev/colorcc/NativeBridge;->onConstructed(ILjava/lang/Object;)V
+    invoke-static {v0, p0}, Ldev/colorcc/NativeBridge;->dispatchConstructed(ILjava/lang/Object;)V
 
+    :cond_0
     return-void
 .end method
 
 .method public static onAdapter(Ljava/lang/Object;)V
     .locals 1
 
+    sput-object p0, Ldev/colorcc/NativeBridge;->sAdapter:Ljava/lang/Object;
+
+    sget-boolean v0, Ldev/colorcc/NativeBridge;->sInitialized:Z
+
+    if-eqz v0, :cond_0
+
     const/4 v0, 0x4
 
-    invoke-static {v0, p0}, Ldev/colorcc/NativeBridge;->onConstructed(ILjava/lang/Object;)V
+    invoke-static {v0, p0}, Ldev/colorcc/NativeBridge;->dispatchConstructed(ILjava/lang/Object;)V
 
+    :cond_0
     return-void
 .end method
 
 .method public static onSplitHelper(Ljava/lang/Object;)V
     .locals 1
 
+    sput-object p0, Ldev/colorcc/NativeBridge;->sSplitHelper:Ljava/lang/Object;
+
+    sget-boolean v0, Ldev/colorcc/NativeBridge;->sInitialized:Z
+
+    if-eqz v0, :cond_0
+
     const/4 v0, 0x5
 
-    invoke-static {v0, p0}, Ldev/colorcc/NativeBridge;->onConstructed(ILjava/lang/Object;)V
+    invoke-static {v0, p0}, Ldev/colorcc/NativeBridge;->dispatchConstructed(ILjava/lang/Object;)V
 
+    :cond_0
     return-void
 .end method
 
 .method public static onSceneVM(Ljava/lang/Object;)V
     .locals 1
 
+    sput-object p0, Ldev/colorcc/NativeBridge;->sSceneVM:Ljava/lang/Object;
+
+    sget-boolean v0, Ldev/colorcc/NativeBridge;->sInitialized:Z
+
+    if-eqz v0, :cond_0
+
     const/16 v0, 0xc
 
-    invoke-static {v0, p0}, Ldev/colorcc/NativeBridge;->onConstructed(ILjava/lang/Object;)V
+    invoke-static {v0, p0}, Ldev/colorcc/NativeBridge;->dispatchConstructed(ILjava/lang/Object;)V
 
+    :cond_0
     return-void
 .end method
 
-.method public static onConstructed(ILjava/lang/Object;)V
+.method private static dispatchConstructed(ILjava/lang/Object;)V
     .locals 3
 
     :try_start_0
-    invoke-static {}, Ldev/colorcc/NativeBridge;->ensureInit()V
-
     sget-object v0, Ldev/colorcc/NativeBridge;->HOOKS:[Ldev/colorcc/MethodHook;
 
     aget-object v0, v0, p0
@@ -481,7 +563,7 @@
 
     const-string v1, "ColorCC"
 
-    const-string v2, "onConstructed error"
+    const-string v2, "dispatchConstructed error"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
