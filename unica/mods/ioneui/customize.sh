@@ -15,6 +15,7 @@ APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
 APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
     "$MODPATH/patches/TouchWizHome_2017.apk/0002-Connect-native-iOneUi-to-TouchWizHome.patch" || return 1
 EVAL "cp -a \"$MODPATH/TouchWizHome_2017.apk/smali_classes6/io/orvex/oneui/settings/ModulePrefs.smali\" \"$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk/smali_classes6/io/orvex/oneui/settings/ModulePrefs.smali\""
+EVAL "cp -a \"$MODPATH/TouchWizHome_2017.apk/smali_classes6/io/orvex/oneui/xposed/NativeBridge.smali\" \"$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk/smali_classes6/io/orvex/oneui/xposed/NativeBridge.smali\""
 EVAL "cp -a \"$MODPATH/TouchWizHome_2017.apk/smali_classes6/io/orvex/oneui/xposed/hooks/OneUiGenieTransitionHooks.smali\" \"$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk/smali_classes6/io/orvex/oneui/xposed/hooks/OneUiGenieTransitionHooks.smali\""
 
 # 2. Patch SystemUI.apk (Keyguard app unlock zoom animation)
