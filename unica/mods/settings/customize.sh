@@ -68,6 +68,19 @@ SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     'ro.product.model' \
     'ro.boot.em.model'
 
+# Toggleable Hide/Unhide IMEI in About phone & Status info
+SEC_DEVICE_INFO_UTILS="$(find "$SECSETTINGS_APK" -type f \
+    -path '*/com/samsung/android/settings/deviceinfo/SecDeviceInfoUtils.smali' \
+    -printf '%P\n' -quit)"
+[ "$SEC_DEVICE_INFO_UTILS" ] || ABORT "SecDeviceInfoUtils.smali not found"
+SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$SEC_DEVICE_INFO_UTILS" "replace" \
+    'getImei(Landroid/content/Context;IZ)Ljava/lang/String;' \
+    'invoke-static {}, Lcom/android/settings/Utils;->getSalesCode()Ljava/lang/String;' \
+    '    const-string v0, "persist.sys.zest.hide_imei"\n\n    const/4 v1, 0x1\n\n    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_zest_show_imei\n\n    const-string v0, "Hidden"\n\n    return-object v0\n\n    :cond_zest_show_imei\n    invoke-static {}, Lcom/android/settings/Utils;->getSalesCode()Ljava/lang/String;' \
+    > /dev/null
+unset SEC_DEVICE_INFO_UTILS
+
 LOG_STEP_IN "- Adding UN1CA Settings"
 
 # Dynamically patch SecSettings
