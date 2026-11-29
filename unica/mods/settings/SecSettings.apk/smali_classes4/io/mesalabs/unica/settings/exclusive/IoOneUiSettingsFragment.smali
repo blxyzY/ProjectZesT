@@ -14,6 +14,70 @@
 
 
 # virtual methods
+.method public final bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+    .locals 3
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0, p1}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroidx/preference/SeekBarPreference;
+
+    if-nez v2, :cond_1
+
+    return-void
+
+    :cond_1
+    check-cast v1, Landroidx/preference/SeekBarPreference;
+
+    invoke-virtual {v1, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
+
+    invoke-virtual {v1, p3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
+
+    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v2
+
+    invoke-static {v2, p1, p4}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result v2
+
+    const/4 p2, 0x1
+
+    invoke-virtual {v1, v2, p2}, Landroidx/preference/SeekBarPreference;->setValueInternal(IZ)V
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {v1, p2}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+
+    new-instance p2, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment$SliderListener;
+
+    invoke-direct {p2, v0, p1, p5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment$SliderListener;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v1, p2}, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
+
+    return-void
+.end method
+
 .method public final bindToggle(Ljava/lang/String;Z)V
     .locals 3
 
@@ -109,51 +173,263 @@
 .end method
 
 .method public final onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .locals 9
 
     invoke-super {p0, p1}, Lcom/android/settings/dashboard/DashboardFragment;->onCreate(Landroid/os/Bundle;)V
 
-    const/4 p1, 0x1
+    const/4 v6, 0x1
 
-    invoke-virtual {p0, p1}, Lcom/android/settings/SettingsPreferenceFragment;->setAnimationAllowed(Z)V
+    const/4 v7, 0x0
 
-    const-string v0, "ioneui_module_enabled"
+    invoke-virtual {p0, v6}, Lcom/android/settings/SettingsPreferenceFragment;->setAnimationAllowed(Z)V
 
-    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    # Master
+    const-string v1, "ioneui_module_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    const-string v0, "ioneui_app_tilt_enabled"
+    # Genie toggles
+    const-string v1, "ioneui_app_tilt_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    const-string v1, "ioneui_app_tilt_open"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    const-string v0, "ioneui_unlock_enabled"
+    const-string v1, "ioneui_app_tilt_close"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    const-string v1, "ioneui_app_genie_droplet"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    const-string v0, "ioneui_app_unlock_enabled"
+    const-string v1, "ioneui_app_genie_trajectory"
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    # Genie sliders
+    const-string v5, "%"
+    const-string v1, "ioneui_app_genie_strength"
+    const/4 v2, 0x0
+    const/16 v3, 0xc8
+    const/16 v4, 0x64
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
-    const-string v0, "ioneui_home_icon_anim_enabled"
+    const-string v1, "ioneui_app_genie_open_speed"
+    const/16 v2, 0x32
+    const/16 v3, 0xc8
+    const/16 v4, 0x64
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
-    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    const-string v1, "ioneui_app_genie_close_speed"
+    const/16 v2, 0x32
+    const/16 v3, 0xc8
+    const/16 v4, 0x64
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
-    const-string v0, "ioneui_wallpaper_anim_enabled"
+    # Ba31k toggles
+    const-string v1, "ioneui_ba31k_enabled"
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    const-string v1, "ioneui_ba31k_open"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    const-string v0, "ioneui_no_target_close_enabled"
+    const-string v1, "ioneui_ba31k_close"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    const-string v1, "ioneui_ba31k_genie"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    const-string v0, "ioneui_frame_pacing_enabled"
+    const-string v1, "ioneui_ba31k_droplet"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    const-string v1, "ioneui_ba31k_app_blur"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
-    const/4 v1, 0x0
+    # Ba31k sliders
+    const-string v1, "ioneui_ba31k_speed"
+    const/16 v2, 0x32
+    const/16 v3, 0xc8
+    const/16 v4, 0x64
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
-    const-string v0, "ioneui_ba31k_enabled"
+    const-string v1, "ioneui_ba31k_open_speed"
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
-    invoke-virtual {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    const-string v1, "ioneui_ba31k_close_speed"
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_ba31k_stiffness"
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_ba31k_damping"
+    const/16 v2, 0x28
+    const/16 v3, 0x96
+    const/16 v4, 0x58
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_ba31k_bounce"
+    const/4 v2, 0x0
+    const/16 v3, 0xc8
+    const/16 v4, 0x64
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    # Home Icon & Wallpaper toggles
+    const-string v1, "ioneui_home_icon_anim_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_home_icon_anim_open"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_home_icon_anim_close"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_home_icon_scale"
+    const/16 v2, 0x32
+    const/16 v3, 0x78
+    const/16 v4, 0x58
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v8, " ms"
+    const-string v1, "ioneui_home_icon_open_duration"
+    const/16 v2, 0x96
+    const/16 v3, 0x2bc
+    const/16 v4, 0x1a4
+    move-object v0, p0
+    move-object v5, v8
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_home_icon_close_duration"
+    const/16 v4, 0x1e0
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_wallpaper_anim_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_wallpaper_anim_open"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_wallpaper_anim_close"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_home_wp_sync_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v5, "%"
+    const-string v1, "ioneui_wallpaper_zoom_scale"
+    const/16 v2, 0x64
+    const/16 v3, 0x8c
+    const/16 v4, 0x70
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_wallpaper_open_duration"
+    const/16 v2, 0x96
+    const/16 v3, 0x2bc
+    const/16 v4, 0x1cc
+    move-object v0, p0
+    move-object v5, v8
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_wallpaper_close_duration"
+    const/16 v4, 0x208
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    # Unlock & No-Target Close
+    const-string v1, "ioneui_unlock_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_unlock_include_dock"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_app_unlock_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_unlock_duration"
+    const/16 v2, 0x96
+    const/16 v3, 0x2bc
+    const/16 v4, 0x17c
+    move-object v0, p0
+    move-object v5, v8
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v5, "%"
+    const-string v1, "ioneui_unlock_scale"
+    const/16 v2, 0x64
+    const/16 v3, 0xfa
+    const/16 v4, 0xcd
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_unlock_bounce"
+    const/4 v2, 0x0
+    const/16 v3, 0x32
+    const/16 v4, 0xc
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v1, "ioneui_no_target_close_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_no_target_close_duration_ms"
+    const/16 v2, 0x96
+    const/16 v3, 0x258
+    const/16 v4, 0x168
+    move-object v0, p0
+    move-object v5, v8
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v5, "%"
+    const-string v1, "ioneui_no_target_close_end_scale"
+    const/16 v2, 0xa
+    const/16 v3, 0x5a
+    const/16 v4, 0x24
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v5, " dp"
+    const-string v1, "ioneui_no_target_close_corner_dp"
+    const/4 v2, 0x0
+    const/16 v3, 0x3c
+    const/16 v4, 0x24
+    move-object v0, p0
+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
+
+    # Frame Pacing & Stability
+    const-string v1, "ioneui_frame_pacing_enabled"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_thermal_pacing"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_high_refresh_pacing"
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_anim_blur_opt"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_anim_spring_coalesce"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_anim_retarget"
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_anim_time_dilate"
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_anim_shell_fix"
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+
+    const-string v1, "ioneui_anim_recents_fix"
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     return-void
 .end method

@@ -1,14 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen android:title="@string/unica_ioneui_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestExclusiveSettingsFragment" settings:topLevelPreferenceKey="top_level_unica"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <SecSwitchPreference android:title="@string/unica_ioneui_master_title" android:key="ioneui_module_enabled" android:summary="@string/unica_ioneui_master_summary" android:defaultValue="true" />
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecSwitchPreference android:title="@string/unica_ioneui_genie_title" android:key="ioneui_app_tilt_enabled" android:summary="@string/unica_ioneui_genie_summary" android:defaultValue="true" />
-    <SecSwitchPreference android:title="@string/unica_ioneui_unlock_title" android:key="ioneui_unlock_enabled" android:summary="@string/unica_ioneui_unlock_summary" android:defaultValue="true" />
-    <SecSwitchPreference android:title="@string/unica_ioneui_app_unlock_title" android:key="ioneui_app_unlock_enabled" android:summary="@string/unica_ioneui_app_unlock_summary" android:defaultValue="true" />
-    <SecSwitchPreference android:title="@string/unica_ioneui_home_icon_title" android:key="ioneui_home_icon_anim_enabled" android:summary="@string/unica_ioneui_home_icon_summary" android:defaultValue="true" />
-    <SecSwitchPreference android:title="@string/unica_ioneui_wallpaper_title" android:key="ioneui_wallpaper_anim_enabled" android:summary="@string/unica_ioneui_wallpaper_summary" android:defaultValue="true" />
-    <SecSwitchPreference android:title="@string/unica_ioneui_notarget_title" android:key="ioneui_no_target_close_enabled" android:summary="@string/unica_ioneui_notarget_summary" android:defaultValue="true" />
-    <SecSwitchPreference android:title="@string/unica_ioneui_pacing_title" android:key="ioneui_frame_pacing_enabled" android:summary="@string/unica_ioneui_pacing_summary" android:defaultValue="true" />
-    <SecSwitchPreference android:title="@string/unica_ioneui_ba31k_title" android:key="ioneui_ba31k_enabled" android:summary="@string/unica_ioneui_ba31k_summary" android:defaultValue="false" />
+
+    <SecSwitchPreference android:title="@string/unica_ioneui_master_title" android:key="ioneui_module_enabled" android:summary="@string/unica_ioneui_master_summary" android:defaultValue="true" android:persistent="false" />
+
+    <SecPreferenceCategory android:title="App Genie Animation (Open &amp; Close)">
+        <SecSwitchPreference android:title="@string/unica_ioneui_genie_title" android:key="ioneui_app_tilt_enabled" android:summary="@string/unica_ioneui_genie_summary" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Open Animation" android:key="ioneui_app_tilt_open" android:summary="Enable Genie warp on app open" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Close Animation" android:key="ioneui_app_tilt_close" android:summary="Enable Genie warp on app close" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Droplet Effect" android:key="ioneui_app_genie_droplet" android:summary="Fluid droplet squash and stretch" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Trajectory Curve" android:key="ioneui_app_genie_trajectory" android:summary="Curved icon flight path" android:defaultValue="false" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Genie Strength" android:key="ioneui_app_genie_strength" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Open Speed" android:key="ioneui_app_genie_open_speed" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Close Speed" android:key="ioneui_app_genie_close_speed" android:persistent="false" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="Ba31k Physics Engine">
+        <SecSwitchPreference android:title="@string/unica_ioneui_ba31k_title" android:key="ioneui_ba31k_enabled" android:summary="@string/unica_ioneui_ba31k_summary" android:defaultValue="false" android:persistent="false" />
+        <SecSwitchPreference android:title="Ba31k Open" android:key="ioneui_ba31k_open" android:summary="Apply Ba31k spring physics on open" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Ba31k Close" android:key="ioneui_ba31k_close" android:summary="Apply Ba31k spring physics on close" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Ba31k Genie Blend" android:key="ioneui_ba31k_genie" android:summary="Blend Genie warp with Ba31k physics" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Ba31k Droplet" android:key="ioneui_ba31k_droplet" android:summary="Droplet deformation during Ba31k" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Ba31k App Blur" android:key="ioneui_ba31k_app_blur" android:summary="Dynamic blur during Ba31k transition" android:defaultValue="true" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Master Speed" android:key="ioneui_ba31k_speed" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Open Speed" android:key="ioneui_ba31k_open_speed" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Close Speed" android:key="ioneui_ba31k_close_speed" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Stiffness" android:key="ioneui_ba31k_stiffness" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Damping" android:key="ioneui_ba31k_damping" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Bounce" android:key="ioneui_ba31k_bounce" android:persistent="false" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="Home Icon &amp; Wallpaper Animation">
+        <SecSwitchPreference android:title="@string/unica_ioneui_home_icon_title" android:key="ioneui_home_icon_anim_enabled" android:summary="@string/unica_ioneui_home_icon_summary" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Home Icon Open" android:key="ioneui_home_icon_anim_open" android:summary="Animate home icons on app open" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Home Icon Close" android:key="ioneui_home_icon_anim_close" android:summary="Animate home icons on app close" android:defaultValue="true" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Home Icon Scale" android:key="ioneui_home_icon_scale" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Home Icon Open Duration" android:key="ioneui_home_icon_open_duration" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Home Icon Close Duration" android:key="ioneui_home_icon_close_duration" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/unica_ioneui_wallpaper_title" android:key="ioneui_wallpaper_anim_enabled" android:summary="@string/unica_ioneui_wallpaper_summary" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Wallpaper Open" android:key="ioneui_wallpaper_anim_open" android:summary="Zoom wallpaper on app open" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Wallpaper Close" android:key="ioneui_wallpaper_anim_close" android:summary="Zoom wallpaper on app close" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Sync Home &amp; Wallpaper" android:key="ioneui_home_wp_sync_enabled" android:summary="Synchronize icon and wallpaper zoom" android:defaultValue="true" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Wallpaper Zoom Scale" android:key="ioneui_wallpaper_zoom_scale" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Wallpaper Open Duration" android:key="ioneui_wallpaper_open_duration" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Wallpaper Close Duration" android:key="ioneui_wallpaper_close_duration" android:persistent="false" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="Unlock &amp; No-Target Close">
+        <SecSwitchPreference android:title="@string/unica_ioneui_unlock_title" android:key="ioneui_unlock_enabled" android:summary="@string/unica_ioneui_unlock_summary" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Include Dock on Unlock" android:key="ioneui_unlock_include_dock" android:summary="Animate bottom dock icons on unlock" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/unica_ioneui_app_unlock_title" android:key="ioneui_app_unlock_enabled" android:summary="@string/unica_ioneui_app_unlock_summary" android:defaultValue="true" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Unlock Duration" android:key="ioneui_unlock_duration" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Unlock Scale" android:key="ioneui_unlock_scale" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Unlock Bounce" android:key="ioneui_unlock_bounce" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/unica_ioneui_notarget_title" android:key="ioneui_no_target_close_enabled" android:summary="@string/unica_ioneui_notarget_summary" android:defaultValue="true" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="No-Target Close Duration" android:key="ioneui_no_target_close_duration_ms" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="No-Target End Scale" android:key="ioneui_no_target_close_end_scale" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="No-Target Corner Radius" android:key="ioneui_no_target_close_corner_dp" android:persistent="false" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="Frame Pacing &amp; Stability">
+        <SecSwitchPreference android:title="@string/unica_ioneui_pacing_title" android:key="ioneui_frame_pacing_enabled" android:summary="@string/unica_ioneui_pacing_summary" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Thermal Pacing" android:key="ioneui_thermal_pacing" android:summary="Prevent frame drops under thermal load" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="High Refresh Pacing" android:key="ioneui_high_refresh_pacing" android:summary="Boost refresh pacing during transitions" android:defaultValue="false" android:persistent="false" />
+        <SecSwitchPreference android:title="Blur Optimization" android:key="ioneui_anim_blur_opt" android:summary="Optimize blur work during animations" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Spring Coalescing" android:key="ioneui_anim_spring_coalesce" android:summary="Coalesce spring updates per VSync" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Smooth Retargeting" android:key="ioneui_anim_retarget" android:summary="Preserve velocity on rapid app switching" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Time Dilation" android:key="ioneui_anim_time_dilate" android:summary="Adaptive frame time dilation (off for zero pause)" android:defaultValue="false" android:persistent="false" />
+        <SecSwitchPreference android:title="Shell Transition Fix" android:key="ioneui_anim_shell_fix" android:summary="Experimental shell transition workaround" android:defaultValue="false" android:persistent="false" />
+        <SecSwitchPreference android:title="Recents Fix" android:key="ioneui_anim_recents_fix" android:summary="Experimental recents gesture workaround" android:defaultValue="false" android:persistent="false" />
+    </SecPreferenceCategory>
+
 </PreferenceScreen>
