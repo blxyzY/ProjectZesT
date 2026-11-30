@@ -315,3 +315,19 @@ unset BLUETOOTH_APK_IN_APEX BLUETOOTH_APK_LOG_PATH BLUETOOTH_APK_PAYLOAD_PATH \
 unset -f BUILD_APK_IN_APEX BUILD_APEX BUILD_PAYLOAD \
     DECODE_APEX DECODE_APK_IN_APEX EXTRACT_PAYLOAD \
     LOG_MISSING_PATCHES SIGN_APEX SIGN_PAYLOAD
+
+LOG "- Adding default runtime permissions for Bluetooth"
+mkdir -p "$WORK_DIR/system/system/etc/default-permissions"
+cat << 'EOF' > "$WORK_DIR/system/system/etc/default-permissions/default-permissions-com.android.bluetooth.xml"
+<?xml version="1.0" encoding="utf-8"?>
+<exceptions>
+    <exception package="com.android.bluetooth">
+        <permission name="android.permission.BLUETOOTH_CONNECT" fixed="false"/>
+        <permission name="android.permission.BLUETOOTH_SCAN" fixed="false"/>
+        <permission name="android.permission.BLUETOOTH_ADVERTISE" fixed="false"/>
+        <permission name="android.permission.READ_CONTACTS" fixed="false"/>
+        <permission name="android.permission.WRITE_CONTACTS" fixed="false"/>
+    </exception>
+</exceptions>
+EOF
+SET_METADATA "system" "system/etc/default-permissions/default-permissions-com.android.bluetooth.xml" 0 0 644 "u:object_r:system_file:s0"
