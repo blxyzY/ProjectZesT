@@ -111,5 +111,7 @@ system/etc/init/digitalkey_init_uwb_tss2.rc
 
 PRODUCT_DEBLOAT+="
 overlay/UwbRROverlay.apk
+app/Duo
+app/Photos
 "
 
