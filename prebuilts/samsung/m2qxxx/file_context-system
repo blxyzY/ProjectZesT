@@ -230,3 +230,5 @@
 /system/priv-app/SpriteWallpaper/SpriteWallpaper\.apk u:object_r:system_file:s0
 /system/priv-app/wallpaper-res u:object_r:system_file:s0
 /system/priv-app/wallpaper-res/wallpaper-res\.apk u:object_r:system_file:s0
+/system/priv-app/PhotoEditor_AIFull u:object_r:system_file:s0
+/system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull\.apk u:object_r:system_file:s0

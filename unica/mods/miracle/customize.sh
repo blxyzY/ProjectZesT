@@ -205,3 +205,11 @@ ADD_TO_WORK_DIR "gts11xx" "vendor" "etc/petdetector/studio_pd/studio_pd_cnn.info
 ADD_TO_WORK_DIR "gts11xx" "vendor" "etc/petdetector/studio_pd/studio_pd_cnn.tflite" 0 0 644 "u:object_r:vendor_configs_file:s0"
 LOG_STEP_OUT
 
+# Adds galaxyai full
+LOG_STEP_IN "- Adding GalaxyAI Full"
+
+DELETE_FROM_WORK_DIR "system" "system/priv-app/PhotoEditor_Full"
+ADD_TO_WORK_DIR "m2qxxx" "system" \
+    "system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk" 0 0 644 "u:object_r:system_file:s0"
+LOG_STEP_OUT
+

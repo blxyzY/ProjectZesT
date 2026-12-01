@@ -7,6 +7,8 @@
 SET_PROP "system" "pm.dexopt.boot-after-ota" "speed-profile"
 SET_PROP "system" "pm.dexopt.first-boot" "speed-profile"
 SET_PROP "system" "pm.dexopt.post-boot" "verify"
+SET_PROP "system" "debug.hwui.renderer" "skiagl"
+SET_PROP "system" "persist.sys.unica.nativeblur" "false"
 
 # Parallel ART dex2oat compilation across all 8 cores for faster post-flash/OTA boot
 SET_PROP "system" "dalvik.vm.boot-dex2oat-threads" "8"
@@ -36,20 +38,6 @@ SET_PROP "system" "debug.sf.auto_latch_unsignaled" "true"
 SET_PROP "system" "debug.sf.enable_gl_backpressure" "1"
 SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
 SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "false"
-
-# Use HighEnd launcher animation profile so app close-to-icon & iOneUi Genie close animations run
-SET_PROP "system" "persist.sys.unica.launcher_anim_type" "0"
-
-# System responsiveness, USAP fast app launch, SkiaGL & LMKD PSI tuning (4-6GB RAM / Adreno 610)
-SET_PROP "system" "persist.sys.usap_pool_enabled" "true"
-SET_PROP "system" "ro.config.max_starting_bg" "4"
-SET_PROP "system" "debug.hwui.renderer" "skiagl"
-SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "70"
-SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "400"
-SET_PROP "system" "ro.lmk.swap_free_low_percentage" "20"
-SET_PROP "system" "ro.lmk.kill_timeout_ms" "50"
-SET_PROP "system" "ro.lmk.debug" "false"
-SET_PROP "system" "persist.sys.lmk.reportkills" "false"
 
 # Patch DressRoom to use StubObjectCaptureImpl instead of slow CPU ArcSoftObjectCaptureImpl
 # Keeps libobjectcapture*.arcsoft.so intact for Gallery Image Clipper while making wallpaper changes instant

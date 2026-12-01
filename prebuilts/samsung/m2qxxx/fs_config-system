@@ -230,3 +230,5 @@ system/priv-app/SpriteWallpaper 0 0 755 capabilities=0x0
 system/priv-app/SpriteWallpaper/SpriteWallpaper.apk 0 0 644 capabilities=0x0
 system/priv-app/wallpaper-res 0 0 755 capabilities=0x0
 system/priv-app/wallpaper-res/wallpaper-res.apk 0 0 644 capabilities=0x0
+system/priv-app/PhotoEditor_AIFull 0 0 755 capabilities=0x0
+system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk 0 0 644 capabilities=0x0
