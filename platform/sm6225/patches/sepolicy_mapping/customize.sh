@@ -21,3 +21,14 @@ if [ -n "$VER" ]; then
     done
 fi
 unset VER SUFFIX SYSTEM_EXT_SE ALL_CIL MAPPING ATTR
+
+# Allow SystemUI (platform_app / platform_app_36) to open UEventObserver netlink socket on Android 17
+PLAT_CIL="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+if [ -f "$PLAT_CIL" ] && ! grep -q "platform_app_all self (netlink_kobject_uevent_socket" "$PLAT_CIL"; then
+    LOG "- Allowing platform_app_all netlink_kobject_uevent_socket in plat_sepolicy.cil"
+    cat <<'EOF' >> "$PLAT_CIL"
+; Added by platform/sm6225/patches/sepolicy_mapping: fix SystemUI UEventObserver crash on Android 17
+(allow platform_app_all self (netlink_kobject_uevent_socket (read create getattr setattr lock bind getopt setopt shutdown)))
+EOF
+fi
+unset PLAT_CIL
