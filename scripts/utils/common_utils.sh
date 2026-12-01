@@ -469,7 +469,7 @@ DELETE_FROM_WORK_DIR()
 }
 
 # DOWNLOAD_FILE "<url>" "<output path>"
-# Downloads the file from the provided URL and stores it in the desired output path.
+# Downloads the file from the provided URL (with local cache + retries) and stores it in the desired output path.
 DOWNLOAD_FILE()
 {
     _CHECK_NON_EMPTY_PARAM "URL" "$1" || return 1
@@ -477,10 +477,31 @@ DOWNLOAD_FILE()
 
     local URL="$1"
     local OUTPUT="$2"
+    local CACHE_DIR="${OUT_DIR:-/tmp}/downloads"
+    local URL_HASH
+    local CACHE_FILE
+    local TMP_FILE
 
-    mkdir -p "$(dirname "$OUTPUT")"
-    curl -L -# -o "$OUTPUT" "$URL"
-    return $?
+    URL_HASH="$(printf '%s' "$URL" | sha1sum | cut -d ' ' -f 1)"
+    CACHE_FILE="$CACHE_DIR/${URL_HASH}_$(basename "${URL%%\?*}")"
+    TMP_FILE="${CACHE_FILE}.tmp"
+
+    mkdir -p "$(dirname "$OUTPUT")" "$CACHE_DIR"
+
+    if [ -s "$CACHE_FILE" ]; then
+        cp -f "$CACHE_FILE" "$OUTPUT"
+        return $?
+    fi
+
+    rm -f "$TMP_FILE"
+    if curl -fL -# --retry 5 --retry-delay 3 --retry-all-errors -o "$TMP_FILE" "$URL" && [ -s "$TMP_FILE" ]; then
+        mv -f "$TMP_FILE" "$CACHE_FILE"
+        cp -f "$CACHE_FILE" "$OUTPUT"
+        return $?
+    fi
+
+    rm -f "$TMP_FILE"
+    return 1
 }
 
 # EVAL <cmd>
