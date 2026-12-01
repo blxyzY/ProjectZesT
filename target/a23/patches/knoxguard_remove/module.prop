@@ -1,0 +1,4 @@
+id=knoxguard_remove
+name=Remove KnoxGuard client
+author=Zest
+description=Deletes the KnoxGuard (kgclient) app that deknox keeps in Android 16+ compat mode.
