@@ -50,6 +50,31 @@ if [ -n "$DRESSROOM_OCP" ]; then
 fi
 unset DRESSROOM_OCP
 
+# Disable Device Care's "Your phone needs to be optimised / needs to restart" MemoryLow notification & auto-reboot
+# On 4GB/6GB RAM sm6225 running Android 17 / One UI 9.0, KPM_CRITICAL_MEMORY_STATUS triggers this popup repeatedly
+DECODE_APK "system" "system/priv-app/SmartManager_v5/SmartManager_v5.apk"
+python3 - "$APKTOOL_DIR/system/priv-app/SmartManager_v5/SmartManager_v5.apk" << 'PYEOF'
+import glob, os, re, sys
+
+base = sys.argv[1]
+targets = [
+    ("com/samsung/android/sm/scheduled/reboot/memorylowrestart/MemoryLowReceiver.smali",
+     r"(\.method public final onReceive\(Landroid/content/Context;Landroid/content/Intent;\)V\n).*?(\n\.end method)"),
+    ("com/samsung/android/sm/scheduled/reboot/memorylowrestart/MemoryLowService.smali",
+     r"(\.method public final onHandleIntent\(Landroid/content/Intent;\)V\n).*?(\n\.end method)"),
+]
+
+for rel, pat in targets:
+    matches = glob.glob(os.path.join(base, "smali*", rel))
+    for path in matches:
+        with open(path, "r", encoding="utf-8") as f:
+            src = f.read()
+        out, n = re.subn(pat, r"\1    .locals 0\n\n    return-void\2", src, count=1, flags=re.S)
+        if n == 1:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(out)
+PYEOF
+
 # Install boot-completed kernel VM / I/O / schedutil init rc
 cp -f "$MODPATH/init.sm6225.perf.rc" "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"
 SET_METADATA "system" "system/etc/init/init.sm6225.perf.rc" 0 0 644 "u:object_r:system_file:s0"
