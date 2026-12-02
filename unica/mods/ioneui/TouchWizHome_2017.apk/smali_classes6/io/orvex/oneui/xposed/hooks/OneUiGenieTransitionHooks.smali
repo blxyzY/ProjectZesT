@@ -11325,7 +11325,7 @@
     .line 3412
     const-string v3, "app_genie_open_speed"
 
-    const/16 v5, 0x64
+    const/16 v5, 0x5f
 
     invoke-static {v3, v5}, Lio/orvex/oneui/settings/ModulePrefs;->getInt(Ljava/lang/String;I)I
 
@@ -11357,7 +11357,7 @@
     .line 3417
     const-string v3, "app_genie_close_speed"
 
-    const/16 v5, 0x46
+    const/16 v5, 0x5a
 
     invoke-static {v3, v5}, Lio/orvex/oneui/settings/ModulePrefs;->getInt(Ljava/lang/String;I)I
 

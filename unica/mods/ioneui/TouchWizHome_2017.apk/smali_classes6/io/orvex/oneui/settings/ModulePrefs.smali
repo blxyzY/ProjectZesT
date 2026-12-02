@@ -78,7 +78,7 @@
 
 .field public static final DEF_GENIE_CLOSE:Z = true
 
-.field public static final DEF_GENIE_CLOSE_SPEED:I = 0x46
+.field public static final DEF_GENIE_CLOSE_SPEED:I = 0x5a
 
 .field public static final DEF_GENIE_DROPLET:Z = false
 
@@ -86,7 +86,7 @@
 
 .field public static final DEF_GENIE_OPEN:Z = true
 
-.field public static final DEF_GENIE_OPEN_SPEED:I = 0x64
+.field public static final DEF_GENIE_OPEN_SPEED:I = 0x5f
 
 .field public static final DEF_GENIE_STRENGTH:I = 0xc8
 
@@ -100,9 +100,9 @@
 
 .field public static final DEF_HOME_ICON_ANIM_OPEN:Z = true
 
-.field public static final DEF_HOME_ICON_CLOSE_DURATION:I = 0x1e0
+.field public static final DEF_HOME_ICON_CLOSE_DURATION:I = 0x190
 
-.field public static final DEF_HOME_ICON_OPEN_DURATION:I = 0x1a4
+.field public static final DEF_HOME_ICON_OPEN_DURATION:I = 0x168
 
 .field public static final DEF_HOME_ICON_SCALE:I = 0x58
 
@@ -162,9 +162,9 @@
 
 .field public static final DEF_WALLPAPER_ANIM_OPEN:Z = true
 
-.field public static final DEF_WALLPAPER_CLOSE_DURATION:I = 0x208
+.field public static final DEF_WALLPAPER_CLOSE_DURATION:I = 0x1a4
 
-.field public static final DEF_WALLPAPER_OPEN_DURATION:I = 0x1cc
+.field public static final DEF_WALLPAPER_OPEN_DURATION:I = 0x17c
 
 .field public static final DEF_WALLPAPER_ZOOM_SCALE:I = 0x70
 

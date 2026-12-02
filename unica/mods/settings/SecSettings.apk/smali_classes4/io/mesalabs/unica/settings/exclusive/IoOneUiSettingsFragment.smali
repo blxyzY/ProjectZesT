@@ -53,14 +53,14 @@
     const-string v1, "ioneui_app_genie_open_speed"
     const/16 v2, 0x32
     const/16 v3, 0xc8
-    const/16 v4, 0x64
+    const/16 v4, 0x5f
     move-object v0, p0
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
     const-string v1, "ioneui_app_genie_close_speed"
     const/16 v2, 0x32
     const/16 v3, 0xc8
-    const/16 v4, 0x46
+    const/16 v4, 0x5a
     move-object v0, p0
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
@@ -139,13 +139,13 @@
     const-string v1, "ioneui_home_icon_open_duration"
     const/16 v2, 0x96
     const/16 v3, 0x2bc
-    const/16 v4, 0x1a4
+    const/16 v4, 0x168
     move-object v0, p0
     move-object v5, v8
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
     const-string v1, "ioneui_home_icon_close_duration"
-    const/16 v4, 0x1e0
+    const/16 v4, 0x190
     move-object v0, p0
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
@@ -172,13 +172,13 @@
     const-string v1, "ioneui_wallpaper_open_duration"
     const/16 v2, 0x96
     const/16 v3, 0x2bc
-    const/16 v4, 0x1cc
+    const/16 v4, 0x17c
     move-object v0, p0
     move-object v5, v8
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
     const-string v1, "ioneui_wallpaper_close_duration"
-    const/16 v4, 0x208
+    const/16 v4, 0x1a4
     move-object v0, p0
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
@@ -546,10 +546,10 @@
     const/16 v2, 0xc8
     const-string v4, "ioneui_app_tilt_reference_strength"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x64
+    const/16 v2, 0x5f
     const-string v4, "ioneui_app_genie_open_speed"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x46
+    const/16 v2, 0x5a
     const-string v4, "ioneui_app_genie_close_speed"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const/16 v2, 0x64
@@ -570,19 +570,19 @@
     const/16 v2, 0x58
     const-string v4, "ioneui_home_icon_scale"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x1a4
+    const/16 v2, 0x168
     const-string v4, "ioneui_home_icon_open_duration"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x1e0
+    const/16 v2, 0x190
     const-string v4, "ioneui_home_icon_close_duration"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const/16 v2, 0x70
     const-string v4, "ioneui_wallpaper_zoom_scale"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x1cc
+    const/16 v2, 0x17c
     const-string v4, "ioneui_wallpaper_open_duration"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x208
+    const/16 v2, 0x1a4
     const-string v4, "ioneui_wallpaper_close_duration"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const/16 v2, 0x17c

@@ -394,12 +394,12 @@
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
     move-result-object v0
     if-eqz v0, :cond_1
-    const-string v1, "ioneui_spring_seeded_v3"
+    const-string v1, "ioneui_spring_seeded_v4"
     invoke-static {v0, v1}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v2
     if-nez v2, :cond_1
     const/4 v2, 0x1
-    const-string v1, "ioneui_spring_seeded_v3"
+    const-string v1, "ioneui_spring_seeded_v4"
     invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const-string v1, "ioneui_module_enabled"
     invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -443,11 +443,23 @@
     const/16 v2, 0xc8
     const-string v1, "ioneui_app_tilt_reference_strength"
     invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x64
+    const/16 v2, 0x5f
     const-string v1, "ioneui_app_genie_open_speed"
     invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x46
+    const/16 v2, 0x5a
     const-string v1, "ioneui_app_genie_close_speed"
+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const/16 v2, 0x168
+    const-string v1, "ioneui_home_icon_open_duration"
+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const/16 v2, 0x190
+    const-string v1, "ioneui_home_icon_close_duration"
+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const/16 v2, 0x17c
+    const-string v1, "ioneui_wallpaper_open_duration"
+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const/16 v2, 0x1a4
+    const-string v1, "ioneui_wallpaper_close_duration"
     invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const/16 v2, 0x64
     const-string v1, "ioneui_ba31k_speed"
