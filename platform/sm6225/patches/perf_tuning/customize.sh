@@ -59,14 +59,18 @@ if [ -n "$DRESSROOM_OCP" ]; then
 fi
 unset DRESSROOM_OCP
 
-# Disable Device Care's "Your phone needs to be optimised / needs to restart" MemoryLow notification & auto-reboot
-# On 4GB/6GB RAM sm6225 running Android 17 / One UI 9.0, KPM_CRITICAL_MEMORY_STATUS triggers this popup repeatedly
+# Disable Device Care's "Your phone needs to be optimised / needs to restart" AutoCare & MemoryLow notifications
+# AutoCareNotificationService posts auto_care_caution_notification_content_phone ("Your phone needs to be optimised")
 DECODE_APK "system" "system/priv-app/SmartManager_v5/SmartManager_v5.apk"
 python3 - "$APKTOOL_DIR/system/priv-app/SmartManager_v5/SmartManager_v5.apk" << 'PYEOF'
 import glob, os, re, sys
 
 base = sys.argv[1]
 targets = [
+    ("com/samsung/android/sm/autocare/receiver/AutoCareReceiver.smali",
+     r"(\.method public final onReceive\(Landroid/content/Context;Landroid/content/Intent;\)V\n).*?(\n\.end method)"),
+    ("com/samsung/android/sm/autocare/service/AutoCareNotificationService.smali",
+     r"(\.method public final onHandleIntent\(Landroid/content/Intent;\)V\n).*?(\n\.end method)"),
     ("com/samsung/android/sm/scheduled/reboot/memorylowrestart/MemoryLowReceiver.smali",
      r"(\.method public final onReceive\(Landroid/content/Context;Landroid/content/Intent;\)V\n).*?(\n\.end method)"),
     ("com/samsung/android/sm/scheduled/reboot/memorylowrestart/MemoryLowService.smali",
