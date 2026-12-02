@@ -52,10 +52,8 @@ SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "f
 
 # Patch DressRoom to use StubObjectCaptureImpl instead of slow CPU ArcSoftObjectCaptureImpl
 # Keeps libobjectcapture*.arcsoft.so intact for Gallery Image Clipper while making wallpaper changes instant
-# Also force StubObjectCaptureImpl.isObjectCaptureSupported()=false so DressRoom doesn't generate a fake
-# center-circle subject mask that causes heavy adaptive-clock collision lag when dragging the lockscreen clock
 DECODE_APK "system" "system/priv-app/DressRoom/DressRoom.apk"
-DRESSROOM_OCP="$(find "$APKTOOL_DIR/system/priv-app/DressRoom/DressRoom.apk" -type f -path '*/deepsky/objectcapture/ObjectCaptureProvider.smali' -quit)"
+DRESSROOM_OCP="$(find "$APKTOOL_DIR/system/priv-app/DressRoom/DressRoom.apk" -type f -path '*/deepsky/objectcapture/ObjectCaptureProvider.smali' -print -quit)"
 if [ -n "$DRESSROOM_OCP" ]; then
     sed -i 's|ArcSoftObjectCaptureImpl|StubObjectCaptureImpl|g' "$DRESSROOM_OCP"
 fi
