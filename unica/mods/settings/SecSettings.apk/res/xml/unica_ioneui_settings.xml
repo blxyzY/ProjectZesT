@@ -8,15 +8,15 @@
         <SecSwitchPreference android:title="@string/unica_ioneui_genie_title" android:key="ioneui_app_tilt_enabled" android:summary="@string/unica_ioneui_genie_summary" android:defaultValue="true" android:persistent="false" />
         <SecSwitchPreference android:title="Open Animation" android:key="ioneui_app_tilt_open" android:summary="Enable Genie warp on app open" android:defaultValue="true" android:persistent="false" />
         <SecSwitchPreference android:title="Close Animation" android:key="ioneui_app_tilt_close" android:summary="Enable Genie warp on app close" android:defaultValue="true" android:persistent="false" />
-        <SecSwitchPreference android:title="Droplet Effect" android:key="ioneui_app_genie_droplet" android:summary="Fluid droplet squash and stretch" android:defaultValue="true" android:persistent="false" />
-        <SecSwitchPreference android:title="Trajectory Curve" android:key="ioneui_app_genie_trajectory" android:summary="Curved icon flight path" android:defaultValue="true" android:persistent="false" />
-        <androidx.preference.SeekBarPreference android:title="Genie Strength" android:key="ioneui_app_genie_strength" android:persistent="false" />
+        <SecSwitchPreference android:title="Droplet Effect" android:key="ioneui_app_genie_droplet" android:summary="Fluid droplet squash and stretch" android:defaultValue="false" android:persistent="false" />
+        <SecSwitchPreference android:title="Trajectory Curve" android:key="ioneui_app_genie_trajectory" android:summary="Curved icon flight path" android:defaultValue="false" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="Genie Strength" android:key="ioneui_app_tilt_reference_strength" android:persistent="false" />
         <androidx.preference.SeekBarPreference android:title="Open Speed" android:key="ioneui_app_genie_open_speed" android:persistent="false" />
         <androidx.preference.SeekBarPreference android:title="Close Speed" android:key="ioneui_app_genie_close_speed" android:persistent="false" />
     </SecPreferenceCategory>
 
     <SecPreferenceCategory android:title="Ba31k Physics Engine">
-        <SecSwitchPreference android:title="@string/unica_ioneui_ba31k_title" android:key="ioneui_ba31k_enabled" android:summary="@string/unica_ioneui_ba31k_summary" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/unica_ioneui_ba31k_title" android:key="ioneui_ba31k_enabled" android:summary="@string/unica_ioneui_ba31k_summary" android:defaultValue="false" android:persistent="false" />
         <SecSwitchPreference android:title="Ba31k Open" android:key="ioneui_ba31k_open" android:summary="Apply Ba31k spring physics on open" android:defaultValue="true" android:persistent="false" />
         <SecSwitchPreference android:title="Ba31k Close" android:key="ioneui_ba31k_close" android:summary="Apply Ba31k spring physics on close" android:defaultValue="true" android:persistent="false" />
         <SecSwitchPreference android:title="Ba31k Genie Blend" android:key="ioneui_ba31k_genie" android:summary="Blend Genie warp with Ba31k physics" android:defaultValue="true" android:persistent="false" />
@@ -64,7 +64,7 @@
         <SecSwitchPreference android:title="Thermal Pacing" android:key="ioneui_thermal_pacing" android:summary="Prevent frame drops under thermal load" android:defaultValue="true" android:persistent="false" />
         <SecSwitchPreference android:title="High Refresh Pacing" android:key="ioneui_high_refresh_pacing" android:summary="Boost refresh pacing during transitions" android:defaultValue="true" android:persistent="false" />
         <SecSwitchPreference android:title="Blur Optimization" android:key="ioneui_anim_blur_opt" android:summary="Optimize blur work during animations" android:defaultValue="true" android:persistent="false" />
-        <SecSwitchPreference android:title="Spring Coalescing" android:key="ioneui_anim_spring_coalesce" android:summary="Coalesce spring updates per VSync" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="Spring Coalescing" android:key="ioneui_anim_spring_coalesce" android:summary="Coalesce spring updates per VSync" android:defaultValue="false" android:persistent="false" />
         <SecSwitchPreference android:title="Smooth Retargeting" android:key="ioneui_anim_retarget" android:summary="Preserve velocity on rapid app switching" android:defaultValue="true" android:persistent="false" />
         <SecSwitchPreference android:title="Time Dilation" android:key="ioneui_anim_time_dilate" android:summary="Adaptive frame time dilation under jank" android:defaultValue="true" android:persistent="false" />
         <SecSwitchPreference android:title="Shell Transition Fix" android:key="ioneui_anim_shell_fix" android:summary="Experimental shell transition workaround" android:defaultValue="false" android:persistent="false" />

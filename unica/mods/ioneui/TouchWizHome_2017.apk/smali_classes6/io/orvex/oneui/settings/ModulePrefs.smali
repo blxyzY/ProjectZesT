@@ -20,7 +20,7 @@
 
 .field public static final DEF_ANIM_SHELL_FIX:Z = false
 
-.field public static final DEF_ANIM_SPRING_COALESCE:Z = true
+.field public static final DEF_ANIM_SPRING_COALESCE:Z = false
 
 .field public static final DEF_ANIM_TIMEOUT_TRIM:Z = false
 
@@ -78,9 +78,9 @@
 
 .field public static final DEF_GENIE_CLOSE:Z = true
 
-.field public static final DEF_GENIE_CLOSE_SPEED:I = 0x64
+.field public static final DEF_GENIE_CLOSE_SPEED:I = 0x46
 
-.field public static final DEF_GENIE_DROPLET:Z = true
+.field public static final DEF_GENIE_DROPLET:Z = false
 
 .field public static final DEF_GENIE_ENABLED:Z = true
 
@@ -88,7 +88,7 @@
 
 .field public static final DEF_GENIE_OPEN_SPEED:I = 0x64
 
-.field public static final DEF_GENIE_STRENGTH:I = 0x64
+.field public static final DEF_GENIE_STRENGTH:I = 0xc8
 
 .field public static final DEF_GENIE_TRAJECTORY:Z = false
 
@@ -878,7 +878,7 @@
     .line 505
     const-string v0, "anim_spring_coalesce"
 
-    const/4 v1, 0x1
+    const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lio/orvex/oneui/settings/ModulePrefs;->getBoolean(Ljava/lang/String;Z)Z
 
