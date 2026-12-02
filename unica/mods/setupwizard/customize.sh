@@ -45,6 +45,11 @@ while IFS= read -r f; do
     else
         LOG "- Patching \"$f\" in /system/system/priv-app/SecSetupWizard_Global.apk"
         if [[ "$f" == *"res/values"* ]]; then
+            # Remove any existing string entries with the same name to prevent duplicate resource conflicts
+            while IFS= read -r _skey; do
+                [ -n "$_skey" ] && EVAL "sed -i \"/name=\\\"$_skey\\\"/d\" \"$APKTOOL_DIR/system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global.apk/$f\""
+            done < <(sed -n 's/.*<string name="\([^"]*\)".*/\1/p' "$MODPATH/SecSetupWizard_Global.apk/$f")
+            unset _skey
             PATCH_INST="/<\/resources>/i"
             CONTENT="$(sed -e "/?xml/d" -e "/resources>/d" "$MODPATH/SecSetupWizard_Global.apk/$f")"
         else
@@ -56,6 +61,22 @@ while IFS= read -r f; do
         EVAL "sed -i \"$PATCH_INST $CONTENT\" \"$APKTOOL_DIR/system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global.apk/$f\""
     fi
 done < <(find "$MODPATH/SecSetupWizard_Global.apk" -type f)
+
+# Ensure every locale in SecSetupWizard_Global.apk uses "Welcome to ProjectZesT" for intro_upper_title without duplicates
+python3 - "$SETUPWIZARD_APK" << 'PYEOF'
+import glob, os, re, sys
+root = sys.argv[1]
+for p in glob.glob(os.path.join(root, "res", "values*", "strings.xml")):
+    src = open(p, "r", encoding="utf-8").read()
+    if 'name="intro_upper_title"' in src:
+        out = re.sub(
+            r'<string name="intro_upper_title">.*?</string>',
+            '<string name="intro_upper_title">Welcome to ProjectZesT</string>',
+            src,
+        )
+        if out != src:
+            open(p, "w", encoding="utf-8").write(out)
+PYEOF
 
 if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "36" ]; then
     LOG "- Porting custom disclaimer page to Android 16"
