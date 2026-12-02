@@ -4,6 +4,7 @@ on load_persist_props_action && property:persist.sys.zest.ios_emoji=true
     mount none /system/etc/zest_fonts/iOSColorEmoji.ttf /system/fonts/NotoColorEmoji.ttf bind
 
 on load_persist_props_action && property:persist.sys.zest.ios_font=true
+    mount none /system/etc/zest_fonts/font_fallback_ios.xml /system/etc/font_fallback.xml bind
     mount none /system/etc/zest_fonts/iOSFont.ttf /system/fonts/OneUISans-VF.ttf bind
     mount none /system/etc/zest_fonts/iOSFont.ttf /system/fonts/Roboto-Regular.ttf bind
     mount none /system/etc/zest_fonts/iOSFont.ttf /system/fonts/RobotoFlex-Regular.ttf bind
