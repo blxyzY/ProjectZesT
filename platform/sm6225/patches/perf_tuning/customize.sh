@@ -10,6 +10,17 @@ SET_PROP "system" "pm.dexopt.post-boot" "verify"
 SET_PROP "system" "debug.hwui.renderer" "skiagl"
 SET_PROP "system" "persist.sys.unica.nativeblur" "false"
 
+# System responsiveness, USAP fast app launch, SkiaGL & LMKD PSI tuning (4-6GB RAM / Adreno 610)
+SET_PROP "system" "persist.sys.usap_pool_enabled" "true"
+SET_PROP "system" "ro.config.max_starting_bg" "4"
+SET_PROP "system" "debug.hwui.renderer" "skiagl"
+SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "70"
+SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "400"
+SET_PROP "system" "ro.lmk.swap_free_low_percentage" "20"
+SET_PROP "system" "ro.lmk.kill_timeout_ms" "50"
+SET_PROP "system" "ro.lmk.debug" "false"
+SET_PROP "system" "persist.sys.lmk.reportkills" "false"
+
 # Parallel ART dex2oat compilation across all 8 cores for faster post-flash/OTA boot
 SET_PROP "system" "dalvik.vm.boot-dex2oat-threads" "8"
 SET_PROP "system" "dalvik.vm.image-dex2oat-threads" "8"

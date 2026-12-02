@@ -51,34 +51,9 @@
 .end method
 
 .method public getAvailabilityStatus()I
-    .locals 1
+    .locals 0
 
-    const-string p0, "ro.hwui.use_vulkan"
-
-    const/4 v0, 0x0
-
-    invoke-static {p0, v0}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result p0
-
-    if-nez p0, :cond_0
-
-    const-string p0, "persist.sys.unica.vulkan"
-
-    invoke-static {p0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result p0
-
-    if-nez p0, :cond_0
-
-    return v0
-
-    :cond_0
-    const/4 p0, 0x3
+    const/4 p0, 0x0
 
     return p0
 .end method
@@ -158,7 +133,7 @@
 
     const-string p0, "persist.sys.unica.vulkan"
 
-    const/4 v0, 0x1
+    const/4 v0, 0x0
 
     invoke-static {p0, v0}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
 

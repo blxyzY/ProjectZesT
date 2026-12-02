@@ -174,10 +174,9 @@ if ! grep -q -F '"top_level_unica"' "$TOP_LEVEL_KEYS_FILE"; then
         > /dev/null
 fi
 
-# Show Vulkan renderer toggle if required
-if [[ "$(GET_PROP "ro.hwui.use_vulkan")" != "true" ]]; then
-    SET_PROP "system" "persist.sys.unica.vulkan" "false"
-fi
+# Default HWUI renderer to SkiaGL (user can opt-in to Vulkan via toggle)
+SET_PROP "system" "persist.sys.unica.vulkan" "false"
+SET_PROP "system" "debug.hwui.renderer" "skiagl"
 
 unset PATCH_INST CONTENT SECSETTINGS_APK SOFTWARE_UPDATE_UTILS
 unset ONEUI_VERSION_CONTROLLER MODEL_NAME_GETTER SEARCH_INDEXABLE_RESOURCES SEARCH_FEATURE_PROVIDER
