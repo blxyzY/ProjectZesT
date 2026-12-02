@@ -62,17 +62,18 @@ while IFS= read -r f; do
     fi
 done < <(find "$MODPATH/SecSetupWizard_Global.apk" -type f)
 
-# Ensure every locale in SecSetupWizard_Global.apk uses "Welcome to ProjectZesT" for intro_upper_title without duplicates
+# For any other locale not overridden above, preserve its native "Welcome" text and append " - ProjectZesT"
 python3 - "$SETUPWIZARD_APK" << 'PYEOF'
 import glob, os, re, sys
 root = sys.argv[1]
 for p in glob.glob(os.path.join(root, "res", "values*", "strings.xml")):
     src = open(p, "r", encoding="utf-8").read()
-    if 'name="intro_upper_title"' in src:
+    if 'name="intro_upper_title"' in src and "ProjectZesT" not in src:
         out = re.sub(
-            r'<string name="intro_upper_title">.*?</string>',
-            '<string name="intro_upper_title">Welcome to ProjectZesT</string>',
+            r'(<string name="intro_upper_title">)([^<]+)(</string>)',
+            lambda m: f"{m.group(1)}{m.group(2)} - ProjectZesT{m.group(3)}",
             src,
+            count=1,
         )
         if out != src:
             open(p, "w", encoding="utf-8").write(out)
