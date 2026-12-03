@@ -95,4 +95,11 @@ else
     "$SRC_DIR/scripts/internal/build_full_ota_zip.sh" "$TARGET_ZIP" "$OUTPUT_FILE" || exit 1
 fi
 
+if [ -f "$OUTPUT_FILE" ]; then
+    SHA256_HASH="$(sha256sum "$OUTPUT_FILE" | awk '{print $1}')"
+    printf "%s  %s\n" "$SHA256_HASH" "$(basename "$OUTPUT_FILE")" > "${OUTPUT_FILE}.sha256"
+    LOG "- SHA256: $SHA256_HASH"
+    LOG "- Checksum file: ${OUTPUT_FILE//$SRC_DIR\//}.sha256"
+fi
+
 exit 0

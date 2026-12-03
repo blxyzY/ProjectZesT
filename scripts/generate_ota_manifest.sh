@@ -18,8 +18,9 @@ GENERATE_OTA_INFO()
     BUILD_INFO="$(unzip -p "$FILE" "build_info.txt")"
 
     DATE="$(date +"%s")"
-    ID="$(sha256sum "$FILE" | cut -d " " -f 1 -s)"
-    ID="$ID $DATE"
+    local SHA256
+    SHA256="$(sha256sum "$FILE" | cut -d " " -f 1 -s)"
+    ID="$SHA256 $DATE"
     ID="$(sha256sum <<< "$ID" | cut -d " " -f 1 -s)"
 
     {
@@ -42,6 +43,8 @@ GENERATE_OTA_INFO()
         echo -n '      "size": '
         echo -n "$(wc -c "$FILE" | cut -d " " -f 1 -s)"
         echo    ','
+        echo    "      \"sha256\": \"$SHA256\","
+        echo    '      "changelog": "• Stability and performance improvements",'
         echo    '      "urls": ["INSERTURLHERE"],'
         echo -n '      "version": "'
         echo -n "$(grep "^version" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
