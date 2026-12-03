@@ -1,7 +1,0 @@
-id=controlcenter
-name=Control Center (native ROM)
-author=flexy
-description=Native SystemUI iOS Control Center replacing the Quick Settings split panel with a dedicated UN1CA Settings menu.
-upstreamAuthor=flexy
-version=2.24
-license=GPL-3.0-or-later (native adapter)

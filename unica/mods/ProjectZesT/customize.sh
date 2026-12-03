@@ -1,0 +1,161 @@
+# Multiple mods by ZesT (ProjectZesT combined iOS & native mods)
+# Includes:
+#   1. iOS Emoji & SF Pro Font (toggleable via ZesT Exclusive)
+#   2. iOS Volume Bar v0.9.22-beta (native SystemUI & SecSettings port)
+#   3. Dynamic Island v0.1.17 (native SystemUI & SecSettings port)
+#   4. iOS Control Center (native SystemUI port with elastic side-pull & blur throttle)
+#   5. iOS 27 Status Bar Icons (native SystemUI port)
+#   6. iOneUi 1.0 Native Animations (TouchWizHome_2017 & SystemUI)
+# shellcheck disable=SC2034
+SKIPUNZIP=1
+
+# ==============================================================================
+# 1. ProjectZesT iOS Emoji & SF Pro Font
+# ==============================================================================
+LOG "- Installing iOS Emoji & SF Pro Font assets and init rc"
+ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/zest_fonts/iOSColorEmoji.ttf" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/zest_fonts/iOSFont.ttf" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/zest_fonts/SFProRounded.ttf" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/init/init.zest.fonts.rc" 0 0 644 "u:object_r:system_file:s0"
+
+if [ -f "$WORK_DIR/system/system/etc/font_fallback.xml" ]; then
+    python3 - "$WORK_DIR/system/system/etc/font_fallback.xml" "$WORK_DIR/system/system/etc/zest_fonts/font_fallback_ios.xml" << 'PYEOF'
+import re, sys, xml.etree.ElementTree as ET
+src = open(sys.argv[1], "r", encoding="utf-8").read()
+def repl(m):
+    fname = m.group(1)
+    return f'<font weight="400" style="normal">{fname}</font>\n    <font weight="700" style="normal">{fname}</font>'
+out = re.sub(
+    r'<font\s+supportedAxes="[^"]+">\s*(Roboto-Regular\.ttf|RobotoFlex-Regular\.ttf|OneUISans-VF\.ttf)\s*(?:<axis[^/]*/>\s*)*</font>',
+    repl,
+    src,
+)
+out = re.sub(
+    r'(<font\s+weight="[^"]+"\s+style="[^"]+">)\s*(OneUISans-VF\.ttf)\s*(?:<axis[^/]*/>\s*)+(</font>)',
+    r'\1\2\3',
+    out,
+)
+ET.fromstring(out)
+open(sys.argv[2], "w", encoding="utf-8").write(out)
+PYEOF
+    SET_METADATA "system" "system/etc/zest_fonts/font_fallback_ios.xml" 0 0 644 "u:object_r:system_file:s0"
+fi
+
+if ! grep -q '(allow init system_file (file (mounton)))' "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"; then
+    echo '(allow init system_file (file (mounton)))' >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+fi
+
+# ==============================================================================
+# 2. iOS Control Center (native SystemUI port)
+# ==============================================================================
+DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk" || return 1
+if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/controlcenter/NativeBridge.smali" > /dev/null; then
+    ABORT "Control Center is already in the decoded target. Rebuild from a clean target."
+    return 1
+fi
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/controlcenter/0001-Add-native-Control-Center-renderer.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/controlcenter/0002-Connect-native-Control-Center-to-SystemUI.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/controlcenter/0003-Tune-Control-Center-overrides.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/controlcenter/0004-Add-elastic-overshoot-to-split-panel-side-swipe.patch" || return 1
+SET_PROP "system" "ro.unica.control_center" "true"
+
+# ==============================================================================
+# 3. Dynamic Island v0.1.17 (native SystemUI & SecSettings port)
+# ==============================================================================
+if [[ "$TARGET_CODENAME" =~ ^(a23)$ ]]; then
+    if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/dynamicisland/island/NativeBridge.smali" > /dev/null; then
+        ABORT "The old APK-based island is already in the decoded target. Rebuild from a clean target."
+        return 1
+    fi
+    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+        "$MODPATH/patches/island/SystemUI.apk/0001-Add-native-Dynamic-Island-0.1.17-renderer.patch" || return 1
+    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+        "$MODPATH/patches/island/SystemUI.apk/0002-Connect-native-Dynamic-Island-to-SystemUI.patch" || return 1
+
+    DECODE_APK "system" "priv-app/SecSettings/SecSettings.apk" || return 1
+    APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
+        "$MODPATH/patches/island/SecSettings.apk/0001-Add-native-Dynamic-Island-0.1.17-settings.patch" || return 1
+    SET_PROP "system" "ro.unica.dynamic_island" "true"
+fi
+
+# ==============================================================================
+# 4. iOS Volume Bar v0.9.22-beta (native SystemUI port; settings in ZesT Exclusive)
+# ==============================================================================
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/iosvolume/SystemUI.apk/0001-Add-native-iOS-Volume-Bar-renderer.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/iosvolume/SystemUI.apk/0002-Connect-native-iOS-Volume-Bar-to-SystemUI.patch" || return 1
+
+# ==============================================================================
+# 5. iOS 27 Status Bar Icons (native SystemUI port)
+# ==============================================================================
+if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/pixelstatusicons/NativeIconsBridge.smali" > /dev/null; then
+    ABORT "iOS 27 Status Icons is already in the decoded SystemUI.apk. Rebuild from a clean target."
+    return 1
+fi
+LOG "- Adding SFProRounded-Bold.otf asset and iOS status bar vector drawables to SystemUI.apk"
+EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/pixelstatusicons\""
+EVAL "cp -a \"$MODPATH/SystemUI.apk/assets/pixelstatusicons/SFProRounded-Bold.otf\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/pixelstatusicons/SFProRounded-Bold.otf\""
+EVAL "cp -a \"$MODPATH/SystemUI.apk/res/drawable/\"*.xml \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/res/drawable/\""
+
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/statusicons/0001-Add-native-iOS-27-status-icons-renderer.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/statusicons/0002-Connect-native-iOS-27-status-icons-to-SystemUI.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/statusicons/0003-Add-Kotlin-Intrinsics-and-RangesKt-helpers.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/statusicons/0004-Update-native-iOS-27-status-icons-overrides.patch" || return 1
+
+# Improve status bar icons: force iOS SF Pro Rounded font, keep One UI hotspot, use iOS airplane
+SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "smali_classes6/dev/flexy/pixelstatusicons/FontFix.smali" "replaceall" \
+    'pixelstatusicons/SFProRounded-Mid.otf' \
+    'pixelstatusicons/SFProRounded-Bold.otf' > /dev/null
+SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "smali_classes6/dev/flexy/pixelstatusicons/IconRemap.smali" "replaceall" \
+    '"sec_stat_sys_hotspot"' '"_skip_sec_hotspot"' > /dev/null
+SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "smali_classes6/dev/flexy/pixelstatusicons/IconRemap.smali" "replaceall" \
+    '"stat_sys_hotspot"' '"_skip_stat_hotspot"' > /dev/null
+
+if [ -d "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes3/com/android/systemui/statusbar/policy" ]; then
+    EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes7/com/android/systemui/statusbar\""
+    EVAL "mv \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes3/com/android/systemui/statusbar/policy\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes7/com/android/systemui/statusbar/policy\""
+fi
+SET_PROP "system" "ro.unica.status_icons" "true"
+
+# ==============================================================================
+# 6. iOneUi 1.0 Native Animations (TouchWizHome_2017 & SystemUI)
+# ==============================================================================
+DECODE_APK "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" || return 1
+if compgen -G "$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk/smali*/io/orvex/oneui/xposed/NativeBridge.smali" > /dev/null; then
+    ABORT "iOneUi is already in the decoded TouchWizHome_2017.apk. Rebuild from a clean target."
+    return 1
+fi
+APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
+    "$MODPATH/patches/ioneui/TouchWizHome_2017.apk/0001-Add-native-iOneUi-launcher-engine.patch" || return 1
+APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
+    "$MODPATH/patches/ioneui/TouchWizHome_2017.apk/0002-Connect-native-iOneUi-to-TouchWizHome.patch" || return 1
+APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
+    "$MODPATH/patches/ioneui/TouchWizHome_2017.apk/0003-Update-iOneUi-defaults-and-hooks.patch" || return 1
+
+if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/io/orvex/oneui/xposed/NativeBridge.smali" > /dev/null; then
+    ABORT "iOneUi is already in the decoded SystemUI.apk. Rebuild from a clean target."
+    return 1
+fi
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/ioneui/SystemUI.apk/0001-Add-native-iOneUi-systemui-engine.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/ioneui/SystemUI.apk/0002-Connect-native-iOneUi-to-SystemUI.patch" || return 1
+SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali" "replace" \
+    "onCreate()V" \
+    "invoke-super {p0}, Landroid/app/Application;->onCreate()V" \
+    "invoke-super {p0}, Landroid/app/Application;->onCreate()V\n\n    invoke-static {p0}, Lio/orvex/oneui/xposed/NativeBridge;->initSystemUi(Landroid/app/Application;)V" \
+    > /dev/null

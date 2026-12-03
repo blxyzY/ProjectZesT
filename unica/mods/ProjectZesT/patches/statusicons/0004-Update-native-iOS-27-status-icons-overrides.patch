@@ -1,0 +1,90 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Update native iOS 27 status icons overrides
+
+diff --git a/smali_classes6/dev/flexy/pixelstatusicons/NativeIconsBridge$1.smali b/smali_classes6/dev/flexy/pixelstatusicons/NativeIconsBridge$1.smali
+--- a/smali_classes6/dev/flexy/pixelstatusicons/NativeIconsBridge$1.smali
++++ b/smali_classes6/dev/flexy/pixelstatusicons/NativeIconsBridge$1.smali
+@@ -10,7 +10,10 @@
+ 
+ # virtual methods
+ .method public final onChange(Z)V
+-    .locals 0
++    .locals 1
+     invoke-static {}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->refreshState()V
++    invoke-static {}, Landroid/os/Process;->myPid()I
++    move-result v0
++    invoke-static {v0}, Landroid/os/Process;->killProcess(I)V
+     return-void
+ .end method
+diff --git a/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali b/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali
+--- a/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali
++++ b/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali
+@@ -1136,37 +1136,37 @@
+ 
+     .line 228
+     .local v1, "path":Landroid/graphics/Path;
+-    new-instance v0, Lkotlin/text/Regex;
++    new-instance v0, Ljava/util/ArrayList;
+ 
+-    const-string v2, "[MLHVCZ]|-?\\d*\\.?\\d+"
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+ 
+-    invoke-direct {v0, v2}, Lkotlin/text/Regex;-><init>(Ljava/lang/String;)V
++    const-string v2, "[MLHVCZ]|-?\\d*\\.?\\d+"
+ 
+-    move-object v2, p1
++    invoke-static {v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+ 
+-    check-cast v2, Ljava/lang/CharSequence;
++    move-result-object v2
+ 
+-    const/4 v3, 0x2
++    invoke-virtual {v2, p1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+ 
+-    const/4 v4, 0x0
++    move-result-object v2
+ 
+-    const/4 v8, 0x0
++    :pb_tok_loop
++    invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
+ 
+-    invoke-static {v0, v2, v8, v3, v4}, Lkotlin/text/Regex;->findAll$default(Lkotlin/text/Regex;Ljava/lang/CharSequence;IILjava/lang/Object;)Lkotlin/sequences/Sequence;
++    move-result v3
+ 
+-    move-result-object v0
++    if-eqz v3, :pb_tok_done
+ 
+-    new-instance v2, Ldev/flexy/pixelstatusicons/PixelBattery$$ExternalSyntheticLambda0;
++    invoke-virtual {v2}, Ljava/util/regex/Matcher;->group()Ljava/lang/String;
+ 
+-    invoke-direct {v2}, Ldev/flexy/pixelstatusicons/PixelBattery$$ExternalSyntheticLambda0;-><init>()V
++    move-result-object v3
+ 
+-    invoke-static {v0, v2}, Lkotlin/sequences/SequencesKt;->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
++    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+-    move-result-object v0
++    goto :pb_tok_loop
+ 
+-    invoke-static {v0}, Lkotlin/sequences/SequencesKt;->toList(Lkotlin/sequences/Sequence;)Ljava/util/List;
+-
+-    move-result-object v0
++    :pb_tok_done
++    const/4 v8, 0x0
+ 
+     .line 229
+     .local v0, "tokens":Ljava/util/List;
+@@ -2066,7 +2066,11 @@
+     .line 133
+     sget-object v3, Ldev/flexy/pixelstatusicons/PixelBattery;->paint:Landroid/graphics/Paint;
+ 
+-    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
++    invoke-virtual {v11}, Ldev/flexy/pixelstatusicons/PixelBattery$Colors;->getFill()I
++
++    move-result v5
++
++    invoke-virtual {v3, v5}, Landroid/graphics/Paint;->setColor(I)V
+ 
+     .line 134
+     sget-object v3, Ldev/flexy/pixelstatusicons/PixelBattery;->cap:Landroid/graphics/Path;
