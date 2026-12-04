@@ -189,4 +189,8 @@ if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
     fi
 fi
 
+if [ -n "${TARGET_EXTRA_VENDOR:-}" ]; then
+    "$SRC_DIR/scripts/internal/build_variant_vendors.sh" || exit 1
+fi
+
 exit 0

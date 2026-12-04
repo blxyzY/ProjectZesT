@@ -499,6 +499,11 @@ fi
     else
         echo "TARGET_EXTRA_FIRMWARES=\"\""
     fi
+    if [ "${#TARGET_EXTRA_VENDOR[@]}" -ge 1 ]; then
+        echo "TARGET_EXTRA_VENDOR=\"$(IFS=":"; printf '%s' "${TARGET_EXTRA_VENDOR[*]}")\""
+    else
+        echo "TARGET_EXTRA_VENDOR=\"\""
+    fi
     GET_BUILD_VAR "TARGET_PLATFORM_SDK_VERSION"
     GET_BUILD_VAR "TARGET_PRODUCT_SHIPPING_API_LEVEL"
     GET_BUILD_VAR "TARGET_BOARD_API_LEVEL"
