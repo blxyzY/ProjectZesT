@@ -5,7 +5,7 @@
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecPreference android:icon="@drawable/ic_zest_theme" android:title="@string/zest_theme_title" android:key="zest_exclusive_theme_pref" android:summary="@string/zest_theme_summary" />
     <SecPreference android:icon="@drawable/ic_zest_ios_mods" android:title="@string/zest_ios_mods_category_title" android:key="zest_ios_mods_hub" android:summary="@string/zest_set_111" android:fragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" />
-    <SecPreference android:icon="@drawable/ic_zest_ioneui" android:title="@string/zest_set_076" android:key="unica_ioneui" android:summary="@string/zest_set_112" android:fragment="io.mesalabs.unica.settings.exclusive.IoOneUiSettingsFragment" />
+    <SecSwitchPreference android:icon="@drawable/ic_zest_ioneui" android:title="@string/zest_set_076" android:key="unica_ioneui" android:summary="@string/zest_set_112" settings:controller="io.mesalabs.unica.settings.exclusive.IoOneUiPreferenceController" />
     <SecPreference android:icon="@drawable/ic_zest_system_mods" android:title="@string/zest_exclusive_features_category_title" android:key="zest_system_mods_hub" android:summary="@string/zest_set_113" android:fragment="io.mesalabs.unica.settings.exclusive.ZestSystemModsFragment" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <Preference android:title="@string/unica_rom_version_title" android:key="zest_rom_version" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.ROMVersionPreferenceController" />
