@@ -58,6 +58,8 @@
   <string name="unica_island_card_roundness_custom">모서리 반경 직접 조절</string>
   <string name="unica_island_card_roundness_desc">펼친 카드의 모서리를 조절합니다. 반경이 클수록 더 둥글어집니다. 축소 알약과 버튼 모양은 유지됩니다.</string>
   <string name="unica_island_card_roundness_summary">기존 모양을 유지하거나 모서리 반경을 직접 조절합니다.</string>
+  <string name="unica_island_charging_ring_bolt">번개</string>
+  <string name="unica_island_charging_ring_level">배터리 잔량</string>
   <string name="unica_island_charging_statistics_note">전력은 충전기 정격이 아닌 배터리 측 추정값입니다. 통계는 측정을 켠 뒤 관측한 구간만 포함합니다. 화면 상태별 충전량 변화는 추정치이며, 기기가 충전량을 제공하지 않으면 mAh를 숨깁니다.</string>
   <string name="unica_island_compact_event_icons">작은 이벤트 카드 아이콘</string>
   <string name="unica_island_compact_event_icons_desc">펼친 충전·소리 모드 등 이벤트 카드의 아이콘을 기존의 작은 크기로 표시해요. 기본값은 꺼짐이에요.</string>
@@ -92,6 +94,8 @@
   <string name="unica_island_diagnostics_title">진단</string>
   <string name="unica_island_experimental_recovery">알림 호환성 복구 · 실험</string>
   <string name="unica_island_experimental_recovery_desc">알림이나 활동이 누락될 때만 켜세요. 사용 중인 앱·묶음 요약 알림 수신과 기본 배너 처리를 One UI 8 대체 방식으로 전환하고 활동 감지 범위를 넓힙니다. 사용 중인 앱 알림 제외 설정보다 우선하며 기본값은 꺼짐입니다.</string>
+  <string name="unica_island_fold_separate">펼친 화면은 따로</string>
+  <string name="unica_island_fold_shared">두 화면 같은 위치</string>
   <string name="unica_island_foreground_notifications">사용 중인 앱의 알림</string>
   <string name="unica_island_foreground_notifications_desc">끔: 기본 배너 유지. 켬: 카드로도 표시합니다.</string>
   <string name="unica_island_glow_album">음악은 앨범 색상 사용</string>
@@ -154,9 +158,7 @@
   <string name="unica_island_hub_about">정보</string>
   <string name="unica_island_hub_author">만든 사람</string>
   <string name="unica_island_hub_credits">크레딧</string>
-  <string name="unica_island_hub_credits_text">"@cryyear의 DynamicIsland(github.com/Spottq)에서 영감을 받아 새로 구현했습니다. 규칙 파일 형식은 LiveBridge를 따릅니다. Xposed API는 rovo89 (Apache-2.0).
-
-오류 수정 및 도움: @UnkilBonki (텔레그램)."</string>
+  <string name="unica_island_hub_credits_text">\@cryyear의 DynamicIsland(github.com/Spottq)에서 영감을 받아 새로 구현했습니다. 규칙 파일 형식은 LiveBridge를 따릅니다. Xposed API는 rovo89 (Apache-2.0).</string>
   <string name="unica_island_hub_display">표시와 모션</string>
   <string name="unica_island_hub_display_sum">카드 헤더, 파형, 햅틱, 시간</string>
   <string name="unica_island_hub_events">시스템 이벤트</string>
@@ -177,6 +179,7 @@
   <string name="unica_island_island_camera_in_use">카메라 사용 중</string>
   <string name="unica_island_island_camera_microphone_in_use">카메라·마이크 사용 중</string>
   <string name="unica_island_island_casting_screen">화면 전송 중</string>
+  <string name="unica_island_island_charge_bypass">휴대폰에 직접 전원 공급 중</string>
   <string name="unica_island_island_charge_connected">충전기 연결됨</string>
   <string name="unica_island_island_charge_full">충전 완료</string>
   <string name="unica_island_island_charge_gain">약 %1$s%%</string>
@@ -184,6 +187,7 @@
   <string name="unica_island_island_charge_live">%1$s · %2$s · %3$s</string>
   <string name="unica_island_island_charge_minutes">%1$d분 %2$d초</string>
   <string name="unica_island_island_charge_now">지금: %1$s</string>
+  <string name="unica_island_island_charge_protected">배터리 보호 중</string>
   <string name="unica_island_island_charge_screen_off">화면 꺼짐: %1$s · %2$s</string>
   <string name="unica_island_island_charge_screen_on">화면 켜짐: %1$s · %2$s</string>
   <string name="unica_island_island_charge_seconds">%1$d초</string>
@@ -247,6 +251,9 @@
   <string name="unica_island_island_vibrate">진동</string>
   <string name="unica_island_island_wired_headset">유선 이어폰</string>
   <string name="unica_island_island_wireless_charging">무선 충전</string>
+  <string name="unica_island_landscape_camera">측면 카메라 위치</string>
+  <string name="unica_island_landscape_hidden">숨기기</string>
+  <string name="unica_island_landscape_top">상단 중앙</string>
   <string name="unica_island_low_performance_desc">블러와 움직이는 효과를 줄여 기기 부담을 낮춥니다.</string>
   <string name="unica_island_low_performance_details">"내부 요소의 블러는 부드러운 투명도 전환으로 대체합니다. 카드 배경 블러는 불투명한 검은 배경으로 바꿉니다. 음악 효과는 앨범 색상을 정적으로 표시하고 앨범 전환 효과를 멈춥니다. 파형은 정적으로 표시하며 오디오 분석을 중지합니다. 움직이는 아이콘은 완료된 모습으로 표시하되 배터리 잔량 등 실제 상태는 계속 반영합니다. 지속적인 움직임은 최대 30fps, 터치 반응과 확장·축소는 최대 60fps로 제한합니다.
 
@@ -258,7 +265,7 @@
   <string name="unica_island_material_frosted">프로스티드 글라스</string>
   <string name="unica_island_material_style">카드 재질</string>
   <string name="unica_island_notch_style">노치 스타일</string>
-  <string name="unica_island_notch_style_desc">작은 알약을 화면 위쪽 가장자리에 매달린 모양(윗면 평평, 아래만 둥글게)으로 그려 노치와 어우러지게 합니다. iMotion에서는 쓰이지 않습니다.</string>
+  <string name="unica_island_notch_style_desc">아일랜드를 화면 가장자리에 붙입니다. iMotion 카드는 노치에서 펼쳐집니다.</string>
   <string name="unica_island_perf_covered">위의 저성능 모드가 이 항목을 모두 적용하고 있습니다.</string>
   <string name="unica_island_perf_glow_link">글로우를 끄거나 더 약하고 차분하게</string>
   <string name="unica_island_perf_lighter">효과 줄이기</string>
@@ -286,6 +293,8 @@
   <string name="unica_island_pos_auto_desc">기본값: 아일랜드가 카메라 위에 있고 거기서 자라납니다</string>
   <string name="unica_island_pos_center">가운데</string>
   <string name="unica_island_pos_center_desc">상태바 가운데에 일반 알약 모양으로 둡니다</string>
+  <string name="unica_island_pos_editing_folded">접은 화면을 조정하고 있습니다. 펼친 화면을 조정하려면 휴대폰을 펼치고 이 페이지를 다시 여세요.</string>
+  <string name="unica_island_pos_editing_unfolded">펼친 화면을 조정하고 있습니다. 접은 화면을 조정하려면 휴대폰을 접고 이 페이지를 다시 여세요.</string>
   <string name="unica_island_pos_left">왼쪽</string>
   <string name="unica_island_pos_left_desc">왼쪽 끝에서 화면 너비의 4분의 1 지점</string>
   <string name="unica_island_pos_live">위쪽의 실제 상태바를 보세요. 아일랜드가 샘플을 띄우고, 아래를 바꾸는 대로 움직입니다.</string>
@@ -465,6 +474,7 @@
   <string name="unica_island_search_terms_calls">전화 통화 다이얼러 보이스톡 음성</string>
   <string name="unica_island_search_terms_camera">카메라 홀 펀치홀 노치 구멍 직경 지름 여백 보정 캘리브레이션</string>
   <string name="unica_island_search_terms_charging_effect">삼성 기본 원래 충전 애니메이션 효과 번개 번쩍 배터리</string>
+  <string name="unica_island_search_terms_charging_number">숫자 퍼센트 잔량 충전 링 번개 배터리</string>
   <string name="unica_island_search_terms_colour">색 색상 색감 컬러 테마 강조색 틴트 팔레트 채도</string>
   <string name="unica_island_search_terms_compatibility">호환 호환성 삼성 복구 우회 누락 감지 수정중 실험 One UI</string>
   <string name="unica_island_search_terms_diagnostics">진단 로그 보고서 디버그 오류 크래시 충돌</string>
@@ -496,6 +506,7 @@
   <string name="unica_island_search_terms_timing">시간 타이머 초 유지 자동 열기 닫기 접기 사라짐</string>
   <string name="unica_island_search_terms_torch">손전등 플래시 토치 라이트 불빛</string>
   <string name="unica_island_search_terms_transition_blur">블러 흐림 모션 전환 끊김 버벅 렉 느림 성능 애니메이션 부드럽게</string>
+  <string name="unica_island_search_terms_unfolded">폴더블 접기 펼치기 펼친 접은 커버 메인 화면 위치 따로</string>
   <string name="unica_island_search_terms_unlock">잠금 해제 지문 얼굴 핀 패턴 비밀번호 생체 인증 신뢰 잠금화면</string>
   <string name="unica_island_search_terms_waveform">파형 시각화 비주얼라이저 오디오 소리 음악 스펙트럼</string>
   <string name="unica_island_search_terms_wide_charging">넓은 긴 큰 작은 크기 충전 팝업 알약 너비</string>
@@ -518,6 +529,8 @@
   <string name="unica_island_setting_card_header_desc">라이브 알림 카드 위에 앱 이름과 시간을 표시합니다.</string>
   <string name="unica_island_setting_charging_info">충전 상세 카드</string>
   <string name="unica_island_setting_charging_info_desc">충전기를 연결한 동안 배터리 전류·추정 전력·온도를 계속 표시합니다.</string>
+  <string name="unica_island_setting_charging_number">충전 링 가운데</string>
+  <string name="unica_island_setting_charging_number_desc">충전 중 충전 알약의 배터리 링 가운데에 보여 줄 것을 고릅니다.</string>
   <string name="unica_island_setting_charging_stats">충전 통계</string>
   <string name="unica_island_setting_charging_stats_desc">충전 상세 카드에서 화면별 시간·충전량을 측정합니다.</string>
   <string name="unica_island_setting_charging_text">충전 카드를 텍스트 줄로</string>
@@ -569,6 +582,8 @@
   <string name="unica_island_setting_progress_foreground_desc">열어 둔 앱의 다운로드·전송도 카드로 보여 줍니다.</string>
   <string name="unica_island_setting_screen_recording">화면 녹화</string>
   <string name="unica_island_setting_screen_recording_desc">화면 녹화를 타이머와 중지 버튼과 함께 아일랜드에 보여 줍니다. 끄면 시스템의 표시와 알림에 맡깁니다.</string>
+  <string name="unica_island_setting_separate_unfolded">폴더블 화면</string>
+  <string name="unica_island_setting_separate_unfolded_desc">폴더블에서 펼친 화면은 자기 위치와 카메라 보정을 따로 가집니다. 조정하려는 화면에서 이 페이지를 여세요.</string>
   <string name="unica_island_setting_shade_media">알림창의 음악 플레이어</string>
   <string name="unica_island_setting_shade_media_desc">알림창에 아일랜드 음악 카드를 표시합니다.</string>
   <string name="unica_island_setting_smart_rules">배달·택시·길안내·기기 연결 카드</string>
@@ -587,7 +602,7 @@
   <string name="unica_island_show_in_fullscreen">세로 전체 화면에서도 표시</string>
   <string name="unica_island_show_in_fullscreen_desc">카메라처럼 상태 표시줄을 숨기는 앱에서도 진행 중인 활동을 표시합니다. 잠금 화면·AOD에서는 숨기며, 표시할 활동이 없을 때도 숨깁니다.</string>
   <string name="unica_island_show_in_landscape">가로 모드·게임에서도 표시</string>
-  <string name="unica_island_show_in_landscape_desc">휴대폰을 가로로 돌렸을 때와 게임 같은 전체 화면 앱에서도 아일랜드를 표시합니다. 잠금 화면·AOD에서는 숨깁니다. 가로 화면 배치는 세로보다 덜 다듬어져 있습니다.</string>
+  <string name="unica_island_show_in_landscape_desc">전체 화면 앱을 포함하여 가로 모드에서 아일랜드를 표시합니다.</string>
   <string name="unica_island_size_auto">자동</string>
   <string name="unica_island_size_height">높이</string>
   <string name="unica_island_size_keep">가장 넓어진 너비 유지</string>
@@ -701,7 +716,8 @@
   <string name="unica_island_ui_input_range">%1$d~%2$d 사이로 입력하세요. 최소 너비는 최대 너비를 넘을 수 없습니다.</string>
   <string name="unica_island_ui_language_scope">설정 앱의 언어를 바꿉니다. 아일랜드 카드는 기기 언어를 따릅니다.</string>
   <string name="unica_island_ui_no_apps_found">검색 결과 없음</string>
-  <string name="unica_island_ui_notification_all">배너 알림과 무음 알림</string>
+  <string name="unica_island_ui_notification_all">소리 나는 모든 알림</string>
+  <string name="unica_island_ui_notification_all_silent">무음 포함 모든 알림</string>
   <string name="unica_island_ui_notification_banners">배너로 뜨는 알림만</string>
   <string name="unica_island_ui_notification_mode">알림 카드</string>
   <string name="unica_island_ui_notification_off">끔 (기본 배너 사용)</string>
@@ -735,6 +751,9 @@
   <string name="unica_island_ui_wave_audio">소리에 반응</string>
   <string name="unica_island_ui_wave_demo">데모 애니메이션</string>
   <string name="unica_island_ui_wave_motion">파형 움직임</string>
+  <string name="unica_island_unlock_notice_icons">아이콘만</string>
+  <string name="unica_island_unlock_notice_off">끄기</string>
+  <string name="unica_island_unlock_notice_words">아이콘과 방법 이름</string>
   <string name="unica_island_wiz_intro">아래 다섯 단계에 답해 주세요. 맨 아래에서 규칙을 만들기 전에 알림 글을 넣어 시험해 볼 수 있어요.</string>
   <string name="unica_island_wiz_kind_flow">단계가 이어지는 일</string>
   <string name="unica_island_wiz_kind_flow_sum">주문, 택시, 택배처럼 주문함, 오는 중, 도착으로 이어지는 일이에요. 카드가 얼마나 왔는지 막대로 보여줘요.</string>
@@ -761,4 +780,7 @@
   <string name="unica_island_wiz_try_yes">규칙이 읽은 것: %s</string>
   <string name="unica_island_wiz_word_sum">알림 글에 이 단어가 있으면 어느 앱이든 이 규칙으로 읽어요</string>
   <string name="unica_island_xposed_description">ColorOS / HyperOS 스타일의 다이나믹 아일랜드: One UI의 Now Bar 상태바 캡슐을 대체합니다.</string>
+  <string name="unica_island_island_stopwatch">스톱워치</string>
+  <string name="unica_island_island_timer">타이머</string>
+  <string name="unica_island_landscape_position">가로 모드 위치</string>
 </resources>

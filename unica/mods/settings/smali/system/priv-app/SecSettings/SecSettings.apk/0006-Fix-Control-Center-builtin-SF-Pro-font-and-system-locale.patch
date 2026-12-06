@@ -1,0 +1,79 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@unica>
+Date: Thu, 3 Dec 2026 00:00:00 +0700
+Subject: [PATCH] Control Center: built-in SF Pro font fallback and full system locale support
+
+---
+diff --git a/smali_classes5/dev/flexy/controlcenter/SettingsProvider.smali b/smali_classes5/dev/flexy/controlcenter/SettingsProvider.smali
+--- a/smali_classes5/dev/flexy/controlcenter/SettingsProvider.smali
++++ b/smali_classes5/dev/flexy/controlcenter/SettingsProvider.smali
+@@ -172,6 +172,18 @@
+ 
+     if-nez v1, :cond_1
+ 
++    new-instance v0, Ljava/io/File;
++
++    const-string v1, "/system/etc/zest_fonts/iOSFont.ttf"
++
++    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0}, Ljava/io/File;->isFile()Z
++
++    move-result v1
++
++    if-nez v1, :cond_1
++
+     :cond_0
+     new-instance v0, Ljava/io/FileNotFoundException;
+ 
+diff --git a/smali_classes5/dev/flexy/controlcenter/SettingsActivity.smali b/smali_classes5/dev/flexy/controlcenter/SettingsActivity.smali
+--- a/smali_classes5/dev/flexy/controlcenter/SettingsActivity.smali
++++ b/smali_classes5/dev/flexy/controlcenter/SettingsActivity.smali
+@@ -2073,11 +2073,7 @@
+     return-object v0
+ 
+     :cond_0
+-    sget v0, Ldev/flexy/controlcenter/R$string;->font_not_chosen:I
+-
+-    invoke-direct {p0, v0}, Ldev/flexy/controlcenter/SettingsActivity;->s(I)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "SF Pro (Built-in)"
+ 
+     goto :goto_0
+ .end method
+diff --git a/smali_classes5/dev/flexy/controlcenter/SettingsActivity$Localized.smali b/smali_classes5/dev/flexy/controlcenter/SettingsActivity$Localized.smali
+--- a/smali_classes5/dev/flexy/controlcenter/SettingsActivity$Localized.smali
++++ b/smali_classes5/dev/flexy/controlcenter/SettingsActivity$Localized.smali
+@@ -63,6 +63,31 @@
+     .line 112
+     iput-boolean p1, p0, Ldev/flexy/controlcenter/SettingsActivity$Localized;->english:Z
+ 
++    invoke-virtual {p0}, Ldev/flexy/controlcenter/SettingsActivity$Localized;->getBaseContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    invoke-static {v0}, Ldev/flexy/controlcenter/GlobalPrefs;->open(Landroid/content/Context;)Landroid/content/SharedPreferences;
++
++    move-result-object v0
++
++    const-string v1, "lang"
++
++    const/4 v2, 0x0
++
++    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
++
++    move-result v0
++
++    if-nez v0, :use_forced_locale
++
++    const/4 v0, 0x0
++
++    iput-object v0, p0, Ldev/flexy/controlcenter/SettingsActivity$Localized;->res:Landroid/content/res/Resources;
++
++    return-void
++
++    :use_forced_locale
+     .line 113
+     new-instance v1, Landroid/content/res/Configuration;
+ 

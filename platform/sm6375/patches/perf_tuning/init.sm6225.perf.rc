@@ -1,0 +1,42 @@
+# Galaxy A23 (sm6225 / Snapdragon 680 / Adreno 610) boot & runtime performance tuning
+
+# Prevent Perfetto traced crash-loop (exits 1 -> flags_health_check UPDATABLE_CRASHING every 5s)
+on post-fs-data
+    setprop persist.traced.enable 0
+    stop traced
+    stop traced_relay
+    stop traced_probes
+
+on property:persist.traced.enable=1
+    setprop persist.traced.enable 0
+    stop traced
+    stop traced_relay
+    stop traced_probes
+
+on property:sys.boot_completed=1
+    # ZRAM & VM responsiveness (eliminate 8-page swap read-ahead & order:0 binder alloc stalls)
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/vfs_cache_pressure 60
+    write /proc/sys/vm/dirty_ratio 15
+    write /proc/sys/vm/dirty_background_ratio 5
+    write /proc/sys/vm/watermark_boost_factor 0
+    write /proc/sys/vm/watermark_scale_factor 125
+    write /proc/sys/vm/stat_interval 10
+    write /proc/sys/kernel/sched_schedstats 0
+
+    # UFS block queue tuning (lower random-read latency for app cold starts)
+    write /sys/block/sda/queue/read_ahead_kb 128
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    write /sys/block/sda/queue/rq_affinity 2
+
+    # Both clusters (Cortex-A53 + Cortex-A73) schedutil fast ramp-up on touch/render/camera bursts
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 20000
+
+    # Foreground UI / animation scheduling boost
+    write /dev/stune/top-app/schedtune.boost 10
+    write /dev/stune/top-app/schedtune.prefer_idle 1

@@ -58,6 +58,8 @@
   <string name="unica_island_card_roundness_custom">自定义圆角半径</string>
   <string name="unica_island_card_roundness_desc">调整展开卡片的圆角。半径越大，卡片越圆润。收起的胶囊和按钮形状保持不变。</string>
   <string name="unica_island_card_roundness_summary">保留原有形状，或自行调整圆角半径。</string>
+  <string name="unica_island_charging_ring_bolt">闪电</string>
+  <string name="unica_island_charging_ring_level">电量</string>
   <string name="unica_island_charging_statistics_note">功率为电池侧估算值，并非充电器额定功率。统计仅包含开启测量后实际观测的时段。按屏幕状态划分的充电量为估算值；设备不提供充电量数据时隐藏mAh。</string>
   <string name="unica_island_compact_event_icons">小号事件卡片图标</string>
   <string name="unica_island_compact_event_icons_desc">在展开的充电、声音模式等事件卡片中使用原来的小号图标。默认关闭。</string>
@@ -92,6 +94,8 @@
   <string name="unica_island_diagnostics_title">诊断</string>
   <string name="unica_island_experimental_recovery">通知兼容性恢复·实验功能</string>
   <string name="unica_island_experimental_recovery_desc">仅在通知或活动缺失时启用。切换到 One UI 8 的替代通知处理方式，接收当前应用和分组摘要通知，调整系统横幅处理并扩大活动检测范围。优先于排除当前应用通知的设置。默认关闭。</string>
+  <string name="unica_island_fold_separate">展开时单独位置</string>
+  <string name="unica_island_fold_shared">两个屏幕使用同一位置</string>
   <string name="unica_island_foreground_notifications">正在使用的应用通知</string>
   <string name="unica_island_foreground_notifications_desc">关闭：保持系统横幅。开启：同时显示为卡片。</string>
   <string name="unica_island_glow_album">音乐使用专辑配色</string>
@@ -154,9 +158,7 @@
   <string name="unica_island_hub_about">关于</string>
   <string name="unica_island_hub_author">开发者</string>
   <string name="unica_island_hub_credits">致谢</string>
-  <string name="unica_island_hub_credits_text">"受 @cryyear 的 DynamicIsland (github.com/Spottq) 启发并重新实现。规则文件格式来自 LiveBridge。Xposed API 来自 rovo89 (Apache-2.0)。
-
-错误修复与协助：@UnkilBonki (Telegram)。"</string>
+  <string name="unica_island_hub_credits_text">受 @cryyear 的 DynamicIsland (github.com/Spottq) 启发并重新实现。规则文件格式来自 LiveBridge。Xposed API 来自 rovo89 (Apache-2.0)。</string>
   <string name="unica_island_hub_display">显示与动画</string>
   <string name="unica_island_hub_display_sum">标题栏、波形、触觉、时长</string>
   <string name="unica_island_hub_events">系统事件</string>
@@ -177,6 +179,7 @@
   <string name="unica_island_island_camera_in_use">正在使用相机</string>
   <string name="unica_island_island_camera_microphone_in_use">正在使用相机和麦克风</string>
   <string name="unica_island_island_casting_screen">正在投屏</string>
+  <string name="unica_island_island_charge_bypass">正在直接为手机供电</string>
   <string name="unica_island_island_charge_connected">已连接充电器</string>
   <string name="unica_island_island_charge_full">充电完成</string>
   <string name="unica_island_island_charge_gain">约%1$s%%</string>
@@ -184,6 +187,7 @@
   <string name="unica_island_island_charge_live">%1$s · %2$s · %3$s</string>
   <string name="unica_island_island_charge_minutes">%1$d分钟%2$d秒</string>
   <string name="unica_island_island_charge_now">当前：%1$s</string>
+  <string name="unica_island_island_charge_protected">电池保护中</string>
   <string name="unica_island_island_charge_screen_off">息屏：%1$s · %2$s</string>
   <string name="unica_island_island_charge_screen_on">亮屏：%1$s · %2$s</string>
   <string name="unica_island_island_charge_seconds">%1$d秒</string>
@@ -247,6 +251,9 @@
   <string name="unica_island_island_vibrate">振动</string>
   <string name="unica_island_island_wired_headset">有线耳机</string>
   <string name="unica_island_island_wireless_charging">无线充电</string>
+  <string name="unica_island_landscape_camera">侧边摄像头处</string>
+  <string name="unica_island_landscape_hidden">隐藏</string>
+  <string name="unica_island_landscape_top">顶部居中</string>
   <string name="unica_island_low_performance_desc">减少模糊和动态效果，降低渲染负担。</string>
   <string name="unica_island_low_performance_details">"内容模糊改为交叉淡化，卡片背景模糊改为不透明黑色。音乐效果保留静态专辑色调和静止封面。波形静止并停止音频分析。动态图标显示结束帧，同时继续反映电量等实际状态。持续动画最高 30fps，触摸反馈及展开/收起最高 60fps。
 
@@ -258,7 +265,7 @@
   <string name="unica_island_material_frosted">磨砂玻璃</string>
   <string name="unica_island_material_style">卡片材质</string>
   <string name="unica_island_notch_style">刘海样式</string>
-  <string name="unica_island_notch_style_desc">将小药丸绘制成从屏幕上边缘垂下的形状（顶部平直，仅下方圆角），与刘海融为一体。iMotion 中不适用。</string>
+  <string name="unica_island_notch_style_desc">将灵动岛贴在屏幕边缘。iMotion 卡片从刘海处展开。</string>
   <string name="unica_island_perf_covered">上方的低性能模式已应用以上全部项目。</string>
   <string name="unica_island_perf_glow_link">关闭光晕，或让它更弱更平静</string>
   <string name="unica_island_perf_lighter">精简效果</string>
@@ -286,6 +293,8 @@
   <string name="unica_island_pos_auto_desc">默认设置：灵动岛位于摄像头处并从此展开</string>
   <string name="unica_island_pos_center">居中</string>
   <string name="unica_island_pos_center_desc">在状态栏中央显示普通胶囊</string>
+  <string name="unica_island_pos_editing_folded">正在调整折叠的屏幕。要调整展开的屏幕，请展开手机后重新打开此页面。</string>
+  <string name="unica_island_pos_editing_unfolded">正在调整展开的屏幕。要调整折叠的屏幕，请合上手机后重新打开此页面。</string>
   <string name="unica_island_pos_left">左侧</string>
   <string name="unica_island_pos_left_desc">位于屏幕左侧四分之一处</string>
   <string name="unica_island_pos_live">请查看上方实际状态栏：调整时灵动岛会显示示例并实时移动。</string>
@@ -465,6 +474,7 @@
   <string name="unica_island_search_terms_calls">电话 通话 拨号 语音 VoIP</string>
   <string name="unica_island_search_terms_camera">相机 摄像头 打孔 刘海 孔洞 直径 边距 校准</string>
   <string name="unica_island_search_terms_charging_effect">三星 原生 默认 充电 动画 电池 闪电 闪烁</string>
+  <string name="unica_island_search_terms_charging_number">数字 百分比 电量 充电 环 闪电 电池</string>
   <string name="unica_island_search_terms_colour">颜色 色彩 主题 强调色 色调 调色板 饱和度</string>
   <string name="unica_island_search_terms_compatibility">兼容 兼容性 三星 恢复 变通 遗漏 检测 实验 One UI</string>
   <string name="unica_island_search_terms_diagnostics">诊断 日志 报告 调试 错误 崩溃</string>
@@ -496,6 +506,7 @@
   <string name="unica_island_search_terms_timing">时间 秒 保留 自动 展开 关闭 收起 消失</string>
   <string name="unica_island_search_terms_torch">手电筒 闪光灯 照明</string>
   <string name="unica_island_search_terms_transition_blur">模糊 动效 切换 卡顿 延迟 慢 性能 动画 流畅</string>
+  <string name="unica_island_search_terms_unfolded">折叠屏 折叠 展开 外屏 内屏 主屏 位置 单独</string>
   <string name="unica_island_search_terms_unlock">解锁 指纹 人脸 PIN 图案 密码 生物识别 信任 锁屏</string>
   <string name="unica_island_search_terms_waveform">波形 可视化 音频 声音 音乐 频谱</string>
   <string name="unica_island_search_terms_wide_charging">宽 长 大 小 尺寸 充电 弹窗 胶囊 宽度</string>
@@ -518,6 +529,8 @@
   <string name="unica_island_setting_card_header_desc">在实时通知卡片上方显示应用名称和时间。</string>
   <string name="unica_island_setting_charging_info">充电详情卡片</string>
   <string name="unica_island_setting_charging_info_desc">连接充电器时持续显示电池电流、估算功率和温度。</string>
+  <string name="unica_island_setting_charging_number">充电环中间</string>
+  <string name="unica_island_setting_charging_number_desc">选择充电时充电胶囊电池环中间显示的内容。</string>
   <string name="unica_island_setting_charging_stats">充电统计</string>
   <string name="unica_island_setting_charging_stats_desc">在充电详情卡片中测量亮屏和息屏的时间及电量变化。</string>
   <string name="unica_island_setting_charging_text">充电卡片显示为文字行</string>
@@ -569,6 +582,8 @@
   <string name="unica_island_setting_progress_foreground_desc">也显示当前打开的应用的下载和传输。</string>
   <string name="unica_island_setting_screen_recording">屏幕录制</string>
   <string name="unica_island_setting_screen_recording_desc">在灵动岛上显示屏幕录制的计时和停止按钮。关闭后，交给系统自带的指示和通知。</string>
+  <string name="unica_island_setting_separate_unfolded">折叠屏</string>
+  <string name="unica_island_setting_separate_unfolded_desc">在折叠屏手机上，展开的屏幕使用自己的位置和摄像头校准。请在要调整的屏幕上打开此页面。</string>
   <string name="unica_island_setting_shade_media">通知栏音乐播放器</string>
   <string name="unica_island_setting_shade_media_desc">在通知面板中显示灵动岛音乐卡片。</string>
   <string name="unica_island_setting_smart_rules">配送、出行、路线与设备卡片</string>
@@ -587,7 +602,7 @@
   <string name="unica_island_show_in_fullscreen">竖屏全屏时仍然显示</string>
   <string name="unica_island_show_in_fullscreen_desc">在相机等隐藏状态栏的应用中继续显示正在进行的活动。锁屏、息屏显示或没有活动内容时仍会隐藏。</string>
   <string name="unica_island_show_in_landscape">横屏和游戏中也显示</string>
-  <string name="unica_island_show_in_landscape_desc">手机横置时以及在游戏等全屏应用中仍显示灵动岛。在锁屏和息屏显示上仍会隐藏。横屏布局不如竖屏精细。</string>
+  <string name="unica_island_show_in_landscape_desc">在横屏时显示灵动岛，包括全屏应用。</string>
   <string name="unica_island_size_auto">自动</string>
   <string name="unica_island_size_height">高度</string>
   <string name="unica_island_size_keep">保持最大宽度</string>
@@ -701,7 +716,8 @@
   <string name="unica_island_ui_input_range">请输入 %1$d 至 %2$d 之间的值。最小宽度不能大于最大宽度。</string>
   <string name="unica_island_ui_language_scope">此项更改设置应用的语言。灵动岛卡片使用设备语言。</string>
   <string name="unica_island_ui_no_apps_found">没有匹配的应用</string>
-  <string name="unica_island_ui_notification_all">横幅通知和静默通知</string>
+  <string name="unica_island_ui_notification_all">所有有提示音的通知</string>
+  <string name="unica_island_ui_notification_all_silent">所有通知（包括静默通知）</string>
   <string name="unica_island_ui_notification_banners">仅会弹出横幅的通知</string>
   <string name="unica_island_ui_notification_mode">通知卡片</string>
   <string name="unica_island_ui_notification_off">关闭（使用系统横幅）</string>
@@ -735,6 +751,9 @@
   <string name="unica_island_ui_wave_audio">随音频变化</string>
   <string name="unica_island_ui_wave_demo">演示动画</string>
   <string name="unica_island_ui_wave_motion">波形动态</string>
+  <string name="unica_island_unlock_notice_icons">仅图标</string>
+  <string name="unica_island_unlock_notice_off">关闭</string>
+  <string name="unica_island_unlock_notice_words">图标和方式</string>
   <string name="unica_island_wiz_intro">完成下方五个步骤。创建前可在底部测试通知文本。</string>
   <string name="unica_island_wiz_kind_flow">包含多个阶段的流程</string>
   <string name="unica_island_wiz_kind_flow_sum">订单、出行或包裹等流程：已下单、途中、已到达。卡片显示当前进度。</string>
@@ -761,4 +780,7 @@
   <string name="unica_island_wiz_try_yes">识别结果：%s</string>
   <string name="unica_island_wiz_word_sum">无论来自哪个应用，包含此词语的通知都匹配此规则</string>
   <string name="unica_island_xposed_description">ColorOS / HyperOS 风格的灵动岛：替换 One UI 状态栏中的 Now Bar 胶囊。</string>
+  <string name="unica_island_island_stopwatch">秒表</string>
+  <string name="unica_island_island_timer">计时器</string>
+  <string name="unica_island_landscape_position">横屏位置</string>
 </resources>

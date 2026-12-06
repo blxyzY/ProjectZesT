@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/zest_set_093" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestExclusiveSettingsFragment" settings:topLevelPreferenceKey="top_level_unica"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+
+    <SecPreferenceCategory android:title="@string/zest_set_094">
+        <Preference android:title="@string/zest_set_095" android:key="off" android:summary="@string/zest_set_096" android:persistent="false" />
+        <Preference android:title="@string/zest_set_097" android:key="s26u" android:summary="@string/zest_set_098" android:persistent="false" />
+        <Preference android:title="@string/zest_set_099" android:key="s25u" android:summary="@string/zest_set_100" android:persistent="false" />
+        <Preference android:title="@string/zest_set_101" android:key="s24u" android:summary="@string/zest_set_102" android:persistent="false" />
+        <Preference android:title="@string/zest_set_103" android:key="fold7" android:summary="@string/zest_set_104" android:persistent="false" />
+        <Preference android:title="@string/zest_set_105" android:key="pixel10" android:summary="@string/zest_set_106" android:persistent="false" />
+        <Preference android:title="@string/zest_set_107" android:key="rog9" android:summary="@string/zest_set_108" android:persistent="false" />
+        <Preference android:title="@string/zest_set_109" android:key="mi15u" android:summary="@string/zest_set_110" android:persistent="false" />
+    </SecPreferenceCategory>
+
+</PreferenceScreen>

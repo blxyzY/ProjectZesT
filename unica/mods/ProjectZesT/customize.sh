@@ -1,46 +1,26 @@
 # Multiple mods by ZesT (ProjectZesT combined iOS & native mods)
 # Includes:
-#   1. iOS Emoji & SF Pro Font (toggleable via ZesT Exclusive)
-#   2. iOS Volume Bar v0.9.22-beta (native SystemUI & SecSettings port)
-#   3. Dynamic Island v0.1.17 (native SystemUI & SecSettings port)
-#   4. iOS Control Center (native SystemUI port with elastic side-pull & blur throttle)
-#   5. iOS 27 Status Bar Icons (native SystemUI port)
-#   6. iOneUi 1.0 Native Animations (TouchWizHome_2017 & SystemUI)
+#   1. iOS Emoji & Live Samsung FlipFont (SF Pro / SF Pro Rounded)
+#   2. Dynamic Island iIsland 0.3 (native SystemUI & SecSettings port)
+#   3. iOS Control Center (native SystemUI port with elastic side-pull & blur throttle)
+#   4. iOS 27 Status Bar Icons (native SystemUI port)
+#   5. iOneUi 1.0 Native Animations (TouchWizHome_2017 & SystemUI)
 # shellcheck disable=SC2034
 SKIPUNZIP=1
 
 # ==============================================================================
-# 1. ProjectZesT iOS Emoji & SF Pro Font
+# 1. ProjectZesT iOS Emoji & Live Samsung FlipFont (SF Pro & SF Pro Rounded)
 # ==============================================================================
-LOG "- Installing iOS Emoji & SF Pro Font assets and init rc"
+LOG "- Installing iOS Emoji and native Samsung FlipFont APKs (SF Pro / SF Pro Rounded)"
 ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/zest_fonts/iOSColorEmoji.ttf" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/zest_fonts/iOSFont.ttf" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/zest_fonts/SFProRounded.ttf" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/init/init.zest.fonts.rc" 0 0 644 "u:object_r:system_file:s0"
-
-if [ -f "$WORK_DIR/system/system/etc/font_fallback.xml" ]; then
-    python3 - "$WORK_DIR/system/system/etc/font_fallback.xml" "$WORK_DIR/system/system/etc/zest_fonts/font_fallback_ios.xml" << 'PYEOF'
-import re, sys, xml.etree.ElementTree as ET
-src = open(sys.argv[1], "r", encoding="utf-8").read()
-def repl(m):
-    fname = m.group(1)
-    return f'<font weight="400" style="normal">{fname}</font>\n    <font weight="700" style="normal">{fname}</font>'
-out = re.sub(
-    r'<font\s+supportedAxes="[^"]+">\s*(Roboto-Regular\.ttf|RobotoFlex-Regular\.ttf|OneUISans-VF\.ttf)\s*(?:<axis[^/]*/>\s*)*</font>',
-    repl,
-    src,
-)
-out = re.sub(
-    r'(<font\s+weight="[^"]+"\s+style="[^"]+">)\s*(OneUISans-VF\.ttf)\s*(?:<axis[^/]*/>\s*)+(</font>)',
-    r'\1\2\3',
-    out,
-)
-ET.fromstring(out)
-open(sys.argv[2], "w", encoding="utf-8").write(out)
-PYEOF
-    SET_METADATA "system" "system/etc/zest_fonts/font_fallback_ios.xml" 0 0 644 "u:object_r:system_file:s0"
-fi
+SET_METADATA "system" "system/app/SFPro/SFPro.apk" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/app/SFProRounded/SFProRounded.apk" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/sysconfig/preinstalled-packages-com.monotype.android.font.sfpro.xml" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/sysconfig/preinstalled-packages-com.monotype.android.font.sfprorounded.xml" 0 0 644 "u:object_r:system_file:s0"
 
 if ! grep -q '(allow init system_file (file (mounton)))' "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"; then
     echo '(allow init system_file (file (mounton)))' >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
@@ -62,37 +42,29 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/controlcenter/0003-Tune-Control-Center-overrides.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/controlcenter/0004-Add-elastic-overshoot-to-split-panel-side-swipe.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/controlcenter/0005-Add-Settings-button-and-native-Liquid-Blur-options.patch" || return 1
 SET_PROP "system" "ro.unica.control_center" "true"
 
 # ==============================================================================
-# 3. Dynamic Island v0.1.17 (native SystemUI & SecSettings port)
+# 3. Dynamic Island iIsland 0.3 (0.1.18-preview68 native SystemUI & SecSettings port)
 # ==============================================================================
-if [[ "$TARGET_CODENAME" =~ ^(a23)$ ]]; then
-    if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/dynamicisland/island/NativeBridge.smali" > /dev/null; then
-        ABORT "The old APK-based island is already in the decoded target. Rebuild from a clean target."
-        return 1
-    fi
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-        "$MODPATH/patches/island/SystemUI.apk/0001-Add-native-Dynamic-Island-0.1.17-renderer.patch" || return 1
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-        "$MODPATH/patches/island/SystemUI.apk/0002-Connect-native-Dynamic-Island-to-SystemUI.patch" || return 1
-
-    DECODE_APK "system" "priv-app/SecSettings/SecSettings.apk" || return 1
-    APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
-        "$MODPATH/patches/island/SecSettings.apk/0001-Add-native-Dynamic-Island-0.1.17-settings.patch" || return 1
-    SET_PROP "system" "ro.unica.dynamic_island" "true"
+if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/dynamicisland/island/NativeBridge.smali" > /dev/null; then
+    ABORT "The old APK-based island is already in the decoded target. Rebuild from a clean target."
+    return 1
 fi
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/island/SystemUI.apk/0001-Add-native-iIsland-0.3-renderer.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/island/SystemUI.apk/0002-Connect-native-Dynamic-Island-to-SystemUI.patch" || return 1
+
+DECODE_APK "system" "priv-app/SecSettings/SecSettings.apk" || return 1
+APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
+    "$MODPATH/patches/island/SecSettings.apk/0001-Add-native-iIsland-0.3-settings.patch" || return 1
+SET_PROP "system" "ro.unica.dynamic_island" "true"
 
 # ==============================================================================
-# 4. iOS Volume Bar v0.9.22-beta (native SystemUI port; settings in ZesT Exclusive)
-# ==============================================================================
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/iosvolume/SystemUI.apk/0001-Add-native-iOS-Volume-Bar-renderer.patch" || return 1
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/iosvolume/SystemUI.apk/0002-Connect-native-iOS-Volume-Bar-to-SystemUI.patch" || return 1
-
-# ==============================================================================
-# 5. iOS 27 Status Bar Icons (native SystemUI port)
+# 4. iOS 27 Status Bar Icons (native SystemUI port)
 # ==============================================================================
 if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/pixelstatusicons/NativeIconsBridge.smali" > /dev/null; then
     ABORT "iOS 27 Status Icons is already in the decoded SystemUI.apk. Rebuild from a clean target."

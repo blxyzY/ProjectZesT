@@ -65,4 +65,16 @@
     <string name="zest_exclusive_pin_wrong">PIN salah.</string>
     <string name="zest_exclusive_placeholder_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_placeholder_summary">Fitur eksklusif berhasil dibuka.</string>
+    <string name="zest_ios_mods_category_title">Mod iOS</string>
+    <string name="zest_ios_emoji_title">Emoji iOS</string>
+    <string name="zest_ios_emoji_summary">Gunakan Apple iOS Color Emoji (perlu mulai ulang)</string>
+    <string name="zest_font_manager_title">Font &amp; Gambar Tentang Ponsel</string>
+    <string name="zest_font_manager_summary">Font iOS bawaan, impor .ttf/.otf kustom, dan ganti foto Tentang ponsel</string>
+    <string name="zest_exclusive_features_category_title">Fitur Eksklusif</string>
+    <string name="zest_hide_personal_title">Sembunyikan Info Pribadi</string>
+    <string name="zest_hide_personal_summary">Samarkan IMEI, Nomor Telepon &amp; Nomor Seri dengan * (IP/MAC/BT otomatis tersamar saat merekam layar)</string>
+    <string name="zest_device_spoofer_title">Spoofer Perangkat</string>
+    <string name="zest_device_spoofer_summary">Ubah profil perangkat (Galaxy S26 Ultra, S25 Ultra, Pixel 10 Pro XL, ROG 9 &amp; lainnya)</string>
+    <string name="zest_theme_title">Tema ZesT Exclusive</string>
+    <string name="zest_theme_summary">Ubah warna aksen &amp; gaya kartu ZesT Exclusive</string>
 </resources>

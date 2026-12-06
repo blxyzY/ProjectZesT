@@ -63,4 +63,14 @@
     <string name="zest_exclusive_pin_unlock">解锁</string>
     <string name="zest_exclusive_pin_cancel">取消</string>
     <string name="zest_exclusive_pin_wrong">PIN 不正确。</string>
+    <string name="zest_ios_mods_category_title">iOS 模组</string>
+    <string name="zest_ios_emoji_title">iOS 表情</string>
+    <string name="zest_ios_emoji_summary">使用 Apple iOS 彩色表情（需要重启）</string>
+    <string name="zest_font_manager_title">字体与关于手机图片</string>
+    <string name="zest_font_manager_summary">内置 iOS 字体、导入自定义 .ttf/.otf 及更换关于手机图片</string>
+    <string name="zest_exclusive_features_category_title">专属功能</string>
+    <string name="zest_hide_personal_title">隐藏个人信息</string>
+    <string name="zest_hide_personal_summary">使用 * 隐藏 IMEI、电话号码和序列号（录屏时自动隐藏 IP/MAC/蓝牙）</string>
+    <string name="zest_device_spoofer_title">机型伪装</string>
+    <string name="zest_device_spoofer_summary">伪装设备型号（Galaxy S26 Ultra、S25 Ultra、Pixel 10 Pro XL 等）</string>
 </resources>

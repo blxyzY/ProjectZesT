@@ -1,0 +1,4 @@
+id=brightness
+name=Extended backlight brightness fix
+author=Zest
+description=Clamps backlight brightness > 255 to 255 before ARGB packing for ILights HAL to fix Outdoor Mode dimming bug.

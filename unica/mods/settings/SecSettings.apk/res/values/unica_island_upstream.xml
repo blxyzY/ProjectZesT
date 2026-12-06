@@ -31,12 +31,12 @@
   <string name="unica_island_anim_apply">Apply</string>
   <string name="unica_island_anim_legacy">Classic</string>
   <string name="unica_island_anim_legacy_desc">The motion of version 0.1.3 and before.</string>
-  <string name="unica_island_anim_new">Default</string>
+  <string name="unica_island_anim_new">Standard</string>
   <string name="unica_island_anim_new_desc">Opening, closing and swapping flow smoothly into one another.</string>
   <string name="unica_island_anim_pick">Choose how the island moves.</string>
   <string name="unica_island_anim_sum">New smooth motion or the legacy one</string>
   <string name="unica_island_anim_title">Animation</string>
-  <string name="unica_island_app_name">Dynamic Island</string>
+  <string name="unica_island_app_name">iIsland</string>
   <string name="unica_island_apps_blacklist">All apps except selected</string>
   <string name="unica_island_apps_blacklist_short">Blacklist</string>
   <string name="unica_island_apps_choose">Choose apps</string>
@@ -59,6 +59,8 @@
   <string name="unica_island_card_roundness_custom">Custom corner radius</string>
   <string name="unica_island_card_roundness_desc">Adjusts the corners of expanded cards. A larger radius makes them rounder. The compact pill and buttons keep their shapes.</string>
   <string name="unica_island_card_roundness_summary">Keep the original shapes, or adjust the corner radius.</string>
+  <string name="unica_island_charging_ring_bolt">Lightning bolt</string>
+  <string name="unica_island_charging_ring_level">Battery level</string>
   <string name="unica_island_charging_statistics_note">Power is estimated at the battery, not the charger rating. Statistics include only observed periods after enabling measurement. Charge changes by screen state are estimates; mAh is hidden if the device does not report charge-counter data.</string>
   <string name="unica_island_compact_event_icons">Small event card icons</string>
   <string name="unica_island_compact_event_icons_desc">Use the original smaller icons in expanded charging, sound-mode and other event cards. Off by default.</string>
@@ -93,6 +95,8 @@
   <string name="unica_island_diagnostics_title">Diagnostics</string>
   <string name="unica_island_experimental_recovery">Experimental notification recovery</string>
   <string name="unica_island_experimental_recovery_desc">Enable only when notifications or activities are missing. Uses alternate One UI 8 notification handling, including notifications from the open app and group summaries, and broader activity detection. Overrides the open-app notification filter. Off by default.</string>
+  <string name="unica_island_fold_separate">Own position when unfolded</string>
+  <string name="unica_island_fold_shared">One position for both screens</string>
   <string name="unica_island_foreground_notifications">Notifications from the app you are using</string>
   <string name="unica_island_foreground_notifications_desc">Off: they keep the stock banner. On: they become cards too.</string>
   <string name="unica_island_glow_album">Use album colours for music</string>
@@ -154,11 +158,8 @@
   <string name="unica_island_hole_y">Up and down</string>
   <string name="unica_island_hub_about">About</string>
   <string name="unica_island_hub_author">Made by</string>
-  <string name="unica_island_hub_author_text">sampple-korea (github.com/sampple-korea/dynamicisland)</string>
   <string name="unica_island_hub_credits">Credits</string>
-  <string name="unica_island_hub_credits_text">"Inspired by @cryyear's DynamicIsland (github.com/Spottq) and reimplemented. Rule file format by LiveBridge. Xposed API by rovo89 (Apache-2.0).
-
-Bug fixes and assistance: @UnkilBonki (Telegram)."</string>
+  <string name="unica_island_hub_credits_text">"Based on sampple-korea's DynamicIsland. Inspired by @cryyear's DynamicIsland (github.com/Spottq). Rule file format by LiveBridge. Xposed API by rovo89 (Apache-2.0)."</string>
   <string name="unica_island_hub_display">Display and motion</string>
   <string name="unica_island_hub_display_sum">Card header, waveform, haptics, timings</string>
   <string name="unica_island_hub_events">System events</string>
@@ -169,7 +170,7 @@ Bug fixes and assistance: @UnkilBonki (Telegram)."</string>
   <string name="unica_island_hub_settings">Settings</string>
   <string name="unica_island_hub_tools">Tools</string>
   <string name="unica_island_hub_version">Version</string>
-  <string name="unica_island_imode_desc">Open one activity at a time with coordinated blur and motion. Swipe sideways to switch between all activities. Swipe up to hide all pills, then pull down near the camera hole to show them again.</string>
+  <string name="unica_island_imode_desc">Hold an activity to expand it. Swipe sideways to switch activities.</string>
   <string name="unica_island_imode_title">iMotion</string>
   <string name="unica_island_island_airplane_mode">Airplane mode</string>
   <string name="unica_island_island_answer_call">Answer</string>
@@ -179,6 +180,7 @@ Bug fixes and assistance: @UnkilBonki (Telegram)."</string>
   <string name="unica_island_island_camera_in_use">Camera in use</string>
   <string name="unica_island_island_camera_microphone_in_use">Camera &amp; microphone in use</string>
   <string name="unica_island_island_casting_screen">Casting screen</string>
+  <string name="unica_island_island_charge_bypass">Powering the phone directly</string>
   <string name="unica_island_island_charge_connected">Charger connected</string>
   <string name="unica_island_island_charge_full">Fully charged</string>
   <string name="unica_island_island_charge_gain">≈%1$s%%</string>
@@ -186,6 +188,7 @@ Bug fixes and assistance: @UnkilBonki (Telegram)."</string>
   <string name="unica_island_island_charge_live">%1$s · %2$s · %3$s</string>
   <string name="unica_island_island_charge_minutes">%1$d min %2$d s</string>
   <string name="unica_island_island_charge_now">Now: %1$s</string>
+  <string name="unica_island_island_charge_protected">Battery protected</string>
   <string name="unica_island_island_charge_screen_off">Screen off: %1$s · %2$s</string>
   <string name="unica_island_island_charge_screen_on">Screen on: %1$s · %2$s</string>
   <string name="unica_island_island_charge_seconds">%1$d s</string>
@@ -249,8 +252,11 @@ Bug fixes and assistance: @UnkilBonki (Telegram)."</string>
   <string name="unica_island_island_vibrate">Vibrate</string>
   <string name="unica_island_island_wired_headset">Wired headphones</string>
   <string name="unica_island_island_wireless_charging">Wireless charging</string>
+  <string name="unica_island_landscape_camera">At the side camera</string>
+  <string name="unica_island_landscape_hidden">Hide</string>
+  <string name="unica_island_landscape_top">Top center</string>
   <string name="unica_island_low_performance_desc">Reduce blur and animated effects to lighten rendering work.</string>
-  <string name="unica_island_low_performance_details">"Content blur is replaced by a crossfade. Card background blur becomes a solid black fill. Music effects use a static album-colour tint and still artwork. Waveforms become static and audio analysis stops. Animated icons use their settled frame while real state, including battery charge, stays current. Continuous animation is limited to 30 fps; touch feedback and expansion/collapse can use up to 60 fps.
+  <string name="unica_island_low_performance_details">"Content transitions use a crossfade. Music effects use a static album-colour tint and still artwork. Waveforms become static and audio analysis stops. Animated icons use their settled frame while real state, including battery charge, stays current. Continuous animation is limited to 30 fps; touch feedback and expansion/collapse can use up to 60 fps.
 
 Your individual settings are kept and apply again when this mode is off. Notifications, calls, timers and music controls keep working. This option is off by default."</string>
   <string name="unica_island_low_performance_details_title">Effects reduced in this mode</string>
@@ -259,8 +265,8 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_material_classic">Classic</string>
   <string name="unica_island_material_frosted">Frosted glass</string>
   <string name="unica_island_material_style">Card material</string>
-  <string name="unica_island_notch_style">Notch style</string>
-  <string name="unica_island_notch_style_desc">Draw the small pill hanging from the top edge of the screen, flat on top and rounded below, to blend with a notch. Not used in iMotion.</string>
+  <string name="unica_island_notch_style">Waterdrop notch</string>
+  <string name="unica_island_notch_style_desc">Attach the island to the edge of the display. iMotion cards unfold from the notch.</string>
   <string name="unica_island_perf_covered">Low-performance mode above already applies all of these.</string>
   <string name="unica_island_perf_glow_link">Turn the glow off or make it fainter and calmer</string>
   <string name="unica_island_perf_lighter">Lighter effects</string>
@@ -288,6 +294,8 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_pos_auto_desc">The default: the island sits on the camera and grows out of it</string>
   <string name="unica_island_pos_center">Middle</string>
   <string name="unica_island_pos_center_desc">In the middle of the status bar, as a plain pill</string>
+  <string name="unica_island_pos_editing_folded">Adjusting the folded screen. Unfold the phone and open this page again to adjust the unfolded screen.</string>
+  <string name="unica_island_pos_editing_unfolded">Adjusting the unfolded screen. Fold the phone and open this page again to adjust the folded screen.</string>
   <string name="unica_island_pos_left">Left</string>
   <string name="unica_island_pos_left_desc">A quarter of the way in from the left edge</string>
   <string name="unica_island_pos_live">Look at the real status bar above: the island shows a sample and moves while you change these.</string>
@@ -328,7 +336,7 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_recommend16_charging_title">A wider charging pill</string>
   <string name="unica_island_recommend16_colour">Let progress bars and buttons follow the Material colour of your wallpaper and change with it.</string>
   <string name="unica_island_recommend16_colour_title">Colours from your wallpaper</string>
-  <string name="unica_island_recommend16_hide">In iMotion, hold the small pill to hide it. You can also turn off swipe-up hiding.</string>
+  <string name="unica_island_recommend16_hide">In iMotion, hold an activity to expand it. To hide the island, swipe up on the small pill.</string>
   <string name="unica_island_recommend16_hide_title">Hide it your way</string>
   <string name="unica_island_recommend16_idle">Keep an empty pill around the camera even when nothing is happening. The first activity grows out of it.</string>
   <string name="unica_island_recommend16_idle_title">Always an island</string>
@@ -373,6 +381,10 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_reset_all_confirm">"Every setting goes back to its original value: options, colours, position, app lists and the rules you made. This cannot be undone. The settings language and your phone's notifications are not touched."</string>
   <string name="unica_island_reset_all_desc">Return every option, colour, position, app list and rule you made to its original value.</string>
   <string name="unica_island_reset_all_done">All settings were reset</string>
+  <string name="unica_island_restart_one_ui_home">Restart One UI Home</string>
+  <string name="unica_island_restart_one_ui_home_confirm">One UI Home will restart and open the Home screen. Root access is required.</string>
+  <string name="unica_island_restart_one_ui_home_failed">Could not restart One UI Home. Check whether the app has root access.</string>
+  <string name="unica_island_restart_one_ui_home_sum">Reloads the launcher and opens the Home screen.</string>
   <string name="unica_island_restart_systemui">Restart System UI</string>
   <string name="unica_island_restart_systemui_confirm">The status bar and notification shade restart for a moment so the module reloads. Needs root.</string>
   <string name="unica_island_restart_systemui_failed">Could not restart System UI. Root access was not granted; restart it from the LSPosed manager or reboot.</string>
@@ -468,6 +480,7 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_search_terms_calls">call calls phone dialer VoIP voice</string>
   <string name="unica_island_search_terms_camera">camera punch hole cutout notch diameter padding calibration</string>
   <string name="unica_island_search_terms_charging_effect">Samsung stock original charging animation battery lightning flash bolt</string>
+  <string name="unica_island_search_terms_charging_number">number percent percentage level digits charging ring bolt lightning battery</string>
   <string name="unica_island_search_terms_colour">color colour theme tint accent palette saturation</string>
   <string name="unica_island_search_terms_compatibility">compatibility Samsung One UI recovery workaround missed missing detection fix experimental</string>
   <string name="unica_island_search_terms_diagnostics">diagnostics log logs report debug crash error</string>
@@ -499,6 +512,7 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_search_terms_timing">time timeout duration seconds automatic open close collapse dismiss</string>
   <string name="unica_island_search_terms_torch">flashlight torch light lamp</string>
   <string name="unica_island_search_terms_transition_blur">blur motion transition lag stutter slow performance animation smooth fps</string>
+  <string name="unica_island_search_terms_unfolded">foldable fold unfold unfolded folded cover inner main screen position separate</string>
   <string name="unica_island_search_terms_unlock">unlock unlocked fingerprint face pin pattern password biometric trusted lock screen</string>
   <string name="unica_island_search_terms_waveform">waveform visualizer visualization audio sound music wave spectrum</string>
   <string name="unica_island_search_terms_wide_charging">wide long big large small size charging popup pill width</string>
@@ -521,6 +535,8 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_setting_card_header_desc">Show the app name and time above live notification cards.</string>
   <string name="unica_island_setting_charging_info">Live charging card</string>
   <string name="unica_island_setting_charging_info_desc">Battery current, estimated power and temperature while plugged in.</string>
+  <string name="unica_island_setting_charging_number">Inside the charging ring</string>
+  <string name="unica_island_setting_charging_number_desc">What the battery ring of the charging pill shows in its middle while charging.</string>
   <string name="unica_island_setting_charging_stats">Charging statistics</string>
   <string name="unica_island_setting_charging_stats_desc">Measure screen time and charge changes in the charging card.</string>
   <string name="unica_island_setting_charging_text">Charging card as text lines</string>
@@ -572,6 +588,8 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_setting_progress_foreground_desc">Also show downloads and transfers of the app that is open.</string>
   <string name="unica_island_setting_screen_recording">Screen recording</string>
   <string name="unica_island_setting_screen_recording_desc">"Show screen recording on the island with the timer and a stop button. Turn off to leave it to the system's own indicator and notification."</string>
+  <string name="unica_island_setting_separate_unfolded">Foldable screens</string>
+  <string name="unica_island_setting_separate_unfolded_desc">On a foldable, the unfolded screen keeps its own position and camera calibration. Open this page on the screen you want to adjust.</string>
   <string name="unica_island_setting_shade_media">Music player in the shade</string>
   <string name="unica_island_setting_shade_media_desc">Show the island music card in the notification panel.</string>
   <string name="unica_island_setting_smart_rules">Delivery, ride, route and device cards</string>
@@ -586,11 +604,11 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_setting_visualizer_desc">Drive the music waveform from the real audio output. Off uses a gentle animation instead.</string>
   <string name="unica_island_setting_wide_charging">Wide charging popup</string>
   <string name="unica_island_setting_wide_charging_desc">"When plugged in, show the charging popup as a long pill across the status bar. Turn off for an ordinary-size popup. Only applies while Samsung's charging effect is off."</string>
-  <string name="unica_island_settings_hint">Native ROM integration. Changes apply automatically.</string>
+  <string name="unica_island_settings_hint">Enable the module for System UI in LSPosed. Changes apply within a few seconds.</string>
   <string name="unica_island_show_in_fullscreen">Show in portrait full screen</string>
   <string name="unica_island_show_in_fullscreen_desc">Keep active cards visible when apps such as Camera hide the status bar. The island still hides on the lock screen, Always On Display, or when there is no active content.</string>
-  <string name="unica_island_show_in_landscape">Show in landscape and in games</string>
-  <string name="unica_island_show_in_landscape_desc">Keep the island visible when the phone is turned sideways and in full-screen apps such as games. It still hides on the lock screen and Always On Display. Landscape layouts are less polished than portrait.</string>
+  <string name="unica_island_show_in_landscape">Show island in landscape</string>
+  <string name="unica_island_show_in_landscape_desc">Show the island in landscape, including in full-screen apps.</string>
   <string name="unica_island_size_auto">Automatic</string>
   <string name="unica_island_size_height">Height</string>
   <string name="unica_island_size_keep">Keep the widest width</string>
@@ -651,7 +669,7 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_swipe_down_opens">Swipe down to open</string>
   <string name="unica_island_swipe_down_opens_desc">A swipe down on the small pill opens its cards. In the stack they follow your finger: they open further the further you pull, quickly if you flick and gently if you pull slowly, and fold back if you let go early. In iMotion the card opens at once. The notification panel still comes down from the sides of the status bar. Turn it off to have a swipe down on the pill pull down the notification panel instead.</string>
   <string name="unica_island_swipe_up_hides">Swipe up to hide</string>
-  <string name="unica_island_swipe_up_hides_desc">Swipe up on the small pill hides it (iMotion). Turn it off to keep the pill from being hidden by accident; holding the pill still hides it, and folding an open card with a swipe up still works. Pull down near the camera to bring a hidden pill back.</string>
+  <string name="unica_island_swipe_up_hides_desc">In iMotion, swipe up on the small pill to hide it. Swiping up on an expanded card folds it. Pull down near the camera to restore a hidden pill.</string>
   <string name="unica_island_tag_recommended">Recommended</string>
   <string name="unica_island_test_code_title">Verification code</string>
   <string name="unica_island_test_empty">Type a notification text to see what the island would do with it.</string>
@@ -703,9 +721,10 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_ui_home_hint">Make the island yours</string>
   <string name="unica_island_ui_increase">Increase by one</string>
   <string name="unica_island_ui_input_range">Enter a value from %1$d to %2$d. Widths must stay ordered.</string>
-  <string name="unica_island_ui_language_scope">This changes the settings app language. Island cards follow the device language.</string>
+  <string name="unica_island_ui_language_scope">Choose Russian or English for iIsland settings.</string>
   <string name="unica_island_ui_no_apps_found">No matching apps</string>
-  <string name="unica_island_ui_notification_all">Banners and silent notifications</string>
+  <string name="unica_island_ui_notification_all">All notifications with sound</string>
+  <string name="unica_island_ui_notification_all_silent">All notifications, silent ones too</string>
   <string name="unica_island_ui_notification_banners">Notifications that pop up as a banner</string>
   <string name="unica_island_ui_notification_mode">Notification cards</string>
   <string name="unica_island_ui_notification_off">Off (stock banners)</string>
@@ -739,6 +758,9 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_ui_wave_audio">React to audio</string>
   <string name="unica_island_ui_wave_demo">Demo animation</string>
   <string name="unica_island_ui_wave_motion">Waveform motion</string>
+  <string name="unica_island_unlock_notice_icons">Icons only</string>
+  <string name="unica_island_unlock_notice_off">Off</string>
+  <string name="unica_island_unlock_notice_words">Icon and method</string>
   <string name="unica_island_wiz_intro">Answer the five steps below. At the bottom you can try a notification text before you make the rule.</string>
   <string name="unica_island_wiz_kind_flow">Something that goes through stages</string>
   <string name="unica_island_wiz_kind_flow_sum">An order, a ride, a parcel: ordered, on the way, arrived. The card shows how far it has come.</string>
@@ -765,4 +787,50 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_wiz_try_yes">The rule reads: %s</string>
   <string name="unica_island_wiz_word_sum">A notification whose text has this word belongs to the rule, whatever app it comes from</string>
   <string name="unica_island_xposed_description">Dynamic Island in the style of ColorOS / HyperOS: replaces the One UI Now Bar status bar capsule.</string>
+  <string name="unica_island_activity_alerts">Notification banners</string>
+  <string name="unica_island_activity_bluetooth">Bluetooth and headphones</string>
+  <string name="unica_island_activity_casting">Screen sharing and casting</string>
+  <string name="unica_island_activity_clock">Timer, stopwatch and alarms</string>
+  <string name="unica_island_activity_directory">Supported activities</string>
+  <string name="unica_island_activity_disabled">Hidden on iIsland</string>
+  <string name="unica_island_activity_hotspot">Mobile hotspot</string>
+  <string name="unica_island_activity_live">Live activities from apps</string>
+  <string name="unica_island_activity_manage">Choose activities</string>
+  <string name="unica_island_activity_manage_detail">Choose which types can appear in iIsland.</string>
+  <string name="unica_island_activity_media">Media</string>
+  <string name="unica_island_activity_navigation">Navigation</string>
+  <string name="unica_island_activity_other">Other system events</string>
+  <string name="unica_island_activity_quick_settings">Quick Settings events</string>
+  <string name="unica_island_activity_rules">Activities from rules</string>
+  <string name="unica_island_activity_sound">Sound modes</string>
+  <string name="unica_island_activity_transfers">Downloads and transfers</string>
+  <string name="unica_island_activity_unlock">Unlock</string>
+  <string name="unica_island_activity_voice_recording">Voice recording</string>
+  <string name="unica_island_bounce_strength">Rebound style</string>
+  <string name="unica_island_camera_darkening">Dark area under the camera</string>
+  <string name="unica_island_camera_darkening_desc">Darken the glass around the camera cutout in compact and expanded views.</string>
+  <string name="unica_island_expanded_island_shadow">Expanded island shadow</string>
+  <string name="unica_island_island_stopwatch">Stopwatch</string>
+  <string name="unica_island_island_timer">Timer</string>
+  <string name="unica_island_landscape_position">Landscape position</string>
+  <string name="unica_island_liquid_blur">Glass blur</string>
+  <string name="unica_island_liquid_island">Liquid Glass</string>
+  <string name="unica_island_liquid_island_summary">Refract the background through the island. Low-performance mode reduces the background refresh rate.</string>
+  <string name="unica_island_look_visibility">Island visibility</string>
+  <string name="unica_island_motion_controls">Effects and gestures</string>
+  <string name="unica_island_motion_controls_detail">Transitions, swipes and card timing</string>
+  <string name="unica_island_motion_fast">Fast</string>
+  <string name="unica_island_motion_slow">Slow</string>
+  <string name="unica_island_motion_speed">Animation speed</string>
+  <string name="unica_island_motion_speed_detail">Changes how quickly the island opens, closes and switches activities.</string>
+  <string name="unica_island_motion_standard">Standard</string>
+  <string name="unica_island_open_gesture">Open iMotion with</string>
+  <string name="unica_island_open_gesture_hold">Press and hold</string>
+  <string name="unica_island_open_gesture_tap">Tap</string>
+  <string name="unica_island_show_on_lock_screen">Show on lock screen</string>
+  <string name="unica_island_show_on_lock_screen_desc">Show a compact indicator and clock activity times while locked. Notification content and card controls stay hidden.</string>
+  <string name="unica_island_tab_activities">Activities</string>
+  <string name="unica_island_tab_look">Appearance</string>
+  <string name="unica_island_tab_motion">Motion</string>
+  <string name="unica_island_tab_system">System</string>
 </resources>

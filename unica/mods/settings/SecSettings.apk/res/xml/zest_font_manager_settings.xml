@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/zest_set_114" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestExclusiveSettingsFragment" settings:topLevelPreferenceKey="top_level_unica"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+
+    <SecPreferenceCategory android:title="@string/zest_set_115">
+        <Preference android:title="@string/zest_set_116" android:key="font_default" android:summary="@string/zest_set_117" android:persistent="false" />
+        <Preference android:title="@string/zest_set_118" android:key="font_sfpro" android:summary="@string/zest_set_119" android:persistent="false" />
+        <Preference android:title="@string/zest_set_120" android:key="font_sfpro_rounded" android:summary="@string/zest_set_121" android:persistent="false" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="@string/zest_set_122">
+        <Preference android:title="@string/zest_set_123" android:key="font_import" android:summary="@string/zest_set_124" android:persistent="false" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="@string/zest_set_125">
+        <Preference android:title="@string/zest_set_126" android:key="phone_image_pick" android:summary="@string/zest_set_127" android:persistent="false" />
+        <Preference android:title="@string/zest_set_128" android:key="phone_image_reset" android:summary="@string/zest_set_129" android:persistent="false" />
+    </SecPreferenceCategory>
+
+</PreferenceScreen>

@@ -68,7 +68,7 @@ SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     'ro.product.model' \
     'ro.boot.em.model'
 
-# Toggleable Hide/Unhide IMEI in About phone & Status info
+# Toggleable Mask IMEI, Serial Number, Phone Number & Network Addresses with '*'
 SEC_DEVICE_INFO_UTILS="$(find "$SECSETTINGS_APK" -type f \
     -path '*/com/samsung/android/settings/deviceinfo/SecDeviceInfoUtils.smali' \
     -printf '%P\n' -quit)"
@@ -76,12 +76,62 @@ SEC_DEVICE_INFO_UTILS="$(find "$SECSETTINGS_APK" -type f \
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     "$SEC_DEVICE_INFO_UTILS" "replace" \
     'getImei(Landroid/content/Context;IZ)Ljava/lang/String;' \
-    'invoke-static {}, Lcom/android/settings/Utils;->getSalesCode()Ljava/lang/String;' \
-    '    const-string v0, "persist.sys.zest.hide_imei"\n\n    const/4 v1, 0x1\n\n    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_zest_show_imei\n\n    const-string v0, "Hidden"\n\n    return-object v0\n\n    :cond_zest_show_imei\n    invoke-static {}, Lcom/android/settings/Utils;->getSalesCode()Ljava/lang/String;' \
+    'return-object p1' \
+    '    const-string v0, "zest_hide_imei"\n\n    invoke-static {p0, p1, v0}, Lio/mesalabs/unica/settings/ui/HideImeiPreferenceController;->maskIfEnabled(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p1\n\n    return-object p1' \
+    > /dev/null
+SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$SEC_DEVICE_INFO_UTILS" "replace" \
+    'getSerialNumber(Landroid/content/Context;)Ljava/lang/String;' \
+    'return-object v0' \
+    '    const-string v1, "zest_hide_serial"\n\n    invoke-static {p0, v0, v1}, Lio/mesalabs/unica/settings/ui/HideImeiPreferenceController;->maskIfEnabled(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    return-object v0' \
     > /dev/null
 unset SEC_DEVICE_INFO_UTILS
 
-LOG_STEP_IN "- Adding UN1CA Settings"
+DEVICE_INFO_HEADER="$(find "$SECSETTINGS_APK" -type f \
+    -path '*/com/samsung/android/settings/deviceinfo/aboutphone/DeviceInfoHeader.smali' \
+    -printf '%P\n' -quit)"
+[ "$DEVICE_INFO_HEADER" ] && SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$DEVICE_INFO_HEADER" "replace" \
+    'initInfoChart()V' \
+    'invoke-static {v0}, Landroid/telephony/PhoneNumberUtils;->formatNumber(Ljava/lang/String;)Ljava/lang/String;' \
+    '    invoke-static {v0}, Landroid/telephony/PhoneNumberUtils;->formatNumber(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    iget-object v3, v1, Lcom/samsung/android/settings/deviceinfo/aboutphone/DeviceInfoHeader;->mContext:Landroid/content/Context;\n\n    const-string v9, "zest_hide_phone"\n\n    invoke-static {v3, v0, v9}, Lio/mesalabs/unica/settings/ui/HideImeiPreferenceController;->maskIfEnabled(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;' \
+    > /dev/null
+unset DEVICE_INFO_HEADER
+
+IP_LAMBDA="$(find "$SECSETTINGS_APK" -type f \
+    -path '*/com/android/settingslib/deviceinfo/AbstractIpAddressPreferenceController$$ExternalSyntheticLambda0.smali' \
+    -printf '%P\n' -quit)"
+[ "$IP_LAMBDA" ] && SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$IP_LAMBDA" "replace" \
+    'run()V' \
+    'invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V' \
+    '    invoke-virtual {p0}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;\n\n    move-result-object v1\n\n    invoke-static {v1, v0}, Lio/mesalabs/unica/settings/ui/HideImeiPreferenceController;->maskAddresses(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V' \
+    > /dev/null
+unset IP_LAMBDA
+
+WIFI_MAC_CTRL="$(find "$SECSETTINGS_APK" -type f \
+    -path '*/com/android/settingslib/deviceinfo/AbstractWifiMacAddressPreferenceController.smali' \
+    -printf '%P\n' -quit)"
+[ "$WIFI_MAC_CTRL" ] && SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$WIFI_MAC_CTRL" "replace" \
+    'updateConnectivity()V' \
+    'invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V' \
+    '    invoke-virtual {p0}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;\n\n    move-result-object v1\n\n    invoke-static {v1, v0}, Lio/mesalabs/unica/settings/ui/HideImeiPreferenceController;->maskAddresses(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V' \
+    > /dev/null
+unset WIFI_MAC_CTRL
+
+BT_ADDR_CB="$(find "$SECSETTINGS_APK" -type f \
+    -path '*/com/android/settingslib/deviceinfo/AbstractBluetoothAddressPreferenceController$1.smali' \
+    -printf '%P\n' -quit)"
+[ "$BT_ADDR_CB" ] && SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$BT_ADDR_CB" "replace" \
+    'onSuccess(Ljava/lang/Object;)V' \
+    'invoke-virtual {p0, p1}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V' \
+    '    invoke-virtual {p0}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;\n\n    move-result-object v0\n\n    invoke-static {v0, p1}, Lio/mesalabs/unica/settings/ui/HideImeiPreferenceController;->maskAddresses(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p1\n\n    invoke-virtual {p0, p1}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V' \
+    > /dev/null
+unset BT_ADDR_CB
+
+LOG_STEP_IN "- Adding ProjectZesT Settings"
 
 # Dynamically patch SecSettings
 # - Add missing/non-xml files in place

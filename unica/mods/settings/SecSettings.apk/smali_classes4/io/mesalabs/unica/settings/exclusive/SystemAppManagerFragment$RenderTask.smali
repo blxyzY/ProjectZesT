@@ -79,7 +79,7 @@
 
     new-instance v5, Ljava/lang/StringBuilder;
 
-    const-string v6, "System apps ("
+    const-string v6, "Your apps ("
 
     invoke-direct {v5, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -106,9 +106,9 @@
 
     check-cast v6, Lio/mesalabs/unica/settings/exclusive/SystemAppManagerFragment$AppItem;
 
-    new-instance v7, Landroidx/preference/Preference;
+    new-instance v7, Lcom/android/settingslib/widget/AppPreference;
 
-    invoke-direct {v7, v1}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
+    invoke-direct {v7, v1}, Lcom/android/settingslib/widget/AppPreference;-><init>(Landroid/content/Context;)V
 
     iget-object v8, v6, Lio/mesalabs/unica/settings/exclusive/SystemAppManagerFragment$AppItem;->label:Ljava/lang/String;
 

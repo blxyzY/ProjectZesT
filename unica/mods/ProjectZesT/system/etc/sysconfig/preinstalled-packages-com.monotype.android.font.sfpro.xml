@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <install-in-user-type package="com.monotype.android.font.sfpro">
+        <install-in user-type="FULL" />
+    </install-in-user-type>
+</config>

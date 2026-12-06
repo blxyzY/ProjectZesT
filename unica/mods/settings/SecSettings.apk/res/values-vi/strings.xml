@@ -63,4 +63,14 @@
     <string name="zest_exclusive_pin_unlock">Mở khóa</string>
     <string name="zest_exclusive_pin_cancel">Hủy</string>
     <string name="zest_exclusive_pin_wrong">Mã PIN không đúng.</string>
+    <string name="zest_ios_mods_category_title">Mod iOS</string>
+    <string name="zest_ios_emoji_title">Biểu tượng cảm xúc iOS</string>
+    <string name="zest_ios_emoji_summary">Dùng Apple iOS Color Emoji (cần khởi động lại)</string>
+    <string name="zest_font_manager_title">Phông chữ &amp; Ảnh Giới thiệu điện thoại</string>
+    <string name="zest_font_manager_summary">Phông iOS tích hợp, nhập .ttf/.otf tùy chỉnh và đổi ảnh điện thoại</string>
+    <string name="zest_exclusive_features_category_title">Tính năng độc quyền</string>
+    <string name="zest_hide_personal_title">Ẩn thông tin cá nhân</string>
+    <string name="zest_hide_personal_summary">Ẩn IMEI, Số điện thoại &amp; Số sê-ri bằng * (tự ẩn IP/MAC/BT khi quay màn hình)</string>
+    <string name="zest_device_spoofer_title">Giả lập thiết bị</string>
+    <string name="zest_device_spoofer_summary">Giả lập cấu hình thiết bị (Galaxy S26 Ultra, S25 Ultra, Pixel 10 Pro XL v.v.)</string>
 </resources>

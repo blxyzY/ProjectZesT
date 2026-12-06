@@ -63,4 +63,14 @@
     <string name="zest_exclusive_pin_unlock">Открыть</string>
     <string name="zest_exclusive_pin_cancel">Отмена</string>
     <string name="zest_exclusive_pin_wrong">Неверный PIN-код.</string>
+    <string name="zest_ios_mods_category_title">Моды iOS</string>
+    <string name="zest_ios_emoji_title">Эмодзи iOS</string>
+    <string name="zest_ios_emoji_summary">Использовать Apple iOS Color Emoji (требуется перезагрузка)</string>
+    <string name="zest_font_manager_title">Шрифты и фото «О телефоне»</string>
+    <string name="zest_font_manager_summary">Встроенные шрифты iOS, импорт .ttf/.otf и смена фото устройства</string>
+    <string name="zest_exclusive_features_category_title">Эксклюзивные функции</string>
+    <string name="zest_hide_personal_title">Скрыть личные данные</string>
+    <string name="zest_hide_personal_summary">Скрыть IMEI, номер телефона и серийный номер (IP/MAC/BT при записи экрана)</string>
+    <string name="zest_device_spoofer_title">Подмена устройства</string>
+    <string name="zest_device_spoofer_summary">Подмена модели устройства (Galaxy S26 Ultra, S25 Ultra, Pixel 10 Pro XL и др.)</string>
 </resources>

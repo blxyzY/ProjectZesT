@@ -31,7 +31,7 @@
   <string name="unica_island_anim_apply">Применить</string>
   <string name="unica_island_anim_legacy">Классическая</string>
   <string name="unica_island_anim_legacy_desc">Движение из версии 0.1.3 и более ранних.</string>
-  <string name="unica_island_anim_new">По умолчанию</string>
+  <string name="unica_island_anim_new">Стандартная</string>
   <string name="unica_island_anim_new_desc">Раскрытие, сворачивание и смена плавно переходят друг в друга.</string>
   <string name="unica_island_anim_pick">Выберите движение острова.</string>
   <string name="unica_island_anim_sum">Новое плавное движение или старый вариант</string>
@@ -58,6 +58,8 @@
   <string name="unica_island_card_roundness_custom">Свой радиус углов</string>
   <string name="unica_island_card_roundness_desc">Настройка углов раскрытых карточек. Чем больше радиус, тем круглее углы. Форма компактной капсулы и кнопок не меняется.</string>
   <string name="unica_island_card_roundness_summary">Сохраняйте исходные формы или настройте радиус углов.</string>
+  <string name="unica_island_charging_ring_bolt">Молния</string>
+  <string name="unica_island_charging_ring_level">Уровень заряда</string>
   <string name="unica_island_charging_statistics_note">Мощность оценивается на стороне батареи, а не по номиналу зарядного устройства. Статистика включает только наблюдаемые интервалы после включения измерения. Распределение заряда по состоянию экрана приблизительное; мА·ч скрываются, если устройство не сообщает данные счётчика заряда.</string>
   <string name="unica_island_compact_event_icons">Маленькие значки событий</string>
   <string name="unica_island_compact_event_icons_desc">Использовать прежние маленькие значки в раскрытых карточках зарядки, звука и других событий. По умолчанию выключено.</string>
@@ -92,6 +94,8 @@
   <string name="unica_island_diagnostics_title">Диагностика</string>
   <string name="unica_island_experimental_recovery">Восстановление уведомлений · эксперимент</string>
   <string name="unica_island_experimental_recovery_desc">Включайте только при пропуске уведомлений или событий. Использует альтернативную обработку One UI 8 для уведомлений открытого приложения, сводок групп и системных баннеров, расширяет обнаружение событий. Имеет приоритет над исключением уведомлений открытого приложения. По умолчанию выключено.</string>
+  <string name="unica_island_fold_separate">Своё положение в разложенном виде</string>
+  <string name="unica_island_fold_shared">Одно положение для обоих экранов</string>
   <string name="unica_island_foreground_notifications">Уведомления открытого приложения</string>
   <string name="unica_island_foreground_notifications_desc">Выкл.: обычный баннер. Вкл.: ещё и карточка.</string>
   <string name="unica_island_glow_album">Цвета альбома для музыки</string>
@@ -154,9 +158,7 @@
   <string name="unica_island_hub_about">О приложении</string>
   <string name="unica_island_hub_author">Разработчик</string>
   <string name="unica_island_hub_credits">Благодарности</string>
-  <string name="unica_island_hub_credits_text">"Создано заново по мотивам DynamicIsland от @cryyear (github.com/Spottq). Формат правил: LiveBridge. Xposed API: rovo89 (Apache-2.0).
-
-Исправление ошибок и помощь: @UnkilBonki (Telegram)."</string>
+  <string name="unica_island_hub_credits_text">Основано на DynamicIsland от sampple-korea. По мотивам DynamicIsland от @cryyear (github.com/Spottq). Формат правил: LiveBridge. Xposed API: rovo89 (Apache-2.0).</string>
   <string name="unica_island_hub_display">Отображение и движение</string>
   <string name="unica_island_hub_display_sum">Заголовок, волна, вибрация, время</string>
   <string name="unica_island_hub_events">Системные события</string>
@@ -167,7 +169,7 @@
   <string name="unica_island_hub_settings">Настройки</string>
   <string name="unica_island_hub_tools">Инструменты</string>
   <string name="unica_island_hub_version">Версия</string>
-  <string name="unica_island_imode_desc">Разворачивайте одно действие с плавным движением и размытием. Листайте влево или вправо для переключения между всеми действиями. Смахните вверх, чтобы скрыть все капсулы, и потяните вниз у отверстия камеры, чтобы вернуть их.</string>
+  <string name="unica_island_imode_desc">Удерживайте нужную активность, чтобы раскрыть её. Свайп в сторону переключает активности.</string>
   <string name="unica_island_imode_title">iMotion</string>
   <string name="unica_island_island_airplane_mode">Авиарежим</string>
   <string name="unica_island_island_answer_call">Ответить</string>
@@ -177,6 +179,7 @@
   <string name="unica_island_island_camera_in_use">Используется камера</string>
   <string name="unica_island_island_camera_microphone_in_use">Используются камера и микрофон</string>
   <string name="unica_island_island_casting_screen">Трансляция экрана</string>
+  <string name="unica_island_island_charge_bypass">Питание телефона напрямую</string>
   <string name="unica_island_island_charge_connected">Зарядное устройство подключено</string>
   <string name="unica_island_island_charge_full">Полностью заряжено</string>
   <string name="unica_island_island_charge_gain">≈%1$s%%</string>
@@ -184,6 +187,7 @@
   <string name="unica_island_island_charge_live">%1$s · %2$s · %3$s</string>
   <string name="unica_island_island_charge_minutes">%1$d мин %2$d с</string>
   <string name="unica_island_island_charge_now">Сейчас: %1$s</string>
+  <string name="unica_island_island_charge_protected">Защита батареи</string>
   <string name="unica_island_island_charge_screen_off">Экран выключен: %1$s · %2$s</string>
   <string name="unica_island_island_charge_screen_on">Экран включён: %1$s · %2$s</string>
   <string name="unica_island_island_charge_seconds">%1$d с</string>
@@ -247,8 +251,11 @@
   <string name="unica_island_island_vibrate">Вибрация</string>
   <string name="unica_island_island_wired_headset">Проводные наушники</string>
   <string name="unica_island_island_wireless_charging">Беспроводная зарядка</string>
+  <string name="unica_island_landscape_camera">У камеры сбоку</string>
+  <string name="unica_island_landscape_hidden">Скрывать</string>
+  <string name="unica_island_landscape_top">Сверху по центру</string>
   <string name="unica_island_low_performance_desc">Уменьшает размытие и анимацию для снижения нагрузки.</string>
-  <string name="unica_island_low_performance_details">"Размытие содержимого заменяется плавным переходом прозрачности, а размытие фона карточки — непрозрачным чёрным фоном. Музыка использует статичный оттенок обложки и неподвижное изображение. Волна становится статичной, анализ звука останавливается. Значки показывают конечный кадр анимации; заряд батареи и другие реальные состояния обновляются. Постоянная анимация ограничена 30 кадрами/с, отклик на касания и раскрытие/сворачивание — 60 кадрами/с.
+  <string name="unica_island_low_performance_details">"Содержимое карточек появляется и исчезает плавным переходом прозрачности. Музыка использует статичный оттенок обложки и неподвижное изображение. Волна становится статичной, анализ звука останавливается. Значки показывают конечный кадр анимации; заряд батареи и другие реальные состояния обновляются. Постоянная анимация ограничена 30 кадрами/с, отклик на касания и раскрытие/сворачивание — 60 кадрами/с.
 
 Личные настройки сохраняются и снова применяются при выключении режима. Уведомления, звонки, таймеры и управление музыкой работают. По умолчанию режим выключен."</string>
   <string name="unica_island_low_performance_details_title">Какие эффекты упрощаются</string>
@@ -257,8 +264,8 @@
   <string name="unica_island_material_classic">Классический</string>
   <string name="unica_island_material_frosted">Матовое стекло</string>
   <string name="unica_island_material_style">Материал карточек</string>
-  <string name="unica_island_notch_style">Стиль выреза</string>
-  <string name="unica_island_notch_style_desc">Малая «таблетка» свисает с верхнего края экрана: плоский верх, скруглённый низ, чтобы слиться с вырезом. В iMotion не используется.</string>
+  <string name="unica_island_notch_style">Каплевидный вырез</string>
+  <string name="unica_island_notch_style_desc">Прикрепить остров к краю экрана. Карточки iMotion раскрываются из выреза.</string>
   <string name="unica_island_perf_covered">Режим низкой нагрузки выше уже применяет всё это.</string>
   <string name="unica_island_perf_glow_link">Отключить свечение или сделать его слабее и спокойнее</string>
   <string name="unica_island_perf_lighter">Облегчённые эффекты</string>
@@ -286,6 +293,8 @@
   <string name="unica_island_pos_auto_desc">По умолчанию: остров находится на камере и раскрывается из неё</string>
   <string name="unica_island_pos_center">По центру</string>
   <string name="unica_island_pos_center_desc">Обычная капсула в центре строки состояния</string>
+  <string name="unica_island_pos_editing_folded">Настраивается сложенный экран. Чтобы настроить разложенный, разложите телефон и откройте эту страницу снова.</string>
+  <string name="unica_island_pos_editing_unfolded">Настраивается разложенный экран. Чтобы настроить сложенный, сложите телефон и откройте эту страницу снова.</string>
   <string name="unica_island_pos_left">Слева</string>
   <string name="unica_island_pos_left_desc">На четверти ширины от левого края</string>
   <string name="unica_island_pos_live">Смотрите на строку состояния: при настройке остров показывает пример и перемещается вместе с ползунками.</string>
@@ -326,7 +335,7 @@
   <string name="unica_island_recommend16_charging_title">Широкая капсула зарядки</string>
   <string name="unica_island_recommend16_colour">Полосы прогресса и кнопки следуют цвету Material ваших обоев и меняются вместе с ними.</string>
   <string name="unica_island_recommend16_colour_title">Цвета из ваших обоев</string>
-  <string name="unica_island_recommend16_hide">В iMotion удерживайте маленькую капсулу, чтобы скрыть её. Скрытие смахиванием вверх можно отключить отдельно.</string>
+  <string name="unica_island_recommend16_hide">В iMotion удерживайте нужную активность, чтобы раскрыть её. Чтобы скрыть остров, смахните маленькую капсулу вверх.</string>
   <string name="unica_island_recommend16_hide_title">Скрывать по-своему</string>
   <string name="unica_island_recommend16_idle">Оставьте пустую «таблетку» вокруг камеры, даже когда ничего не происходит: первое действие вырастет из неё.</string>
   <string name="unica_island_recommend16_idle_title">Остров остаётся</string>
@@ -371,6 +380,10 @@
   <string name="unica_island_reset_all_confirm">Все настройки вернутся к исходным значениям: параметры, цвета, положение, списки приложений и созданные вами правила. Это нельзя отменить. Язык настроек и уведомления телефона не затрагиваются.</string>
   <string name="unica_island_reset_all_desc">Вернуть все параметры, цвета, положение, списки приложений и ваши правила к исходным значениям.</string>
   <string name="unica_island_reset_all_done">Все настройки сброшены</string>
+  <string name="unica_island_restart_one_ui_home">Перезапустить One UI Home</string>
+  <string name="unica_island_restart_one_ui_home_confirm">One UI Home перезапустится, и откроется рабочий стол. Нужен root-доступ.</string>
+  <string name="unica_island_restart_one_ui_home_failed">Не удалось перезапустить One UI Home. Проверь, выдан ли приложению root-доступ.</string>
+  <string name="unica_island_restart_one_ui_home_sum">Перезапуск лаунчера с возвратом на рабочий стол.</string>
   <string name="unica_island_restart_systemui">Перезапустить System UI</string>
   <string name="unica_island_restart_systemui_confirm">Строка состояния и шторка ненадолго перезапустятся для перезагрузки модуля. Нужен root.</string>
   <string name="unica_island_restart_systemui_failed">Не удалось перезапустить System UI: root-доступ не предоставлен. Перезапустите его через LSPosed или перезагрузите телефон.</string>
@@ -465,6 +478,7 @@
   <string name="unica_island_search_terms_calls">звонок звонки телефон набор голос VoIP</string>
   <string name="unica_island_search_terms_camera">камера отверстие вырез диаметр отступ калибровка</string>
   <string name="unica_island_search_terms_charging_effect">Samsung стандартная системная зарядка анимация батарея молния мигание</string>
+  <string name="unica_island_search_terms_charging_number">число процент уровень заряд кольцо молния батарея</string>
   <string name="unica_island_search_terms_colour">цвет окраска тема оттенок акцент палитра насыщенность</string>
   <string name="unica_island_search_terms_compatibility">совместимость Samsung One UI восстановление обход пропущено распознавание эксперимент</string>
   <string name="unica_island_search_terms_diagnostics">диагностика лог логи журнал отчёт отладка сбой ошибка</string>
@@ -496,6 +510,7 @@
   <string name="unica_island_search_terms_timing">время таймаут длительность секунды автоматически открыть закрыть свернуть исчезать</string>
   <string name="unica_island_search_terms_torch">фонарик фонарь свет вспышка</string>
   <string name="unica_island_search_terms_transition_blur">размытие блюр движение переход тормоза лаги медленно производительность анимация</string>
+  <string name="unica_island_search_terms_unfolded">складной сложить разложить внешний внутренний экран положение отдельно</string>
   <string name="unica_island_search_terms_unlock">разблокировка отпечаток лицо пин графический ключ пароль биометрия доверенное экран блокировки</string>
   <string name="unica_island_search_terms_waveform">волна визуализатор визуализация аудио звук музыка спектр</string>
   <string name="unica_island_search_terms_wide_charging">широкое длинное большое маленькое размер зарядка окно капсула ширина</string>
@@ -518,6 +533,8 @@
   <string name="unica_island_setting_card_header_desc">Показывать название приложения и время над карточками живых уведомлений.</string>
   <string name="unica_island_setting_charging_info">Подробная карточка зарядки</string>
   <string name="unica_island_setting_charging_info_desc">Ток батареи, расчётная мощность и температура при зарядке.</string>
+  <string name="unica_island_setting_charging_number">Внутри кольца зарядки</string>
+  <string name="unica_island_setting_charging_number_desc">Что показывать в середине кольца батареи на капсуле зарядки во время зарядки.</string>
   <string name="unica_island_setting_charging_stats">Статистика зарядки</string>
   <string name="unica_island_setting_charging_stats_desc">Время и заряд по состоянию экрана в карточке зарядки.</string>
   <string name="unica_island_setting_charging_text">Карточка зарядки текстом</string>
@@ -569,6 +586,8 @@
   <string name="unica_island_setting_progress_foreground_desc">Также загрузки и передачи открытого приложения.</string>
   <string name="unica_island_setting_screen_recording">Запись экрана</string>
   <string name="unica_island_setting_screen_recording_desc">Показывать запись экрана на острове с таймером и кнопкой остановки. Если выключить, запись остаётся за системным индикатором и уведомлением.</string>
+  <string name="unica_island_setting_separate_unfolded">Складной экран</string>
+  <string name="unica_island_setting_separate_unfolded_desc">На складном телефоне разложенный экран хранит своё положение и калибровку камеры. Откройте эту страницу на экране, который нужно настроить.</string>
   <string name="unica_island_setting_shade_media">Музыкальный плеер в шторке</string>
   <string name="unica_island_setting_shade_media_desc">Показывать музыкальную карточку острова в шторке.</string>
   <string name="unica_island_setting_smart_rules">Карточки доставки, поездок, маршрутов и устройств</string>
@@ -586,8 +605,8 @@
   <string name="unica_island_settings_hint">Включите модуль для System UI в LSPosed. Изменения применяются через несколько секунд.</string>
   <string name="unica_island_show_in_fullscreen">Показывать в портретном полноэкранном режиме</string>
   <string name="unica_island_show_in_fullscreen_desc">Показывать текущие активности, когда камера или другое приложение скрывает строку состояния. На экране блокировки, Always On Display и при отсутствии активностей остров скрывается.</string>
-  <string name="unica_island_show_in_landscape">Показывать в альбомной ориентации и в играх</string>
-  <string name="unica_island_show_in_landscape_desc">Остров остаётся видимым, когда телефон повёрнут набок, и в полноэкранных приложениях, например в играх. На экране блокировки и в Always On Display он по-прежнему скрыт. Альбомная раскладка отточена хуже, чем портретная.</string>
+  <string name="unica_island_show_in_landscape">Остров в альбомной ориентации</string>
+  <string name="unica_island_show_in_landscape_desc">Показывать остров в альбомной ориентации, в том числе в полноэкранных приложениях.</string>
   <string name="unica_island_size_auto">Автоматически</string>
   <string name="unica_island_size_height">Высота</string>
   <string name="unica_island_size_keep">Сохранять максимальную ширину</string>
@@ -648,7 +667,7 @@
   <string name="unica_island_swipe_down_opens">Свайп вниз открывает</string>
   <string name="unica_island_swipe_down_opens_desc">Свайп вниз по маленькой капсуле открывает её карточки. В стопке карточки следуют за пальцем: открываются тем больше, чем сильнее потянуть, быстро при резком движении и плавно при медленном, а если отпустить рано, складываются обратно. В iMotion карточка открывается сразу. Шторка уведомлений по-прежнему опускается с боков строки состояния. Если выключить, свайп вниз по капсуле будет опускать шторку уведомлений.</string>
   <string name="unica_island_swipe_up_hides">Скрывать свайпом вверх</string>
-  <string name="unica_island_swipe_up_hides_desc">Свайп вверх по маленькой «таблетке» скрывает её (iMotion). Выключите, чтобы не скрыть её случайно; долгое нажатие на неё по-прежнему скрывает, а свайп вверх по открытой карточке по-прежнему сворачивает её. Чтобы вернуть скрытую, потяните вниз у камеры.</string>
+  <string name="unica_island_swipe_up_hides_desc">В iMotion свайп вверх по маленькой капсуле скрывает её. Свайп вверх по открытой карточке сворачивает её. Чтобы вернуть скрытую капсулу, потяните вниз у камеры.</string>
   <string name="unica_island_tag_recommended">Рекомендуется</string>
   <string name="unica_island_test_code_title">Код подтверждения</string>
   <string name="unica_island_test_empty">Введите уведомление, чтобы увидеть, как его обработает остров.</string>
@@ -699,9 +718,10 @@
   <string name="unica_island_ui_home_hint">Настройте остров под себя</string>
   <string name="unica_island_ui_increase">Увеличить на один</string>
   <string name="unica_island_ui_input_range">Введите значение от %1$d до %2$d. Минимальная ширина не должна превышать максимальную.</string>
-  <string name="unica_island_ui_language_scope">Меняет язык приложения настроек. Карточки острова используют язык устройства.</string>
+  <string name="unica_island_ui_language_scope">Выбери русский или английский для настроек iIsland.</string>
   <string name="unica_island_ui_no_apps_found">Нет подходящих приложений</string>
-  <string name="unica_island_ui_notification_all">Баннеры и беззвучные уведомления</string>
+  <string name="unica_island_ui_notification_all">Все уведомления со звуком</string>
+  <string name="unica_island_ui_notification_all_silent">Все уведомления, включая беззвучные</string>
   <string name="unica_island_ui_notification_banners">Только те, что появляются баннером</string>
   <string name="unica_island_ui_notification_mode">Карточки уведомлений</string>
   <string name="unica_island_ui_notification_off">Выкл. (обычные баннеры)</string>
@@ -725,7 +745,7 @@
   <string name="unica_island_ui_rules_advanced_summary">Шаблоны, этапы, импорт и экспорт через буфер</string>
   <string name="unica_island_ui_search_apps">Поиск по имени или пакету</string>
   <string name="unica_island_ui_selected_only">Только выбранные приложения</string>
-  <string name="unica_island_ui_settings_language">Язык приложения настроек</string>
+  <string name="unica_island_ui_settings_language">Язык настроек</string>
   <string name="unica_island_ui_show_battery_icon">Показывать значок батареи</string>
   <string name="unica_island_ui_show_battery_icon_summary">Значок рядом с процентом заряда.</string>
   <string name="unica_island_ui_size_large">Большие (по умолчанию)</string>
@@ -735,6 +755,9 @@
   <string name="unica_island_ui_wave_audio">По звуку</string>
   <string name="unica_island_ui_wave_demo">Демонстрационная анимация</string>
   <string name="unica_island_ui_wave_motion">Движение волны</string>
+  <string name="unica_island_unlock_notice_icons">Только значки</string>
+  <string name="unica_island_unlock_notice_off">Выкл.</string>
+  <string name="unica_island_unlock_notice_words">Значок и способ</string>
   <string name="unica_island_wiz_intro">Пройдите пять шагов ниже. Внизу можно проверить текст уведомления до создания правила.</string>
   <string name="unica_island_wiz_kind_flow">Процесс с этапами</string>
   <string name="unica_island_wiz_kind_flow_sum">Заказ, поездка или посылка: оформлено, в пути, доставлено. Карточка показывает текущий этап.</string>
@@ -761,4 +784,50 @@
   <string name="unica_island_wiz_try_yes">Правило распознало: %s</string>
   <string name="unica_island_wiz_word_sum">Уведомление с этим словом подходит под правило независимо от приложения</string>
   <string name="unica_island_xposed_description">Dynamic Island в стиле ColorOS / HyperOS: заменяет капсулу Now Bar в строке состояния One UI.</string>
+  <string name="unica_island_activity_alerts">Баннеры уведомлений</string>
+  <string name="unica_island_activity_bluetooth">Bluetooth и наушники</string>
+  <string name="unica_island_activity_casting">Демонстрация и трансляция экрана</string>
+  <string name="unica_island_activity_clock">Таймер, секундомер и будильники</string>
+  <string name="unica_island_activity_directory">Доступные активности</string>
+  <string name="unica_island_activity_disabled">Скрыто на острове</string>
+  <string name="unica_island_activity_hotspot">Точка доступа</string>
+  <string name="unica_island_activity_live">Текущие активности приложений</string>
+  <string name="unica_island_activity_manage">Выбрать активности</string>
+  <string name="unica_island_activity_manage_detail">Выбери, какие события могут появляться в iIsland.</string>
+  <string name="unica_island_activity_media">Медиа</string>
+  <string name="unica_island_activity_navigation">Навигация</string>
+  <string name="unica_island_activity_other">Другие системные события</string>
+  <string name="unica_island_activity_quick_settings">События быстрых настроек</string>
+  <string name="unica_island_activity_rules">Активности по правилам</string>
+  <string name="unica_island_activity_sound">Режимы звука</string>
+  <string name="unica_island_activity_transfers">Загрузки и передача файлов</string>
+  <string name="unica_island_activity_unlock">Разблокировка</string>
+  <string name="unica_island_activity_voice_recording">Диктофон</string>
+  <string name="unica_island_bounce_strength">Характер отскока</string>
+  <string name="unica_island_camera_darkening">Затемнение под камерой</string>
+  <string name="unica_island_camera_darkening_desc">Затемнять стекло вокруг камеры в свёрнутом и раскрытом острове.</string>
+  <string name="unica_island_expanded_island_shadow">Тень раскрытого острова</string>
+  <string name="unica_island_island_stopwatch">Секундомер</string>
+  <string name="unica_island_island_timer">Таймер</string>
+  <string name="unica_island_landscape_position">Положение в альбомной ориентации</string>
+  <string name="unica_island_liquid_blur">Размытие стекла</string>
+  <string name="unica_island_liquid_island">Жидкое стекло</string>
+  <string name="unica_island_liquid_island_summary">Стекло преломляет фон за островом. Упрощённый режим снижает частоту обновления фона.</string>
+  <string name="unica_island_look_visibility">Видимость острова</string>
+  <string name="unica_island_motion_controls">Эффекты и жесты</string>
+  <string name="unica_island_motion_controls_detail">Переходы, свайпы и время показа карточек</string>
+  <string name="unica_island_motion_fast">Быстрая</string>
+  <string name="unica_island_motion_slow">Медленная</string>
+  <string name="unica_island_motion_speed">Скорость анимации</string>
+  <string name="unica_island_motion_speed_detail">Меняет темп раскрытия, сворачивания и смены активностей острова.</string>
+  <string name="unica_island_motion_standard">Стандартная</string>
+  <string name="unica_island_open_gesture">Жест раскрытия iMotion</string>
+  <string name="unica_island_open_gesture_hold">Удержание</string>
+  <string name="unica_island_open_gesture_tap">Нажатие</string>
+  <string name="unica_island_show_on_lock_screen">Показывать на экране блокировки</string>
+  <string name="unica_island_show_on_lock_screen_desc">Показывать компактный остров и время таймера или секундомера. Текст уведомлений и кнопки карточек скрыты.</string>
+  <string name="unica_island_tab_activities">Активности</string>
+  <string name="unica_island_tab_look">Облик</string>
+  <string name="unica_island_tab_motion">Движение</string>
+  <string name="unica_island_tab_system">Система</string>
 </resources>

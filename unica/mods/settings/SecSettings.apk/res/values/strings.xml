@@ -113,4 +113,16 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS Control Center is currently active. Enabling both at the same time may cause UI conflicts.\n\nDisable ColorOS Control Center and open iOS Control Center?</string>
     <string name="unica_cc_conflict_switch">Switch</string>
     <string name="unica_cc_conflict_cancel">Cancel</string>
+    <string name="zest_ios_mods_category_title">iOS Mods</string>
+    <string name="zest_ios_emoji_title">iOS Emoji</string>
+    <string name="zest_ios_emoji_summary">Use Apple iOS Color Emoji (requires reboot)</string>
+    <string name="zest_font_manager_title">Fonts &amp; About Phone Image</string>
+    <string name="zest_font_manager_summary">Built-in iOS fonts, import custom .ttf/.otf, and change About phone photo</string>
+    <string name="zest_exclusive_features_category_title">Exclusive Features</string>
+    <string name="zest_hide_personal_title">Hide Personal Info</string>
+    <string name="zest_hide_personal_summary">Mask IMEI, Phone Number &amp; Serial Number with * (IP/MAC/BT auto-masked when recording)</string>
+    <string name="zest_device_spoofer_title">Device Spoofer</string>
+    <string name="zest_device_spoofer_summary">Spoof device profile (Galaxy S26 Ultra, S25 Ultra, Pixel 10 Pro XL, ROG 9 &amp; more)</string>
+    <string name="zest_theme_title">ZesT Exclusive Theme</string>
+    <string name="zest_theme_summary">Customize ZesT Exclusive colors &amp; hero card style</string>
 </resources>

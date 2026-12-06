@@ -283,7 +283,7 @@
 
     add-int/2addr p1, v2
 
-    rem-int/lit8 p1, p1, 0x3
+    rem-int/lit8 p1, p1, 0x5
 
     iput p1, p0, Lio/mesalabs/unica/settings/exclusive/SystemAppManagerFragment;->mFilterMode:I
 
@@ -337,7 +337,7 @@
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V
 
-    const-string v1, "Search system apps"
+    const-string v1, "Search apps"
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -392,33 +392,51 @@
 
     if-ne v5, v1, :cond_3
 
-    const-string v1, "Enabled only (tap to switch)"
+    const-string v1, "User apps (non-system) • tap to switch"
 
     goto :goto_1
 
     :cond_3
     const/4 v1, 0x2
 
+    if-ne v5, v1, :cond_3b
+
+    const-string v1, "System apps • tap to switch"
+
+    goto :goto_1
+
+    :cond_3b
+    const/4 v1, 0x3
+
+    if-ne v5, v1, :cond_3c
+
+    const-string v1, "Enabled only • tap to switch"
+
+    goto :goto_1
+
+    :cond_3c
+    const/4 v1, 0x4
+
     if-ne v5, v1, :cond_4
 
-    const-string v1, "Disabled & uninstalled (tap to switch)"
+    const-string v1, "Disabled & uninstalled • tap to switch"
 
     goto :goto_1
 
     :cond_4
-    const-string v1, "All system apps (tap to switch)"
+    const-string v1, "All apps (User + System) • tap to switch"
 
     :goto_1
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
     invoke-virtual {v7, v0}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
 
-    # System apps category
+    # Apps category
     new-instance v3, Landroidx/preference/PreferenceCategory;
 
     invoke-direct {v3, v2}, Landroidx/preference/PreferenceCategory;-><init>(Landroid/content/Context;)V
 
-    const-string v0, "System apps (loading...)"
+    const-string v0, "Your apps (loading...)"
 
     invoke-virtual {v3, v0}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -847,7 +865,7 @@
 
     invoke-direct {v2, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v0, "Search system apps"
+    const-string v0, "Search apps"
 
     invoke-virtual {v2, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 

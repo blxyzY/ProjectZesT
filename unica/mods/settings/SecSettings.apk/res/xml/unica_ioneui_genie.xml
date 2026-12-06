@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/zest_set_014" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.IoOneUiSettingsFragment" settings:topLevelPreferenceKey="top_level_unica"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecPreferenceCategory android:title="@string/zest_set_015">
+        <SecSwitchPreference android:title="@string/unica_ioneui_genie_title" android:key="ioneui_app_tilt_enabled" android:summary="@string/unica_ioneui_genie_summary" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_016" android:key="ioneui_app_tilt_open" android:summary="@string/zest_set_017" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_018" android:key="ioneui_app_tilt_close" android:summary="@string/zest_set_019" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_020" android:key="ioneui_app_genie_droplet" android:summary="@string/zest_set_021" android:defaultValue="false" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_022" android:key="ioneui_app_genie_trajectory" android:summary="@string/zest_set_023" android:defaultValue="false" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_024" android:key="ioneui_app_tilt_reference_strength" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_025" android:key="ioneui_app_genie_open_speed" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_026" android:key="ioneui_app_genie_close_speed" android:persistent="false" />
+    </SecPreferenceCategory>
+    <SecPreferenceCategory android:title="@string/zest_set_027">
+        <SecSwitchPreference android:title="@string/unica_ioneui_ba31k_title" android:key="ioneui_ba31k_enabled" android:summary="@string/unica_ioneui_ba31k_summary" android:defaultValue="false" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_028" android:key="ioneui_ba31k_open" android:summary="@string/zest_set_029" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_030" android:key="ioneui_ba31k_close" android:summary="@string/zest_set_031" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_032" android:key="ioneui_ba31k_genie" android:summary="@string/zest_set_033" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_034" android:key="ioneui_ba31k_droplet" android:summary="@string/zest_set_035" android:defaultValue="true" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_set_036" android:key="ioneui_ba31k_app_blur" android:summary="@string/zest_set_037" android:defaultValue="true" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_038" android:key="ioneui_ba31k_speed" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_025" android:key="ioneui_ba31k_open_speed" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_026" android:key="ioneui_ba31k_close_speed" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_039" android:key="ioneui_ba31k_stiffness" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_040" android:key="ioneui_ba31k_damping" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:title="@string/zest_set_041" android:key="ioneui_ba31k_bounce" android:persistent="false" />
+    </SecPreferenceCategory>
+</PreferenceScreen>

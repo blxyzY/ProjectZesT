@@ -103,55 +103,69 @@
 
     iget v6, v5, Landroid/content/pm/ApplicationInfo;->flags:I
 
-    # FLAG_SYSTEM = 0x1
+    # Check if system app: (flags & FLAG_SYSTEM) != 0
     and-int/lit8 v7, v6, 0x1
 
-    if-eqz v7, :cond_1
-
     # FLAG_INSTALLED = 0x800000
-    const/high16 v7, 0x800000
+    const/high16 v8, 0x800000
 
-    and-int/2addr v6, v7
+    and-int/2addr v6, v8
 
-    const/4 v7, 0x1
-
-    const/4 v8, 0x0
+    const/4 v8, 0x1
 
     if-eqz v6, :cond_2
 
-    move v12, v7
+    move v12, v8
 
     goto :goto_2
 
     :cond_2
-    move v12, v8
+    const/4 v12, 0x0
 
     :goto_2
     iget-boolean v13, v5, Landroid/content/pm/ApplicationInfo;->enabled:Z
 
-    # Apply filterMode: 0=all, 1=enabled only (installed && enabled), 2=disabled or uninstalled
+    # Apply filterMode: 0=all, 1=user apps (non-system), 2=system apps, 3=enabled only, 4=disabled/uninstalled
     iget v6, p0, Lio/mesalabs/unica/settings/exclusive/SystemAppManagerFragment$LoadTask;->mFilterMode:I
 
-    if-ne v6, v7, :cond_3
+    if-ne v6, v8, :cond_f2
+
+    if-nez v7, :cond_1
+
+    goto :cond_f_done
+
+    :cond_f2
+    const/4 v8, 0x2
+
+    if-ne v6, v8, :cond_f3
+
+    if-eqz v7, :cond_1
+
+    goto :cond_f_done
+
+    :cond_f3
+    const/4 v8, 0x3
+
+    if-ne v6, v8, :cond_f4
 
     if-eqz v12, :cond_1
 
-    if-nez v13, :cond_4
+    if-nez v13, :cond_f_done
 
     goto :goto_1
 
-    :cond_3
-    const/4 v7, 0x2
+    :cond_f4
+    const/4 v8, 0x4
 
-    if-ne v6, v7, :cond_4
+    if-ne v6, v8, :cond_f_done
 
-    if-eqz v12, :cond_4
+    if-eqz v12, :cond_f_done
 
-    if-eqz v13, :cond_4
+    if-eqz v13, :cond_f_done
 
     goto :goto_1
 
-    :cond_4
+    :cond_f_done
     iget-object v10, v4, Landroid/content/pm/PackageInfo;->packageName:Ljava/lang/String;
 
     invoke-virtual {v5, v1}, Landroid/content/pm/ApplicationInfo;->loadLabel(Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence;

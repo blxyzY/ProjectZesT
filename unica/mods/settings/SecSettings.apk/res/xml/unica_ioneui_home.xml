@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/zest_set_042" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.IoOneUiSettingsFragment" settings:topLevelPreferenceKey="top_level_unica"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecSwitchPreference android:title="@string/unica_ioneui_home_icon_title" android:key="ioneui_home_icon_anim_enabled" android:summary="@string/unica_ioneui_home_icon_summary" android:defaultValue="true" android:persistent="false" />
+    <SecSwitchPreference android:title="@string/zest_set_043" android:key="ioneui_home_icon_anim_open" android:summary="@string/zest_set_044" android:defaultValue="true" android:persistent="false" />
+    <SecSwitchPreference android:title="@string/zest_set_045" android:key="ioneui_home_icon_anim_close" android:summary="@string/zest_set_046" android:defaultValue="true" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:title="@string/zest_set_047" android:key="ioneui_home_icon_scale" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:title="@string/zest_set_048" android:key="ioneui_home_icon_open_duration" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:title="@string/zest_set_049" android:key="ioneui_home_icon_close_duration" android:persistent="false" />
+    <SecSwitchPreference android:title="@string/unica_ioneui_wallpaper_title" android:key="ioneui_wallpaper_anim_enabled" android:summary="@string/unica_ioneui_wallpaper_summary" android:defaultValue="true" android:persistent="false" />
+    <SecSwitchPreference android:title="@string/zest_set_050" android:key="ioneui_wallpaper_anim_open" android:summary="@string/zest_set_051" android:defaultValue="true" android:persistent="false" />
+    <SecSwitchPreference android:title="@string/zest_set_052" android:key="ioneui_wallpaper_anim_close" android:summary="@string/zest_set_053" android:defaultValue="true" android:persistent="false" />
+    <SecSwitchPreference android:title="@string/zest_set_054" android:key="ioneui_home_wp_sync_enabled" android:summary="@string/zest_set_055" android:defaultValue="true" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:title="@string/zest_set_056" android:key="ioneui_wallpaper_zoom_scale" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:title="@string/zest_set_057" android:key="ioneui_wallpaper_open_duration" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:title="@string/zest_set_058" android:key="ioneui_wallpaper_close_duration" android:persistent="false" />
+</PreferenceScreen>

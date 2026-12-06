@@ -9,6 +9,4 @@
     <SecSwitchPreference android:title="@string/unica_max_refresh_rate_title" android:key="unica_max_refresh_rate" settings:controller="io.mesalabs.unica.settings.ui.ForceMaxRefreshRatePreferenceController" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreference android:title="@string/unica_boot_sound_title" android:key="unica_boot_sound" settings:controller="io.mesalabs.unica.settings.ui.BootSoundPreferenceController" />
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecSwitchPreference android:title="Hide IMEI" android:key="zest_hide_imei" android:summary="Hide IMEI numbers in About phone and Status info" settings:controller="io.mesalabs.unica.settings.ui.HideImeiPreferenceController" />
 </PreferenceScreen>

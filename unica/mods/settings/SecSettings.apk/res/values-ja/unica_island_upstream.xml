@@ -58,6 +58,8 @@
   <string name="unica_island_card_roundness_custom">角の半径を調整</string>
   <string name="unica_island_card_roundness_desc">展開したカードの角を調整します。半径を大きくすると丸くなります。縮小表示とボタンの形は変わりません。</string>
   <string name="unica_island_card_roundness_summary">元の形を維持するか、角の半径を調整します。</string>
+  <string name="unica_island_charging_ring_bolt">稲妻</string>
+  <string name="unica_island_charging_ring_level">バッテリー残量</string>
   <string name="unica_island_charging_statistics_note">電力は充電器の定格ではなく、バッテリー側の推定値です。統計は測定を有効にしてから観測した区間のみを含みます。画面状態別の充電量は推定値で、端末が充電量を提供しない場合はmAhを表示しません。</string>
   <string name="unica_island_compact_event_icons">小さいイベントカードアイコン</string>
   <string name="unica_island_compact_event_icons_desc">充電・サウンドモードなどの展開カードで、従来の小さいアイコンを使います。初期設定ではオフです。</string>
@@ -92,6 +94,8 @@
   <string name="unica_island_diagnostics_title">診断</string>
   <string name="unica_island_experimental_recovery">通知の互換性回復・実験機能</string>
   <string name="unica_island_experimental_recovery_desc">通知やアクティビティが表示されない場合のみ有効にしてください。使用中のアプリやグループ要約の通知、標準バナーの処理をOne UI 8の代替方式に切り替え、検出範囲を広げます。使用中のアプリの通知を除外する設定より優先されます。初期設定はオフです。</string>
+  <string name="unica_island_fold_separate">展開時は別の位置</string>
+  <string name="unica_island_fold_shared">両方の画面で同じ位置</string>
   <string name="unica_island_foreground_notifications">使用中のアプリの通知</string>
   <string name="unica_island_foreground_notifications_desc">オフ：標準のバナーのまま。オン：カードでも表示します。</string>
   <string name="unica_island_glow_album">音楽ではアルバムの色を使用</string>
@@ -154,9 +158,7 @@
   <string name="unica_island_hub_about">情報</string>
   <string name="unica_island_hub_author">開発者</string>
   <string name="unica_island_hub_credits">クレジット</string>
-  <string name="unica_island_hub_credits_text">"@cryyearのDynamicIsland (github.com/Spottq)に着想を得て新しく実装しました。ルール形式：LiveBridge。Xposed API：rovo89 (Apache-2.0)。
-
-不具合修正と協力：@UnkilBonki (Telegram)。"</string>
+  <string name="unica_island_hub_credits_text">\@cryyearのDynamicIsland (github.com/Spottq)に着想を得て新しく実装しました。ルール形式：LiveBridge。Xposed API：rovo89 (Apache-2.0)。</string>
   <string name="unica_island_hub_display">表示と動き</string>
   <string name="unica_island_hub_display_sum">ヘッダー・波形・触覚・表示時間</string>
   <string name="unica_island_hub_events">システムイベント</string>
@@ -177,6 +179,7 @@
   <string name="unica_island_island_camera_in_use">カメラを使用中</string>
   <string name="unica_island_island_camera_microphone_in_use">カメラとマイクを使用中</string>
   <string name="unica_island_island_casting_screen">画面をキャスト中</string>
+  <string name="unica_island_island_charge_bypass">スマホに直接給電中</string>
   <string name="unica_island_island_charge_connected">充電器に接続中</string>
   <string name="unica_island_island_charge_full">充電完了</string>
   <string name="unica_island_island_charge_gain">約%1$s%%</string>
@@ -184,6 +187,7 @@
   <string name="unica_island_island_charge_live">%1$s · %2$s · %3$s</string>
   <string name="unica_island_island_charge_minutes">%1$d分%2$d秒</string>
   <string name="unica_island_island_charge_now">現在: %1$s</string>
+  <string name="unica_island_island_charge_protected">バッテリー保護中</string>
   <string name="unica_island_island_charge_screen_off">画面オフ: %1$s · %2$s</string>
   <string name="unica_island_island_charge_screen_on">画面オン: %1$s · %2$s</string>
   <string name="unica_island_island_charge_seconds">%1$d秒</string>
@@ -247,6 +251,9 @@
   <string name="unica_island_island_vibrate">バイブ</string>
   <string name="unica_island_island_wired_headset">有線イヤホン</string>
   <string name="unica_island_island_wireless_charging">ワイヤレス充電</string>
+  <string name="unica_island_landscape_camera">側面のカメラ位置</string>
+  <string name="unica_island_landscape_hidden">非表示</string>
+  <string name="unica_island_landscape_top">上部中央</string>
   <string name="unica_island_low_performance_desc">ぼかしや動く効果を減らし、描画の負荷を軽くします。</string>
   <string name="unica_island_low_performance_details">"内容のぼかしをクロスフェードに、カードの背景ぼかしを不透明な黒に置き換えます。音楽の効果はアルバム色の静止した色合いと静止画になります。波形は静止し、音声解析は停止します。アイコンはアニメーション終了時の姿で表示し、バッテリー残量など実際の状態は更新します。継続する動きは最大 30fps、タッチと展開・折りたたみは最大 60fps に制限します。
 
@@ -258,7 +265,7 @@
   <string name="unica_island_material_frosted">すりガラス</string>
   <string name="unica_island_material_style">カードの質感</string>
   <string name="unica_island_notch_style">ノッチスタイル</string>
-  <string name="unica_island_notch_style_desc">小さなピルを画面上端から下がる形（上は平ら、下だけ丸く）で描き、ノッチになじませます。iMotionでは使われません。</string>
+  <string name="unica_island_notch_style_desc">アイランドを画面の端に接続します。iMotion のカードはノッチから展開します。</string>
   <string name="unica_island_perf_covered">上の低負荷モードがこれらをすべて適用しています。</string>
   <string name="unica_island_perf_glow_link">グローをオフにする、または弱く穏やかにする</string>
   <string name="unica_island_perf_lighter">効果を軽くする</string>
@@ -286,6 +293,8 @@
   <string name="unica_island_pos_auto_desc">既定の配置です。カメラ穴を中心に広がります</string>
   <string name="unica_island_pos_center">中央</string>
   <string name="unica_island_pos_center_desc">ステータスバー中央に通常のカプセルとして配置</string>
+  <string name="unica_island_pos_editing_folded">折りたたんだ画面を調整しています。展開した画面を調整するには、端末を開いてこのページを開き直してください。</string>
+  <string name="unica_island_pos_editing_unfolded">展開した画面を調整しています。折りたたんだ画面を調整するには、端末を閉じてこのページを開き直してください。</string>
   <string name="unica_island_pos_left">左</string>
   <string name="unica_island_pos_left_desc">左端から4分の1の位置に配置</string>
   <string name="unica_island_pos_live">上のステータスバーで確認してください。調整中は実際のアイランドに見本を表示します。</string>
@@ -465,6 +474,7 @@
   <string name="unica_island_search_terms_calls">電話 通話 ダイヤル 音声 VoIP</string>
   <string name="unica_island_search_terms_camera">カメラ パンチホール ノッチ 穴 直径 余白 補正</string>
   <string name="unica_island_search_terms_charging_effect">Samsung サムスン 標準 充電 アニメーション 電池 稲妻 点滅</string>
+  <string name="unica_island_search_terms_charging_number">数字 パーセント 残量 充電 リング 稲妻 バッテリー</string>
   <string name="unica_island_search_terms_colour">色 カラー テーマ アクセント 色合い パレット 彩度</string>
   <string name="unica_island_search_terms_compatibility">互換性 Samsung One UI 復旧 回避 検出 漏れ 実験</string>
   <string name="unica_island_search_terms_diagnostics">診断 ログ レポート デバッグ エラー クラッシュ</string>
@@ -496,6 +506,7 @@
   <string name="unica_island_search_terms_timing">時間 秒 維持 自動 開く 閉じる 折りたたみ 消える</string>
   <string name="unica_island_search_terms_torch">懐中電灯 ライト フラッシュ トーチ</string>
   <string name="unica_island_search_terms_transition_blur">ぼかし ブラー モーション 切り替え カクつき ラグ 重い パフォーマンス アニメーション</string>
+  <string name="unica_island_search_terms_unfolded">折りたたみ 展開 カバー メイン 画面 位置 別</string>
   <string name="unica_island_search_terms_unlock">ロック解除 指紋 顔 PIN パターン パスワード 生体認証 信頼 ロック画面</string>
   <string name="unica_island_search_terms_waveform">波形 ビジュアライザー 可視化 音楽 音 スペクトラム</string>
   <string name="unica_island_search_terms_wide_charging">ワイド 長い 大きい 小さい サイズ 充電 ポップアップ カプセル 幅</string>
@@ -518,6 +529,8 @@
   <string name="unica_island_setting_card_header_desc">ライブ通知カードの上にアプリ名と時刻を表示します。</string>
   <string name="unica_island_setting_charging_info">充電詳細カード</string>
   <string name="unica_island_setting_charging_info_desc">充電中のバッテリー電流・推定電力・温度を表示します。</string>
+  <string name="unica_island_setting_charging_number">充電リングの中</string>
+  <string name="unica_island_setting_charging_number_desc">充電中、充電カプセルのバッテリーリングの中に表示するものを選びます。</string>
   <string name="unica_island_setting_charging_stats">充電統計</string>
   <string name="unica_island_setting_charging_stats_desc">充電詳細カードで画面状態別の時間と充電量を測定します。</string>
   <string name="unica_island_setting_charging_text">充電カードをテキスト行で</string>
@@ -569,6 +582,8 @@
   <string name="unica_island_setting_progress_foreground_desc">開いているアプリのダウンロード・転送もカードで表示します。</string>
   <string name="unica_island_setting_screen_recording">画面録画</string>
   <string name="unica_island_setting_screen_recording_desc">画面録画をタイマーと停止ボタン付きでアイランドに表示します。オフにすると、システムの表示と通知に任せます。</string>
+  <string name="unica_island_setting_separate_unfolded">折りたたみ画面</string>
+  <string name="unica_island_setting_separate_unfolded_desc">折りたたみ端末では、展開した画面が独自の位置とカメラ補正を持ちます。調整したい画面でこのページを開いてください。</string>
   <string name="unica_island_setting_shade_media">通知パネルの音楽プレーヤー</string>
   <string name="unica_island_setting_shade_media_desc">通知パネルにアイランドの音楽カードを表示します。</string>
   <string name="unica_island_setting_smart_rules">配達・乗車・経路・機器のカード</string>
@@ -587,7 +602,7 @@
   <string name="unica_island_show_in_fullscreen">縦向きの全画面でも表示</string>
   <string name="unica_island_show_in_fullscreen_desc">カメラなどステータスバーを隠すアプリでも進行中のアクティビティを表示します。ロック画面、常時表示ディスプレイ、表示する内容がないときは非表示になります。</string>
   <string name="unica_island_show_in_landscape">横向き・ゲーム中も表示</string>
-  <string name="unica_island_show_in_landscape_desc">端末を横向きにしたときや、ゲームなどの全画面アプリでもアイランドを表示し続けます。ロック画面と Always On Display では非表示のままです。横向きのレイアウトは縦向きほど作り込まれていません。</string>
+  <string name="unica_island_show_in_landscape_desc">全画面アプリを含め、横向きでアイランドを表示します。</string>
   <string name="unica_island_size_auto">自動</string>
   <string name="unica_island_size_height">高さ</string>
   <string name="unica_island_size_keep">最大幅を保つ</string>
@@ -701,7 +716,8 @@
   <string name="unica_island_ui_input_range">%1$d〜%2$d で入力してください。最小幅は最大幅以下にします。</string>
   <string name="unica_island_ui_language_scope">設定アプリの言語を変更します。アイランドのカードは端末の言語に従います。</string>
   <string name="unica_island_ui_no_apps_found">一致するアプリがありません</string>
-  <string name="unica_island_ui_notification_all">バナー通知とサイレント通知</string>
+  <string name="unica_island_ui_notification_all">音が鳴るすべての通知</string>
+  <string name="unica_island_ui_notification_all_silent">サイレントを含むすべての通知</string>
   <string name="unica_island_ui_notification_banners">バナーで表示される通知のみ</string>
   <string name="unica_island_ui_notification_mode">通知カード</string>
   <string name="unica_island_ui_notification_off">オフ（標準のバナー）</string>
@@ -735,6 +751,9 @@
   <string name="unica_island_ui_wave_audio">音に反応</string>
   <string name="unica_island_ui_wave_demo">デモアニメーション</string>
   <string name="unica_island_ui_wave_motion">波形の動き</string>
+  <string name="unica_island_unlock_notice_icons">アイコンのみ</string>
+  <string name="unica_island_unlock_notice_off">オフ</string>
+  <string name="unica_island_unlock_notice_words">アイコンと方法</string>
   <string name="unica_island_wiz_intro">以下の5つの手順に答えてください。作成前に、一番下で通知文を試せます。</string>
   <string name="unica_island_wiz_kind_flow">段階があるもの</string>
   <string name="unica_island_wiz_kind_flow_sum">注文・乗車・荷物など、受付・移動中・到着と進むものです。カードに進行状況を表示します。</string>
@@ -761,4 +780,7 @@
   <string name="unica_island_wiz_try_yes">読み取り結果：%s</string>
   <string name="unica_island_wiz_word_sum">どのアプリからでも、この単語を含む通知をルールの対象にします</string>
   <string name="unica_island_xposed_description">ColorOS / HyperOS風のDynamic Island。One UIのステータスバーにあるNow Barを置き換えます。</string>
+  <string name="unica_island_island_stopwatch">ストップウォッチ</string>
+  <string name="unica_island_island_timer">タイマー</string>
+  <string name="unica_island_landscape_position">横向きの位置</string>
 </resources>

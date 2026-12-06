@@ -1,0 +1,4 @@
+id=_desixtification
+name=ultilib compatibility
+author=Tisenu100, ExtremeXT, At30c, ZesT
+description=Imports the BP2A.250605.016 ARM32 system libraries and runtime for a 64-bit system base.

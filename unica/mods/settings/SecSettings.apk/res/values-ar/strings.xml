@@ -63,4 +63,14 @@
     <string name="zest_exclusive_pin_unlock">فتح</string>
     <string name="zest_exclusive_pin_cancel">إلغاء</string>
     <string name="zest_exclusive_pin_wrong">رقم PIN غير صحيح.</string>
+    <string name="zest_ios_mods_category_title">تعديلات iOS</string>
+    <string name="zest_ios_emoji_title">رموز iOS التعبيرية</string>
+    <string name="zest_ios_emoji_summary">استخدام رموز Apple iOS (يتطلب إعادة التشغيل)</string>
+    <string name="zest_font_manager_title">الخطوط وصورة حول الهاتف</string>
+    <string name="zest_font_manager_summary">خطوط iOS المدمجة، استيراد .ttf/.otf وتغيير صورة حول الهاتف</string>
+    <string name="zest_exclusive_features_category_title">ميزات حصرية</string>
+    <string name="zest_hide_personal_title">إخفاء المعلومات الشخصية</string>
+    <string name="zest_hide_personal_summary">إخفاء IMEI ورقم الهاتف والرقم التسلسلي بـ * (وإخفاء IP/MAC/BT تلقائياً عند تسجيل الشاشة)</string>
+    <string name="zest_device_spoofer_title">تزييف الجهاز</string>
+    <string name="zest_device_spoofer_summary">محاكاة طراز الجهاز (Galaxy S26 Ultra و S25 Ultra و Pixel 10 Pro XL والمزيد)</string>
 </resources>

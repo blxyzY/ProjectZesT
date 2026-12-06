@@ -1,0 +1,211 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@unica>
+Date: Thu, 3 Dec 2026 00:00:00 +0700
+Subject: [PATCH] Add ZesT multi-preset Device Spoofer (S26 Ultra & more)
+
+---
+diff --git a/smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali b/smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali
+--- a/smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali
++++ b/smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali
+@@ -204,6 +204,8 @@
+     goto/16 :goto_3
+ 
+     :cond_apps_s26u_spoof
++    invoke-static {v0}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->applyIfEnabled(Ljava/lang/String;)V
++
+     const-string p0, "com.samsung.android.bixby.agent"
+ 
+     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+diff --git a/smali_classes7/io/mesalabs/unica/ZesTDeviceSpoofer.smali b/smali_classes7/io/mesalabs/unica/ZesTDeviceSpoofer.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes7/io/mesalabs/unica/ZesTDeviceSpoofer.smali
+@@ -0,0 +1,188 @@
++.class public final Lio/mesalabs/unica/ZesTDeviceSpoofer;
++.super Ljava/lang/Object;
++.source "ZesTDeviceSpoofer.java"
++
++
++# direct methods
++.method private static setField(Ljava/lang/String;Ljava/lang/String;)V
++    .locals 2
++
++    :try_start_0
++    const-class v0, Landroid/os/Build;
++
++    invoke-virtual {v0, p0}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1, p1}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :catch_0
++    return-void
++.end method
++
++.method private static applyProfile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    .locals 1
++
++    const-string v0, "MODEL"
++    invoke-static {v0, p0}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->setField(Ljava/lang/String;Ljava/lang/String;)V
++
++    const-string v0, "DEVICE"
++    invoke-static {v0, p1}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->setField(Ljava/lang/String;Ljava/lang/String;)V
++
++    const-string v0, "PRODUCT"
++    invoke-static {v0, p2}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->setField(Ljava/lang/String;Ljava/lang/String;)V
++
++    const-string v0, "BRAND"
++    invoke-static {v0, p3}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->setField(Ljava/lang/String;Ljava/lang/String;)V
++
++    const-string v0, "MANUFACTURER"
++    invoke-static {v0, p4}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->setField(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static applyIfEnabled(Ljava/lang/String;)V
++    .locals 6
++
++    if-eqz p0, :cond_ret
++
++    const-string v0, "android"
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-nez v0, :cond_ret
++
++    const-string v0, "com.android.systemui"
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-nez v0, :cond_ret
++
++    const-string v0, "com.android.settings"
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-nez v0, :cond_ret
++
++    const-string v0, "com.google.android.apps.photos"
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-nez v0, :cond_ret
++
++    const-string v0, "persist.sys.zest.spoof_profile"
++    const-string v1, "off"
++    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v0
++
++    if-eqz v0, :cond_ret
++
++    const-string v1, "off"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :cond_check
++
++    :cond_ret
++    return-void
++
++    :cond_check
++    const-string v1, "s26u"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :cond_s25u
++    const-string v1, "SM-S948B"
++    const-string v2, "pa3q"
++    const-string v3, "pa3qxxx"
++    const-string v4, "samsung"
++    const-string v5, "samsung"
++    invoke-static {v1, v2, v3, v4, v5}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->applyProfile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    return-void
++
++    :cond_s25u
++    const-string v1, "s25u"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :cond_s24u
++    const-string v1, "SM-S938B"
++    const-string v2, "pa3q"
++    const-string v3, "pa3qxxx"
++    const-string v4, "samsung"
++    const-string v5, "samsung"
++    invoke-static {v1, v2, v3, v4, v5}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->applyProfile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    return-void
++
++    :cond_s24u
++    const-string v1, "s24u"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :cond_fold7
++    const-string v1, "SM-S928B"
++    const-string v2, "e3q"
++    const-string v3, "e3qxxx"
++    const-string v4, "samsung"
++    const-string v5, "samsung"
++    invoke-static {v1, v2, v3, v4, v5}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->applyProfile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    return-void
++
++    :cond_fold7
++    const-string v1, "fold7"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :cond_pixel10
++    const-string v1, "SM-F966B"
++    const-string v2, "q7q"
++    const-string v3, "q7qxxx"
++    const-string v4, "samsung"
++    const-string v5, "samsung"
++    invoke-static {v1, v2, v3, v4, v5}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->applyProfile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    return-void
++
++    :cond_pixel10
++    const-string v1, "pixel10"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :cond_rog9
++    const-string v1, "Pixel 10 Pro XL"
++    const-string v2, "mustang"
++    const-string v3, "mustang"
++    const-string v4, "google"
++    const-string v5, "Google"
++    invoke-static {v1, v2, v3, v4, v5}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->applyProfile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    return-void
++
++    :cond_rog9
++    const-string v1, "rog9"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :cond_mi15u
++    const-string v1, "ASUS_AI2501"
++    const-string v2, "AI2501"
++    const-string v3, "WW_AI2501"
++    const-string v4, "asus"
++    const-string v5, "asus"
++    invoke-static {v1, v2, v3, v4, v5}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->applyProfile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    return-void
++
++    :cond_mi15u
++    const-string v1, "mi15u"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :cond_done
++    const-string v1, "25010PN30G"
++    const-string v2, "xuanyuan"
++    const-string v3, "xuanyuan_global"
++    const-string v4, "Xiaomi"
++    const-string v5, "Xiaomi"
++    invoke-static {v1, v2, v3, v4, v5}, Lio/mesalabs/unica/ZesTDeviceSpoofer;->applyProfile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++
++    :cond_done
++    return-void
++.end method

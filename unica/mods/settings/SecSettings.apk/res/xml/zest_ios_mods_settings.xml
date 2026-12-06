@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/zest_ios_mods_category_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestExclusiveSettingsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <Preference android:icon="@drawable/ic_zest_island" android:title="@string/unica_dynamic_island_title" android:key="unica_dynamic_island" android:summary="@string/unica_dynamic_island_summary">
+        <intent android:targetPackage="com.android.settings" android:targetClass="dev.android.dynamicisland.settings.SettingsActivity" />
+    </Preference>
+    <SecPreference android:icon="@drawable/ic_zest_control_center" android:title="@string/unica_control_center_title" android:key="unica_control_center" android:summary="@string/unica_control_center_summary" android:fragment="io.mesalabs.unica.settings.exclusive.ZestControlCenterFragment" />
+    <SecSwitchPreference android:icon="@drawable/ic_zest_status_icons" android:title="@string/unica_status_icons_title" android:key="unica_status_icons" android:summary="@string/unica_status_icons_summary" settings:controller="io.mesalabs.unica.statusicons.StatusIconsPreferenceController" />
+    <SecSwitchPreference android:icon="@drawable/ic_zest_emoji" android:title="@string/zest_ios_emoji_title" android:key="zest_ios_emoji" android:summary="@string/zest_ios_emoji_summary" settings:controller="io.mesalabs.unica.settings.exclusive.IosEmojiPreferenceController" />
+    <SecPreference android:icon="@drawable/ic_zest_font" android:title="@string/zest_font_manager_title" android:key="zest_font_manager" android:summary="@string/zest_font_manager_summary" android:fragment="io.mesalabs.unica.settings.exclusive.FontManagerFragment" />
+</PreferenceScreen>

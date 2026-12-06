@@ -63,4 +63,14 @@
     <string name="zest_exclusive_pin_unlock">Kilidi aç</string>
     <string name="zest_exclusive_pin_cancel">İptal</string>
     <string name="zest_exclusive_pin_wrong">Yanlış PIN.</string>
+    <string name="zest_ios_mods_category_title">iOS Modları</string>
+    <string name="zest_ios_emoji_title">iOS Emojileri</string>
+    <string name="zest_ios_emoji_summary">Apple iOS Renkli Emojilerini kullan (yeniden başlatma gerekir)</string>
+    <string name="zest_font_manager_title">Yazı Tipleri ve Telefon Hakkında Görseli</string>
+    <string name="zest_font_manager_summary">Dahili iOS yazı tipleri, özel .ttf/.otf içe aktarma ve cihaz fotoğrafı değiştirme</string>
+    <string name="zest_exclusive_features_category_title">Özel Özellikler</string>
+    <string name="zest_hide_personal_title">Kişisel Bilgileri Gizle</string>
+    <string name="zest_hide_personal_summary">IMEI, Telefon Numarası ve Seri Numarasını * ile gizle (ekran kaydında IP/MAC/BT dahil)</string>
+    <string name="zest_device_spoofer_title">Cihaz Taklitçisi</string>
+    <string name="zest_device_spoofer_summary">Cihaz profilini değiştir (Galaxy S26 Ultra, S25 Ultra, Pixel 10 Pro XL ve daha fazlası)</string>
 </resources>

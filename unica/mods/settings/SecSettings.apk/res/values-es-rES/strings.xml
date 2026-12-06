@@ -63,4 +63,14 @@
     <string name="zest_exclusive_pin_unlock">Desbloquear</string>
     <string name="zest_exclusive_pin_cancel">Cancelar</string>
     <string name="zest_exclusive_pin_wrong">PIN incorrecto.</string>
+    <string name="zest_ios_mods_category_title">Mods de iOS</string>
+    <string name="zest_ios_emoji_title">Emojis de iOS</string>
+    <string name="zest_ios_emoji_summary">Usar Apple iOS Color Emoji (requiere reiniciar)</string>
+    <string name="zest_font_manager_title">Fuentes e imagen de Acerca del teléfono</string>
+    <string name="zest_font_manager_summary">Fuentes iOS integradas, importar .ttf/.otf y cambiar foto del dispositivo</string>
+    <string name="zest_exclusive_features_category_title">Funciones exclusivas</string>
+    <string name="zest_hide_personal_title">Ocultar información personal</string>
+    <string name="zest_hide_personal_summary">Ocultar IMEI, número de teléfono y número de serie con * (IP/MAC/BT al grabar)</string>
+    <string name="zest_device_spoofer_title">Suplantador de dispositivo</string>
+    <string name="zest_device_spoofer_summary">Simular perfil de dispositivo (Galaxy S26 Ultra, S25 Ultra, Pixel 10 Pro XL y más)</string>
 </resources>
