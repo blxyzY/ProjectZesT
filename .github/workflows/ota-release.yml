@@ -1,0 +1,464 @@
+name: Build & Publish OTA Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Target device codename'
+        required: true
+        default: 'a23'
+        type: string
+      ota_mode:
+        description: 'OTA package type (incremental = ~100-300MB diff from previous target_files)'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - incremental
+          - both
+      prev_target_files_tag:
+        description: 'GitHub Release tag containing previous target_files.zip (for incremental)'
+        required: false
+        default: 'target-files-a23'
+        type: string
+      save_target_files:
+        description: 'Save target_files.zip to rolling tag for future incremental OTAs'
+        required: false
+        default: true
+        type: boolean
+      release_tag:
+        description: 'Release tag (leave empty to auto-generate)'
+        required: false
+        default: ''
+        type: string
+      rom_version:
+        description: 'Display ROM version (e.g. V4.1; leave empty to use ro.unica.version)'
+        required: false
+        default: ''
+        type: string
+      oneui_title:
+        description: 'One UI gradient header title in Updater'
+        required: false
+        default: 'One UI 9'
+        type: string
+      oneui_version:
+        description: 'One UI version shown in Update information'
+        required: false
+        default: '9'
+        type: string
+      android_version:
+        description: 'Android version shown in Update information'
+        required: false
+        default: '16'
+        type: string
+      changelog:
+        description: 'Changelog items separated by semicolon (;)'
+        required: false
+        default: 'Latest ProjectZesT system improvements;Performance and stability optimizations'
+        type: string
+      ota_repo:
+        description: 'Repository hosting updates/{device}.json'
+        required: false
+        default: 'BlxyzY/static_resources'
+        type: string
+      ota_branch:
+        description: 'Branch in ota_repo'
+        required: false
+        default: 'seventeen'
+        type: string
+
+concurrency:
+  group: ota-release-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  build-ota:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          submodules: 'recursive'
+
+      - name: Free disk space & add 8GB swap (anti-OOM)
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/share/swift
+          sudo docker image prune --all --force || true
+          sudo docker builder prune -a --force || true
+
+          # Configure 8GB swap on ephemeral storage (/mnt if available, else /swapfile)
+          SWAP_PATH="/swapfile"
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -n1 | tr -dc '0-9')" -ge 12 ]; then
+            SWAP_PATH="/mnt/swapfile"
+          fi
+          sudo fallocate -l 8G "$SWAP_PATH"
+          sudo chmod 600 "$SWAP_PATH"
+          sudo mkswap "$SWAP_PATH"
+          sudo swapon "$SWAP_PATH"
+          sudo sysctl -w vm.swappiness=20 || true
+          free -h
+          df -h
+
+      - name: Free extra disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          swap-storage: false
+
+      - name: Set up build environment
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          DEBIAN_FRONTEND=noninteractive sudo apt-get install -yq \
+            7zip attr ccache clang ffmpeg jq python3 zip unzip \
+            libbrotli-dev libbz2-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
+            libzstd-dev lld protobuf-compiler webp openjdk-17-jdk
+          if ! (sudo modprobe erofs && sudo modprobe f2fs) 2> /dev/null; then
+            if apt-cache show "linux-modules-extra-$(uname -r)" > /dev/null 2>&1; then
+              sudo apt-get install -yq "linux-modules-extra-$(uname -r)" || true
+            fi
+            sudo modprobe erofs || echo "::warning::erofs kernel module unavailable, relying on fuse.erofs"
+            sudo modprobe f2fs || echo "::warning::f2fs kernel module unavailable"
+          fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "${{ secrets.PLATFORM_KEY_PK8 }}" ] && [ -n "${{ secrets.PLATFORM_KEY_PEM }}" ]; then
+            echo -n "${{ secrets.PLATFORM_KEY_PK8 }}" | base64 --decode > security/unica_platform.pk8
+            echo -n "${{ secrets.PLATFORM_KEY_PEM }}" | base64 --decode > security/unica_platform.x509.pem
+          fi
+          if [ -n "${{ secrets.OTA_KEY_PK8 }}" ] && [ -n "${{ secrets.OTA_KEY_PEM }}" ]; then
+            echo -n "${{ secrets.OTA_KEY_PK8 }}" | base64 --decode > security/unica_ota.pk8
+            echo -n "${{ secrets.OTA_KEY_PEM }}" | base64 --decode > security/unica_ota.x509.pem
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          source ./buildenv.sh "${{ inputs.target }}"
+          ./scripts/build_dependencies.sh
+
+      - name: Download stock firmwares
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 60
+          max_attempts: 3
+          retry_on: error
+          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ inputs.target }}" && ./scripts/download_fw.sh'
+
+      - name: Extract stock firmwares & clean odin archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          source ./buildenv.sh "${{ inputs.target }}"
+          ./scripts/extract_fw.sh
+          # Immediately reclaim ~10-15 GB disk space
+          rm -rf "$ODIN_DIR"
+          df -h
+
+      - name: Build ROM & target_files.zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          source ./buildenv.sh "${{ inputs.target }}"
+          ./scripts/make_rom.sh
+
+          TARGET_FILES_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "${{ inputs.target }}_*-target_files.zip" -print -quit)"
+          if [ -z "$TARGET_FILES_ZIP" ] || [ ! -f "$TARGET_FILES_ZIP" ]; then
+            echo "::error::target-files zip not found in $OUT_DIR"
+            exit 1
+          fi
+
+          BUILD_INFO="$(unzip -p "$TARGET_FILES_ZIP" "build_info.txt")"
+          BUILD_TS="$(grep "^timestamp=" <<< "$BUILD_INFO" | cut -d "=" -f 2-)"
+          BUILD_VER="$(grep "^version=" <<< "$BUILD_INFO" | cut -d "=" -f 2-)"
+          SEC_PATCH="$(grep -m1 '^ro\.build\.version\.security_patch=' "$WORK_DIR/system/system/build.prop" 2>/dev/null | cut -d '=' -f 2- || echo '')"
+
+          {
+            echo "TARGET_FILES_ZIP=$TARGET_FILES_ZIP"
+            echo "BUILD_TS=$BUILD_TS"
+            echo "BUILD_VER=$BUILD_VER"
+            echo "SEC_PATCH=$SEC_PATCH"
+          } >> "$GITHUB_ENV"
+
+          # Reclaim ~25-30 GB before OTA packaging & blockimgdiff
+          rm -rf "$FW_DIR" "$APKTOOL_DIR" "$WORK_DIR"
+          df -h
+          free -h
+
+      - name: Download previous target_files.zip (if incremental)
+        if: inputs.ota_mode == 'incremental' || inputs.ota_mode == 'both'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PREV_DIR="$RUNNER_TEMP/prev_target_files"
+          mkdir -p "$PREV_DIR"
+          TAG="${{ inputs.prev_target_files_tag }}"
+          echo "Downloading previous target_files from release tag: $TAG"
+          gh release download "$TAG" --dir "$PREV_DIR" --pattern "*target_files*"
+
+          shopt -s nullglob
+          PARTS=("$PREV_DIR"/*target_files.zip.*)
+          SINGLE=("$PREV_DIR"/*target_files.zip)
+
+          if [ ${#PARTS[@]} -gt 0 ]; then
+            echo "Reassembling ${#PARTS[@]} split target_files parts..."
+            cat "$PREV_DIR"/*target_files.zip.* > "$PREV_DIR/prev-target_files.zip"
+            rm -f "$PREV_DIR"/*target_files.zip.*
+            PREV_ZIP="$PREV_DIR/prev-target_files.zip"
+          elif [ ${#SINGLE[@]} -gt 0 ]; then
+            PREV_ZIP="${SINGLE[0]}"
+          else
+            echo "::error::No target_files.zip found in release tag $TAG"
+            ls -la "$PREV_DIR"
+            exit 1
+          fi
+
+          ls -lh "$PREV_ZIP"
+          echo "PREV_TARGET_FILES_ZIP=$PREV_ZIP" >> "$GITHUB_ENV"
+
+      - name: Build OTA package(s)
+        shell: bash
+        run: |
+          set -euo pipefail
+          source ./buildenv.sh "${{ inputs.target }}"
+
+          FULL_ZIP=""
+          INC_ZIP=""
+
+          if [ "${{ inputs.ota_mode }}" = "incremental" ] || [ "${{ inputs.ota_mode }}" = "both" ]; then
+            echo "Building Incremental OTA zip..."
+            ./scripts/build_flashable_zip.sh -i "$PREV_TARGET_FILES_ZIP" "$TARGET_FILES_ZIP"
+            INC_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "*-INCREMENTAL_*.zip" -print -quit)"
+            ls -lh "$INC_ZIP"
+            # Clean prev target_files right after diff to save disk
+            rm -rf "$RUNNER_TEMP/prev_target_files"
+          fi
+
+          if [ "${{ inputs.ota_mode }}" = "full" ] || [ "${{ inputs.ota_mode }}" = "both" ]; then
+            echo "Building Full OTA zip..."
+            ./scripts/build_flashable_zip.sh "$TARGET_FILES_ZIP"
+            FULL_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "*_${{ inputs.target }}*.zip" ! -name "*-INCREMENTAL_*" ! -name "*-target_files.zip" -print -quit)"
+            ls -lh "$FULL_ZIP"
+          fi
+
+          # Primary OTA zip published to updates/{device}.json:
+          # Prefer incremental when mode is 'incremental', else full
+          PRIMARY_OTA="${FULL_ZIP:-$INC_ZIP}"
+          if [ "${{ inputs.ota_mode }}" = "incremental" ]; then
+            PRIMARY_OTA="$INC_ZIP"
+          fi
+
+          if [ -z "$PRIMARY_OTA" ] || [ ! -f "$PRIMARY_OTA" ]; then
+            echo "::error::Primary OTA zip not found!"
+            ls -la "$OUT_DIR"
+            exit 1
+          fi
+
+          OTA_SIZE="$(stat -c%s "$PRIMARY_OTA")"
+          OTA_SHA256="$(sha256sum "$PRIMARY_OTA" | awk '{print $1}')"
+          OTA_FILENAME="$(basename "$PRIMARY_OTA")"
+
+          {
+            echo "FULL_ZIP=$FULL_ZIP"
+            echo "INC_ZIP=$INC_ZIP"
+            echo "PRIMARY_OTA=$PRIMARY_OTA"
+            echo "OTA_SIZE=$OTA_SIZE"
+            echo "OTA_SHA256=$OTA_SHA256"
+            echo "OTA_FILENAME=$OTA_FILENAME"
+          } >> "$GITHUB_ENV"
+
+      - name: Split (>1900 MiB) & Upload to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/release_assets"
+          mkdir -p "$STAGE"
+
+          SHORT_SHA="${GITHUB_SHA::7}"
+          DATE_STR="$(date -u +%Y%m%d)"
+          TAG="${{ inputs.release_tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="ProjectZesT-${{ inputs.target }}-${DATE_STR}-${SHORT_SHA}"
+          fi
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+
+          MAX_BYTES=$((1900 * 1024 * 1024))
+          BASE_DL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+
+          stage_zip() {
+            local src="$1"
+            local base
+            base="$(basename "$src")"
+            local sz
+            sz="$(stat -c%s "$src")"
+            if [ "$sz" -gt "$MAX_BYTES" ]; then
+              echo "Splitting $base ($sz bytes) into 1900M parts..."
+              split -b 1900M -d -a 3 "$src" "$STAGE/${base}."
+            else
+              cp "$src" "$STAGE/$base"
+            fi
+            if [ -f "${src}.sha256" ]; then
+              cp "${src}.sha256" "$STAGE/${base}.sha256"
+            fi
+          }
+
+          [ -n "${FULL_ZIP:-}" ] && [ -f "$FULL_ZIP" ] && stage_zip "$FULL_ZIP"
+          [ -n "${INC_ZIP:-}" ] && [ -f "$INC_ZIP" ] && stage_zip "$INC_ZIP"
+
+          # Build single or '|'-separated URLs for PRIMARY_OTA
+          shopt -s nullglob
+          PRIMARY_PARTS=("$STAGE/${OTA_FILENAME}".[0-9][0-9][0-9])
+          if [ ${#PRIMARY_PARTS[@]} -gt 0 ]; then
+            OTA_URL=""
+            for p in "${PRIMARY_PARTS[@]}"; do
+              part_name="$(basename "$p")"
+              if [ -n "$OTA_URL" ]; then
+                OTA_URL="${OTA_URL}|${BASE_DL}/${part_name}"
+              else
+                OTA_URL="${BASE_DL}/${part_name}"
+              fi
+            done
+          else
+            OTA_URL="${BASE_DL}/${OTA_FILENAME}"
+          fi
+          echo "OTA_URL=$OTA_URL" >> "$GITHUB_ENV"
+
+          DISPLAY_VER="${{ inputs.rom_version }}"
+          [ -z "$DISPLAY_VER" ] && DISPLAY_VER="$BUILD_VER"
+          echo "DISPLAY_VER=$DISPLAY_VER" >> "$GITHUB_ENV"
+
+          NOTES="ProjectZesT ${DISPLAY_VER} (${{ inputs.target }}) — OTA mode: ${{ inputs.ota_mode }}\nSHA-256 (${OTA_FILENAME}): \`${OTA_SHA256}\`"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$STAGE"/* --clobber
+          else
+            gh release create "$TAG" "$STAGE"/* \
+              --title "ProjectZesT ${DISPLAY_VER} (${{ inputs.target }})" \
+              --notes "$(printf '%b' "$NOTES")"
+          fi
+
+          rm -rf "$STAGE"
+
+      - name: Save target_files.zip for future incremental OTAs
+        if: inputs.save_target_files == true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TF_TAG="target-files-${{ inputs.target }}"
+          TF_STAGE="$RUNNER_TEMP/tf_stage"
+          mkdir -p "$TF_STAGE"
+
+          TF_BASE="$(basename "$TARGET_FILES_ZIP")"
+          TF_SIZE="$(stat -c%s "$TARGET_FILES_ZIP")"
+          MAX_BYTES=$((1900 * 1024 * 1024))
+
+          if [ "$TF_SIZE" -gt "$MAX_BYTES" ]; then
+            split -b 1900M -d -a 3 "$TARGET_FILES_ZIP" "$TF_STAGE/${TF_BASE}."
+          else
+            cp "$TARGET_FILES_ZIP" "$TF_STAGE/$TF_BASE"
+          fi
+
+          if gh release view "$TF_TAG" >/dev/null 2>&1; then
+            gh release delete "$TF_TAG" --yes --cleanup-tag || true
+          fi
+          gh release create "$TF_TAG" "$TF_STAGE"/* \
+            --prerelease \
+            --title "Target Files (${{ inputs.target }} - ${DISPLAY_VER})" \
+            --notes "Rolling target_files archive for incremental OTA builds (timestamp: ${BUILD_TS})."
+
+          rm -rf "$TF_STAGE"
+
+      - name: Generate & Push updates/{device}.json
+        shell: bash
+        env:
+          OTA_TOKEN: ${{ secrets.STATIC_RESOURCES_TOKEN }}
+          OTA_REPO: ${{ inputs.ota_repo }}
+          OTA_BRANCH: ${{ inputs.ota_branch }}
+          TARGET_DEV: ${{ inputs.target }}
+          ONEUI_TITLE: ${{ inputs.oneui_title }}
+          ONEUI_VER: ${{ inputs.oneui_version }}
+          ANDROID_VER: ${{ inputs.android_version }}
+          CHANGELOG_RAW: ${{ inputs.changelog }}
+        run: |
+          set -euo pipefail
+          JSON_OUT="$RUNNER_TEMP/${TARGET_DEV}.json"
+
+          python3 - <<'PY' > "$JSON_OUT"
+          import json, os
+
+          changelog = [s.strip() for s in os.environ.get("CHANGELOG_RAW", "").split(";") if s.strip()]
+          entry = {
+              "datetime": int(os.environ.get("BUILD_TS", "0") or 0),
+              "filename": os.environ["OTA_FILENAME"],
+              "id": os.environ["OTA_SHA256"],
+              "sha256": os.environ["OTA_SHA256"],
+              "romtype": "UNOFFICIAL",
+              "size": int(os.environ.get("OTA_SIZE", "0") or 0),
+              "url": os.environ["OTA_URL"],
+              "version": os.environ["DISPLAY_VER"],
+              "oneui_title": os.environ.get("ONEUI_TITLE", "One UI 9"),
+              "oneui_version": os.environ.get("ONEUI_VER", "9"),
+              "android_version": os.environ.get("ANDROID_VER", "16"),
+              "security_patch": os.environ.get("SEC_PATCH", ""),
+              "changelog": changelog,
+          }
+          print(json.dumps({"response": [entry]}, indent=2))
+          PY
+
+          cat "$JSON_OUT"
+
+          if [ -n "$OTA_TOKEN" ]; then
+            SR_DIR="$RUNNER_TEMP/static_resources"
+            git clone --depth 1 --branch "$OTA_BRANCH" "https://x-access-token:${OTA_TOKEN}@github.com/${OTA_REPO}.git" "$SR_DIR"
+            mkdir -p "$SR_DIR/updates"
+            cp "$JSON_OUT" "$SR_DIR/updates/${TARGET_DEV}.json"
+            cd "$SR_DIR"
+            git add "updates/${TARGET_DEV}.json"
+            if ! git diff --cached --quiet; then
+              git commit -m "updates: ${TARGET_DEV}: ProjectZesT ${DISPLAY_VER} (${{ inputs.ota_mode }})"
+              git push origin "$OTA_BRANCH"
+              echo "Pushed updates/${TARGET_DEV}.json to ${OTA_REPO}@${OTA_BRANCH}"
+            else
+              echo "No changes to updates/${TARGET_DEV}.json"
+            fi
+          else
+            echo "::warning::Secret STATIC_RESOURCES_TOKEN is not set — skipping automatic push to ${OTA_REPO}. Copy JSON from Step Summary."
+          fi
+
+          {
+            echo "## ProjectZesT OTA Release Published"
+            echo "- **Device:** \`${TARGET_DEV}\`"
+            echo "- **Version:** \`${DISPLAY_VER}\`"
+            echo "- **OTA Mode:** \`${{ inputs.ota_mode }}\`"
+            echo "- **File:** \`${OTA_FILENAME}\` (${OTA_SIZE} bytes)"
+            echo "- **SHA-256:** \`${OTA_SHA256}\`"
+            echo "- **Release:** https://github.com/${GITHUB_REPOSITORY}/releases/tag/${RELEASE_TAG}"
+            echo ""
+            echo "### Generated \`updates/${TARGET_DEV}.json\`"
+            echo '```json'
+            cat "$JSON_OUT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
