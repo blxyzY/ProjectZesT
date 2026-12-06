@@ -1,0 +1,13 @@
+system 0 0 755 capabilities=0x0
+system/etc 0 0 755 capabilities=0x0
+system/etc/init 0 0 755 capabilities=0x0
+system/etc/init/init.lineage.rc 0 0 644 capabilities=0x0
+system/etc/permissions 0 0 755 capabilities=0x0
+system/etc/permissions/Updater.xml 0 0 644 capabilities=0x0
+system/etc/sysconfig 0 0 755 capabilities=0x0
+system/etc/sysconfig/lineage_updater.xml 0 0 644 capabilities=0x0
+system/priv-app 0 0 755 capabilities=0x0
+system/priv-app/Updater 0 0 755 capabilities=0x0
+system/priv-app/Updater/Updater.apk 0 0 644 capabilities=0x0
+system/priv-app/com.wssyncmldm 0 0 755 capabilities=0x0
+system/priv-app/com.wssyncmldm/com.wssyncmldm.apk 0 0 644 capabilities=0x0
