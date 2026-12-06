@@ -78,17 +78,17 @@
     <components>
 
         <component name="AP" tempType="SKIN" >
-            <limiter name="CPUFreqMax" step="0" temp="360:380:450:470" value="-1:1766400:1766400:1056000" />
-            <limiter name="GPUFreqMax" step="0" temp="360:380:450:470" value="-1:600:600:465" />
+            <limiter name="CPUFreqMax" step="0" temp="430:460:490:520" value="-1:2208000:1766400:1056000" />
+            <limiter name="GPUFreqMax" step="0" temp="430:460:490:520" value="-1:1025:785:600" />
         </component>
 
         <component name="DISPLAY" tempType="SKIN">
-            <limiter name="Brightness"  temp="370"         value="-1:229:180" />
-            <limiter name="MultiWindow" temp="450:470:500" value="-1:1:1" delay="0:300:0" />
+            <limiter name="Brightness"  temp="450"         value="-1:229:180" />
+            <limiter name="MultiWindow" temp="480:500:520" value="-1:1:1" delay="0:300:0" />
         </component>
 
         <component name="CHG+DISPLAY" tempType="SKIN">
-            <limiter name="Charging" temp="350" value="-1:70" />
+            <limiter name="Charging" temp="445:470" value="-1:85:70" />
         </component>
 
     </components>
@@ -154,7 +154,7 @@
             <limiter name="Brightness" temp="340:360:450:470:530:550:600" value="173:171:144:115:115:78:15" />
             <limiter name="CPUFreqLittleMax" temp="330:340:360:370" value="-1:1804800:1516800:1190400" />
             <limiter name="CPUFreqMax" temp="320" value="1344000:1056000:950400" />
-            <limiter name="Charging" temp="300:320:350:370" value="-1:70:70:0" />
+            <limiter name="Charging" temp="420:445:465:490" value="-1:85:70:0" />
             <limiter name="JobRestriction" temp="340" value="1" />
             <limiter name="LimitHrr" value="1" temp="370" />
             <limiter name="OverLimit" temp="400" value="1344000:-1" />
@@ -163,13 +163,13 @@
             <limiter name="AppInstallDelay" temp="370:390" value="-1:10000" />
             <limiter name="CPUFreqLittleMax" temp="330:340:360:370" value="-1:1804800:1516800:1190400" />
             <limiter name="CPUFreqMax" tempType="SKIN" temp="360" p="50" i="1" d="30" unit="1000" min="950400" delay="0" gap="20" step="-1"/>
-            <limiter name="Charging" temp="300:320:350:370" value="-1:70:70:0" delay="0" gap="20" step="-1"/>
+            <limiter name="Charging" temp="420:445:465:490" value="-1:85:70:0" delay="0" gap="20" step="-1"/>
             <limiter name="JobRestriction" temp="340" value="1" delay="0" gap="20" step="-1"/>
         </scenario>
         <scenario name="SmartSwitchTransfer" tempType="LRP2" priority="2">
             <limiter name="CPUFreqLittleMax" temp="330:340:360:370" value="-1:1804800:1516800:1190400" />
             <limiter name="CPUFreqMax" tempType="SKIN" temp="360" p="50" i="1" d="30" unit="1000" min="950400" delay="0" gap="20" step="-1"/>
-            <limiter name="Charging" temp="300:320:350:370" value="-1:70:70:0" />
+            <limiter name="Charging" temp="420:445:465:490" value="-1:85:70:0" />
             <limiter name="JobRestriction" temp="340" value="1" />
             <limiter name="OverLimit" temp="400" value="1344000:-1" delay="0" gap="20" step="-1"/>
             <limiter name="WifiP2pTput" temp="310:330:340:360:400:450" value="-1:400:300:200:100:50" />
