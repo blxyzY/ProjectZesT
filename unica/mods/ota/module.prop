@@ -1,4 +1,4 @@
 id=ota
-name=ProjectZesT OTA Updater
-author=LineageOS, ProjectZesT
-description=Adds LineageOS-based OTA Updater with split-file support and Samsung Software Update redirector.
+name=ProjectZesT One UI 9 OTA Updater
+author=ProjectZesT
+description=Adds One UI 9 styled ProjectZesT OTA Updater with split-file download support and Samsung Software Update redirector.
