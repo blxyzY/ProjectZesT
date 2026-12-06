@@ -1,0 +1,204 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Connect Control Center 2.61 NotifCenter hooks to SystemUI
+
+diff --git a/smali_classes3/com/android/systemui/shade/NotificationShadeWindowView.smali b/smali_classes3/com/android/systemui/shade/NotificationShadeWindowView.smali
+index 1200aad..1d3a3b4 100644
+--- a/smali_classes3/com/android/systemui/shade/NotificationShadeWindowView.smali
++++ b/smali_classes3/com/android/systemui/shade/NotificationShadeWindowView.smali
+@@ -155,7 +155,7 @@
+     return p0
+ .end method
+ 
+-.method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++.method public final nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 19
+ 
+     move-object/from16 v0, p0
+@@ -2682,3 +2682,28 @@
+ 
+     return-object p0
+ .end method
++
++.method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++    .locals 2
++
++    const-string v0, "dispatchTouchEvent"
++
++    invoke-static {p0, v0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onTouchBefore(Ljava/lang/Object;Ljava/lang/String;Landroid/view/MotionEvent;)Ljava/lang/Boolean;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_stock
++
++    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++
++    return v0
++
++    :cond_stock
++    invoke-virtual {p0, p1}, Lcom/android/systemui/shade/NotificationShadeWindowView;->nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++
++    move-result v0
++
++    return v0
++.end method
+diff --git a/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali b/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
+index d3e63d3..f483bb7 100644
+--- a/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
++++ b/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
+@@ -80,6 +80,7 @@
+ 
+     iput-object p5, p0, Lcom/android/systemui/statusbar/NotificationListener;->mMainExecutor:Ljava/util/concurrent/Executor;
+ 
++    invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
+     return-void
+ .end method
+ 
+@@ -204,6 +205,8 @@
+ 
+     invoke-virtual {p0, v0}, Lcom/android/systemui/statusbar/NotificationListener;->onSilentStatusBarIconsVisibilityChanged(Z)V
+ 
++    const-string v0, "onListenerConnected"
++    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
+     return-void
+ .end method
+ 
+@@ -591,6 +594,8 @@
+     invoke-virtual {p1}, Ljava/lang/Thread;->start()V
+ 
+     :cond_8
++    const-string v0, "onNotificationPosted"
++    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
+     return-void
+ .end method
+ 
+@@ -638,6 +643,8 @@
+     invoke-interface {p1, p0}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+ 
+     :cond_1
++    const-string v0, "onNotificationRankingUpdate"
++    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
+     return-void
+ .end method
+ 
+@@ -785,6 +792,8 @@
+     invoke-static {p0, p1}, Lcom/android/systemui/util/SystemUIAnalytics;->sendEventLog(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     :cond_5
++    const-string v0, "onNotificationRemoved"
++    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout.smali b/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout.smali
+index bfa2dc9..1f3fa29 100644
+--- a/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout.smali
++++ b/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout.smali
+@@ -4552,7 +4552,7 @@
+     return p0
+ .end method
+ 
+-.method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++.method public final nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 1
+ 
+     sget v0, Lcom/android/systemui/statusbar/notification/shared/NsslTouchDispatchFix;->$r8$clinit:I
+@@ -11724,7 +11724,7 @@
+     return-void
+ .end method
+ 
+-.method public final onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
++.method public final nativeOriginal_onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 1
+ 
+     sget-boolean v0, Lcom/android/systemui/scene/shared/flag/SceneContainerFlag;->isEnabledOnVariant:Z
+@@ -13640,7 +13640,7 @@
+     return-void
+ .end method
+ 
+-.method public final onTouchEvent(Landroid/view/MotionEvent;)Z
++.method public final nativeOriginal_onTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 22
+ 
+     move-object/from16 v0, p0
+@@ -24147,3 +24147,78 @@
+ 
+     return-void
+ .end method
++
++.method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++    .locals 2
++
++    const-string v0, "dispatchTouchEvent"
++
++    invoke-static {p0, v0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onTouchBefore(Ljava/lang/Object;Ljava/lang/String;Landroid/view/MotionEvent;)Ljava/lang/Boolean;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_stock
++
++    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++
++    return v0
++
++    :cond_stock
++    invoke-virtual {p0, p1}, Layout;->nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public final onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
++    .locals 2
++
++    const-string v0, "onInterceptTouchEvent"
++
++    invoke-static {p0, v0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onTouchBefore(Ljava/lang/Object;Ljava/lang/String;Landroid/view/MotionEvent;)Ljava/lang/Boolean;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_stock
++
++    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++
++    return v0
++
++    :cond_stock
++    invoke-virtual {p0, p1}, Layout;->nativeOriginal_onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public final onTouchEvent(Landroid/view/MotionEvent;)Z
++    .locals 2
++
++    const-string v0, "onTouchEvent"
++
++    invoke-static {p0, v0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onTouchBefore(Ljava/lang/Object;Ljava/lang/String;Landroid/view/MotionEvent;)Ljava/lang/Boolean;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_stock
++
++    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++
++    return v0
++
++    :cond_stock
++    invoke-virtual {p0, p1}, Layout;->nativeOriginal_onTouchEvent(Landroid/view/MotionEvent;)Z
++
++    move-result v0
++
++    return v0
++.end method

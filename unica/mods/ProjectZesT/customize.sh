@@ -39,11 +39,9 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/controlcenter/0002-Connect-native-Control-Center-to-SystemUI.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/controlcenter/0003-Tune-Control-Center-overrides.patch" || return 1
+    "$MODPATH/patches/controlcenter/0003-Connect-Control-Center-2.61-NotifCenter-to-SystemUI.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/controlcenter/0004-Add-elastic-overshoot-to-split-panel-side-swipe.patch" || return 1
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/controlcenter/0005-Add-Settings-button-and-native-Liquid-Blur-options.patch" || return 1
 SET_PROP "system" "ro.unica.control_center" "true"
 
 # ==============================================================================

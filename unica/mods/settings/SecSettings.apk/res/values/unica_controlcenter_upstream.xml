@@ -12,10 +12,14 @@
     <string name="unica_controlcenter_page_apps">Control Apps</string>
     <string name="unica_controlcenter_page_about">About</string>
     <string name="unica_controlcenter_lang_title">Language</string>
-    <string name="unica_controlcenter_lang_intro">The words of the Control Center and of these settings. System follows the phone: Russian when the phone is in Russian, else English. Applied at once.</string>
+    <string name="unica_controlcenter_lang_intro">The words of the Control Center and of these settings. System follows the phone: its language when it is one of these, else English. Applied at once.</string>
     <string name="unica_controlcenter_lang_system">System</string>
     <string name="unica_controlcenter_lang_ru">Русский</string>
     <string name="unica_controlcenter_lang_en">English</string>
+    <string name="unica_controlcenter_lang_es">Español</string>
+    <string name="unica_controlcenter_lang_pt">Português</string>
+    <string name="unica_controlcenter_lang_id">Bahasa Indonesia</string>
+    <string name="unica_controlcenter_lang_ar">العربية</string>
     <string name="unica_controlcenter_font_intro">"The Control Center draws iOS's symbols (SF Symbols) and its text from the SF Pro font file you choose here, from your phone (download it yourself from developer.apple.com/fonts). The module carries no Apple files. Without one it draws its own glyphs."</string>
     <string name="unica_controlcenter_font_header">File</string>
     <string name="unica_controlcenter_font_current">SF Pro</string>
@@ -50,8 +54,10 @@ Applied at once."</string>
     <string name="unica_controlcenter_apps_voice_memo">Voice Memo</string>
     <string name="unica_controlcenter_apps_magnifier">Magnifier</string>
     <string name="unica_controlcenter_apps_quick_note">Quick Note</string>
+    <string name="unica_controlcenter_apps_wallet">Google Wallet</string>
     <string name="unica_controlcenter_apps_automatic">Automatic</string>
     <string name="unica_controlcenter_apps_automatic_hint">"As before: Samsung's app, then Google's."</string>
+    <string name="unica_controlcenter_apps_automatic_hint_wallet">As before: Google Wallet, then Samsung Wallet.</string>
     <string name="unica_controlcenter_apps_not_installed">Not Installed</string>
     <string name="unica_controlcenter_apps_not_installed_sub">%1$s: works automatically</string>
     <string name="unica_controlcenter_apps_list">Apps</string>
@@ -59,8 +65,8 @@ Applied at once."</string>
     <string name="unica_controlcenter_apps_loading">Loading…</string>
     <string name="unica_controlcenter_apps_no_results">No Results</string>
     <string name="unica_controlcenter_about_version">Version</string>
-    <string name="unica_controlcenter_about_scope">ROM Integration</string>
-    <string name="unica_controlcenter_about_scope_value">System UI &amp; Settings</string>
-    <string name="unica_controlcenter_about_restart">Native ROM integration. Changes apply automatically without restarting System UI.</string>
+    <string name="unica_controlcenter_about_scope">LSPosed Scope</string>
+    <string name="unica_controlcenter_about_scope_value">System UI</string>
+    <string name="unica_controlcenter_about_restart">Enable Control Center in LSPosed for System UI. After installing or updating the module, restart System UI (or the phone). The settings here apply at once, without a restart.</string>
     <string name="unica_controlcenter_about_note">"SF Pro is not included: the Control Center reads the file you choose. Liquid glass after Kyant's Backdrop (Apache License 2.0)."</string>
 </resources>

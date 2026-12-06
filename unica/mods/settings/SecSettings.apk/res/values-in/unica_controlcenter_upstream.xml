@@ -1,65 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unica_controlcenter_app_name">Pusat Kontrol</string>
+    <string name="unica_controlcenter_xposed_description">System UI One UI 8.5: Pusat Kontrol iOS 27 sebagai pengganti panel pengaturan cepat (panel terpisah; notifikasi tetap dari One UI).</string>
     <string name="unica_controlcenter_title_main">Pusat Kontrol</string>
     <string name="unica_controlcenter_back">Kembali</string>
-    <string name="unica_controlcenter_preview_description">Pratinjau Pusat Kontrol dengan font dan bahasa pilihan</string>
+    <string name="unica_controlcenter_preview_description">Pratinjau Pusat Kontrol dengan font dan bahasa yang dipilih</string>
     <string name="unica_controlcenter_preview_not_playing">Tidak Diputar</string>
     <string name="unica_controlcenter_preview_focus">Fokus</string>
     <string name="unica_controlcenter_page_font">Font SF Pro</string>
-    <string name="unica_controlcenter_page_backdrop">Latar Belakang dan Kaca</string>
-    <string name="unica_controlcenter_page_apps">Aplikasi Kontrol</string>
+    <string name="unica_controlcenter_page_backdrop">Latar dan Kaca</string>
+    <string name="unica_controlcenter_page_apps">App Kontrol</string>
     <string name="unica_controlcenter_page_about">Tentang</string>
     <string name="unica_controlcenter_lang_title">Bahasa</string>
-    <string name="unica_controlcenter_lang_intro">Bahasa untuk Pusat Kontrol dan pengaturan ini. Sistem mengikuti bahasa ponsel secara otomatis. Langsung diterapkan.</string>
+    <string name="unica_controlcenter_lang_intro">Bahasa Pusat Kontrol dan pengaturan ini. Sistem mengikuti ponsel: bahasanya jika ada di daftar ini, jika tidak bahasa Inggris. Langsung diterapkan.</string>
     <string name="unica_controlcenter_lang_system">Sistem</string>
     <string name="unica_controlcenter_lang_ru">Русский</string>
     <string name="unica_controlcenter_lang_en">English</string>
-    <string name="unica_controlcenter_font_intro">Pusat Kontrol menggunakan font SF Pro bawaan ROM atau file font (.ttf/.otf) kustom yang Anda pilih di sini.</string>
+    <string name="unica_controlcenter_font_intro">Pusat Kontrol menggambar simbol iOS (SF Symbols) dan teksnya dengan font SF Pro dari file yang Anda pilih di sini, dari ponsel Anda (unduh sendiri dari developer.apple.com/fonts). Modul ini tidak membawa file Apple. Tanpa font itu, modul menggambar ikonnya sendiri.</string>
     <string name="unica_controlcenter_font_header">File</string>
     <string name="unica_controlcenter_font_current">SF Pro</string>
-    <string name="unica_controlcenter_font_not_chosen">SF Pro (Bawaan)</string>
+    <string name="unica_controlcenter_font_not_chosen">Belum Dipilih</string>
     <string name="unica_controlcenter_font_symbols">SF Symbols</string>
     <string name="unica_controlcenter_font_symbols_yes">Ada di File</string>
     <string name="unica_controlcenter_font_symbols_no">Tidak Ada di File Ini</string>
     <string name="unica_controlcenter_font_choose">Pilih File SF Pro…</string>
     <string name="unica_controlcenter_font_choose_other">Pilih File Lain…</string>
-    <string name="unica_controlcenter_font_remove">Hapus Font Kustom</string>
-    <string name="unica_controlcenter_font_bad">File tersebut bukan font yang didukung Android (gunakan .ttf atau .otf).</string>
-    <string name="unica_controlcenter_font_no_symbols">Font ini tidak memiliki SF Symbols: teks tetap memakai font ini, ikon tetap memakai bawaan modul.</string>
+    <string name="unica_controlcenter_font_remove">Hapus Font</string>
+    <string name="unica_controlcenter_font_bad">File itu bukan font yang dapat dibaca Android (gunakan .ttf atau .otf).</string>
+    <string name="unica_controlcenter_font_no_symbols">Font ini tidak memiliki SF Symbols: teks memakainya, ikon tetap milik modul.</string>
     <string name="unica_controlcenter_motion_header">Animasi</string>
-    <string name="unica_controlcenter_motion_ios">Animasi buka iOS</string>
-    <string name="unica_controlcenter_motion_hint">Aktif: kontrol masuk dari sudut tarikan baris demi baris dengan pantulan halus seperti iPhone. Nonaktif: animasi sederhana. Langsung diterapkan.</string>
-    <string name="unica_controlcenter_backdrop_header">Di Balik Pusat Kontrol</string>
-    <string name="unica_controlcenter_backdrop_system">Blur sistem (disarankan)</string>
-    <string name="unica_controlcenter_backdrop_capture">Tangkap layar (legacy)</string>
-    <string name="unica_controlcenter_backdrop_value_system">Blur Sistem</string>
-    <string name="unica_controlcenter_backdrop_value_capture">Tangkap Layar</string>
-    <string name="unica_controlcenter_backdrop_hint">Blur sistem: blur real-time bawaan One UI tanpa tangkapan layar dan tanpa jeda; kaca digambar di atasnya.
+    <string name="unica_controlcenter_motion_ios">Animasi pembukaan iOS</string>
+    <string name="unica_controlcenter_motion_hint">Nyala: seperti di iPhone, kontrol masuk dari sudut yang Anda tarik, baris demi baris, mengikuti jari Anda, dan berhenti dengan sedikit pantulan; menutup memutarnya terbalik. Mati: gerakan yang lebih sederhana, seluruh Pusat Kontrol muncul sekaligus. Langsung diterapkan.</string>
+    <string name="unica_controlcenter_backdrop_header">Di Belakang Pusat Kontrol</string>
+    <string name="unica_controlcenter_backdrop_system">Buram sistem (disarankan)</string>
+    <string name="unica_controlcenter_backdrop_capture">Tangkapan layar (lama)</string>
+    <string name="unica_controlcenter_backdrop_value_system">Buram Sistem</string>
+    <string name="unica_controlcenter_backdrop_value_capture">Tangkapan Layar</string>
+    <string name="unica_controlcenter_backdrop_hint">"Buram sistem: buram langsung milik One UI di belakang Pusat Kontrol, tanpa tangkapan layar, tanpa jeda; kaca digambar di atasnya.
 
-Tangkap layar: mengambil tangkapan layar saat Pusat Kontrol dibuka untuk refraksi kaca.
+Tangkapan layar: cara sebelumnya: layar ditangkap saat Pusat Kontrol dibuka, dan kaca membiaskannya.
 
-Langsung diterapkan.</string>
-    <string name="unica_controlcenter_refract_title">Refraksi tepi kaca</string>
-    <string name="unica_controlcenter_refract_hint">Kaca membiaskan latar belakang di bagian tepi</string>
-    <string name="unica_controlcenter_apps_hint">Aplikasi yang dibuka tombol Pusat Kontrol. Otomatis memakai aplikasi Samsung/Google bawaan.</string>
+Langsung diterapkan."</string>
+    <string name="unica_controlcenter_refract_title">Pembiasan tepi</string>
+    <string name="unica_controlcenter_refract_hint">Kaca membengkokkan latar di tepinya (perlu gambar latar)</string>
+    <string name="unica_controlcenter_apps_hint">App yang dibuka oleh kontrol Pusat Kontrol. Otomatis: seperti sebelumnya (app Samsung, lalu app Google). Jika app yang dipilih tidak dapat dibuka, kontrol bekerja otomatis.</string>
     <string name="unica_controlcenter_apps_translate">Terjemahkan</string>
     <string name="unica_controlcenter_apps_home">Rumah</string>
     <string name="unica_controlcenter_apps_recognize">Kenali Musik</string>
     <string name="unica_controlcenter_apps_voice_memo">Memo Suara</string>
     <string name="unica_controlcenter_apps_magnifier">Kaca Pembesar</string>
     <string name="unica_controlcenter_apps_quick_note">Catatan Cepat</string>
+    <string name="unica_controlcenter_apps_wallet">Google Wallet</string>
     <string name="unica_controlcenter_apps_automatic">Otomatis</string>
-    <string name="unica_controlcenter_apps_automatic_hint">Seperti sebelumnya: aplikasi Samsung, lalu Google.</string>
+    <string name="unica_controlcenter_apps_automatic_hint">Seperti sebelumnya: app Samsung, lalu app Google.</string>
+    <string name="unica_controlcenter_apps_automatic_hint_wallet">Seperti sebelumnya: Google Wallet, lalu Samsung Wallet.</string>
     <string name="unica_controlcenter_apps_not_installed">Tidak Terpasang</string>
     <string name="unica_controlcenter_apps_not_installed_sub">%1$s: bekerja otomatis</string>
-    <string name="unica_controlcenter_apps_list">Aplikasi</string>
+    <string name="unica_controlcenter_apps_list">App</string>
     <string name="unica_controlcenter_apps_search">Cari</string>
     <string name="unica_controlcenter_apps_loading">Memuat…</string>
     <string name="unica_controlcenter_apps_no_results">Tidak Ada Hasil</string>
     <string name="unica_controlcenter_about_version">Versi</string>
-    <string name="unica_controlcenter_about_scope">Integrasi ROM</string>
-    <string name="unica_controlcenter_about_scope_value">System UI &amp; Pengaturan</string>
-    <string name="unica_controlcenter_about_restart">Integrasi native ROM. Perubahan langsung berlaku tanpa restart System UI.</string>
-    <string name="unica_controlcenter_about_note">Integrasi ProjectZesT dengan dukungan font SF Pro bawaan dan efek Liquid Glass.</string>
+    <string name="unica_controlcenter_about_scope">Cakupan LSPosed</string>
+    <string name="unica_controlcenter_about_scope_value">System UI</string>
+    <string name="unica_controlcenter_about_restart">Aktifkan Control Center di LSPosed untuk System UI. Setelah memasang atau memperbarui modul, mulai ulang System UI (atau ponsel). Pengaturan di sini langsung berlaku, tanpa memulai ulang.</string>
+    <string name="unica_controlcenter_about_note">SF Pro tidak disertakan: Pusat Kontrol membaca file yang Anda pilih. Kaca cair berdasarkan Backdrop karya Kyant (Apache License 2.0).</string>
 </resources>
