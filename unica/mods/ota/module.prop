@@ -1,0 +1,4 @@
+id=ota
+name=ProjectZesT OTA Updater
+author=LineageOS, ProjectZesT
+description=Adds LineageOS-based OTA Updater with split-file support and Samsung Software Update redirector.
