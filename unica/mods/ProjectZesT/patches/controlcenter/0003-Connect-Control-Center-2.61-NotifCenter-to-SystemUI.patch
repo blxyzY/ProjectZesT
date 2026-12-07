@@ -146,7 +146,7 @@ index bfa2dc9..1f3fa29 100644
 +    return v0
 +
 +    :cond_stock
-+    invoke-virtual {p0, p1}, Layout;->nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++    invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout;->nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 +
 +    move-result v0
 +
@@ -171,7 +171,7 @@ index bfa2dc9..1f3fa29 100644
 +    return v0
 +
 +    :cond_stock
-+    invoke-virtual {p0, p1}, Layout;->nativeOriginal_onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
++    invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout;->nativeOriginal_onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
 +
 +    move-result v0
 +
@@ -196,7 +196,7 @@ index bfa2dc9..1f3fa29 100644
 +    return v0
 +
 +    :cond_stock
-+    invoke-virtual {p0, p1}, Layout;->nativeOriginal_onTouchEvent(Landroid/view/MotionEvent;)Z
++    invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout;->nativeOriginal_onTouchEvent(Landroid/view/MotionEvent;)Z
 +
 +    move-result v0
 +
