@@ -213,3 +213,77 @@ ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
 
+# Adds OfflineLanguageModel
+LOG_STEP_IN "- Adding OfflineLanguageModel"
+
+ADD_TO_WORK_DIR "m2qxxx" "system" \
+    "system/etc/permissions/privapp_whitelist_com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" \
+    "system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" \
+    "system/priv-app/OfflineLanguageModel_stub/OfflineLanguageModel_stub.apk" 0 0 644 "u:object_r:system_file:s0"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_OFFLINE_LANGUAGEMODEL" "TRUE"
+LOG_STEP_OUT
+
+# Galaxy AI Core, Vision/Photo AI Models, Media Libs & Permissions (m2qxxx)
+LOG_STEP_IN "- Adding Galaxy AI Core, Models & Extra Prebuilts (m2qxxx)"
+
+# Apps & Priv-Apps
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/app/SamsungAiCore/SamsungAiCore.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/app/VisualCloudCore/VisualCloudCore.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/app/WallpaperMagician/WallpaperMagician.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/BixbyInterpreter/BixbyInterpreter.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/SmartCopywritingGenerator/SmartCopywritingGenerator.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/SmartMeetingAssist/SmartMeetingAssist.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/TouchToSearch/TouchToSearch.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/VisionModel-Stub/VisionModel-Stub.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/WallpaperMagician-Stub/WallpaperMagician-Stub.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/system_ext/overlay/AOD_Wallpaper.apk" 0 0 644 "u:object_r:system_file:s0"
+
+# AI & Vision Models
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/ailasso" 0 0 755 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/objectremoval" 0 0 755 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/shadowremoval" 0 0 755 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/style_transfer" 0 0 755 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/palm_classifier.tflite" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/mss_v0.12.2_4ch.sorione" 0 0 644 "u:object_r:system_file:s0"
+
+# Audio & Public Libraries Configs
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/audio_effects.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/audio_effects_common.conf" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-audiomirroring.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-secinput.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-smps.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-snap.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-spenocr.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-spensdk.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
+
+# Permissions, Default-Permissions & Sysconfig
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/default-permissions/default-permissions-com.samsung.android.smartcopywriting.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.smartcopywriting.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/com.sec.feature.pocketmode_level33.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.smartcopywriting.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.smartmeeting.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.wallpaper.live.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.euicc.mep.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp_whitelist_com.google.android.aicore.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp_whitelist_com.samsung.android.aicore.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp_whitelist_com.samsung.android.app.moments.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp_whitelist_com.samsung.android.vision.model.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/privapp_whitelist_im.angry.openeuicc.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/signature-permissions-com.samsung.android.app.find.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/signature-permissions-com.samsung.android.smartcopywriting.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/permissions/signature-permissions-com.samsung.android.visual.cloudcore.xml" 0 0 644 "u:object_r:system_file:s0"
+
+# Media & AI Native Libraries
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libmediacapture.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libmediacapture_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libmediacaptureservice.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libmediacontextanalyzer.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libphotohdr.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libsimba.media.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libvideo-highlight-arm64-v8a.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libvideoframedec.so" 0 0 644 "u:object_r:system_lib_file:s0"
+
+LOG_STEP_OUT
+
