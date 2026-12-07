@@ -82,6 +82,10 @@
     <string name="unica_camera_feature_values_title">camera-feature.xml values</string>
     <string name="unica_status_icons_title">iOS 27 Status Bar Icons</string>
     <string name="unica_status_icons_summary">Customize iOS-style status bar, battery, Wi-Fi, and signal icons</string>
+    <string name="zest_ios_volume_toggle_title">iOS Volume Bar</string>
+    <string name="zest_ios_volume_toggle_summary">Liquid Glass volume HUD with native App Volume Mixer</string>
+    <string name="zest_ios_volume_settings_title">iOS Volume Bar Settings</string>
+    <string name="zest_ios_volume_settings_summary">Customize position, Liquid Glass blur, mixer apps, and motion</string>
     <string name="unica_ioneui_title">iOneUi Animations</string>
     <string name="unica_ioneui_summary">Configure Genie, app transition, wallpaper, and unlock animations</string>
     <string name="unica_ioneui_master_title">Enable iOneUi Animations</string>
