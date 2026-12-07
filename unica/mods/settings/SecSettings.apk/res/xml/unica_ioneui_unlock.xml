@@ -4,11 +4,11 @@
     <SecSwitchPreference android:title="@string/unica_ioneui_unlock_title" android:key="ioneui_unlock_enabled" android:summary="@string/unica_ioneui_unlock_summary" android:defaultValue="true" android:persistent="false" />
     <SecSwitchPreference android:title="@string/zest_set_085" android:key="ioneui_unlock_include_dock" android:summary="@string/zest_set_086" android:defaultValue="true" android:persistent="false" />
     <SecSwitchPreference android:title="@string/unica_ioneui_app_unlock_title" android:key="ioneui_app_unlock_enabled" android:summary="@string/unica_ioneui_app_unlock_summary" android:defaultValue="true" android:persistent="false" />
-    <androidx.preference.SeekBarPreference android:title="@string/zest_set_087" android:key="ioneui_unlock_duration" android:persistent="false" />
-    <androidx.preference.SeekBarPreference android:title="@string/zest_set_088" android:key="ioneui_unlock_scale" android:persistent="false" />
-    <androidx.preference.SeekBarPreference android:title="@string/zest_set_089" android:key="ioneui_unlock_bounce" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:title="@string/zest_set_087" android:key="ioneui_unlock_duration" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:title="@string/zest_set_088" android:key="ioneui_unlock_scale" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:title="@string/zest_set_089" android:key="ioneui_unlock_bounce" android:persistent="false" />
     <SecSwitchPreference android:title="@string/unica_ioneui_notarget_title" android:key="ioneui_no_target_close_enabled" android:summary="@string/unica_ioneui_notarget_summary" android:defaultValue="true" android:persistent="false" />
-    <androidx.preference.SeekBarPreference android:title="@string/zest_set_090" android:key="ioneui_no_target_close_duration_ms" android:persistent="false" />
-    <androidx.preference.SeekBarPreference android:title="@string/zest_set_091" android:key="ioneui_no_target_close_end_scale" android:persistent="false" />
-    <androidx.preference.SeekBarPreference android:title="@string/zest_set_092" android:key="ioneui_no_target_close_corner_dp" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:title="@string/zest_set_090" android:key="ioneui_no_target_close_duration_ms" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:title="@string/zest_set_091" android:key="ioneui_no_target_close_end_scale" android:persistent="false" />
+    <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:title="@string/zest_set_092" android:key="ioneui_no_target_close_corner_dp" android:persistent="false" />
 </PreferenceScreen>

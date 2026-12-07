@@ -89,7 +89,7 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
     .line 151
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment$2;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;

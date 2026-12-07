@@ -69,7 +69,7 @@
 .end method
 
 .method private bindAll()V
-    .registers 9
+    .registers 11
 
     .line 73
     const-string v0, "zest_ios_volume_enabled"
@@ -104,56 +104,66 @@
     invoke-direct {p0, v0, v6}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 81
-    const-string v0, "mediaDuringCalls"
-
-    const/4 v7, 0x0
-
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
-
-    .line 82
     const-string v0, "holdExpand"
 
     invoke-direct {p0, v0, v6}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
-    .line 85
-    const-string v0, "Live Blur"
+    .line 84
+    const/4 v7, 0x3
+
+    new-array v0, v7, [Ljava/lang/String;
+
+    const-string v1, "Frosted Glass"
+
+    const/4 v8, 0x0
+
+    aput-object v1, v0, v8
+
+    const-string v1, "Live Blur"
+
+    aput-object v1, v0, v6
 
     const-string v1, "Liquid Glass"
 
-    const-string v2, "Frosted Glass"
+    const/4 v9, 0x2
 
-    filled-new-array {v2, v0, v1}, [Ljava/lang/String;
+    aput-object v1, v0, v9
 
-    move-result-object v0
+    const-string v1, "volumeTheme"
 
-    const/4 v1, 0x2
+    const-string v2, "Volume Bar Material"
 
-    const-string v2, "volumeTheme"
+    invoke-direct {p0, v1, v2, v0, v9}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindChoice(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V
 
-    const-string v3, "Volume Bar Material"
-
-    invoke-direct {p0, v2, v3, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindChoice(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V
-
-    .line 87
+    .line 86
     const-string v0, "matchMixer"
 
     invoke-direct {p0, v0, v6}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
-    .line 88
+    .line 87
     const-string v0, "liquidBlur"
 
     invoke-direct {p0, v0, v6}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
+    .line 88
+    const-string v0, "bodyRefraction"
+
+    invoke-direct {p0, v0, v6}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+
     .line 89
-    const-string v0, "Balanced"
+    new-array v0, v7, [Ljava/lang/String;
+
+    const-string v1, "Subtle"
+
+    aput-object v1, v0, v8
+
+    const-string v1, "Balanced"
+
+    aput-object v1, v0, v6
 
     const-string v1, "Strong"
 
-    const-string v2, "Subtle"
-
-    filled-new-array {v2, v0, v1}, [Ljava/lang/String;
-
-    move-result-object v0
+    aput-object v1, v0, v9
 
     const-string v1, "glassStrength"
 
@@ -166,7 +176,7 @@
 
     const-string v5, "%"
 
-    const-string v1, "refractionPercent"
+    const-string v1, "depthPercent"
 
     const/4 v2, 0x0
 
@@ -177,6 +187,15 @@
     invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindSeekInt(Ljava/lang/String;IIILjava/lang/String;)V
 
     .line 92
+    const/16 v4, 0x23
+
+    const-string v5, "%"
+
+    const-string v1, "tintPercent"
+
+    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindSeekInt(Ljava/lang/String;IIILjava/lang/String;)V
+
+    .line 93
     const/16 v4, 0x12
 
     const-string v5, " dp"
@@ -189,18 +208,26 @@
 
     invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindSeekInt(Ljava/lang/String;IIILjava/lang/String;)V
 
-    .line 93
-    const-string v0, "Cyan"
+    .line 94
+    const/4 v0, 0x4
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const-string v1, "Off"
+
+    aput-object v1, v0, v8
+
+    const-string v1, "Soft White"
+
+    aput-object v1, v0, v6
+
+    const-string v1, "Cyan"
+
+    aput-object v1, v0, v9
 
     const-string v1, "Prism"
 
-    const-string v2, "Off"
-
-    const-string v3, "Soft White"
-
-    filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;
-
-    move-result-object v0
+    aput-object v1, v0, v7
 
     const-string v1, "glowStyle"
 
@@ -208,30 +235,15 @@
 
     invoke-direct {p0, v1, v2, v0, v6}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindChoice(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V
 
-    .line 95
-    const/16 v4, 0x2d
-
-    const-string v5, "%"
-
-    const-string v1, "glowIntensity"
-
-    const/4 v2, 0x0
-
-    const/16 v3, 0x64
-
-    move-object v0, p0
-
-    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindSeekInt(Ljava/lang/String;IIILjava/lang/String;)V
-
     .line 96
     const-string v0, "safeGlass"
 
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 97
     const-string v0, "batteryGlass"
 
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 100
     const-string v0, "right"
@@ -246,17 +258,17 @@
     .line 102
     const-string v0, "horizontalBar"
 
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 103
     const-string v0, "exactIosBar"
 
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 104
     const-string v0, "compactSize"
 
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 105
     const-string v0, "thinFirst"
@@ -266,17 +278,17 @@
     .line 106
     const-string v0, "keepFull"
 
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 107
     const-string v0, "showPercent"
 
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 108
     const-string v0, "volumeTitle"
 
-    invoke-direct {p0, v0, v7}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 109
     const-string v0, "lockscreenBar"
@@ -549,10 +561,10 @@
 
     .line 227
     :cond_29
-    invoke-virtual {v0, v2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
+    invoke-virtual {v0, v3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
 
     .line 228
-    invoke-virtual {v0, v3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
+    invoke-virtual {v0, v2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
 
     .line 229
     const/4 v2, 0x1
@@ -685,10 +697,10 @@
 
     .line 199
     :cond_1b
-    invoke-virtual {v0, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
+    invoke-virtual {v0, p3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
 
     .line 200
-    invoke-virtual {v0, p3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
+    invoke-virtual {v0, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
 
     .line 201
     const/4 p2, 0x1
@@ -808,11 +820,11 @@
     move-result-object v3
 
     .line 269
-    if-eqz v0, :cond_dd
+    if-eqz v0, :cond_e0
 
     if-nez v3, :cond_e
 
-    goto/16 :goto_dd
+    goto/16 :goto_e0
 
     .line 270
     :cond_e
@@ -860,7 +872,9 @@
 
     move-result v7
 
-    if-eqz v7, :cond_63
+    const/4 v8, 0x1
+
+    if-eqz v7, :cond_67
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -869,59 +883,63 @@
     check-cast v7, Landroid/content/pm/ResolveInfo;
 
     .line 278
-    iget-object v8, v7, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    iget-object v9, v7, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    if-nez v8, :cond_42
+    if-nez v9, :cond_43
 
     goto :goto_31
 
     .line 279
-    :cond_42
-    iget-object v8, v7, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    :cond_43
+    iget-object v9, v7, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    iget-object v8, v8, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+    iget-object v9, v9, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 
     .line 280
-    if-eqz v8, :cond_31
+    if-eqz v9, :cond_31
 
-    invoke-interface {v6, v8}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+    invoke-interface {v6, v9}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    move-result v9
+    move-result v10
 
-    if-nez v9, :cond_4f
+    if-nez v10, :cond_50
 
     goto :goto_31
 
     .line 281
-    :cond_4f
+    :cond_50
     invoke-virtual {v7, v1}, Landroid/content/pm/ResolveInfo;->loadLabel(Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence;
 
     move-result-object v7
 
     .line 282
-    if-eqz v7, :cond_5a
+    const/4 v10, 0x2
 
-    invoke-interface {v7}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    new-array v10, v10, [Ljava/lang/String;
 
-    move-result-object v7
+    if-eqz v7, :cond_5e
 
-    goto :goto_5b
-
-    :cond_5a
-    move-object v7, v8
-
-    :goto_5b
-    filled-new-array {v7, v8}, [Ljava/lang/String;
+    invoke-virtual {v7}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object v7
 
-    invoke-interface {v5, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    goto :goto_5f
+
+    :cond_5e
+    move-object v7, v9
+
+    :goto_5f
+    aput-object v7, v10, v4
+
+    aput-object v9, v10, v8
+
+    invoke-interface {v5, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 283
     goto :goto_31
 
     .line 284
-    :cond_63
+    :cond_67
     new-instance v1, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment$7;
 
     invoke-direct {v1, p0}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment$7;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;)V
@@ -936,7 +954,7 @@
     move-result-object v1
 
     .line 292
-    if-eqz v1, :cond_79
+    if-eqz v1, :cond_7d
 
     new-instance v2, Ljava/util/HashSet;
 
@@ -944,9 +962,9 @@
 
     move-object v6, v2
 
-    goto :goto_7f
+    goto :goto_83
 
-    :cond_79
+    :cond_7d
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
@@ -954,7 +972,7 @@
     move-object v6, v1
 
     .line 293
-    :goto_7f
+    :goto_83
     invoke-interface {v5}, Ljava/util/List;->size()I
 
     move-result v1
@@ -969,50 +987,48 @@
     new-array v2, v2, [Z
 
     .line 295
-    move v8, v4
+    move v9, v4
 
-    :goto_8c
+    :goto_90
     invoke-interface {v5}, Ljava/util/List;->size()I
 
-    move-result v9
+    move-result v10
 
-    if-ge v8, v9, :cond_ae
+    if-ge v9, v10, :cond_b1
 
     .line 296
-    invoke-interface {v5, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v5, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v9
+    move-result-object v10
 
-    check-cast v9, [Ljava/lang/String;
+    check-cast v10, [Ljava/lang/String;
 
-    aget-object v9, v9, v4
+    aget-object v10, v10, v4
 
-    aput-object v9, v1, v8
+    aput-object v10, v1, v9
 
     .line 297
-    invoke-interface {v5, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v5, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v9
+    move-result-object v10
 
-    check-cast v9, [Ljava/lang/String;
+    check-cast v10, [Ljava/lang/String;
 
-    const/4 v10, 0x1
+    aget-object v10, v10, v8
 
-    aget-object v9, v9, v10
+    invoke-interface {v6, v10}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
-    invoke-interface {v6, v9}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    move-result v10
 
-    move-result v9
-
-    aput-boolean v9, v2, v8
+    aput-boolean v10, v2, v9
 
     .line 295
-    add-int/lit8 v8, v8, 0x1
+    add-int/lit8 v9, v9, 0x1
 
-    goto :goto_8c
+    goto :goto_90
 
     .line 300
-    :cond_ae
+    :cond_b1
     new-instance v4, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v4, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -1068,8 +1084,8 @@
     return-void
 
     .line 269
-    :cond_dd
-    :goto_dd
+    :cond_e0
+    :goto_e0
     return-void
 .end method
 
