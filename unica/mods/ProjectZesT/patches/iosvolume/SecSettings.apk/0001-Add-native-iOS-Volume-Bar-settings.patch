@@ -574711,12 +574711,7 @@ new file mode 100644
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
-@@ -6651,6 +6651,8 @@
-             <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_unica_top_settings"/>
-         </activity>
-         <activity android:name="dev.android.dynamicisland.settings.SettingsActivity" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode" android:theme="@android:style/Theme.DeviceDefault.DayNight"/>
+@@ -6697,1 +6697,3 @@
 +        <provider android:name="com.s23hype.iosvolume.SettingsProvider" android:authorities="com.s23hype.iosvolume.settings" android:exported="true" android:grantUriPermissions="false"/>
 +        <activity android:name="com.s23hype.iosvolume.MainActivity" android:exported="true" android:theme="@style/VolumeGlassTheme"/>
-         <activity android:name="dev.flexy.controlcenter.SettingsActivity" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode" android:theme="@android:style/Theme.DeviceDefault.DayNight"/>
-         <provider android:name="dev.flexy.controlcenter.SettingsProvider" android:authorities="dev.flexy.controlcenter.settings" android:exported="true"/>
-         <activity android:name="dev.flexy.pixelstatusicons.SettingsActivity" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode" android:theme="@android:style/Theme.DeviceDefault.DayNight"/>
+     </application>
