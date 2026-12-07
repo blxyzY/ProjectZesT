@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="Dynamic Island" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecSwitchPreference android:title="Enable Dynamic Island" android:key="unica_dynamic_island" android:summary="Use native iIsland 0.3 live activities and notifications" android:defaultValue="true" />
+    <SecPreferenceCategory android:title="Notifications &amp; Alerts">
+        <SecSwitchPreference android:title="Heads-Up in Island" android:key="heads_up_island" android:summary="Show floating notifications inside Dynamic Island" android:defaultValue="true" />
+        <SecSwitchPreference android:title="All Notifications in Island" android:key="all_notifications_island" android:summary="Route standard notifications through Dynamic Island" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Always Visible Idle Pill" android:key="always_visible_island" android:summary="Keep the black pill visible around the camera cutout" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Auto-Open Cards" android:key="auto_open_cards" android:summary="Automatically expand incoming alert cards" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Foreground Notifications" android:key="foreground_notifications" android:summary="Show active media, timers, and ongoing activities" android:defaultValue="true" />
+    </SecPreferenceCategory>
+    <SecPreferenceCategory android:title="Live Events &amp; Charging">
+        <SecSwitchPreference android:title="Charging Event" android:key="event_charging" android:summary="Show animated charging pill when plugged in" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Charging Percent Ring" android:key="charging_percent_ring" android:summary="Circular progress ring around battery percentage" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Charging Info" android:key="charging_info" android:summary="Display charging speed and status text" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Bluetooth Event" android:key="event_bluetooth" android:summary="Show pill when Bluetooth audio connects" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Headset Event" android:key="event_headset" android:summary="Show pill when wired or wireless headset connects" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Ringer &amp; Sound Mode Event" android:key="event_ringer" android:summary="Show silent, vibrate, and ring mode changes" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Quick Toggles Event" android:key="event_toggles" android:summary="Show flashlight and quick toggle status pills" android:defaultValue="true" />
+    </SecPreferenceCategory>
+    <SecPreferenceCategory android:title="Visuals &amp; Ambient Glow">
+        <SecSwitchPreference android:title="Ambient Glow" android:key="ambient_glow" android:summary="Soft glowing halo around active Dynamic Island" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Match Album Art Color" android:key="ambient_glow_album" android:summary="Adapt ambient glow color to current media artwork" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Glow Only for Music" android:key="ambient_glow_music_only" android:summary="Show ambient glow exclusively during media playback" android:defaultValue="false" />
+        <SeekBarPreference android:title="Ambient Glow Strength" android:key="ambient_glow_strength" android:defaultValue="65" />
+        <SecSwitchPreference android:title="Compact Color Icons" android:key="compact_color_icons" android:summary="Use colored app icons in compact pill state" android:defaultValue="true" />
+        <SeekBarPreference android:title="Card Corner Radius" android:key="card_corner_radius_dp" android:defaultValue="28" />
+        <SecSwitchPreference android:title="Hide Battery Icon While Charging" android:key="hide_battery_icon" android:summary="Avoid duplicate battery indicator during charging pill" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Haptic Feedback" android:key="haptics" android:summary="Subtle vibration when expanding or tapping the island" android:defaultValue="true" />
+    </SecPreferenceCategory>
+</PreferenceScreen>

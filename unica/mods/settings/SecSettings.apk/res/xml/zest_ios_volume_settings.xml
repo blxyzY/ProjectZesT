@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="iOS Volume Bar &amp; Mixer" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecSwitchPreference android:title="Enable iOS Volume Bar" android:key="zest_ios_volume_enabled" android:summary="Use native Liquid Glass volume HUD and App Volume Mixer" android:defaultValue="true" />
+    <SecPreferenceCategory android:title="App Volume Mixer">
+        <SecSwitchPreference android:title="Enable App Volume Mixer" android:key="appVolume" android:summary="Per-app volume sliders for playing and pinned apps" android:defaultValue="true" />
+        <SecPreference android:title="Pinned Mixer Apps" android:key="appPackages" android:summary="Auto (playing apps only)" />
+        <SecSwitchPreference android:title="Show Mixer Tabs" android:key="showMixerTabs" android:summary="Switch between System and App Volume pages" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Show System Volume" android:key="showSystemVolume" android:summary="Include System volume slider in expanded mixer" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Show Sound Mode Buttons" android:key="showSoundModes" android:summary="Quick Ring, Vibrate, and Mute buttons in mixer" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Media Control During Calls" android:key="mediaDuringCalls" android:summary="Keep media slider accessible during voice calls" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Hold to Expand Mixer" android:key="holdExpand" android:summary="Press and hold the volume pill to open full mixer" android:defaultValue="true" />
+    </SecPreferenceCategory>
+    <SecPreferenceCategory android:title="Liquid Glass &amp; Appearance">
+        <SecPreference android:title="Volume Bar Material" android:key="volumeTheme" android:summary="Liquid Glass" />
+        <SecSwitchPreference android:title="Match Mixer Material" android:key="matchMixer" android:summary="Use the same glass material on the expanded mixer" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Live Liquid Blur" android:key="liquidBlur" android:summary="Real-time screen sampling behind the glass capsule" android:defaultValue="true" />
+        <SecPreference android:title="Glass Strength" android:key="glassStrength" android:summary="Balanced" />
+        <SeekBarPreference android:title="Refraction Intensity" android:key="refractionPercent" android:defaultValue="50" />
+        <SeekBarPreference android:title="Blur Radius" android:key="blurRadiusDp" android:defaultValue="18" />
+        <SecPreference android:title="Edge Glow Style" android:key="glowStyle" android:summary="Soft White" />
+        <SeekBarPreference android:title="Edge Glow Intensity" android:key="glowIntensity" android:defaultValue="45" />
+        <SecSwitchPreference android:title="Safe Compatibility Glass" android:key="safeGlass" android:summary="Simpler fallback glass renderer if artifacts appear" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Battery-Friendly Sampling" android:key="batteryGlass" android:summary="Lower backdrop capture frequency to save power" android:defaultValue="false" />
+    </SecPreferenceCategory>
+    <SecPreferenceCategory android:title="Position &amp; Behavior">
+        <SecSwitchPreference android:title="Place on Right Side" android:key="right" android:summary="Show volume bar on the right edge (off = left edge)" android:defaultValue="true" />
+        <SeekBarPreference android:title="Vertical Position" android:key="height" android:defaultValue="38" />
+        <SecSwitchPreference android:title="Horizontal Bar in Landscape" android:key="horizontalBar" android:summary="Switch to a top horizontal bar when rotated" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Exact iOS Bar Geometry" android:key="exactIosBar" android:summary="Reference-accurate iOS proportions and spring curves" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Compact Size" android:key="compactSize" android:summary="Slightly slimmer capsule width and height" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Start Thin &amp; Expand" android:key="thinFirst" android:summary="Begin as a slim iOS bar and expand on touch or repeat press" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Keep Expanded Full Size" android:key="keepFull" android:summary="Always open directly at full capsule width" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Show Percentage" android:key="showPercent" android:summary="Display numeric volume level inside the capsule" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Show Stream Title" android:key="volumeTitle" android:summary="Show Media, Ring, or Call label above the bar" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Show on Lock Screen" android:key="lockscreenBar" android:summary="Use iOS Volume Bar while the device is locked" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Step Haptics" android:key="stepHaptics" android:summary="Tactile tick on each volume step" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Fluid Spring Motion" android:key="fluidMotion" android:summary="Elastic stretch and wave physics while dragging" android:defaultValue="true" />
+    </SecPreferenceCategory>
+</PreferenceScreen>

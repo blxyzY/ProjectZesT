@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen android:title="@string/unica_control_center_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestExclusiveSettingsFragment" settings:topLevelPreferenceKey="top_level_unica"
+<PreferenceScreen android:title="iOS Control Center" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-
-    <SecSwitchPreference android:title="@string/zest_cc_enable_title" android:key="unica_control_center" android:summary="@string/zest_cc_enable_summary" android:persistent="false" />
-
-    <SecPreferenceCategory android:title="@string/zest_cc_cat_liquid">
-        <SecSwitchPreference android:title="@string/zest_cc_liquid_title" android:key="unica_cc_liquid_glass" android:summary="@string/zest_cc_liquid_summary" android:persistent="false" />
-        <Preference android:title="@string/zest_cc_blur_mode_title" android:key="unica_cc_blur_mode" android:summary="@string/zest_cc_blur_mode_light" android:persistent="false" />
-        <SeekBarPreference android:title="@string/zest_cc_blur_radius_title" android:key="unica_cc_blur_radius" android:summary="3" android:persistent="false" />
-        <SecSwitchPreference android:title="@string/zest_cc_tile_blur_title" android:key="unica_cc_tile_blur" android:summary="@string/zest_cc_tile_blur_summary" android:persistent="false" />
-        <SecSwitchPreference android:title="@string/zest_cc_chromatic_title" android:key="unica_cc_chromatic" android:summary="@string/zest_cc_chromatic_summary" android:persistent="false" />
+    <SecSwitchPreference android:title="Enable Control Center" android:key="unica_control_center" android:summary="Use native iOS Control Center 2.73 panel" android:defaultValue="true" />
+    <SecPreferenceCategory android:title="Appearance &amp; Motion">
+        <SecPreference android:title="Backdrop Blur Mode" android:key="backdrop" android:summary="System Live Blur" />
+        <SecSwitchPreference android:title="Liquid Glass Refraction" android:key="glass_refract" android:summary="Real-time optical refraction along tile edges" android:defaultValue="true" />
+        <SecSwitchPreference android:title="iOS Spring Motion" android:key="ios_motion" android:summary="Fluid spring physics when opening and swiping pages" android:defaultValue="true" />
     </SecPreferenceCategory>
-
-    <SecPreferenceCategory android:title="@string/zest_cc_cat_behavior">
-        <SecSwitchPreference android:title="@string/zest_cc_settings_btn_title" android:key="unica_cc_show_settings_btn" android:summary="@string/zest_cc_settings_btn_summary" android:persistent="false" />
-        <SecSwitchPreference android:title="@string/zest_cc_motion_title" android:key="unica_cc_ios_motion" android:summary="@string/zest_cc_motion_summary" android:persistent="false" />
-        <Preference android:title="@string/zest_cc_advanced_title" android:key="zest_cc_advanced_tiles" android:summary="@string/zest_cc_advanced_summary" android:persistent="false">
-            <intent android:targetPackage="com.android.settings" android:targetClass="dev.flexy.controlcenter.SettingsActivity" />
-        </Preference>
+    <SecPreferenceCategory android:title="Notification Center">
+        <SecSwitchPreference android:title="iOS Notification Center" android:key="notif_center" android:summary="Replace notification shade with native iOS style" android:defaultValue="false" />
+        <SecSwitchPreference android:title="Notification Center Blur" android:key="nc_blur" android:summary="Apply live backdrop blur behind notifications" android:defaultValue="true" />
     </SecPreferenceCategory>
-
+    <SecPreferenceCategory android:title="Haptics">
+        <SecSwitchPreference android:title="Vibrate When Paging" android:key="haptic_on" android:summary="Subtle haptic tick when switching Control Center pages" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Touch Haptics" android:key="haptic_touch" android:summary="Haptic feedback when toggling tiles and sliders" android:defaultValue="true" />
+        <SecPreference android:title="Haptic Feel" android:key="haptic_style" android:summary="Page (Soft Swell)" />
+        <SeekBarPreference android:title="Haptic Strength" android:key="haptic_strength" android:defaultValue="70" />
+    </SecPreferenceCategory>
 </PreferenceScreen>

@@ -3,498 +3,613 @@
 .source "ZestControlCenterFragment.java"
 
 
-# annotations
-.annotation system Ldalvik/annotation/MemberClasses;
-    value = {
-        Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$ToggleListener;,
-        Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$SeekListener;,
-        Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$BlurModeClick;,
-        Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$BlurModeDialogClick;
-    }
-.end annotation
+# static fields
+.field private static final PREFS:Ljava/lang/String; = "controlcenter"
+
+.field private static final URI_HAPTIC:Landroid/net/Uri;
+
+.field private static final URI_MAIN:Landroid/net/Uri;
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 0
+.method static bridge synthetic -$$Nest$mnotifyChanged(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)V
+    .registers 1
 
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->notifyChanged()V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$mprefs(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)Landroid/content/SharedPreferences;
+    .registers 1
+
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->prefs()Landroid/content/SharedPreferences;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static constructor <clinit>()V
+    .registers 1
+
+    .line 17
+    const-string v0, "content://dev.flexy.controlcenter.settings"
+
+    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v0
+
+    sput-object v0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->URI_MAIN:Landroid/net/Uri;
+
+    .line 18
+    const-string v0, "content://dev.flexy.controlcenter.settings/haptic"
+
+    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v0
+
+    sput-object v0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->URI_HAPTIC:Landroid/net/Uri;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 1
+
+    .line 15
     invoke-direct {p0}, Lcom/android/settings/dashboard/DashboardFragment;-><init>()V
 
     return-void
 .end method
 
-
-# virtual methods
-.method public final bindAllPreferences()V
-    .locals 6
-
-    const/4 v0, 0x1
-
-    const/4 v1, 0x0
-
-    const-string v2, "unica_control_center"
-
-    invoke-virtual {p0, v2, v0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindToggle(Ljava/lang/String;Z)V
-
-    const-string v2, "unica_cc_liquid_glass"
-
-    invoke-virtual {p0, v2, v0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindToggle(Ljava/lang/String;Z)V
-
-    const-string v2, "unica_cc_tile_blur"
-
-    invoke-virtual {p0, v2, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindToggle(Ljava/lang/String;Z)V
-
-    const-string v2, "unica_cc_chromatic"
-
-    invoke-virtual {p0, v2, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindToggle(Ljava/lang/String;Z)V
-
-    const-string v2, "unica_cc_show_settings_btn"
-
-    invoke-virtual {p0, v2, v0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindToggle(Ljava/lang/String;Z)V
-
-    const-string v2, "unica_cc_ios_motion"
-
-    invoke-virtual {p0, v2, v0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindToggle(Ljava/lang/String;Z)V
-
-    # Blur radius slider (1..10, default 3)
-    const-string v2, "unica_cc_blur_radius"
-
-    invoke-virtual {p0, v2}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
-
-    move-result-object v3
-
-    instance-of v4, v3, Landroidx/preference/SeekBarPreference;
-
-    if-eqz v4, :cond_blur_mode
-
-    check-cast v3, Landroidx/preference/SeekBarPreference;
-
-    const/4 v4, 0x1
-
-    invoke-virtual {v3, v4}, Landroidx/preference/SeekBarPreference;->setMin(I)V
-
-    const/16 v4, 0xa
-
-    invoke-virtual {v3, v4}, Landroidx/preference/SeekBarPreference;->setMax(I)V
-
-    const/4 v4, 0x3
-
-    invoke-virtual {p0, v2, v4}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->readGlobalInt(Ljava/lang/String;I)I
-
-    move-result v4
-
-    const/4 v5, 0x1
-
-    if-ge v4, v5, :cond_clamp_hi
-
-    const/4 v4, 0x1
-
-    :cond_clamp_hi
-    const/16 v5, 0xa
-
-    if-le v4, v5, :cond_set_seek
-
-    const/16 v4, 0xa
-
-    :cond_set_seek
-    invoke-virtual {v3, v4}, Landroidx/preference/SeekBarPreference;->setValue(I)V
-
-    invoke-static {v4}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v3, v5}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
-
-    new-instance v5, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$SeekListener;
-
-    invoke-direct {v5, p0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$SeekListener;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;)V
-
-    invoke-virtual {v3, v5}, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
-
-    :cond_blur_mode
-    const-string v2, "unica_cc_blur_mode"
-
-    invoke-virtual {p0, v2}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_done
-
-    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->updateBlurModeSummary()V
-
-    new-instance v4, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$BlurModeClick;
-
-    invoke-direct {v4, p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$BlurModeClick;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)V
-
-    invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$OnPreferenceClickListener;)V
-
-    :cond_done
-    return-void
-.end method
-
-.method public final bindToggle(Ljava/lang/String;Z)V
-    .locals 3
-
-    invoke-virtual {p0, p1}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
-
-    move-result-object v0
-
-    instance-of v1, v0, Landroidx/preference/TwoStatePreference;
-
-    if-nez v1, :cond_0
-
-    return-void
-
-    :cond_0
-    check-cast v0, Landroidx/preference/TwoStatePreference;
-
-    const/4 v1, 0x0
-
-    if-eqz p2, :cond_1
-
-    const/4 v2, 0x1
-
-    goto :goto_0
-
-    :cond_1
-    move v2, v1
-
-    :goto_0
-    invoke-virtual {p0, p1, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->readGlobalInt(Ljava/lang/String;I)I
-
-    move-result v2
-
-    if-eqz v2, :cond_2
+.method private bindAll()V
+    .registers 11
+
+    .line 66
+    const-string v0, "unica_control_center"
 
     const/4 v1, 0x1
 
-    :cond_2
-    invoke-virtual {v0, v1}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindGlobalToggle(Ljava/lang/String;Z)V
 
-    new-instance v1, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$ToggleListener;
+    .line 69
+    const-string v0, "ios_motion"
 
-    invoke-direct {v1, p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$ToggleListener;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;)V
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
-    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
+    .line 70
+    const-string v0, "glass_refract"
 
-    return-void
-.end method
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
-.method public final getLogTag()Ljava/lang/String;
-    .locals 1
-
-    const-string v0, "ZestControlCenterFragment"
-
-    return-object v0
-.end method
-
-.method public final getMetricsCategory()I
-    .locals 1
-
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method public final getPreferenceScreenResId()I
-    .locals 4
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    const-string v2, "zest_control_center_settings"
-
-    const-string v3, "xml"
-
-    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v2, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v0
-
-    return v0
-
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method public final getResString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 4
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    const-string v2, "string"
-
-    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v1, p1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-
-    :cond_0
-    return-object p2
-.end method
-
-.method public final onCreate(Landroid/os/Bundle;)V
-    .locals 0
-
-    invoke-super {p0, p1}, Lcom/android/settings/dashboard/DashboardFragment;->onCreate(Landroid/os/Bundle;)V
-
-    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindAllPreferences()V
-
-    return-void
-.end method
-
-.method public final onResume()V
-    .locals 0
-
-    invoke-super {p0}, Lcom/android/settings/dashboard/DashboardFragment;->onResume()V
-
-    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment;->applyAccentToScreen(Landroidx/preference/PreferenceFragmentCompat;)V
-
-    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindAllPreferences()V
-
-    return-void
-.end method
-
-.method public final readGlobalInt(Ljava/lang/String;I)I
-    .locals 2
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    if-nez v0, :cond_0
-
-    return p2
-
-    :cond_0
-    :try_start_0
-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v0
-
-    invoke-static {v0, p1, p2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-
-    move-result p2
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
-    return p2
-.end method
-
-.method public final showBlurModeDialog()V
-    .locals 5
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    const/4 v1, 0x3
-
-    new-array v1, v1, [Ljava/lang/CharSequence;
+    .line 71
+    const-string v0, "notif_center"
 
     const/4 v2, 0x0
 
-    const-string v3, "zest_cc_blur_mode_system"
+    invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
-    const-string v4, "System Live Blur"
+    .line 72
+    const-string v0, "nc_blur"
 
-    invoke-virtual {p0, v3, v4}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getResString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
-    move-result-object v3
+    .line 73
+    const-string v0, "haptic_on"
 
-    aput-object v3, v1, v2
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
-    const/4 v2, 0x1
+    .line 74
+    const-string v0, "haptic_touch"
 
-    const-string v3, "zest_cc_blur_mode_off"
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
-    const-string v4, "Off (Solid - Battery Saver)"
+    .line 77
+    const-string v0, "System Live Blur"
 
-    invoke-virtual {p0, v3, v4}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getResString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v1, "Screen Capture Blur"
 
-    move-result-object v3
-
-    aput-object v3, v1, v2
-
-    const/4 v2, 0x2
-
-    const-string v3, "zest_cc_blur_mode_light"
-
-    const-string v4, "Light Blur (Recommended)"
-
-    invoke-virtual {p0, v3, v4}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getResString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    aput-object v3, v1, v2
-
-    const-string v2, "unica_cc_blur_mode"
-
-    const/4 v3, 0x2
-
-    invoke-virtual {p0, v2, v3}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->readGlobalInt(Ljava/lang/String;I)I
-
-    move-result v2
-
-    if-ltz v2, :cond_1
-
-    if-le v2, v3, :cond_2
-
-    :cond_1
-    const/4 v2, 0x2
-
-    :cond_2
-    new-instance v3, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v3, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    const-string v0, "zest_cc_blur_mode_title"
-
-    const-string v4, "Background Blur Mode"
-
-    invoke-virtual {p0, v0, v4}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getResString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    filled-new-array {v0, v1}, [Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual {v3, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    const-string v1, "backdrop"
 
-    new-instance v0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$BlurModeDialogClick;
+    const-string v3, "Backdrop Blur Mode"
 
-    invoke-direct {v0, p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$BlurModeDialogClick;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)V
+    invoke-direct {p0, v1, v3, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindChoice(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V
 
-    invoke-virtual {v3, v1, v2, v0}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    .line 81
+    const-string v0, "Click (Short Tap)"
 
-    const/high16 v0, 0x1040000
+    const-string v1, "Tick (Lightest)"
 
-    const/4 v1, 0x0
+    const-string v3, "Page (Soft Swell)"
 
-    invoke-virtual {v3, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    filled-new-array {v3, v0, v1}, [Ljava/lang/String;
 
-    invoke-virtual {v3}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    move-result-object v0
 
+    const-string v1, "haptic_style"
+
+    const-string v3, "Haptic Feel"
+
+    invoke-direct {p0, v1, v3, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindChoice(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V
+
+    .line 85
+    const/16 v8, 0x46
+
+    const-string v9, "%"
+
+    const-string v5, "haptic_strength"
+
+    const/4 v6, 0x0
+
+    const/16 v7, 0x64
+
+    move-object v4, p0
+
+    invoke-direct/range {v4 .. v9}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindSeek(Ljava/lang/String;IIILjava/lang/String;)V
+
+    .line 86
     return-void
 .end method
 
-.method public final updateBlurModeSummary()V
-    .locals 4
+.method private bindChoice(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V
+    .registers 14
 
-    const-string v0, "unica_cc_blur_mode"
+    .line 134
+    invoke-virtual {p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
 
-    invoke-virtual {p0, v0}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+    move-result-object v7
 
-    move-result-object v1
-
-    if-nez v1, :cond_0
+    .line 135
+    if-nez v7, :cond_7
 
     return-void
 
-    :cond_0
-    const/4 v2, 0x2
+    .line 136
+    :cond_7
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->prefs()Landroid/content/SharedPreferences;
 
-    invoke-virtual {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->readGlobalInt(Ljava/lang/String;I)I
+    move-result-object v0
+
+    .line 137
+    if-eqz v0, :cond_12
+
+    invoke-interface {v0, p1, p4}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result v0
 
-    if-nez v0, :cond_1
+    goto :goto_13
 
-    const-string v2, "zest_cc_blur_mode_system"
+    :cond_12
+    move v0, p4
 
-    const-string v3, "System Live Blur"
+    .line 138
+    :goto_13
+    if-ltz v0, :cond_18
 
-    invoke-virtual {p0, v2, v3}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getResString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    array-length v1, p3
 
-    move-result-object v2
+    if-lt v0, v1, :cond_19
 
-    goto :goto_0
+    :cond_18
+    move v0, p4
 
-    :cond_1
-    const/4 v2, 0x1
+    .line 139
+    :cond_19
+    aget-object v0, p3, v0
 
-    if-ne v0, v2, :cond_2
+    invoke-virtual {v7, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
-    const-string v2, "zest_cc_blur_mode_off"
+    .line 140
+    new-instance v8, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;
 
-    const-string v3, "Off (Solid - Battery Saver)"
+    move-object v0, v8
 
-    invoke-virtual {p0, v2, v3}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getResString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-object v1, p0
 
-    move-result-object v2
+    move-object v2, p1
 
-    goto :goto_0
+    move v3, p4
 
-    :cond_2
-    const-string v2, "zest_cc_blur_mode_light"
+    move-object v4, p3
 
-    const-string v3, "Light Blur (Recommended)"
+    move-object v5, p2
 
-    invoke-virtual {p0, v2, v3}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getResString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-object v6, v7
 
-    move-result-object v2
+    invoke-direct/range {v0 .. v6}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;I[Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference;)V
 
-    :goto_0
-    invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+    invoke-virtual {v7, v8}, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$OnPreferenceClickListener;)V
 
+    .line 164
     return-void
 .end method
 
-.method public final writeGlobalInt(Ljava/lang/String;I)V
-    .locals 1
+.method private bindGlobalToggle(Ljava/lang/String;Z)V
+    .registers 8
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+    .line 89
+    invoke-virtual {p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
 
     move-result-object v0
 
-    if-nez v0, :cond_0
+    .line 90
+    instance-of v1, v0, Landroidx/preference/TwoStatePreference;
+
+    if-nez v1, :cond_9
 
     return-void
 
-    :cond_0
-    :try_start_0
+    .line 91
+    :cond_9
+    check-cast v0, Landroidx/preference/TwoStatePreference;
+
+    .line 92
+    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    .line 93
+    nop
+
+    .line 94
+    if-eqz v1, :cond_29
+
+    .line 96
+    :try_start_12
+    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    const/4 v3, 0x0
+
+    if-eqz p2, :cond_1c
+
+    move v4, v2
+
+    goto :goto_1d
+
+    :cond_1c
+    move v4, v3
+
+    :goto_1d
+    invoke-static {v1, p1, v4}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result p2
+    :try_end_21
+    .catchall {:try_start_12 .. :try_end_21} :catchall_27
+
+    if-eqz p2, :cond_25
+
+    move p2, v2
+
+    goto :goto_26
+
+    :cond_25
+    move p2, v3
+
+    .line 97
+    :goto_26
+    goto :goto_29
+
+    :catchall_27
+    move-exception v1
+
+    goto :goto_26
+
+    .line 99
+    :cond_29
+    :goto_29
+    invoke-virtual {v0, p2}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
+
+    .line 100
+    new-instance p2, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$1;
+
+    invoke-direct {p2, p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$1;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Landroidx/preference/TwoStatePreference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
+
+    .line 112
+    return-void
+.end method
+
+.method private bindPrefToggle(Ljava/lang/String;Z)V
+    .registers 6
+
+    .line 115
+    invoke-virtual {p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+
+    move-result-object v0
+
+    .line 116
+    instance-of v1, v0, Landroidx/preference/TwoStatePreference;
+
+    if-nez v1, :cond_9
+
+    return-void
+
+    .line 117
+    :cond_9
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->prefs()Landroid/content/SharedPreferences;
+
+    move-result-object v1
+
+    .line 118
+    if-nez v1, :cond_10
+
+    return-void
+
+    .line 119
+    :cond_10
+    move-object v2, v0
+
+    check-cast v2, Landroidx/preference/TwoStatePreference;
+
+    invoke-interface {v1, p1, p2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p2
+
+    invoke-virtual {v2, p2}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
+
+    .line 120
+    new-instance p2, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$2;
+
+    invoke-direct {p2, p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$2;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
+
+    .line 131
+    return-void
+.end method
+
+.method private bindSeek(Ljava/lang/String;IIILjava/lang/String;)V
+    .registers 8
+
+    .line 167
+    invoke-virtual {p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+
+    move-result-object v0
+
+    .line 168
+    instance-of v1, v0, Landroidx/preference/SeekBarPreference;
+
+    if-nez v1, :cond_9
+
+    return-void
+
+    .line 169
+    :cond_9
+    check-cast v0, Landroidx/preference/SeekBarPreference;
+
+    .line 170
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->prefs()Landroid/content/SharedPreferences;
+
+    move-result-object v1
+
+    .line 171
+    if-eqz v1, :cond_15
+
+    invoke-interface {v1, p1, p4}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result p4
+
+    .line 172
+    :cond_15
+    if-ge p4, p2, :cond_18
+
+    move p4, p2
+
+    .line 173
+    :cond_18
+    if-le p4, p3, :cond_1b
+
+    move p4, p3
+
+    .line 174
+    :cond_1b
+    invoke-virtual {v0, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
+
+    .line 175
+    invoke-virtual {v0, p3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
+
+    .line 176
+    invoke-virtual {v0, p4}, Landroidx/preference/SeekBarPreference;->setValue(I)V
+
+    .line 177
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p2, p4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {v0, p2}, Landroidx/preference/SeekBarPreference;->setSummary(Ljava/lang/CharSequence;)V
+
+    .line 178
+    new-instance p2, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$4;
+
+    invoke-direct {p2, p0, p1, v0, p5}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$4;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;Landroidx/preference/SeekBarPreference;Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Landroidx/preference/SeekBarPreference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
+
+    .line 191
+    return-void
+.end method
+
+.method private notifyChanged()V
+    .registers 5
+
+    .line 56
+    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    .line 57
+    if-nez v0, :cond_7
+
+    return-void
+
+    .line 59
+    :cond_7
+    :try_start_7
+    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v1
+
+    sget-object v2, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->URI_MAIN:Landroid/net/Uri;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v2, v3}, Landroid/content/ContentResolver;->notifyChange(Landroid/net/Uri;Landroid/database/ContentObserver;)V
+
+    .line 60
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
 
-    invoke-static {v0, p1, p2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    sget-object v1, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->URI_HAPTIC:Landroid/net/Uri;
 
-    :catch_0
+    invoke-virtual {v0, v1, v3}, Landroid/content/ContentResolver;->notifyChange(Landroid/net/Uri;Landroid/database/ContentObserver;)V
+    :try_end_1a
+    .catchall {:try_start_7 .. :try_end_1a} :catchall_1b
+
+    goto :goto_1c
+
+    .line 61
+    :catchall_1b
+    move-exception v0
+
+    :goto_1c
+    nop
+
+    .line 62
+    return-void
+.end method
+
+.method private prefs()Landroid/content/SharedPreferences;
+    .registers 4
+
+    .line 51
+    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    .line 52
+    if-eqz v0, :cond_e
+
+    const-string v1, "controlcenter"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    goto :goto_f
+
+    :cond_e
+    const/4 v0, 0x0
+
+    :goto_f
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public getLogTag()Ljava/lang/String;
+    .registers 2
+
+    .line 22
+    const-string v0, "ZestControlCenter"
+
+    return-object v0
+.end method
+
+.method public getMetricsCategory()I
+    .registers 2
+
+    .line 27
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public getPreferenceScreenResId()I
+    .registers 5
+
+    .line 32
+    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    .line 33
+    if-nez v0, :cond_8
+
+    const/4 v0, 0x0
+
+    return v0
+
+    .line 34
+    :cond_8
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "xml"
+
+    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v3, "zest_control_center_settings"
+
+    invoke-virtual {v1, v3, v2, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public onCreate(Landroid/os/Bundle;)V
+    .registers 2
+
+    .line 39
+    invoke-super {p0, p1}, Lcom/android/settings/dashboard/DashboardFragment;->onCreate(Landroid/os/Bundle;)V
+
+    .line 40
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindAll()V
+
+    .line 41
+    return-void
+.end method
+
+.method public onResume()V
+    .registers 1
+
+    .line 45
+    invoke-super {p0}, Lcom/android/settings/dashboard/DashboardFragment;->onResume()V
+
+    .line 46
+    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment;->applyAccentToScreen(Landroidx/preference/PreferenceFragmentCompat;)V
+
+    .line 47
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindAll()V
+
+    .line 48
     return-void
 .end method
