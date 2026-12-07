@@ -1,0 +1,286 @@
+diff --git a/smali_classes4/com/android/systemui/volume/view/expand/VolumePanelExpandWindow.smali b/smali_classes4/com/android/systemui/volume/view/expand/VolumePanelExpandWindow.smali
+--- a/smali_classes4/com/android/systemui/volume/view/expand/VolumePanelExpandWindow.smali	2026-12-07 07:14:22.117501314 +0700
++++ b/smali_classes4/com/android/systemui/volume/view/expand/VolumePanelExpandWindow.smali	2026-12-07 08:21:50.698647702 +0700
+@@ -193,6 +193,8 @@
+     iput v1, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+ 
+     :cond_0
++    invoke-static {v6, v7}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onWindowSetAttributes(Landroid/view/Window;Landroid/view/WindowManager$LayoutParams;)V
++
+     invoke-virtual {v6, v7}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+ 
+     :cond_1
+@@ -348,6 +350,27 @@
+ 
+ # virtual methods
+ .method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++    .locals 1
++
++    invoke-static {p0, p1}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onTouch(Landroid/app/Dialog;Landroid/view/MotionEvent;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_native_touch
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_native_touch
++    invoke-direct {p0, p1}, Lcom/android/systemui/volume/view/expand/VolumePanelExpandWindow;->nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method private final nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 0
+ 
+     iget-object p0, p0, Lcom/android/systemui/volume/view/expand/VolumePanelExpandWindow;->panelView:Lcom/android/systemui/volume/view/expand/VolumePanelExpandView;
+@@ -374,6 +397,18 @@
+ .end method
+ 
+ .method public final onChanged(Ljava/lang/Object;)V
++    .locals 0
++
++    invoke-static {p0, p1}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onExpandBeforeChanged(Landroid/app/Dialog;Ljava/lang/Object;)V
++
++    invoke-direct {p0, p1}, Lcom/android/systemui/volume/view/expand/VolumePanelExpandWindow;->nativeOriginal_onChanged(Ljava/lang/Object;)V
++
++    invoke-static {p0, p1}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onExpandAfterChanged(Landroid/app/Dialog;Ljava/lang/Object;)V
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onChanged(Ljava/lang/Object;)V
+     .locals 14
+ 
+     check-cast p1, Lcom/samsung/systemui/splugins/volume/VolumePanelState;
+@@ -631,6 +666,16 @@
+ .end method
+ 
+ .method public final onStart()V
++    .locals 0
++
++    invoke-direct {p0}, Lcom/android/systemui/volume/view/expand/VolumePanelExpandWindow;->nativeOriginal_onStart()V
++
++    invoke-static {p0}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onExpandStart(Landroid/app/Dialog;)V
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onStart()V
+     .locals 2
+ 
+     invoke-super {p0}, Landroid/app/Dialog;->onStart()V
+@@ -647,6 +692,16 @@
+ .end method
+ 
+ .method public final onStop()V
++    .locals 0
++
++    invoke-direct {p0}, Lcom/android/systemui/volume/view/expand/VolumePanelExpandWindow;->nativeOriginal_onStop()V
++
++    invoke-static {p0}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onExpandStop(Landroid/app/Dialog;)V
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onStop()V
+     .locals 4
+ 
+     invoke-super {p0}, Landroid/app/Dialog;->onStop()V
+diff --git a/smali_classes4/com/android/systemui/volume/view/standard/VolumePanelView.smali b/smali_classes4/com/android/systemui/volume/view/standard/VolumePanelView.smali
+--- a/smali_classes4/com/android/systemui/volume/view/standard/VolumePanelView.smali	2026-12-07 07:14:22.188502686 +0700
++++ b/smali_classes4/com/android/systemui/volume/view/standard/VolumePanelView.smali	2026-12-07 08:21:50.693647625 +0700
+@@ -1221,6 +1221,16 @@
+ .end method
+ 
+ .method public final onChanged(Ljava/lang/Object;)V
++    .locals 0
++
++    invoke-direct {p0, p1}, Lcom/android/systemui/volume/view/standard/VolumePanelView;->nativeOriginal_onChanged(Ljava/lang/Object;)V
++
++    invoke-static {p0, p1}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onPanelViewChanged(Ljava/lang/Object;Ljava/lang/Object;)V
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onChanged(Ljava/lang/Object;)V
+     .locals 5
+ 
+     check-cast p1, Lcom/samsung/systemui/splugins/volume/VolumePanelState;
+@@ -1685,6 +1695,23 @@
+ .end method
+ 
+ .method public final startDismissAnimation()V
++    .locals 1
++
++    invoke-static {p0}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onStartDismissAnimation(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_native_dismiss
++
++    return-void
++
++    :cond_native_dismiss
++    invoke-direct {p0}, Lcom/android/systemui/volume/view/standard/VolumePanelView;->nativeOriginal_startDismissAnimation()V
++
++    return-void
++.end method
++
++.method private final nativeOriginal_startDismissAnimation()V
+     .locals 14
+ 
+     new-instance v0, Lcom/android/systemui/volume/view/standard/VolumePanelView$startDismissAnimation$dismissRunnable$1;
+diff --git a/smali_classes4/com/android/systemui/volume/view/standard/VolumePanelWindow.smali b/smali_classes4/com/android/systemui/volume/view/standard/VolumePanelWindow.smali
+--- a/smali_classes4/com/android/systemui/volume/view/standard/VolumePanelWindow.smali	2026-12-07 07:14:22.194502802 +0700
++++ b/smali_classes4/com/android/systemui/volume/view/standard/VolumePanelWindow.smali	2026-12-07 08:21:50.691647594 +0700
+@@ -211,6 +211,8 @@
+     iput v1, v4, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+ 
+     :cond_0
++    invoke-static {v3, v4}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onWindowSetAttributes(Landroid/view/Window;Landroid/view/WindowManager$LayoutParams;)V
++
+     invoke-virtual {v3, v4}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+ 
+     :cond_1
+@@ -569,6 +571,27 @@
+ 
+ # virtual methods
+ .method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++    .locals 1
++
++    invoke-static {p0, p1}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onTouch(Landroid/app/Dialog;Landroid/view/MotionEvent;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_native_touch
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_native_touch
++    invoke-direct {p0, p1}, Lcom/android/systemui/volume/view/standard/VolumePanelWindow;->nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method private final nativeOriginal_dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 0
+ 
+     iget-object p0, p0, Lcom/android/systemui/volume/view/standard/VolumePanelWindow;->panelView:Lcom/android/systemui/volume/view/standard/VolumePanelView;
+@@ -973,6 +996,16 @@
+ .end method
+ 
+ .method public final onChanged(Ljava/lang/Object;)V
++    .locals 0
++
++    invoke-direct {p0, p1}, Lcom/android/systemui/volume/view/standard/VolumePanelWindow;->nativeOriginal_onChanged(Ljava/lang/Object;)V
++
++    invoke-static {p0, p1}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onStandardChanged(Landroid/app/Dialog;Ljava/lang/Object;)V
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onChanged(Ljava/lang/Object;)V
+     .locals 19
+ 
+     move-object/from16 v0, p0
+@@ -1310,6 +1343,8 @@
+ 
+     invoke-virtual {v15, v8}, Landroid/view/WindowManager$LayoutParams;->setFitInsetsTypes(I)V
+ 
++    invoke-static {v0, v15}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onWindowSetAttributes(Landroid/view/Window;Landroid/view/WindowManager$LayoutParams;)V
++
+     invoke-virtual {v0, v15}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+ 
+     sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+@@ -1349,6 +1384,8 @@
+     iput v0, v9, Landroid/view/WindowManager$LayoutParams;->flags:I
+ 
+     :cond_b
++    invoke-static {v8, v9}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onWindowSetAttributes(Landroid/view/Window;Landroid/view/WindowManager$LayoutParams;)V
++
+     invoke-virtual {v8, v9}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+ 
+     sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+@@ -2349,6 +2386,8 @@
+ 
+     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
++    invoke-static {v2, v1}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onWindowSetAttributes(Landroid/view/Window;Landroid/view/WindowManager$LayoutParams;)V
++
+     invoke-virtual {v2, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+ 
+     :cond_41
+@@ -2564,6 +2603,8 @@
+     invoke-virtual {v2, v4}, Landroid/view/WindowManager$LayoutParams;->semClearExtensionFlags(I)V
+ 
+     :goto_24
++    invoke-static {v1, v2}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onWindowSetAttributes(Landroid/view/Window;Landroid/view/WindowManager$LayoutParams;)V
++
+     invoke-virtual {v1, v2}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+ 
+     sget-object v1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+@@ -3059,6 +3100,16 @@
+ .end method
+ 
+ .method public final onStart()V
++    .locals 0
++
++    invoke-direct {p0}, Lcom/android/systemui/volume/view/standard/VolumePanelWindow;->nativeOriginal_onStart()V
++
++    invoke-static {p0}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onStandardStart(Landroid/app/Dialog;)V
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onStart()V
+     .locals 2
+ 
+     invoke-super {p0}, Landroid/app/Dialog;->onStart()V
+@@ -3075,6 +3126,16 @@
+ .end method
+ 
+ .method public final onStop()V
++    .locals 0
++
++    invoke-direct {p0}, Lcom/android/systemui/volume/view/standard/VolumePanelWindow;->nativeOriginal_onStop()V
++
++    invoke-static {p0}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onStandardStop(Landroid/app/Dialog;)V
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onStop()V
+     .locals 4
+ 
+     invoke-super {p0}, Landroid/app/Dialog;->onStop()V
+diff --git a/smali_classes4/com/android/systemui/volume/VolumeDialogControllerImpl.smali b/smali_classes4/com/android/systemui/volume/VolumeDialogControllerImpl.smali
+--- a/smali_classes4/com/android/systemui/volume/VolumeDialogControllerImpl.smali	2026-12-07 07:14:20.341466968 +0700
++++ b/smali_classes4/com/android/systemui/volume/VolumeDialogControllerImpl.smali	2026-12-07 08:21:50.701647749 +0700
+@@ -2652,6 +2652,18 @@
+ .end method
+ 
+ .method public final onVolumeChangedW(II)Z
++    .locals 1
++
++    invoke-direct {p0, p1, p2}, Lcom/android/systemui/volume/VolumeDialogControllerImpl;->nativeOriginal_onVolumeChangedW(II)Z
++
++    move-result v0
++
++    invoke-static {p1, p2}, Lcom/s23hype/iosvolume/NativeVolumeBridge;->onVolumeChangedW(II)V
++
++    return v0
++.end method
++
++.method private final nativeOriginal_onVolumeChangedW(II)Z
+     .locals 21
+ 
+     move-object/from16 v1, p0

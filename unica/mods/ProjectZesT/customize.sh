@@ -4,7 +4,8 @@
 #   2. Dynamic Island iIsland 0.3 (native SystemUI & SecSettings port)
 #   3. iOS Control Center (native SystemUI port with elastic side-pull & blur throttle)
 #   4. iOS 27 Status Bar Icons (native SystemUI port)
-#   5. iOneUi 1.0 Native Animations (TouchWizHome_2017 & SystemUI)
+#   5. iOS Volume Bar & App Volume Mixer (native SystemUI & SecSettings port)
+#   6. iOneUi 1.0 Native Animations (TouchWizHome_2017 & SystemUI)
 # shellcheck disable=SC2034
 SKIPUNZIP=1
 
@@ -99,6 +100,25 @@ if [ -d "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes3/c
     EVAL "mv \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes3/com/android/systemui/statusbar/policy\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes7/com/android/systemui/statusbar/policy\""
 fi
 SET_PROP "system" "ro.unica.status_icons" "true"
+
+# ==============================================================================
+# 5. iOS Volume Bar & App Volume Mixer (native SystemUI & SecSettings port)
+# ==============================================================================
+if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/com/s23hype/iosvolume/NativeVolumeBridge.smali" > /dev/null; then
+    ABORT "iOS Volume Bar is already in the decoded SystemUI.apk. Rebuild from a clean target."
+    return 1
+fi
+LOG "- Applying native iOS Volume Bar & App Volume Mixer port to SystemUI.apk and SecSettings.apk"
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/iosvolume/SystemUI.apk/0001-Add-native-iOS-Volume-Bar-renderer.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/iosvolume/SystemUI.apk/0002-Connect-native-iOS-Volume-Bar-to-SystemUI.patch" || return 1
+
+EVAL "mkdir -p \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/assets/licenses\""
+EVAL "cp -a \"$MODPATH/SecSettings.apk/assets/licenses/\"*.txt \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/assets/licenses/\""
+APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
+    "$MODPATH/patches/iosvolume/SecSettings.apk/0001-Add-native-iOS-Volume-Bar-settings.patch" || return 1
+SET_PROP "system" "ro.unica.ios_volume" "true"
 
 # ==============================================================================
 # 6. iOneUi 1.0 Native Animations (TouchWizHome_2017 & SystemUI)
