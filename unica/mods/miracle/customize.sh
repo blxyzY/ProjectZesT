@@ -288,12 +288,29 @@ ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libvideoframedec.so" 0 0 644 "u:
 # Unlock Full Galaxy AI floating features (remove A366B mid-range AI restrictions)
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_DISABLE_NATIVE_AI" --delete
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_AWESOME_INTELLIGENCE" --delete
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_AI_AGENT" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_CONFIG_INTERPRETER" "1"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_TIME_WEATHER_WALLPAPER" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_WALLPAPER" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_MIDAS_PRO" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_BIXBY_TOUCH" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMMTOBSERVER" "TRUE"
+
+# Keep Galaxy AI / Samsung Keyboard Translate backends exempt from Doze/App Standby throttling
+cat << 'EOF' > "$WORK_DIR/system/system/etc/sysconfig/zest_galaxyai_powersave.xml"
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <allow-in-power-save package="com.samsung.android.offline.languagemodel" />
+    <allow-in-power-save-except-idle package="com.samsung.android.offline.languagemodel" />
+    <allow-in-power-save package="com.samsung.android.aicore" />
+    <allow-in-power-save-except-idle package="com.samsung.android.aicore" />
+    <allow-in-power-save package="com.samsung.android.smartcopywriting" />
+    <allow-in-power-save-except-idle package="com.samsung.android.smartcopywriting" />
+    <allow-in-power-save package="com.samsung.android.intellivoiceservice" />
+    <allow-in-power-save-except-idle package="com.samsung.android.intellivoiceservice" />
+</config>
+EOF
+SET_METADATA "system" "system/etc/sysconfig/zest_galaxyai_powersave.xml" 0 0 644 "u:object_r:system_file:s0"
 
 LOG_STEP_OUT
 

@@ -4,17 +4,22 @@
     <SecSwitchPreference android:title="Enable Control Center" android:key="unica_control_center" android:summary="Use native iOS Control Center 2.73 panel" android:defaultValue="true" />
     <SecPreferenceCategory android:title="Appearance &amp; Motion">
         <SecPreference android:title="Backdrop Blur Mode" android:key="backdrop" android:summary="System Live Blur" />
-        <SecSwitchPreference android:title="Liquid Glass Refraction" android:key="glass_refract" android:summary="Real-time optical refraction along tile edges" android:defaultValue="true" />
+        <SecSwitchPreference android:title="Liquid Glass Refraction" android:key="glass_refract" android:summary="Real-time optical refraction along tile edges" android:defaultValue="false" />
         <SecSwitchPreference android:title="iOS Spring Motion" android:key="ios_motion" android:summary="Fluid spring physics when opening and swiping pages" android:defaultValue="true" />
+        <SecPreference android:title="Panel Language" android:key="lang" android:summary="System Default" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Notification Center">
-        <SecSwitchPreference android:title="iOS Notification Center" android:key="notif_center" android:summary="Replace notification shade with native iOS style" android:defaultValue="false" />
+        <SecSwitchPreference android:title="iOS Notification Center" android:key="notif_center" android:summary="Replace notification shade with native iOS style" android:defaultValue="true" />
         <SecSwitchPreference android:title="Notification Center Blur" android:key="nc_blur" android:summary="Apply live backdrop blur behind notifications" android:defaultValue="true" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Haptics">
         <SecSwitchPreference android:title="Vibrate When Paging" android:key="haptic_on" android:summary="Subtle haptic tick when switching Control Center pages" android:defaultValue="true" />
         <SecSwitchPreference android:title="Touch Haptics" android:key="haptic_touch" android:summary="Haptic feedback when toggling tiles and sliders" android:defaultValue="true" />
         <SecPreference android:title="Haptic Feel" android:key="haptic_style" android:summary="Page (Soft Swell)" />
-        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Haptic Strength" android:key="haptic_strength" android:defaultValue="70" />
+        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Haptic Strength" android:key="haptic_strength" android:defaultValue="100" />
+        <SecPreference android:title="Test Haptic Vibration" android:key="haptic_try" android:summary="Preview current haptic feel and strength" />
+    </SecPreferenceCategory>
+    <SecPreferenceCategory android:title="Customization &amp; Icons">
+        <SecPreference android:title="Control Center 2.73 Studio" android:key="open_cc_editor" android:summary="Customize control apps, Notification Center icon packs, and SF Symbols font" />
     </SecPreferenceCategory>
 </PreferenceScreen>

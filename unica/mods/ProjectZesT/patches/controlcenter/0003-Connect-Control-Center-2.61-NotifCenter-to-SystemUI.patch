@@ -23,7 +23,7 @@ index 1200aad..1d3a3b4 100644
 +.method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 +    .locals 2
 +
-+    const-string v0, "dispatchTouchEvent"
++    const-string v0, "com.android.systemui.shade.NotificationShadeWindowView#dispatchTouchEvent"
 +
 +    invoke-static {p0, v0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onTouchBefore(Ljava/lang/Object;Ljava/lang/String;Landroid/view/MotionEvent;)Ljava/lang/Boolean;
 +
@@ -63,7 +63,7 @@ diff --git a/smali_classes3/com/android/systemui/statusbar/NotificationListener.
 +
 +    invoke-direct {p0}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onListenerConnected()V
 +
-+    const-string v0, "onListenerConnected"
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#onListenerConnected"
 +
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
 +
@@ -82,7 +82,7 @@ diff --git a/smali_classes3/com/android/systemui/statusbar/NotificationListener.
 +
 +    invoke-direct {p0, p1, p2}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onNotificationPosted(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;)V
 +
-+    const-string v0, "onNotificationPosted"
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#onNotificationPosted"
 +
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
 +
@@ -101,7 +101,7 @@ diff --git a/smali_classes3/com/android/systemui/statusbar/NotificationListener.
 +
 +    invoke-direct {p0, p1}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onNotificationRankingUpdate(Landroid/service/notification/NotificationListenerService$RankingMap;)V
 +
-+    const-string v0, "onNotificationRankingUpdate"
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#onNotificationRankingUpdate"
 +
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
 +
@@ -120,7 +120,7 @@ diff --git a/smali_classes3/com/android/systemui/statusbar/NotificationListener.
 +
 +    invoke-direct {p0, p1, p2, p3}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onNotificationRemoved(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;I)V
 +
-+    const-string v0, "onNotificationRemoved"
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#onNotificationRemoved"
 +
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
 +
@@ -170,7 +170,7 @@ index bfa2dc9..1f3fa29 100644
 +.method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 +    .locals 2
 +
-+    const-string v0, "dispatchTouchEvent"
++    const-string v0, "com.android.systemui.statusbar.notification.stack.NotificationStackScrollLayout#dispatchTouchEvent"
 +
 +    invoke-static {p0, v0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onTouchBefore(Ljava/lang/Object;Ljava/lang/String;Landroid/view/MotionEvent;)Ljava/lang/Boolean;
 +
@@ -195,7 +195,7 @@ index bfa2dc9..1f3fa29 100644
 +.method public final onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
 +    .locals 2
 +
-+    const-string v0, "onInterceptTouchEvent"
++    const-string v0, "com.android.systemui.statusbar.notification.stack.NotificationStackScrollLayout#onInterceptTouchEvent"
 +
 +    invoke-static {p0, v0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onTouchBefore(Ljava/lang/Object;Ljava/lang/String;Landroid/view/MotionEvent;)Ljava/lang/Boolean;
 +
@@ -220,7 +220,7 @@ index bfa2dc9..1f3fa29 100644
 +.method public final onTouchEvent(Landroid/view/MotionEvent;)Z
 +    .locals 2
 +
-+    const-string v0, "onTouchEvent"
++    const-string v0, "com.android.systemui.statusbar.notification.stack.NotificationStackScrollLayout#onTouchEvent"
 +
 +    invoke-static {p0, v0, p1}, Ldev/flexy/controlcenter/NativeBridge;->onTouchBefore(Ljava/lang/Object;Ljava/lang/String;Landroid/view/MotionEvent;)Ljava/lang/Boolean;
 +
