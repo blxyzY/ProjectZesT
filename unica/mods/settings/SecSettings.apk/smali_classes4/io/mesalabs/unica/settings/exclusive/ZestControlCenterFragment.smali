@@ -504,13 +504,13 @@
 
     .line 235
     :cond_1b
-    invoke-virtual {v0, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
-
-    .line 236
     invoke-virtual {v0, p3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
 
+    .line 236
+    invoke-virtual {v0, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
+
     .line 237
-    const/4 p2, 0x0
+    const/4 p2, 0x1
 
     invoke-virtual {v0, p4, p2}, Landroidx/preference/SeekBarPreference;->setValueInternal(IZ)V
 

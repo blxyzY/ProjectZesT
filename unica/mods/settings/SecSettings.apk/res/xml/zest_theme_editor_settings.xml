@@ -7,14 +7,14 @@
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Custom Colors">
         <SecPreference android:title="Accent Color (Hex / Swatch)" android:key="zest_theme_accent_hex" android:summary="#38BDF8" android:persistent="false" />
-        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Accent Red" android:key="zest_theme_accent_r" android:defaultValue="56" />
-        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Accent Green" android:key="zest_theme_accent_g" android:defaultValue="189" />
-        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Accent Blue" android:key="zest_theme_accent_b" android:defaultValue="248" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Accent Red" android:key="zest_theme_accent_r" android:defaultValue="56" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Accent Green" android:key="zest_theme_accent_g" android:defaultValue="189" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Accent Blue" android:key="zest_theme_accent_b" android:defaultValue="248" />
         <SecPreference android:title="Background Top Color" android:key="zest_theme_bg_top" android:summary="#071E36" android:persistent="false" />
         <SecPreference android:title="Background Bottom Color" android:key="zest_theme_bg_bottom" android:summary="#030B16" android:persistent="false" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Ambient Glow &amp; Hero Card">
-        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Ambient Glow Intensity" android:key="zest_theme_glow_alpha" android:defaultValue="70" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Ambient Glow Intensity" android:key="zest_theme_glow_alpha" android:defaultValue="70" />
         <SecPreference android:title="Custom Hero Badge Text" android:key="zest_theme_badge_text" android:summary="Custom Theme" android:persistent="false" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Reset">

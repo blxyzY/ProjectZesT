@@ -307,9 +307,9 @@
     :cond_1
     check-cast v1, Landroidx/preference/SeekBarPreference;
 
-    invoke-virtual {v1, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
-
     invoke-virtual {v1, p3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
+
+    invoke-virtual {v1, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
 
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
