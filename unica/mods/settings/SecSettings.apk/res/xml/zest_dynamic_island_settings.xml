@@ -22,9 +22,9 @@
         <SecSwitchPreference android:title="Ambient Glow" android:key="ambient_glow" android:summary="Soft glowing halo around active Dynamic Island" android:defaultValue="true" />
         <SecSwitchPreference android:title="Match Album Art Color" android:key="ambient_glow_album" android:summary="Adapt ambient glow color to current media artwork" android:defaultValue="true" />
         <SecSwitchPreference android:title="Glow Only for Music" android:key="ambient_glow_music_only" android:summary="Show ambient glow exclusively during media playback" android:defaultValue="false" />
-        <SeekBarPreference android:title="Ambient Glow Strength" android:key="ambient_glow_strength" android:defaultValue="65" />
+        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Ambient Glow Strength" android:key="ambient_glow_strength" android:defaultValue="65" />
         <SecSwitchPreference android:title="Compact Color Icons" android:key="compact_color_icons" android:summary="Use colored app icons in compact pill state" android:defaultValue="true" />
-        <SeekBarPreference android:title="Card Corner Radius" android:key="card_corner_radius_dp" android:defaultValue="28" />
+        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Card Corner Radius" android:key="card_corner_radius_dp" android:defaultValue="28" />
         <SecSwitchPreference android:title="Hide Battery Icon While Charging" android:key="hide_battery_icon" android:summary="Avoid duplicate battery indicator during charging pill" android:defaultValue="false" />
         <SecSwitchPreference android:title="Haptic Feedback" android:key="haptics" android:summary="Subtle vibration when expanding or tapping the island" android:defaultValue="true" />
     </SecPreferenceCategory>

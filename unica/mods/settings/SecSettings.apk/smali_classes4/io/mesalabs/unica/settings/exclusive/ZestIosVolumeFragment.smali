@@ -555,7 +555,9 @@
     invoke-virtual {v0, v3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
 
     .line 229
-    invoke-virtual {v0, v1}, Landroidx/preference/SeekBarPreference;->setValue(I)V
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v1, v2}, Landroidx/preference/SeekBarPreference;->setValueInternal(IZ)V
 
     .line 230
     new-instance v2, Ljava/lang/StringBuilder;
@@ -689,7 +691,9 @@
     invoke-virtual {v0, p3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
 
     .line 201
-    invoke-virtual {v0, p4}, Landroidx/preference/SeekBarPreference;->setValue(I)V
+    const/4 p2, 0x1
+
+    invoke-virtual {v0, p4, p2}, Landroidx/preference/SeekBarPreference;->setValueInternal(IZ)V
 
     .line 202
     new-instance p2, Ljava/lang/StringBuilder;
