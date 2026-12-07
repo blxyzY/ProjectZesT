@@ -112,7 +112,7 @@ diff --git a/smali_classes6/io/orvex/oneui/settings/ModulePrefs.smali b/smali_cl
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes6/io/orvex/oneui/settings/ModulePrefs.smali
-@@ -0,0 +1,1310 @@
+@@ -0,0 +1,1307 @@
 +.class public final Lio/orvex/oneui/settings/ModulePrefs;
 +.super Ljava/lang/Object;
 +.source "ModulePrefs.java"
@@ -135,7 +135,7 @@ new file mode 100644
 +
 +.field public static final DEF_ANIM_SHELL_FIX:Z = false
 +
-+.field public static final DEF_ANIM_SPRING_COALESCE:Z = true
++.field public static final DEF_ANIM_SPRING_COALESCE:Z = false
 +
 +.field public static final DEF_ANIM_TIMEOUT_TRIM:Z = false
 +
@@ -988,12 +988,12 @@ new file mode 100644
 +
 +    move-result v0
 +
++    const/4 v1, 0x0
++
 +    if-eqz v0, :cond_0
 +
 +    .line 505
 +    const-string v0, "anim_spring_coalesce"
-+
-+    const/4 v1, 0x1
 +
 +    invoke-static {v0, v1}, Lio/orvex/oneui/settings/ModulePrefs;->getBoolean(Ljava/lang/String;Z)Z
 +
@@ -1001,13 +1001,10 @@ new file mode 100644
 +
 +    if-eqz v0, :cond_0
 +
-+    goto :goto_0
-+
-+    :cond_0
-+    const/4 v1, 0x0
++    const/4 v1, 0x1
 +
 +    .line 504
-+    :goto_0
++    :cond_0
 +    return v1
 +.end method
 +

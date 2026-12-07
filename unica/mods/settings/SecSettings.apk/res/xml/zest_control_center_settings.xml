@@ -15,6 +15,6 @@
         <SecSwitchPreference android:title="Vibrate When Paging" android:key="haptic_on" android:summary="Subtle haptic tick when switching Control Center pages" android:defaultValue="true" />
         <SecSwitchPreference android:title="Touch Haptics" android:key="haptic_touch" android:summary="Haptic feedback when toggling tiles and sliders" android:defaultValue="true" />
         <SecPreference android:title="Haptic Feel" android:key="haptic_style" android:summary="Page (Soft Swell)" />
-        <SeekBarPreference android:title="Haptic Strength" android:key="haptic_strength" android:defaultValue="70" />
+        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Haptic Strength" android:key="haptic_strength" android:defaultValue="70" />
     </SecPreferenceCategory>
 </PreferenceScreen>

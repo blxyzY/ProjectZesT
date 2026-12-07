@@ -16,16 +16,16 @@
         <SecSwitchPreference android:title="Match Mixer Material" android:key="matchMixer" android:summary="Use the same glass material on the expanded mixer" android:defaultValue="true" />
         <SecSwitchPreference android:title="Live Liquid Blur" android:key="liquidBlur" android:summary="Real-time screen sampling behind the glass capsule" android:defaultValue="true" />
         <SecPreference android:title="Glass Strength" android:key="glassStrength" android:summary="Balanced" />
-        <SeekBarPreference android:title="Refraction Intensity" android:key="refractionPercent" android:defaultValue="50" />
-        <SeekBarPreference android:title="Blur Radius" android:key="blurRadiusDp" android:defaultValue="18" />
+        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Refraction Intensity" android:key="refractionPercent" android:defaultValue="50" />
+        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Blur Radius" android:key="blurRadiusDp" android:defaultValue="18" />
         <SecPreference android:title="Edge Glow Style" android:key="glowStyle" android:summary="Soft White" />
-        <SeekBarPreference android:title="Edge Glow Intensity" android:key="glowIntensity" android:defaultValue="45" />
+        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Edge Glow Intensity" android:key="glowIntensity" android:defaultValue="45" />
         <SecSwitchPreference android:title="Safe Compatibility Glass" android:key="safeGlass" android:summary="Simpler fallback glass renderer if artifacts appear" android:defaultValue="false" />
         <SecSwitchPreference android:title="Battery-Friendly Sampling" android:key="batteryGlass" android:summary="Lower backdrop capture frequency to save power" android:defaultValue="false" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Position &amp; Behavior">
         <SecSwitchPreference android:title="Place on Right Side" android:key="right" android:summary="Show volume bar on the right edge (off = left edge)" android:defaultValue="true" />
-        <SeekBarPreference android:title="Vertical Position" android:key="height" android:defaultValue="38" />
+        <androidx.preference.SeekBarPreference android:persistent="false" android:title="Vertical Position" android:key="height" android:defaultValue="38" />
         <SecSwitchPreference android:title="Horizontal Bar in Landscape" android:key="horizontalBar" android:summary="Switch to a top horizontal bar when rotated" android:defaultValue="false" />
         <SecSwitchPreference android:title="Exact iOS Bar Geometry" android:key="exactIosBar" android:summary="Reference-accurate iOS proportions and spring curves" android:defaultValue="false" />
         <SecSwitchPreference android:title="Compact Size" android:key="compactSize" android:summary="Slightly slimmer capsule width and height" android:defaultValue="false" />
