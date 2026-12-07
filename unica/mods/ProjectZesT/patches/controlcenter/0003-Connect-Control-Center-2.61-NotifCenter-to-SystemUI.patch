@@ -45,9 +45,8 @@ index 1200aad..1d3a3b4 100644
 +    return v0
 +.end method
 diff --git a/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali b/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
-index d3e63d3..f483bb7 100644
---- a/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
-+++ b/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
+--- a/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali	2026-12-08 04:53:43.220564606 +0700
++++ b/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali	2026-12-08 04:53:43.220564606 +0700
 @@ -80,6 +80,7 @@
  
      iput-object p5, p0, Lcom/android/systemui/statusbar/NotificationListener;->mMainExecutor:Ljava/util/concurrent/Executor;
@@ -56,42 +55,82 @@ index d3e63d3..f483bb7 100644
      return-void
  .end method
  
-@@ -204,6 +205,8 @@
+@@ -141,6 +142,18 @@
+ .end method
  
-     invoke-virtual {p0, v0}, Lcom/android/systemui/statusbar/NotificationListener;->onSilentStatusBarIconsVisibilityChanged(Z)V
- 
+ .method public final onListenerConnected()V
++    .locals 1
++
++    invoke-direct {p0}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onListenerConnected()V
++
 +    const-string v0, "onListenerConnected"
++
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
-     return-void
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onListenerConnected()V
+     .locals 5
+ 
+     const/4 v0, 0x1
+@@ -262,6 +275,18 @@
  .end method
  
-@@ -591,6 +594,8 @@
-     invoke-virtual {p1}, Ljava/lang/Thread;->start()V
- 
-     :cond_8
+ .method public final onNotificationPosted(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;)V
++    .locals 1
++
++    invoke-direct {p0, p1, p2}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onNotificationPosted(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;)V
++
 +    const-string v0, "onNotificationPosted"
++
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
-     return-void
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onNotificationPosted(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;)V
+     .locals 6
+ 
+     invoke-virtual {p1}, Landroid/service/notification/StatusBarNotification;->getKey()Ljava/lang/String;
+@@ -595,6 +620,18 @@
  .end method
  
-@@ -638,6 +643,8 @@
-     invoke-interface {p1, p0}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
- 
-     :cond_1
+ .method public final onNotificationRankingUpdate(Landroid/service/notification/NotificationListenerService$RankingMap;)V
++    .locals 1
++
++    invoke-direct {p0, p1}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onNotificationRankingUpdate(Landroid/service/notification/NotificationListenerService$RankingMap;)V
++
 +    const-string v0, "onNotificationRankingUpdate"
++
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
-     return-void
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onNotificationRankingUpdate(Landroid/service/notification/NotificationListenerService$RankingMap;)V
+     .locals 4
+ 
+     if-eqz p1, :cond_1
+@@ -642,6 +679,18 @@
  .end method
  
-@@ -785,6 +792,8 @@
-     invoke-static {p0, p1}, Lcom/android/systemui/util/SystemUIAnalytics;->sendEventLog(Ljava/lang/String;Ljava/lang/String;)V
- 
-     :cond_5
+ .method public final onNotificationRemoved(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;I)V
++    .locals 1
++
++    invoke-direct {p0, p1, p2, p3}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onNotificationRemoved(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;I)V
++
 +    const-string v0, "onNotificationRemoved"
++
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
-     return-void
- .end method
++
++    return-void
++.end method
++
++.method private final nativeOriginal_onNotificationRemoved(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;I)V
+     .locals 7
  
+     invoke-virtual {p1}, Landroid/service/notification/StatusBarNotification;->getKey()Ljava/lang/String;
 diff --git a/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout.smali b/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout.smali
 index bfa2dc9..1f3fa29 100644
 --- a/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout.smali
