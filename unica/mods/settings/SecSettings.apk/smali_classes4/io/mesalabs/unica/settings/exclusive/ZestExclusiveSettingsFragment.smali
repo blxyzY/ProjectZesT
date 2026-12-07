@@ -114,34 +114,9 @@
 .end method
 
 .method public static applyAccentToScreen(Landroidx/preference/PreferenceFragmentCompat;)V
-    .locals 5
+    .locals 0
     :try_start_0
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
-    move-result-object v0
-    if-nez v0, :ctx_ok
-    return-void
-    :ctx_ok
-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-    move-result-object v1
-    const-string v2, "zest_exclusive_theme"
-    const/4 v3, 0x0
-    invoke-static {v1, v2, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-    move-result v1
-    if-ltz v1, :reset
-    const/4 v2, 0x6
-    if-lt v1, v2, :ok
-    :reset
-    const/4 v1, 0x0
-    :ok
-    invoke-static {v1}, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment;->getThemeColors(I)[I
-    move-result-object v2
-    const/4 v3, 0x2
-    aget v3, v2, v3
-    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
-    move-result-object v4
-    if-eqz v4, :done
-    invoke-static {v4, v3}, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment;->tintGroup(Landroidx/preference/PreferenceGroup;I)V
-    :done
+    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->applyScreenBackdrop(Landroidx/preference/PreferenceFragmentCompat;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
     :catch_0
@@ -185,6 +160,9 @@
     const/4 v1, 0x0
 
     :idx_ok
+    # Apply full-screen luxury ambient backdrop + status/nav/appbar theming
+    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->applyScreenBackdrop(Landroidx/preference/PreferenceFragmentCompat;)V
+
     invoke-static {v1}, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment;->getThemeColors(I)[I
     move-result-object v2
     invoke-static {}, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment;->getThemeNames()[Ljava/lang/String;
@@ -199,7 +177,7 @@
     invoke-virtual {v4, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
     :no_tpref
-    # Style Hero Banner card via LayoutPreference.mRootView
+    # Style Hero Banner card via LayoutPreference.mRootView with luxury glass drawable
     const-string v4, "zest_exclusive_logo"
     invoke-virtual {p0, v4}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
     move-result-object v4
@@ -213,60 +191,22 @@
     const-string v6, "zest_hero_card"
     invoke-static {v5, v6}, Lio/mesalabs/unica/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v6
-    if-lez v6, :hero_badge
+    const/4 v7, 0x0
+    if-lez v6, :hero_lookup_badge
     invoke-virtual {v9, v6}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v6
-    if-eqz v6, :hero_badge
-
-    const/4 v7, 0x2
-    new-array v7, v7, [I
-    const/4 v8, 0x0
-    aget v1, v2, v8
-    aput v1, v7, v8
-    const/4 v8, 0x1
-    aget v1, v2, v8
-    aput v1, v7, v8
-    new-instance v1, Landroid/graphics/drawable/GradientDrawable;
-    sget-object v8, Landroid/graphics/drawable/GradientDrawable$Orientation;->TL_BR:Landroid/graphics/drawable/GradientDrawable$Orientation;
-    invoke-direct {v1, v8, v7}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
-    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    goto :hero_lookup_badge_go
+    :hero_lookup_badge
+    const/4 v6, 0x0
+    :hero_lookup_badge_go
+    const-string v8, "zest_hero_theme_badge"
+    invoke-static {v5, v8}, Lio/mesalabs/unica/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
+    move-result v8
+    if-lez v8, :hero_apply
+    invoke-virtual {v9, v8}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v7
-    invoke-virtual {v7}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-    move-result-object v7
-    iget v7, v7, Landroid/util/DisplayMetrics;->density:F
-    const/high16 v8, 0x41c00000    # 24.0f
-    mul-float/2addr v8, v7
-    invoke-virtual {v1, v8}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-    const/high16 v8, 0x3fc00000    # 1.5f
-    mul-float/2addr v8, v7
-    float-to-int v8, v8
-    const/4 v7, 0x2
-    aget v7, v2, v7
-    invoke-virtual {v1, v8, v7}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
-    invoke-virtual {v6, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    :hero_badge
-    const-string v6, "zest_hero_theme_badge"
-    invoke-static {v5, v6}, Lio/mesalabs/unica/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
-    move-result v6
-    if-lez v6, :invalidate_hero
-    invoke-virtual {v9, v6}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-    move-result-object v6
-    instance-of v7, v6, Landroid/widget/TextView;
-    if-eqz v7, :invalidate_hero
-    check-cast v6, Landroid/widget/TextView;
-    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    new-instance v1, Landroid/graphics/drawable/GradientDrawable;
-    invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-    const v7, 0x33ffffff
-    invoke-virtual {v1, v7}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const/high16 v7, 0x42200000    # 40.0f
-    invoke-virtual {v1, v7}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-    const/4 v7, 0x2
-    aget v7, v2, v7
-    const/4 v8, 0x3
-    invoke-virtual {v1, v8, v7}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
-    invoke-virtual {v6, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    :hero_apply
+    invoke-static {v0, v6, v7, v3, v1}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->styleHeroCard(Landroid/content/Context;Landroid/view/View;Landroid/view/View;Ljava/lang/String;I)V
 
     :invalidate_hero
     invoke-virtual {v9}, Landroid/view/View;->invalidate()V
