@@ -65,7 +65,7 @@
   <string name="unica_island_compact_event_icons">Small event card icons</string>
   <string name="unica_island_compact_event_icons_desc">Use the original smaller icons in expanded charging, sound-mode and other event cards. Off by default.</string>
   <string name="unica_island_concurrent_recording_input">Concurrent microphone waveform (experimental)</string>
-  <string name="unica_island_concurrent_recording_input_desc">Show real input levels for Samsung Voice Recorder without adding the recorder to LSPosed scope. Off by default. Turn off if recording is affected; support depends on your device.</string>
+  <string name="unica_island_concurrent_recording_input_desc">Show real input levels for Samsung Voice Recorder natively. Off by default. Turn off if recording is affected; support depends on your device.</string>
   <string name="unica_island_desc_activity_types">Cards for system events, delivery and ride updates, downloads and calls.</string>
   <string name="unica_island_desc_animation">How the island opens and closes.</string>
   <string name="unica_island_desc_card">The shape of expanded cards, and the switches that style them.</string>
@@ -604,7 +604,7 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_setting_visualizer_desc">Drive the music waveform from the real audio output. Off uses a gentle animation instead.</string>
   <string name="unica_island_setting_wide_charging">Wide charging popup</string>
   <string name="unica_island_setting_wide_charging_desc">"When plugged in, show the charging popup as a long pill across the status bar. Turn off for an ordinary-size popup. Only applies while Samsung's charging effect is off."</string>
-  <string name="unica_island_settings_hint">Enable the module for System UI in LSPosed. Changes apply within a few seconds.</string>
+  <string name="unica_island_settings_hint">Changes apply automatically within a few seconds.</string>
   <string name="unica_island_show_in_fullscreen">Show in portrait full screen</string>
   <string name="unica_island_show_in_fullscreen_desc">Keep active cards visible when apps such as Camera hide the status bar. The island still hides on the lock screen, Always On Display, or when there is no active content.</string>
   <string name="unica_island_show_in_landscape">Show island in landscape</string>
@@ -665,7 +665,7 @@ Your individual settings are kept and apply again when this mode is off. Notific
   <string name="unica_island_stage_unnamed">No name</string>
   <string name="unica_island_status_active">Running in System UI</string>
   <string name="unica_island_status_waiting">Waiting for System UI</string>
-  <string name="unica_island_status_waiting_detail">Turn the module on in LSPosed and restart System UI.</string>
+  <string name="unica_island_status_waiting_detail">Dynamic Island is integrated natively into System UI.</string>
   <string name="unica_island_swipe_down_opens">Swipe down to open</string>
   <string name="unica_island_swipe_down_opens_desc">A swipe down on the small pill opens its cards. In the stack they follow your finger: they open further the further you pull, quickly if you flick and gently if you pull slowly, and fold back if you let go early. In iMotion the card opens at once. The notification panel still comes down from the sides of the status bar. Turn it off to have a swipe down on the pill pull down the notification panel instead.</string>
   <string name="unica_island_swipe_up_hides">Swipe up to hide</string>

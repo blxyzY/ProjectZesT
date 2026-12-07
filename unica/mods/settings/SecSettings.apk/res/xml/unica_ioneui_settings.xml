@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen android:title="@string/zest_set_076" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestExclusiveSettingsFragment" settings:topLevelPreferenceKey="top_level_unica"
+<PreferenceScreen android:title="@string/zest_set_076" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_unica"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
     <SecSwitchPreference android:title="@string/unica_ioneui_master_title" android:key="ioneui_module_enabled" android:summary="@string/unica_ioneui_master_summary" android:defaultValue="true" android:persistent="false" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />

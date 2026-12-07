@@ -55,6 +55,8 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
 DECODE_APK "system" "priv-app/SecSettings/SecSettings.apk" || return 1
 APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
     "$MODPATH/patches/island/SecSettings.apk/0001-Add-native-iIsland-0.3-settings.patch" || return 1
+APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
+    "$MODPATH/patches/island/SecSettings.apk/0002-Remove-LSPosed-status-and-Restart-SystemUI-from-iIsland-settings.patch" || return 1
 SET_PROP "system" "ro.unica.dynamic_island" "true"
 
 # ==============================================================================
