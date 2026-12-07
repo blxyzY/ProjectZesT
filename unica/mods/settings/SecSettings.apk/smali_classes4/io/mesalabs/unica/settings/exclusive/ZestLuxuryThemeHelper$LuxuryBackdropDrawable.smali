@@ -17,29 +17,27 @@
 # instance fields
 .field private final bgPaint:Landroid/graphics/Paint;
 
-.field private final botColor:I
+.field private final bot:I
 
-.field private final midColor:I
+.field private final mid:I
 
-.field private final orb1Color:I
+.field private final orb1:I
 
-.field private final orb1Paint:Landroid/graphics/Paint;
+.field private final orb2:I
 
-.field private final orb2Color:I
+.field private final orbPaint:Landroid/graphics/Paint;
 
-.field private final orb2Paint:Landroid/graphics/Paint;
-
-.field private final topColor:I
+.field private final top:I
 
 
 # direct methods
 .method public constructor <init>(IIIII)V
     .registers 8
 
-    .line 176
+    .line 259
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 172
+    .line 256
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -48,316 +46,301 @@
 
     iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bgPaint:Landroid/graphics/Paint;
 
-    .line 173
+    .line 257
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
-    iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1Paint:Landroid/graphics/Paint;
+    iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orbPaint:Landroid/graphics/Paint;
 
-    .line 174
-    new-instance v0, Landroid/graphics/Paint;
+    .line 260
+    iput p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->top:I
 
-    invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
+    .line 261
+    iput p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->mid:I
 
-    iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2Paint:Landroid/graphics/Paint;
+    .line 262
+    iput p3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bot:I
 
-    .line 177
-    iput p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->topColor:I
+    .line 263
+    iput p4, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1:I
 
-    .line 178
-    iput p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->midColor:I
+    .line 264
+    iput p5, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2:I
 
-    .line 179
-    iput p3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->botColor:I
-
-    .line 180
-    iput p4, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1Color:I
-
-    .line 181
-    iput p5, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2Color:I
-
-    .line 182
+    .line 265
     return-void
 .end method
 
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
-    .registers 4
+    .registers 20
 
-    .line 217
-    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->getBounds()Landroid/graphics/Rect;
-
-    move-result-object v0
-
-    .line 218
-    invoke-virtual {v0}, Landroid/graphics/Rect;->isEmpty()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_b
-
-    return-void
-
-    .line 219
-    :cond_b
-    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bgPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/Rect;Landroid/graphics/Paint;)V
-
-    .line 220
-    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1Paint:Landroid/graphics/Paint;
-
-    invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/Rect;Landroid/graphics/Paint;)V
-
-    .line 221
-    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2Paint:Landroid/graphics/Paint;
-
-    invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/Rect;Landroid/graphics/Paint;)V
-
-    .line 222
-    return-void
-.end method
-
-.method public getOpacity()I
-    .registers 2
-
-    .line 226
-    const/4 v0, -0x1
-
-    return v0
-.end method
-
-.method protected onBoundsChange(Landroid/graphics/Rect;)V
-    .registers 19
-
-    .line 186
+    .line 269
     move-object/from16 v0, p0
 
-    invoke-super/range {p0 .. p1}, Landroid/graphics/drawable/Drawable;->onBoundsChange(Landroid/graphics/Rect;)V
+    move-object/from16 v1, p1
 
-    .line 187
-    invoke-virtual/range {p1 .. p1}, Landroid/graphics/Rect;->width()I
+    invoke-virtual/range {p0 .. p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->getBounds()Landroid/graphics/Rect;
 
-    move-result v1
+    move-result-object v2
 
-    .line 188
-    invoke-virtual/range {p1 .. p1}, Landroid/graphics/Rect;->height()I
-
-    move-result v2
-
-    .line 189
-    if-lez v1, :cond_a6
-
-    if-gtz v2, :cond_13
-
-    goto/16 :goto_a6
-
-    .line 191
-    :cond_13
-    iget-object v3, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bgPaint:Landroid/graphics/Paint;
-
-    new-instance v12, Landroid/graphics/LinearGradient;
-
-    int-to-float v13, v1
-
-    const/high16 v4, 0x3e800000    # 0.25f
-
-    mul-float v7, v13, v4
-
-    int-to-float v14, v2
-
-    iget v4, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->topColor:I
-
-    iget v5, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->midColor:I
-
-    iget v6, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->botColor:I
-
-    filled-new-array {v4, v5, v6}, [I
-
-    move-result-object v9
-
-    const/4 v15, 0x3
-
-    new-array v10, v15, [F
-
-    fill-array-data v10, :array_a8
-
-    sget-object v11, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    const/4 v5, 0x0
-
-    const/4 v6, 0x0
-
-    move-object v4, v12
-
-    move v8, v14
-
-    invoke-direct/range {v4 .. v11}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    invoke-virtual {v3, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    .line 198
-    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
+    .line 270
+    invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
 
     move-result v3
 
     int-to-float v3, v3
 
-    const v4, 0x3f1eb852    # 0.62f
+    .line 271
+    invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
 
-    mul-float v8, v3, v4
+    move-result v4
 
-    .line 199
-    iget-object v3, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1Paint:Landroid/graphics/Paint;
+    int-to-float v4, v4
 
-    new-instance v4, Landroid/graphics/RadialGradient;
+    .line 272
+    const/4 v5, 0x0
 
-    const v5, 0x3f6147ae    # 0.88f
+    cmpg-float v6, v3, v5
 
-    mul-float v6, v13, v5
+    if-lez v6, :cond_be
 
-    const v5, 0x3e0f5c29    # 0.14f
+    cmpg-float v5, v4, v5
 
-    mul-float v7, v14, v5
+    if-gtz v5, :cond_1d
 
-    iget v5, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1Color:I
+    goto/16 :goto_be
 
-    iget v9, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1Color:I
+    .line 273
+    :cond_1d
+    iget-object v13, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bgPaint:Landroid/graphics/Paint;
 
-    const v12, 0xffffff
+    new-instance v14, Landroid/graphics/LinearGradient;
 
-    and-int/2addr v9, v12
+    iget v5, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->top:I
 
-    const/high16 v10, 0x10000000
+    iget v6, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->mid:I
 
-    or-int/2addr v9, v10
+    iget v7, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bot:I
 
-    const/4 v11, 0x0
+    filled-new-array {v5, v6, v7}, [I
 
-    filled-new-array {v5, v9, v11}, [I
+    move-result-object v10
 
-    move-result-object v9
+    const/4 v5, 0x3
 
-    new-array v10, v15, [F
+    new-array v11, v5, [F
 
-    fill-array-data v10, :array_b2
+    fill-array-data v11, :array_c0
+
+    sget-object v12, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    move-object v5, v14
+
+    move v9, v4
+
+    invoke-direct/range {v5 .. v12}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v13, v14}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    .line 275
+    iget-object v5, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bgPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v2, v5}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/Rect;Landroid/graphics/Paint;)V
+
+    .line 277
+    iget v2, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1:I
+
+    ushr-int/lit8 v2, v2, 0x18
+
+    const/4 v5, 0x2
+
+    const/4 v6, 0x0
+
+    if-lez v2, :cond_85
+
+    .line 278
+    invoke-static {v3, v4}, Ljava/lang/Math;->max(FF)F
+
+    move-result v2
+
+    const v7, 0x3f051eb8    # 0.52f
+
+    mul-float/2addr v2, v7
+
+    .line 279
+    iget-object v7, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orbPaint:Landroid/graphics/Paint;
+
+    new-instance v15, Landroid/graphics/RadialGradient;
+
+    const v8, 0x3f59999a    # 0.85f
+
+    mul-float v14, v3, v8
+
+    const v8, 0x3e0f5c29    # 0.14f
+
+    mul-float v13, v4, v8
+
+    iget v8, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb1:I
+
+    filled-new-array {v8, v6}, [I
+
+    move-result-object v12
+
+    new-array v11, v5, [F
+
+    fill-array-data v11, :array_ca
 
     sget-object v16, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v5, v4
+    move-object v8, v15
 
-    move v15, v11
+    move v9, v14
 
-    move-object/from16 v11, v16
+    move v10, v13
 
-    invoke-direct/range {v5 .. v11}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
+    move-object/from16 v17, v11
 
-    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    move v11, v2
 
-    .line 206
-    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
+    move v5, v13
 
-    move-result v1
+    move-object/from16 v13, v17
 
-    int-to-float v1, v1
+    move v6, v14
 
-    const v2, 0x3f147ae1    # 0.58f
+    move-object/from16 v14, v16
 
-    mul-float v6, v1, v2
+    invoke-direct/range {v8 .. v14}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 207
-    iget-object v1, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2Paint:Landroid/graphics/Paint;
+    invoke-virtual {v7, v15}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    new-instance v2, Landroid/graphics/RadialGradient;
+    .line 281
+    iget-object v7, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orbPaint:Landroid/graphics/Paint;
 
-    const v3, 0x3df5c28f    # 0.12f
+    invoke-virtual {v1, v6, v5, v2, v7}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    mul-float v4, v13, v3
+    .line 283
+    :cond_85
+    iget v2, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2:I
 
-    const v3, 0x3f47ae14    # 0.78f
+    ushr-int/lit8 v2, v2, 0x18
 
-    mul-float v5, v14, v3
+    if-lez v2, :cond_bd
 
-    iget v3, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2Color:I
+    .line 284
+    invoke-static {v3, v4}, Ljava/lang/Math;->max(FF)F
 
-    iget v0, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2Color:I
+    move-result v2
 
-    and-int/2addr v0, v12
+    const v5, 0x3ef5c28f    # 0.48f
 
-    const/high16 v7, 0xc000000
+    mul-float/2addr v2, v5
 
-    or-int/2addr v0, v7
+    .line 285
+    iget-object v5, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orbPaint:Landroid/graphics/Paint;
 
-    filled-new-array {v3, v0, v15}, [I
+    new-instance v13, Landroid/graphics/RadialGradient;
 
-    move-result-object v7
+    const v6, 0x3df5c28f    # 0.12f
 
-    const/4 v0, 0x3
+    mul-float/2addr v3, v6
 
-    new-array v8, v0, [F
+    const v6, 0x3f47ae14    # 0.78f
 
-    fill-array-data v8, :array_bc
+    mul-float/2addr v4, v6
 
-    sget-object v9, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    iget v6, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orb2:I
 
-    move-object v3, v2
+    const/4 v7, 0x0
 
-    invoke-direct/range {v3 .. v9}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
+    filled-new-array {v6, v7}, [I
 
-    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    move-result-object v10
 
-    .line 213
+    const/4 v6, 0x2
+
+    new-array v11, v6, [F
+
+    fill-array-data v11, :array_d2
+
+    sget-object v12, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    move-object v6, v13
+
+    move v7, v3
+
+    move v8, v4
+
+    move v9, v2
+
+    invoke-direct/range {v6 .. v12}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v5, v13}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    .line 287
+    iget-object v0, v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->orbPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v3, v4, v2, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    .line 289
+    :cond_bd
     return-void
 
-    .line 189
-    :cond_a6
-    :goto_a6
+    .line 272
+    :cond_be
+    :goto_be
     return-void
 
     nop
 
-    :array_a8
+    :array_c0
     .array-data 4
         0x0
-        0x3ef5c28f    # 0.48f
+        0x3ee66666    # 0.45f
         0x3f800000    # 1.0f
     .end array-data
 
-    :array_b2
+    :array_ca
     .array-data 4
         0x0
-        0x3f0ccccd    # 0.55f
         0x3f800000    # 1.0f
     .end array-data
 
-    :array_bc
+    :array_d2
     .array-data 4
         0x0
-        0x3f0ccccd    # 0.55f
         0x3f800000    # 1.0f
     .end array-data
 .end method
 
+.method public getOpacity()I
+    .registers 2
+
+    .line 293
+    const/4 v0, -0x1
+
+    return v0
+.end method
+
 .method public setAlpha(I)V
-    .registers 3
+    .registers 2
 
-    .line 224
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bgPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
-
+    .line 291
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
-    .registers 3
+    .registers 2
 
-    .line 225
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;->bgPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
-
+    .line 292
     return-void
 .end method
