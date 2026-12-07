@@ -124,16 +124,8 @@
 .end method
 
 .method public onResume()V
-    .locals 2
+    .locals 0
     invoke-super {p0}, Lcom/android/settings/dashboard/DashboardFragment;->onResume()V
-    const-string v0, "zest_exclusive_theme_pref"
-    invoke-virtual {p0, v0}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
-    move-result-object v0
-    if-eqz v0, :skip_click
-    new-instance v1, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment$ThemeClick;
-    invoke-direct {v1, p0}, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment$ThemeClick;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment;)V
-    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$OnPreferenceClickListener;)V
-    :skip_click
     invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestExclusiveSettingsFragment;->applyTheme()V
     return-void
 .end method

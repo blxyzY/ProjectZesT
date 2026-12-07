@@ -17,33 +17,31 @@
 # instance fields
 .field private final accent:I
 
-.field private final c0:I
-
-.field private final c1:I
-
-.field private final c2:I
+.field private final end:I
 
 .field private final fillPaint:Landroid/graphics/Paint;
 
+.field private final mid:I
+
 .field private final radius:F
 
-.field private final rect:Landroid/graphics/RectF;
+.field private final rf:Landroid/graphics/RectF;
 
 .field private final sheenPaint:Landroid/graphics/Paint;
 
-.field private final strokePaint:Landroid/graphics/Paint;
+.field private final start:I
 
-.field private final strokeWidth:F
+.field private final strokePaint:Landroid/graphics/Paint;
 
 
 # direct methods
-.method public constructor <init>(IIIIFF)V
-    .registers 9
+.method public constructor <init>(IIIIF)V
+    .registers 8
 
-    .line 237
+    .line 304
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 232
+    .line 299
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -52,91 +50,250 @@
 
     iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->fillPaint:Landroid/graphics/Paint;
 
-    .line 233
+    .line 300
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->sheenPaint:Landroid/graphics/Paint;
 
-    .line 234
+    .line 301
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->strokePaint:Landroid/graphics/Paint;
 
-    .line 235
+    .line 302
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
-    iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rect:Landroid/graphics/RectF;
+    iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
 
-    .line 238
-    iput p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->c0:I
+    .line 305
+    iput p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->start:I
 
-    .line 239
-    iput p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->c1:I
+    .line 306
+    iput p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->mid:I
 
-    .line 240
-    iput p3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->c2:I
+    .line 307
+    iput p3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->end:I
 
-    .line 241
+    .line 308
     iput p4, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->accent:I
 
-    .line 242
+    .line 309
     iput p5, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->radius:F
 
-    .line 243
-    iput p6, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->strokeWidth:F
-
-    .line 244
+    .line 310
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->strokePaint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 245
+    .line 311
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->strokePaint:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+    const/high16 p2, 0x40200000    # 2.5f
 
-    .line 246
+    invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    .line 312
     return-void
 .end method
 
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
-    .registers 6
+    .registers 14
 
-    .line 282
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rect:Landroid/graphics/RectF;
+    .line 316
+    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->getBounds()Landroid/graphics/Rect;
 
-    invoke-virtual {v0}, Landroid/graphics/RectF;->isEmpty()Z
+    move-result-object v0
 
-    move-result v0
+    .line 317
+    invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
-    if-eqz v0, :cond_9
+    move-result v1
 
-    return-void
+    int-to-float v1, v1
 
-    .line 283
-    :cond_9
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rect:Landroid/graphics/RectF;
+    .line 318
+    invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
 
-    iget v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->radius:F
+    move-result v2
 
-    iget v2, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->radius:F
+    int-to-float v2, v2
 
-    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->fillPaint:Landroid/graphics/Paint;
+    .line 319
+    const/4 v3, 0x0
 
-    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    cmpg-float v4, v1, v3
 
-    .line 284
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rect:Landroid/graphics/RectF;
+    if-lez v4, :cond_e6
+
+    cmpg-float v3, v2, v3
+
+    if-gtz v3, :cond_19
+
+    goto/16 :goto_e6
+
+    .line 320
+    :cond_19
+    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v4, v0, Landroid/graphics/Rect;->left:I
+
+    int-to-float v4, v4
+
+    const/high16 v5, 0x3fc00000    # 1.5f
+
+    add-float/2addr v4, v5
+
+    iget v6, v0, Landroid/graphics/Rect;->top:I
+
+    int-to-float v6, v6
+
+    add-float/2addr v6, v5
+
+    iget v7, v0, Landroid/graphics/Rect;->right:I
+
+    int-to-float v7, v7
+
+    sub-float/2addr v7, v5
+
+    iget v0, v0, Landroid/graphics/Rect;->bottom:I
+
+    int-to-float v0, v0
+
+    sub-float/2addr v0, v5
+
+    invoke-virtual {v3, v4, v6, v7, v0}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 321
+    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->fillPaint:Landroid/graphics/Paint;
+
+    new-instance v11, Landroid/graphics/LinearGradient;
+
+    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v4, v3, Landroid/graphics/RectF;->left:F
+
+    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v5, v3, Landroid/graphics/RectF;->top:F
+
+    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v6, v3, Landroid/graphics/RectF;->right:F
+
+    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v7, v3, Landroid/graphics/RectF;->bottom:F
+
+    iget v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->start:I
+
+    iget v8, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->mid:I
+
+    iget v9, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->end:I
+
+    filled-new-array {v3, v8, v9}, [I
+
+    move-result-object v8
+
+    const/4 v3, 0x3
+
+    new-array v9, v3, [F
+
+    fill-array-data v9, :array_e8
+
+    sget-object v10, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    move-object v3, v11
+
+    invoke-direct/range {v3 .. v10}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v0, v11}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    .line 323
+    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->radius:F
+
+    iget v4, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->radius:F
+
+    iget-object v5, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->fillPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v3, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    .line 325
+    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->sheenPaint:Landroid/graphics/Paint;
+
+    new-instance v10, Landroid/graphics/RadialGradient;
+
+    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v3, v3, Landroid/graphics/RectF;->left:F
+
+    const v4, 0x3f4ccccd    # 0.8f
+
+    mul-float/2addr v4, v1
+
+    add-float/2addr v4, v3
+
+    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v3, v3, Landroid/graphics/RectF;->top:F
+
+    const v5, 0x3e4ccccd    # 0.2f
+
+    mul-float/2addr v5, v2
+
+    add-float/2addr v5, v3
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    const v2, 0x3f266666    # 0.65f
+
+    mul-float v6, v1, v2
+
+    iget v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->accent:I
+
+    .line 326
+    const/16 v2, 0x5f
+
+    invoke-static {v1, v2}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->-$$Nest$smwithAlpha(II)I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    filled-new-array {v1, v2}, [I
+
+    move-result-object v7
+
+    const/4 v1, 0x2
+
+    new-array v8, v1, [F
+
+    fill-array-data v8, :array_f2
+
+    sget-object v9, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    move-object v3, v10
+
+    invoke-direct/range {v3 .. v9}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
+
+    .line 325
+    invoke-virtual {v0, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    .line 327
+    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
 
     iget v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->radius:F
 
@@ -146,8 +303,55 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 285
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rect:Landroid/graphics/RectF;
+    .line 329
+    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->strokePaint:Landroid/graphics/Paint;
+
+    new-instance v9, Landroid/graphics/LinearGradient;
+
+    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v2, v1, Landroid/graphics/RectF;->left:F
+
+    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v3, v1, Landroid/graphics/RectF;->top:F
+
+    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v4, v1, Landroid/graphics/RectF;->right:F
+
+    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
+
+    iget v5, v1, Landroid/graphics/RectF;->bottom:F
+
+    .line 330
+    const/4 v1, -0x1
+
+    const/16 v6, 0x5a
+
+    invoke-static {v1, v6}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->-$$Nest$smwithAlpha(II)I
+
+    move-result v6
+
+    iget v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->accent:I
+
+    const/16 v7, 0x6e
+
+    invoke-static {v1, v7}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->-$$Nest$smwithAlpha(II)I
+
+    move-result v7
+
+    sget-object v8, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    move-object v1, v9
+
+    invoke-direct/range {v1 .. v8}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
+
+    .line 329
+    invoke-virtual {v0, v9}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    .line 331
+    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rf:Landroid/graphics/RectF;
 
     iget v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->radius:F
 
@@ -157,260 +361,49 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 286
-    return-void
-.end method
-
-.method public getOpacity()I
-    .registers 2
-
-    .line 290
-    const/4 v0, -0x3
-
-    return v0
-.end method
-
-.method protected onBoundsChange(Landroid/graphics/Rect;)V
-    .registers 15
-
-    .line 250
-    invoke-super {p0, p1}, Landroid/graphics/drawable/Drawable;->onBoundsChange(Landroid/graphics/Rect;)V
-
-    .line 251
-    invoke-virtual {p1}, Landroid/graphics/Rect;->width()I
-
-    move-result v0
-
-    int-to-float v0, v0
-
-    .line 252
-    invoke-virtual {p1}, Landroid/graphics/Rect;->height()I
-
-    move-result v1
-
-    int-to-float v9, v1
-
-    .line 253
-    const/4 v1, 0x0
-
-    cmpg-float v2, v0, v1
-
-    if-lez v2, :cond_ab
-
-    cmpg-float v1, v9, v1
-
-    if-gtz v1, :cond_18
-
-    goto/16 :goto_ab
-
-    .line 255
-    :cond_18
-    iget v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->strokeWidth:F
-
-    const/high16 v2, 0x3f000000    # 0.5f
-
-    mul-float/2addr v1, v2
-
-    .line 256
-    iget-object v2, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->rect:Landroid/graphics/RectF;
-
-    iget v3, p1, Landroid/graphics/Rect;->left:I
-
-    int-to-float v3, v3
-
-    add-float/2addr v3, v1
-
-    iget v4, p1, Landroid/graphics/Rect;->top:I
-
-    int-to-float v4, v4
-
-    add-float/2addr v4, v1
-
-    iget v5, p1, Landroid/graphics/Rect;->right:I
-
-    int-to-float v5, v5
-
-    sub-float/2addr v5, v1
-
-    iget p1, p1, Landroid/graphics/Rect;->bottom:I
-
-    int-to-float p1, p1
-
-    sub-float/2addr p1, v1
-
-    invoke-virtual {v2, v3, v4, v5, p1}, Landroid/graphics/RectF;->set(FFFF)V
-
-    .line 258
-    iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->fillPaint:Landroid/graphics/Paint;
-
-    new-instance v10, Landroid/graphics/LinearGradient;
-
-    iget v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->c0:I
-
-    iget v2, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->c1:I
-
-    iget v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->c2:I
-
-    filled-new-array {v1, v2, v3}, [I
-
-    move-result-object v6
-
-    const/4 v11, 0x3
-
-    new-array v7, v11, [F
-
-    fill-array-data v7, :array_ac
-
-    sget-object v8, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    const/4 v2, 0x0
-
-    const/4 v3, 0x0
-
-    move-object v1, v10
-
-    move v4, v0
-
-    move v5, v9
-
-    invoke-direct/range {v1 .. v8}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    invoke-virtual {p1, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    .line 265
-    iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->sheenPaint:Landroid/graphics/Paint;
-
-    new-instance v8, Landroid/graphics/RadialGradient;
-
-    const v1, 0x3f59999a    # 0.85f
-
-    mul-float v2, v0, v1
-
-    const v1, 0x3e19999a    # 0.15f
-
-    mul-float v3, v9, v1
-
-    .line 266
-    invoke-static {v0, v9}, Ljava/lang/Math;->max(FF)F
-
-    move-result v1
-
-    const v4, 0x3f3851ec    # 0.72f
-
-    mul-float/2addr v4, v1
-
-    const v1, 0x38ffffff
-
-    const v5, 0x12ffffff
-
-    const v10, 0xffffff
-
-    filled-new-array {v1, v5, v10}, [I
-
-    move-result-object v5
-
-    new-array v6, v11, [F
-
-    fill-array-data v6, :array_b6
-
-    sget-object v7, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    move-object v1, v8
-
-    invoke-direct/range {v1 .. v7}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    .line 265
-    invoke-virtual {p1, v8}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    .line 272
-    iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->strokePaint:Landroid/graphics/Paint;
-
-    new-instance v12, Landroid/graphics/LinearGradient;
-
-    iget v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->accent:I
-
-    and-int/2addr v1, v10
-
-    const/high16 v2, -0x56000000
-
-    or-int/2addr v1, v2
-
-    const v2, 0x33ffffff
-
-    const v3, -0x77000001
-
-    filled-new-array {v3, v1, v2}, [I
-
-    move-result-object v6
-
-    new-array v7, v11, [F
-
-    fill-array-data v7, :array_c0
-
-    sget-object v8, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    const/4 v2, 0x0
-
-    const/4 v3, 0x0
-
-    move-object v1, v12
-
-    move v4, v0
-
-    move v5, v9
-
-    invoke-direct/range {v1 .. v8}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    invoke-virtual {p1, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    .line 278
+    .line 332
     return-void
 
-    .line 253
-    :cond_ab
-    :goto_ab
+    .line 319
+    :cond_e6
+    :goto_e6
     return-void
 
-    :array_ac
+    nop
+
+    :array_e8
     .array-data 4
         0x0
         0x3f051eb8    # 0.52f
         0x3f800000    # 1.0f
     .end array-data
 
-    :array_b6
+    :array_f2
     .array-data 4
         0x0
-        0x3ee66666    # 0.45f
-        0x3f800000    # 1.0f
-    .end array-data
-
-    :array_c0
-    .array-data 4
-        0x0
-        0x3f0ccccd    # 0.55f
         0x3f800000    # 1.0f
     .end array-data
 .end method
 
+.method public getOpacity()I
+    .registers 2
+
+    .line 336
+    const/4 v0, -0x3
+
+    return v0
+.end method
+
 .method public setAlpha(I)V
-    .registers 3
+    .registers 2
 
-    .line 288
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->fillPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
-
+    .line 334
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
-    .registers 3
+    .registers 2
 
-    .line 289
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;->fillPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
-
+    .line 335
     return-void
 .end method

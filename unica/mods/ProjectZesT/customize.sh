@@ -16,12 +16,9 @@ LOG "- Installing iOS Emoji and native Samsung FlipFont APKs (SF Pro / SF Pro Ro
 ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/zest_fonts/iOSColorEmoji.ttf" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/zest_fonts/iOSFont.ttf" 0 0 644 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/etc/zest_fonts/SFProRounded.ttf" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/init/init.zest.fonts.rc" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/app/SFPro/SFPro.apk" 0 0 644 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/app/SFProRounded/SFProRounded.apk" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/sysconfig/preinstalled-packages-com.monotype.android.font.sfpro.xml" 0 0 644 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/etc/sysconfig/preinstalled-packages-com.monotype.android.font.sfprorounded.xml" 0 0 644 "u:object_r:system_file:s0"
 
 if ! grep -q '(allow init system_file (file (mounton)))' "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"; then
     echo '(allow init system_file (file (mounton)))' >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"

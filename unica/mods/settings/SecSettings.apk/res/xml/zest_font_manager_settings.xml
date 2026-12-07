@@ -5,7 +5,6 @@
     <SecPreferenceCategory android:title="@string/zest_set_115">
         <Preference android:title="@string/zest_set_116" android:key="font_default" android:summary="@string/zest_set_117" android:persistent="false" />
         <Preference android:title="@string/zest_set_118" android:key="font_sfpro" android:summary="@string/zest_set_119" android:persistent="false" />
-        <Preference android:title="@string/zest_set_120" android:key="font_sfpro_rounded" android:summary="@string/zest_set_121" android:persistent="false" />
     </SecPreferenceCategory>
 
     <SecPreferenceCategory android:title="@string/zest_set_122">

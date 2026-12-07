@@ -21,10 +21,20 @@
 
 
 # direct methods
+.method static bridge synthetic -$$Nest$smwithAlpha(II)I
+    .registers 2
+
+    invoke-static {p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->withAlpha(II)I
+
+    move-result p0
+
+    return p0
+.end method
+
 .method static constructor <clinit>()V
     .registers 11
 
-    .line 32
+    .line 30
     const/16 v0, 0x9
 
     new-array v1, v0, [I
@@ -57,7 +67,7 @@
 
     sput-object v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->DARK_PALETTES:[[I
 
-    .line 48
+    .line 39
     const v0, 0x4038bdf8
 
     const v1, 0x2e0ea5e9
@@ -232,282 +242,440 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 57
+    .line 48
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 .method public static applyScreenBackdrop(Landroidx/preference/PreferenceFragmentCompat;)V
-    .registers 16
+    .registers 15
 
-    .line 76
+    .line 135
     if-nez p0, :cond_3
 
     return-void
 
-    .line 78
+    .line 137
     :cond_3
     :try_start_3
     invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 79
+    .line 138
     if-nez v0, :cond_a
 
     return-void
 
-    .line 81
+    .line 139
     :cond_a
-    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getThemeIndex(Landroid/content/Context;)I
+    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->isDarkMode(Landroid/content/Context;)Z
 
     move-result v1
 
-    .line 82
-    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->isDarkMode(Landroid/content/Context;)Z
+    .line 142
+    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->isCustomEnabled(Landroid/content/Context;)Z
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_6d
+
+    .line 143
+    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getCustomAccent(Landroid/content/Context;)I
+
+    move-result v2
+
+    .line 144
+    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getCustomBgTop(Landroid/content/Context;)I
+
+    move-result v4
+
+    .line 145
+    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getCustomBgBottom(Landroid/content/Context;)I
+
+    move-result v5
+
+    .line 146
+    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getCustomGlowPercent(Landroid/content/Context;)I
 
     move-result v0
 
-    .line 83
-    sget-object v2, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->DARK_PALETTES:[[I
+    .line 147
+    if-eqz v1, :cond_32
 
-    aget-object v2, v2, v1
+    .line 148
+    nop
 
-    .line 84
-    sget-object v3, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->LIGHT_PALETTES:[[I
+    .line 149
+    const/high16 v1, 0x3f000000    # 0.5f
 
-    aget-object v1, v3, v1
+    invoke-static {v4, v5, v1}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->blend(IIF)I
 
-    .line 86
-    const/4 v3, 0x4
+    move-result v1
 
-    const/4 v4, 0x0
+    .line 150
+    move v6, v5
 
-    if-eqz v0, :cond_21
+    move v5, v1
 
-    aget v5, v2, v3
+    move v1, v4
 
-    goto :goto_23
+    goto :goto_4e
 
-    :cond_21
-    aget v5, v1, v4
+    .line 152
+    :cond_32
+    const v1, -0x90704
 
-    .line 87
-    :goto_23
-    if-eqz v0, :cond_29
+    const v5, 0x3e0f5c29    # 0.14f
 
-    const/4 v6, 0x5
+    invoke-static {v1, v2, v5}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->blend(IIF)I
 
-    aget v6, v2, v6
+    move-result v1
 
-    goto :goto_2c
+    .line 153
+    const/4 v5, -0x1
 
-    :cond_29
-    const/4 v6, 0x1
+    const v6, 0x3da3d70a    # 0.08f
 
-    aget v6, v1, v6
+    invoke-static {v5, v2, v6}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->blend(IIF)I
 
-    :goto_2c
-    move v12, v6
+    move-result v5
 
-    .line 88
-    if-eqz v0, :cond_33
+    .line 154
+    const v6, -0xd0a06
 
-    const/4 v6, 0x6
+    const v7, 0x3df5c28f    # 0.12f
 
-    aget v6, v2, v6
+    invoke-static {v6, v4, v7}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->blend(IIF)I
 
-    goto :goto_36
+    move-result v6
 
-    :cond_33
-    const/4 v6, 0x2
+    .line 156
+    :goto_4e
+    int-to-float v0, v0
 
-    aget v6, v1, v6
+    const/high16 v7, 0x42c80000    # 100.0f
 
-    :goto_36
-    move v13, v6
+    div-float/2addr v0, v7
 
-    .line 89
-    if-eqz v0, :cond_3d
+    const/high16 v7, 0x42dc0000    # 110.0f
 
-    const/4 v6, 0x7
+    mul-float/2addr v7, v0
 
-    aget v6, v2, v6
+    float-to-int v7, v7
 
-    goto :goto_40
+    .line 157
+    const/high16 v8, 0x42a00000    # 80.0f
 
-    :cond_3d
-    const/4 v6, 0x3
+    mul-float/2addr v0, v8
 
-    aget v6, v1, v6
+    float-to-int v0, v0
 
-    :goto_40
-    move v14, v6
+    .line 158
+    invoke-static {v2, v7}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->withAlpha(II)I
 
-    .line 90
-    if-eqz v0, :cond_48
+    move-result v7
 
-    const/16 v0, 0x8
+    .line 159
+    const v8, 0x3eb33333    # 0.35f
 
-    aget v0, v2, v0
+    invoke-static {v2, v4, v8}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->blend(IIF)I
 
-    goto :goto_4a
+    move-result v2
 
-    :cond_48
-    aget v0, v1, v3
+    invoke-static {v2, v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->withAlpha(II)I
 
-    .line 92
-    :goto_4a
-    new-instance v1, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;
+    move-result v0
 
-    move-object v6, v1
+    .line 160
+    move v13, v0
 
-    move v7, v5
+    move v10, v5
 
-    move v8, v12
+    move v12, v7
 
-    move v9, v13
+    goto :goto_9f
 
-    move v10, v14
+    .line 161
+    :cond_6d
+    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getThemeIndex(Landroid/content/Context;)I
 
-    move v11, v0
+    move-result v0
 
-    invoke-direct/range {v6 .. v11}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;-><init>(IIIII)V
+    .line 162
+    const/4 v2, 0x4
 
-    .line 94
-    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getView()Landroid/view/View;
+    if-eqz v1, :cond_8b
+
+    .line 163
+    sget-object v1, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->DARK_PALETTES:[[I
+
+    aget-object v0, v1, v0
+
+    .line 164
+    aget v1, v0, v2
+
+    .line 165
+    const/4 v2, 0x5
+
+    aget v5, v0, v2
+
+    .line 166
+    const/4 v2, 0x6
+
+    aget v6, v0, v2
+
+    .line 167
+    const/4 v2, 0x7
+
+    aget v7, v0, v2
+
+    .line 168
+    const/16 v2, 0x8
+
+    aget v0, v0, v2
+
+    .line 169
+    move v13, v0
+
+    move v10, v5
+
+    move v12, v7
+
+    goto :goto_9f
+
+    .line 170
+    :cond_8b
+    sget-object v1, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->LIGHT_PALETTES:[[I
+
+    aget-object v0, v1, v0
+
+    .line 171
+    aget v1, v0, v3
+
+    .line 172
+    const/4 v4, 0x1
+
+    aget v5, v0, v4
+
+    .line 173
+    const/4 v4, 0x2
+
+    aget v6, v0, v4
+
+    .line 174
+    const/4 v4, 0x3
+
+    aget v7, v0, v4
+
+    .line 175
+    aget v0, v0, v2
+
+    move v13, v0
+
+    move v10, v5
+
+    move v12, v7
+
+    .line 179
+    :goto_9f
+    new-instance v0, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;
+
+    move-object v8, v0
+
+    move v9, v1
+
+    move v11, v6
+
+    invoke-direct/range {v8 .. v13}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;-><init>(IIIII)V
+
+    .line 180
+    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getActivity()Landroid/app/Activity;
 
     move-result-object v2
 
-    .line 95
-    if-eqz v2, :cond_5e
+    .line 181
+    if-eqz v2, :cond_c9
 
-    .line 96
-    invoke-virtual {v2, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    .line 182
+    invoke-virtual {v2}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
-    .line 99
-    :cond_5e
-    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getListView()Landroidx/recyclerview/widget/RecyclerView;
+    move-result-object v2
 
-    move-result-object v1
+    .line 183
+    if-eqz v2, :cond_c9
 
-    .line 100
-    if-eqz v1, :cond_67
+    .line 184
+    invoke-virtual {v2, v0}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 101
-    invoke-virtual {v1, v4}, Landroidx/recyclerview/widget/RecyclerView;->setBackgroundColor(I)V
+    .line 185
+    invoke-virtual {v2, v1}, Landroid/view/Window;->setStatusBarColor(I)V
 
-    .line 104
-    :cond_67
-    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getActivity()Landroidx/fragment/app/FragmentActivity;
+    .line 186
+    invoke-virtual {v2, v6}, Landroid/view/Window;->setNavigationBarColor(I)V
 
-    move-result-object p0
+    .line 187
+    invoke-virtual {v2}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    .line 105
-    if-eqz p0, :cond_94
+    move-result-object v0
 
-    .line 106
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    .line 188
+    instance-of v1, v0, Landroid/view/ViewGroup;
 
-    move-result-object p0
+    if-eqz v1, :cond_c9
 
-    .line 107
-    if-eqz p0, :cond_94
+    .line 189
+    check-cast v0, Landroid/view/ViewGroup;
 
-    .line 108
-    new-instance v1, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;
+    invoke-static {v0, v3}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->clearAppBarBackgrounds(Landroid/view/ViewGroup;I)V
 
-    move-object v6, v1
-
-    move v7, v5
-
-    move v8, v12
-
-    move v9, v13
-
-    move v10, v14
-
-    move v11, v0
-
-    invoke-direct/range {v6 .. v11}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryBackdropDrawable;-><init>(IIIII)V
-
-    invoke-virtual {p0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 109
-    invoke-virtual {p0, v5}, Landroid/view/Window;->setStatusBarColor(I)V
-
-    .line 110
-    invoke-virtual {p0, v13}, Landroid/view/Window;->setNavigationBarColor(I)V
-
-    .line 112
-    invoke-virtual {p0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    .line 193
+    :cond_c9
+    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getView()Landroid/view/View;
 
     move-result-object p0
 
-    .line 113
-    instance-of v0, p0, Landroid/view/ViewGroup;
+    .line 194
+    if-eqz p0, :cond_d2
 
-    if-eqz v0, :cond_94
+    .line 195
+    invoke-virtual {p0, v3}, Landroid/view/View;->setBackgroundColor(I)V
+    :try_end_d2
+    .catchall {:try_start_3 .. :try_end_d2} :catchall_d3
 
-    .line 114
-    check-cast p0, Landroid/view/ViewGroup;
+    .line 198
+    :cond_d2
+    goto :goto_d4
 
-    invoke-static {p0, v4}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->clearAppBarBackgrounds(Landroid/view/ViewGroup;I)V
-    :try_end_94
-    .catchall {:try_start_3 .. :try_end_94} :catchall_95
-
-    .line 119
-    :cond_94
-    goto :goto_96
-
-    .line 118
-    :catchall_95
+    .line 197
+    :catchall_d3
     move-exception p0
 
-    .line 120
-    :goto_96
+    .line 199
+    :goto_d4
     return-void
+.end method
+
+.method private static blend(IIF)I
+    .registers 7
+
+    .line 121
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    sub-float/2addr v0, p2
+
+    .line 122
+    invoke-static {p0}, Landroid/graphics/Color;->red(I)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    mul-float/2addr v1, v0
+
+    invoke-static {p1}, Landroid/graphics/Color;->red(I)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    mul-float/2addr v2, p2
+
+    add-float/2addr v1, v2
+
+    float-to-int v1, v1
+
+    .line 123
+    invoke-static {p0}, Landroid/graphics/Color;->green(I)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    mul-float/2addr v2, v0
+
+    invoke-static {p1}, Landroid/graphics/Color;->green(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    mul-float/2addr v3, p2
+
+    add-float/2addr v2, v3
+
+    float-to-int v2, v2
+
+    .line 124
+    invoke-static {p0}, Landroid/graphics/Color;->blue(I)I
+
+    move-result p0
+
+    int-to-float p0, p0
+
+    mul-float/2addr p0, v0
+
+    invoke-static {p1}, Landroid/graphics/Color;->blue(I)I
+
+    move-result p1
+
+    int-to-float p1, p1
+
+    mul-float/2addr p1, p2
+
+    add-float/2addr p0, p1
+
+    float-to-int p0, p0
+
+    .line 125
+    invoke-static {v1, v2, p0}, Landroid/graphics/Color;->rgb(III)I
+
+    move-result p0
+
+    return p0
 .end method
 
 .method private static clearAppBarBackgrounds(Landroid/view/ViewGroup;I)V
     .registers 8
 
-    .line 123
-    if-eqz p0, :cond_50
+    .line 202
+    if-eqz p0, :cond_4f
 
-    const/16 v0, 0x8
+    const/4 v0, 0x7
 
-    if-le p1, v0, :cond_7
+    if-le p1, v0, :cond_6
 
-    goto :goto_50
+    goto :goto_4f
 
-    .line 124
-    :cond_7
+    .line 203
+    :cond_6
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v0
 
-    .line 125
+    .line 204
     const/4 v1, 0x0
 
     move v2, v1
 
-    :goto_d
-    if-ge v2, v0, :cond_4f
+    :goto_c
+    if-ge v2, v0, :cond_4e
 
-    .line 126
+    .line 205
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
 
-    .line 127
-    if-nez v3, :cond_16
+    .line 206
+    if-nez v3, :cond_15
 
-    goto :goto_4c
+    goto :goto_4b
 
-    .line 128
-    :cond_16
+    .line 207
+    :cond_15
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
@@ -516,14 +684,14 @@
 
     move-result-object v4
 
-    .line 129
+    .line 208
     const-string v5, "AppBarLayout"
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v5
 
-    if-nez v5, :cond_3e
+    if-nez v5, :cond_3d
 
     const-string v5, "CollapsingToolbarLayout"
 
@@ -531,70 +699,264 @@
 
     move-result v5
 
-    if-nez v5, :cond_3e
+    if-nez v5, :cond_3d
 
-    .line 130
+    .line 209
     const-string v5, "CoordinatorLayout"
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v5
 
-    if-nez v5, :cond_3e
+    if-nez v5, :cond_3d
 
-    const-string v5, "NestedScrollView"
+    const-string v5, "Toolbar"
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_41
+    if-eqz v4, :cond_40
 
-    .line 131
-    :cond_3e
+    .line 210
+    :cond_3d
     invoke-virtual {v3, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 133
-    :cond_41
+    .line 212
+    :cond_40
     instance-of v4, v3, Landroid/view/ViewGroup;
 
-    if-eqz v4, :cond_4c
+    if-eqz v4, :cond_4b
 
-    .line 134
+    .line 213
     check-cast v3, Landroid/view/ViewGroup;
 
     add-int/lit8 v4, p1, 0x1
 
     invoke-static {v3, v4}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->clearAppBarBackgrounds(Landroid/view/ViewGroup;I)V
 
-    .line 125
-    :cond_4c
-    :goto_4c
+    .line 204
+    :cond_4b
+    :goto_4b
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_d
+    goto :goto_c
 
-    .line 137
+    .line 216
+    :cond_4e
+    return-void
+
+    .line 202
     :cond_4f
+    :goto_4f
     return-void
+.end method
 
-    .line 123
-    :cond_50
-    :goto_50
-    return-void
+.method public static getCustomAccent(Landroid/content/Context;)I
+    .registers 3
+
+    .line 78
+    const v0, -0xc74208
+
+    :try_start_3
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p0
+
+    const-string v1, "zest_theme_accent"
+
+    invoke-static {p0, v1, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result p0
+    :try_end_d
+    .catchall {:try_start_3 .. :try_end_d} :catchall_11
+
+    const/high16 v0, -0x1000000
+
+    or-int/2addr p0, v0
+
+    return p0
+
+    .line 79
+    :catchall_11
+    move-exception p0
+
+    .line 80
+    return v0
+.end method
+
+.method public static getCustomBadgeText(Landroid/content/Context;)Ljava/lang/String;
+    .registers 2
+
+    .line 113
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p0
+
+    const-string v0, "zest_theme_badge_text"
+
+    invoke-static {p0, v0}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 114
+    if-eqz p0, :cond_1b
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1b
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_1a
+    .catchall {:try_start_0 .. :try_end_1a} :catchall_1c
+
+    return-object p0
+
+    .line 116
+    :cond_1b
+    goto :goto_1d
+
+    .line 115
+    :catchall_1c
+    move-exception p0
+
+    .line 117
+    :goto_1d
+    const-string p0, "Custom Theme"
+
+    return-object p0
+.end method
+
+.method public static getCustomBgBottom(Landroid/content/Context;)I
+    .registers 3
+
+    .line 94
+    const v0, -0xfcf4ea
+
+    :try_start_3
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p0
+
+    const-string v1, "zest_theme_bg_bottom"
+
+    invoke-static {p0, v1, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result p0
+    :try_end_d
+    .catchall {:try_start_3 .. :try_end_d} :catchall_11
+
+    const/high16 v0, -0x1000000
+
+    or-int/2addr p0, v0
+
+    return p0
+
+    .line 95
+    :catchall_11
+    move-exception p0
+
+    .line 96
+    return v0
+.end method
+
+.method public static getCustomBgTop(Landroid/content/Context;)I
+    .registers 3
+
+    .line 86
+    const v0, -0xf8e1ca
+
+    :try_start_3
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p0
+
+    const-string v1, "zest_theme_bg_top"
+
+    invoke-static {p0, v1, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result p0
+    :try_end_d
+    .catchall {:try_start_3 .. :try_end_d} :catchall_11
+
+    const/high16 v0, -0x1000000
+
+    or-int/2addr p0, v0
+
+    return p0
+
+    .line 87
+    :catchall_11
+    move-exception p0
+
+    .line 88
+    return v0
+.end method
+
+.method public static getCustomGlowPercent(Landroid/content/Context;)I
+    .registers 3
+
+    .line 102
+    const/16 v0, 0x46
+
+    :try_start_2
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p0
+
+    const-string v1, "zest_theme_glow_alpha"
+
+    invoke-static {p0, v1, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result p0
+    :try_end_c
+    .catchall {:try_start_2 .. :try_end_c} :catchall_15
+
+    .line 103
+    if-gez p0, :cond_f
+
+    const/4 p0, 0x0
+
+    .line 104
+    :cond_f
+    const/16 v0, 0x64
+
+    if-le p0, v0, :cond_14
+
+    move p0, v0
+
+    .line 105
+    :cond_14
+    return p0
+
+    .line 106
+    :catchall_15
+    move-exception p0
+
+    .line 107
+    return v0
 .end method
 
 .method public static getThemeIndex(Landroid/content/Context;)I
     .registers 3
 
-    .line 60
+    .line 57
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return v0
 
-    .line 62
+    .line 59
     :cond_4
     :try_start_4
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -607,39 +969,87 @@
 
     move-result p0
     :try_end_e
-    .catchall {:try_start_4 .. :try_end_e} :catchall_15
+    .catchall {:try_start_4 .. :try_end_e} :catchall_16
 
-    .line 63
-    if-ltz p0, :cond_14
+    .line 60
+    if-ltz p0, :cond_15
 
     const/4 v1, 0x6
 
-    if-ge p0, v1, :cond_14
+    if-lt p0, v1, :cond_14
 
-    move v0, p0
+    goto :goto_15
 
+    .line 61
     :cond_14
+    return p0
+
+    .line 60
+    :cond_15
+    :goto_15
     return v0
 
-    .line 64
-    :catchall_15
+    .line 62
+    :catchall_16
     move-exception p0
 
-    .line 65
+    .line 63
+    return v0
+.end method
+
+.method public static isCustomEnabled(Landroid/content/Context;)Z
+    .registers 3
+
+    .line 68
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_4
+
+    return v0
+
+    .line 70
+    :cond_4
+    :try_start_4
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p0
+
+    const-string v1, "zest_theme_custom_enabled"
+
+    invoke-static {p0, v1, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result p0
+    :try_end_e
+    .catchall {:try_start_4 .. :try_end_e} :catchall_13
+
+    const/4 v1, 0x1
+
+    if-ne p0, v1, :cond_12
+
+    move v0, v1
+
+    :cond_12
+    return v0
+
+    .line 71
+    :catchall_13
+    move-exception p0
+
+    .line 72
     return v0
 .end method
 
 .method public static isDarkMode(Landroid/content/Context;)Z
     .registers 3
 
-    .line 70
+    .line 51
     const/4 v0, 0x1
 
     if-nez p0, :cond_4
 
     return v0
 
-    .line 71
+    .line 52
     :cond_4
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -653,7 +1063,7 @@
 
     and-int/lit8 p0, p0, 0x30
 
-    .line 72
+    .line 53
     const/16 v1, 0x20
 
     if-ne p0, v1, :cond_15
@@ -668,36 +1078,115 @@
 .end method
 
 .method public static styleHeroCard(Landroid/content/Context;Landroid/view/View;Landroid/view/View;Ljava/lang/String;I)V
-    .registers 15
+    .registers 14
 
-    .line 140
-    if-eqz p0, :cond_73
+    .line 219
+    if-nez p0, :cond_3
 
-    if-nez p1, :cond_5
+    return-void
 
-    goto :goto_73
+    .line 222
+    :cond_3
+    nop
 
-    .line 142
-    :cond_5
+    .line 223
+    :try_start_4
+    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->isCustomEnabled(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2c
+
+    .line 224
+    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getCustomAccent(Landroid/content/Context;)I
+
+    move-result p3
+
+    .line 225
+    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getCustomBgTop(Landroid/content/Context;)I
+
+    move-result p4
+
+    .line 226
+    const v0, 0x3eb33333    # 0.35f
+
+    invoke-static {p4, p3, v0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->blend(IIF)I
+
+    move-result v0
+
+    .line 227
+    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getCustomBgBottom(Landroid/content/Context;)I
+
+    move-result v1
+
+    const v2, 0x3f0ccccd    # 0.55f
+
+    invoke-static {v1, p3, v2}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->blend(IIF)I
+
+    move-result v1
+
+    .line 228
+    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->getCustomBadgeText(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
+
+    move v4, p4
+
+    move v5, v0
+
+    move v6, v1
+
+    goto :goto_47
+
+    .line 230
+    :cond_2c
     const/4 v0, 0x0
 
-    if-ltz p4, :cond_b
+    if-ltz p4, :cond_32
 
     const/4 v1, 0x6
 
-    if-lt p4, v1, :cond_c
+    if-lt p4, v1, :cond_33
 
-    :cond_b
+    :cond_32
     move p4, v0
 
-    .line 143
-    :cond_c
-    :try_start_c
+    .line 231
+    :cond_33
     sget-object v1, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->DARK_PALETTES:[[I
 
     aget-object p4, v1, p4
 
-    .line 144
+    .line 232
+    aget v0, p4, v0
+
+    .line 233
+    const/4 v1, 0x1
+
+    aget v1, p4, v1
+
+    .line 234
+    const/4 v2, 0x2
+
+    aget v2, p4, v2
+
+    .line 235
+    const/4 v3, 0x3
+
+    aget p4, p4, v3
+
+    move v4, v0
+
+    move v5, v1
+
+    move v6, v2
+
+    move-object v2, p3
+
+    move p3, p4
+
+    .line 237
+    :goto_47
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -708,118 +1197,120 @@
 
     iget p0, p0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 146
-    new-instance v8, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;
+    .line 238
+    if-eqz p1, :cond_61
 
-    aget v2, p4, v0
+    .line 239
+    new-instance p4, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;
 
-    const/4 v0, 0x1
+    const/high16 v0, 0x41e00000    # 28.0f
 
-    aget v3, p4, v0
+    mul-float v8, p0, v0
 
-    const/4 v1, 0x2
+    move-object v3, p4
 
-    aget v4, p4, v1
+    move v7, p3
 
-    const/4 v9, 0x3
+    invoke-direct/range {v3 .. v8}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;-><init>(IIIIF)V
 
-    aget v5, p4, v9
+    invoke-virtual {p1, p4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const/high16 v1, 0x41d00000    # 26.0f
-
-    mul-float v6, p0, v1
-
-    const/high16 v1, 0x3fc00000    # 1.5f
-
-    mul-float v7, p0, v1
-
-    move-object v1, v8
-
-    invoke-direct/range {v1 .. v7}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper$LuxuryHeroDrawable;-><init>(IIIIFF)V
-
-    .line 150
-    invoke-virtual {p1, v8}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 151
-    const/high16 v1, 0x41200000    # 10.0f
-
-    mul-float/2addr v1, p0
-
-    invoke-virtual {p1, v1}, Landroid/view/View;->setElevation(F)V
-
-    .line 153
+    .line 241
+    :cond_61
     instance-of p1, p2, Landroid/widget/TextView;
 
-    if-eqz p1, :cond_70
+    if-eqz p1, :cond_93
 
-    .line 154
+    .line 242
     check-cast p2, Landroid/widget/TextView;
 
-    .line 155
-    if-eqz p3, :cond_47
+    .line 243
+    if-eqz v2, :cond_6c
 
-    invoke-virtual {p2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p2, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 156
-    :cond_47
+    .line 244
+    :cond_6c
     new-instance p1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 157
-    const p3, 0x3dffffff    # 0.12499999f
+    .line 245
+    const/high16 p4, 0x41800000    # 16.0f
 
-    invoke-virtual {p1, p3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    mul-float/2addr p4, p0
 
-    .line 158
-    const/high16 p3, 0x42200000    # 40.0f
+    invoke-virtual {p1, p4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    mul-float/2addr p3, p0
+    .line 246
+    const/16 p4, 0x34
 
-    invoke-virtual {p1, p3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    invoke-static {p3, p4}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->withAlpha(II)I
 
-    .line 159
-    const p3, 0x3f99999a    # 1.2f
+    move-result p4
 
-    mul-float/2addr p0, p3
+    invoke-virtual {p1, p4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    float-to-int p0, p0
+    .line 247
+    const/high16 p4, 0x3f800000    # 1.0f
 
-    invoke-static {v0, p0}, Ljava/lang/Math;->max(II)I
+    invoke-static {p4, p0}, Ljava/lang/Math;->max(FF)F
 
     move-result p0
 
-    aget p3, p4, v9
+    float-to-int p0, p0
 
-    const p4, 0xffffff
+    const/16 p4, 0x8c
 
-    and-int/2addr p3, p4
+    invoke-static {p3, p4}, Lio/mesalabs/unica/settings/exclusive/ZestLuxuryThemeHelper;->withAlpha(II)I
 
-    const/high16 p4, -0x45000000    # -0.001953125f
-
-    or-int/2addr p3, p4
+    move-result p3
 
     invoke-virtual {p1, p0, p3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 160
+    .line 248
     invoke-virtual {p2, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-    :try_end_70
-    .catchall {:try_start_c .. :try_end_70} :catchall_71
+    :try_end_93
+    .catchall {:try_start_4 .. :try_end_93} :catchall_94
 
-    .line 163
-    :cond_70
-    goto :goto_72
+    .line 251
+    :cond_93
+    goto :goto_95
 
-    .line 162
-    :catchall_71
+    .line 250
+    :catchall_94
     move-exception p0
 
-    .line 164
-    :goto_72
+    .line 252
+    :goto_95
     return-void
+.end method
 
-    .line 140
-    :cond_73
-    :goto_73
-    return-void
+.method private static withAlpha(II)I
+    .registers 3
+
+    .line 129
+    if-gez p1, :cond_3
+
+    const/4 p1, 0x0
+
+    .line 130
+    :cond_3
+    const/16 v0, 0xff
+
+    if-le p1, v0, :cond_8
+
+    move p1, v0
+
+    .line 131
+    :cond_8
+    const v0, 0xffffff
+
+    and-int/2addr p0, v0
+
+    shl-int/lit8 p1, p1, 0x18
+
+    or-int/2addr p0, p1
+
+    return p0
 .end method
