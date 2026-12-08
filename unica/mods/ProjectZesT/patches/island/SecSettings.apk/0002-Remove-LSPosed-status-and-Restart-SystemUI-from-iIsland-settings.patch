@@ -235,7 +235,7 @@ index fbf837c..899ec1e 100644
 diff --git a/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali b/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali
 --- a/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali
 +++ b/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali
-@@ -97,11 +97,18 @@
+@@ -97,13 +97,20 @@
  .method public static context()Landroid/content/Context;
      .registers 2
  
@@ -258,3 +258,15 @@ diff --git a/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali
      return-object v0
  
      :cond_7
+diff --git a/smali_classes5/dev/android/dynamicisland/settings/NativeIslandToggle.smali b/smali_classes5/dev/android/dynamicisland/settings/NativeIslandToggle.smali
+--- a/smali_classes5/dev/android/dynamicisland/settings/NativeIslandToggle.smali
++++ b/smali_classes5/dev/android/dynamicisland/settings/NativeIslandToggle.smali
+@@ -26,7 +26,7 @@
+ 
+     const-string v1, "unica_dynamic_island"
+ 
+-    const/4 v3, 0x0
++    const/4 v3, 0x1
+ 
+     invoke-static {v0, v1, v3}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
