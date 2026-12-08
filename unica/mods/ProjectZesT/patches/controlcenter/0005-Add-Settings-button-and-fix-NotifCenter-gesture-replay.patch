@@ -1,0 +1,438 @@
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Add Settings gear button to Control Center 2.73, fix NotifCenter swipe replay & keep real status bar icons
+
+1. CCView.smali: draw native "gear" Settings button beside Power (301.84f, 36.49f)
+   and open android.settings.SETTINGS via ConnState.openSettings() on tap.
+2. NotifCenter.smali: replace no-op XposedBridge.invokeOriginalMethod() in route()
+   with guarded direct View.dispatchTouchEvent(p2) replay so swipe-up to close
+   Notification Center and swipe-sideways to Control Center work natively.
+3. NotifCenter.smali: disable incomplete fake drawStatus() and stop hiding real
+   SystemUI status bar icons so NFC, Bluetooth, Wi-Fi, Alarm, etc. never go missing.
+
+diff --git a/smali_classes6/dev/flexy/controlcenter/CCView.smali b/smali_classes6/dev/flexy/controlcenter/CCView.smali
+index 9c881642b..7ceaef290 100644
+--- a/smali_classes6/dev/flexy/controlcenter/CCView.smali
++++ b/smali_classes6/dev/flexy/controlcenter/CCView.smali
+@@ -853,6 +853,10 @@
+ 
+ .field private final powerR:Landroid/graphics/RectF;
+ 
++.field private final settingsPress:Ldev/flexy/controlcenter/Glass$Press;
++
++.field private final settingsR:Landroid/graphics/RectF;
++
+ .field private presentedF:F
+ 
+ .field private final prewarm:Ljava/lang/Runnable;
+@@ -1051,6 +1055,8 @@
+ 
+ .field private tPower:Z
+ 
++.field private tSettings:Z
++
+ .field private tablet:Z
+ 
+ .field private target:I
+@@ -1797,6 +1803,12 @@
+ 
+     iput-object v0, p0, Ldev/flexy/controlcenter/CCView;->powerR:Landroid/graphics/RectF;
+ 
++    new-instance v0, Landroid/graphics/RectF;
++
++    invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
++
++    iput-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsR:Landroid/graphics/RectF;
++
+     .line 1040
+     new-instance v0, Ldev/flexy/controlcenter/Glass$Press;
+ 
+@@ -1811,6 +1823,12 @@
+ 
+     iput-object v0, p0, Ldev/flexy/controlcenter/CCView;->powerPress:Ldev/flexy/controlcenter/Glass$Press;
+ 
++    new-instance v0, Ldev/flexy/controlcenter/Glass$Press;
++
++    invoke-direct {v0}, Ldev/flexy/controlcenter/Glass$Press;-><init>()V
++
++    iput-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsPress:Ldev/flexy/controlcenter/Glass$Press;
++
+     .line 1044
+     new-instance v0, Landroid/graphics/RectF;
+ 
+@@ -4520,6 +4538,14 @@
+ 
+     move-result v0
+ 
++    if-nez v0, :cond_6
++
++    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsR:Landroid/graphics/RectF;
++
++    invoke-static {v0, p2, p3}, Ldev/flexy/controlcenter/CCView;->inflate(Landroid/graphics/RectF;FF)Z
++
++    move-result v0
++
+     if-eqz v0, :cond_9
+ 
+     .line 6149
+@@ -4537,13 +4563,38 @@
+ 
+     iput-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tPower:Z
+ 
++    if-nez v0, :cond_zest_not_set_dn
++
++    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsR:Landroid/graphics/RectF;
++
++    invoke-static {v0, p2, p3}, Ldev/flexy/controlcenter/CCView;->inflate(Landroid/graphics/RectF;FF)Z
++
++    move-result v0
++
++    goto :goto_zest_set_dn
++
++    :cond_zest_not_set_dn
++    const/4 v0, 0x0
++
++    :goto_zest_set_dn
++    iput-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tSettings:Z
++
+     .line 6151
+     iget-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tPower:Z
+ 
+-    if-eqz v0, :cond_8
++    if-eqz v0, :cond_zest_chk_set_p
+ 
+     iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->powerPress:Ldev/flexy/controlcenter/Glass$Press;
+ 
++    goto :goto_1
++
++    :cond_zest_chk_set_p
++    iget-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tSettings:Z
++
++    if-eqz v0, :cond_8
++
++    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsPress:Ldev/flexy/controlcenter/Glass$Press;
++
+     :goto_1
+     invoke-virtual {v0, p2, p3}, Ldev/flexy/controlcenter/Glass$Press;->down(FF)V
+ 
+@@ -5260,6 +5311,18 @@
+ 
+     or-int/2addr v6, v7
+ 
++    move-object/from16 v0, p0
++
++    iget-object v7, v0, Ldev/flexy/controlcenter/CCView;->settingsPress:Ldev/flexy/controlcenter/Glass$Press;
++
++    move-wide/from16 v0, p7
++
++    invoke-virtual {v7, v0, v1}, Ldev/flexy/controlcenter/Glass$Press;->step(J)Z
++
++    move-result v7
++
++    or-int/2addr v6, v7
++
+     .line 4376
+     move-object/from16 v0, p0
+ 
+@@ -5365,6 +5428,30 @@
+ 
+     invoke-direct/range {v6 .. v11}, Ldev/flexy/controlcenter/CCView;->drawChromeButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ldev/flexy/controlcenter/Glass$Press;Ljava/lang/String;F)V
+ 
++    move-object/from16 v0, p0
++
++    iget-object v8, v0, Ldev/flexy/controlcenter/CCView;->settingsR:Landroid/graphics/RectF;
++
++    invoke-virtual {v8}, Landroid/graphics/RectF;->isEmpty()Z
++
++    move-result v6
++
++    if-nez v6, :cond_zest_skip_set_draw
++
++    move-object/from16 v0, p0
++
++    iget-object v9, v0, Ldev/flexy/controlcenter/CCView;->settingsPress:Ldev/flexy/controlcenter/Glass$Press;
++
++    const-string v10, "gear"
++
++    move-object/from16 v6, p0
++
++    move-object/from16 v7, p1
++
++    invoke-direct/range {v6 .. v11}, Ldev/flexy/controlcenter/CCView;->drawChromeButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ldev/flexy/controlcenter/Glass$Press;Ljava/lang/String;F)V
++
++    :cond_zest_skip_set_draw
++
+     .line 4386
+     :cond_3
+     const v6, 0x3a83126f    # 0.001f
+@@ -12409,6 +12496,10 @@
+ 
+     invoke-virtual {v0}, Ldev/flexy/controlcenter/Glass$Press;->up()V
+ 
++    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsPress:Ldev/flexy/controlcenter/Glass$Press;
++
++    invoke-virtual {v0}, Ldev/flexy/controlcenter/Glass$Press;->up()V
++
+     .line 6718
+     :cond_6
+     iget v0, p0, Ldev/flexy/controlcenter/CCView;->target:I
+@@ -16279,6 +16370,10 @@
+ 
+     invoke-virtual {v0}, Landroid/graphics/RectF;->setEmpty()V
+ 
++    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsR:Landroid/graphics/RectF;
++
++    invoke-virtual {v0}, Landroid/graphics/RectF;->setEmpty()V
++
+     .line 2993
+     :goto_4
+     const/4 v0, 0x0
+@@ -16380,6 +16475,58 @@
+     invoke-virtual {v1, v2, v3, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
+ 
+     .line 2989
++    iget-object v1, p0, Ldev/flexy/controlcenter/CCView;->settingsR:Landroid/graphics/RectF;
++
++    const v2, 0x4396eb85    # 301.84f
++
++    invoke-virtual {p0, v2}, Ldev/flexy/controlcenter/CCView;->sx(F)F
++
++    move-result v2
++
++    const/high16 v3, 0x40000000    # 2.0f
++
++    div-float v3, v0, v3
++
++    sub-float/2addr v2, v3
++
++    const v3, 0x4211f5c3    # 36.49f
++
++    invoke-virtual {p0, v3}, Ldev/flexy/controlcenter/CCView;->sy(F)F
++
++    move-result v3
++
++    const/high16 v4, 0x40000000    # 2.0f
++
++    div-float v4, v0, v4
++
++    sub-float/2addr v3, v4
++
++    const v4, 0x4396eb85    # 301.84f
++
++    invoke-virtual {p0, v4}, Ldev/flexy/controlcenter/CCView;->sx(F)F
++
++    move-result v4
++
++    const/high16 v5, 0x40000000    # 2.0f
++
++    div-float v5, v0, v5
++
++    add-float/2addr v4, v5
++
++    const v5, 0x4211f5c3    # 36.49f
++
++    invoke-virtual {p0, v5}, Ldev/flexy/controlcenter/CCView;->sy(F)F
++
++    move-result v5
++
++    const/high16 v6, 0x40000000    # 2.0f
++
++    div-float v6, v0, v6
++
++    add-float/2addr v5, v6
++
++    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
++
+     iget-object v1, p0, Ldev/flexy/controlcenter/CCView;->powerR:Landroid/graphics/RectF;
+ 
+     const v2, 0x43aaeb85    # 341.84f
+@@ -17966,10 +18113,19 @@
+     .line 6286
+     iget-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tPower:Z
+ 
+-    if-eqz v0, :cond_c
++    if-eqz v0, :cond_zest_mv_set
+ 
+     iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->powerPress:Ldev/flexy/controlcenter/Glass$Press;
+ 
++    goto :goto_2
++
++    :cond_zest_mv_set
++    iget-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tSettings:Z
++
++    if-eqz v0, :cond_c
++
++    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsPress:Ldev/flexy/controlcenter/Glass$Press;
++
+     :goto_2
+     invoke-virtual {v0}, Ldev/flexy/controlcenter/Glass$Press;->up()V
+ 
+@@ -26758,10 +26914,19 @@
+     :pswitch_6
+     iget-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tPower:Z
+ 
+-    if-eqz v0, :cond_8
++    if-eqz v0, :cond_zest_up_set
+ 
+     iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->powerPress:Ldev/flexy/controlcenter/Glass$Press;
+ 
++    goto :goto_2
++
++    :cond_zest_up_set
++    iget-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tSettings:Z
++
++    if-eqz v0, :cond_8
++
++    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->settingsPress:Ldev/flexy/controlcenter/Glass$Press;
++
+     :goto_2
+     invoke-virtual {v0}, Ldev/flexy/controlcenter/Glass$Press;->up()V
+ 
+@@ -26782,7 +26947,7 @@
+     :try_start_5
+     iget-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tPower:Z
+ 
+-    if-eqz v0, :cond_9
++    if-eqz v0, :cond_zest_tap_set
+ 
+     invoke-static {p0}, Ldev/flexy/controlcenter/FeatureLaunchers;->onPowerTap(Ldev/flexy/controlcenter/CCView;)V
+     :try_end_5
+@@ -26791,6 +26956,25 @@
+ 
+     goto/16 :goto_0
+ 
++    :cond_zest_tap_set
++    :try_start_zest_set
++    iget-boolean v0, p0, Ldev/flexy/controlcenter/CCView;->tSettings:Z
++
++    if-eqz v0, :cond_9
++
++    const-string v0, "android.settings.SETTINGS"
++
++    filled-new-array {v0}, [Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0}, Ldev/flexy/controlcenter/ConnState;->openSettings([Ljava/lang/String;)V
++    :try_end_zest_set
++    .catch Ljava/lang/Throwable; {:try_start_zest_set .. :try_end_zest_set} :catch_1
++    .catchall {:try_start_zest_set .. :try_end_zest_set} :catchall_0
++
++    goto/16 :goto_0
++
+     .line 6657
+     :catch_1
+     move-exception v0
+diff --git a/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
+index 4e57c1bc1..7a7181289 100644
+--- a/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
++++ b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
+@@ -387,6 +387,8 @@
+ 
+ .field private static owning:Z
+ 
++.field private static replaying:Z
++
+ .field private static registered:Z
+ 
+ .field private static scannedAt:J
+@@ -1052,17 +1054,17 @@
+     sput-object v1, Ldev/flexy/controlcenter/NotifCenter;->AT_ME:[I
+ 
+     .line 997
+-    const-string v20, "privacy_container"
++    const-string v20, "_zest_keep_privacy_container"
+ 
+     const-string v21, "carrier_group"
+ 
+     const-string v2, "notification_stack_scroller"
+ 
+-    const-string v3, "shade_header"
++    const-string v3, "_zest_keep_shade_header"
+ 
+-    const-string v4, "shade_header_root"
++    const-string v4, "_zest_keep_shade_header_root"
+ 
+-    const-string v5, "split_shade_status_bar"
++    const-string v5, "_zest_keep_split_shade_status_bar"
+ 
+     const-string v6, "qs_header"
+ 
+@@ -1088,9 +1090,9 @@
+ 
+     const-string v17, "notification_panel_header"
+ 
+-    const-string v18, "quick_qs_status_icons"
++    const-string v18, "_zest_keep_quick_qs_status_icons"
+ 
+-    const-string v19, "shade_header_system_icons"
++    const-string v19, "_zest_keep_shade_header_system_icons"
+ 
+     filled-new-array/range {v2 .. v21}, [Ljava/lang/String;
+ 
+@@ -1115,9 +1117,9 @@
+ 
+     const-string v7, "NotificationsScrim"
+ 
+-    const-string v8, "ShadeHeader"
++    const-string v8, "_zest_keep_ShadeHeader"
+ 
+-    const-string v9, "StatusBarHeader"
++    const-string v9, "_zest_keep_StatusBarHeader"
+ 
+     const-string v10, "QSHeader"
+ 
+@@ -9862,6 +9864,8 @@
+ .method private drawStatus(Landroid/graphics/Canvas;F)V
+     .locals 19
+ 
++    return-void
++
+     .line 2369
+     move-object/from16 v0, p0
+ 
+@@ -20337,6 +20341,15 @@
+         }
+     .end annotation
+ 
++    sget-boolean v0, Ldev/flexy/controlcenter/NotifCenter;->replaying:Z
++
++    if-eqz v0, :cond_zest_no_replay
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_zest_no_replay
+     .line 795
+     sget-object v0, Ldev/flexy/controlcenter/NotifCenter;->self:Ljava/lang/ref/WeakReference;
+ 
+@@ -20532,16 +20545,14 @@
+ 
+     .line 830
+     :try_start_1
+-    iget-object p0, p0, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->method:Ljava/lang/reflect/Member;
++    sput-boolean v2, Ldev/flexy/controlcenter/NotifCenter;->replaying:Z
+ 
+-    filled-new-array {p2}, [Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    invoke-static {p0, p1, v0}, Lde/robv/android/xposed/XposedBridge;->invokeOriginalMethod(Ljava/lang/reflect/Member;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {p1, p2}, Landroid/view/View;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+     :try_end_1
+     .catchall {:try_start_1 .. :try_end_1} :catchall_0
+ 
++    sput-boolean v3, Ldev/flexy/controlcenter/NotifCenter;->replaying:Z
++
+     .line 832
+     invoke-virtual {p2}, Landroid/view/MotionEvent;->recycle()V
+ 
+@@ -20555,6 +20566,8 @@
+     :catchall_0
+     move-exception p0
+ 
++    sput-boolean v3, Ldev/flexy/controlcenter/NotifCenter;->replaying:Z
++
+     invoke-virtual {p2}, Landroid/view/MotionEvent;->recycle()V
+ 
+     .line 833
