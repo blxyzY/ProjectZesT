@@ -8,6 +8,6 @@
     <SecSwitchPreference android:title="@string/zest_set_066" android:key="ioneui_anim_spring_coalesce" android:summary="@string/zest_set_067" android:defaultValue="false" android:persistent="false" />
     <SecSwitchPreference android:title="@string/zest_set_068" android:key="ioneui_anim_retarget" android:summary="@string/zest_set_069" android:defaultValue="true" android:persistent="false" />
     <SecSwitchPreference android:title="@string/zest_set_070" android:key="ioneui_anim_time_dilate" android:summary="@string/zest_set_071" android:defaultValue="true" android:persistent="false" />
-    <SecSwitchPreference android:title="@string/zest_set_072" android:key="ioneui_anim_shell_fix" android:summary="@string/zest_set_073" android:defaultValue="false" android:persistent="false" />
+    <SecSwitchPreference android:title="@string/zest_set_072" android:key="ioneui_anim_shell_fix" android:summary="@string/zest_set_073" android:defaultValue="true" android:persistent="false" />
     <SecSwitchPreference android:title="@string/zest_set_074" android:key="ioneui_anim_recents_fix" android:summary="@string/zest_set_075" android:defaultValue="false" android:persistent="false" />
 </PreferenceScreen>
