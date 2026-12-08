@@ -84,7 +84,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/island/DynamicIslandPreferenceCont
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/island/DynamicIslandPreferenceController.smali
-@@ -0,0 +1,276 @@
+@@ -0,0 +1,278 @@
 +.class public final Lio/mesalabs/unica/island/DynamicIslandPreferenceController;
 +.super Lcom/android/settings/core/TogglePreferenceController;
 +.source "DynamicIslandPreferenceController.java"
@@ -264,11 +264,13 @@ new file mode 100644
 +
 +    const-string v1, "unica_dynamic_island"
 +
-+    const/4 v2, 0x0
++    const/4 v2, 0x1
 +
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
 +    move-result v0
++
++    const/4 v2, 0x0
 +
 +    const/4 v1, 0x1
 +
