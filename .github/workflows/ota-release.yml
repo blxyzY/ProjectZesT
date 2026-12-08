@@ -219,6 +219,17 @@ jobs:
           df -h
           free -h
 
+      - name: Install GitHub CLI
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          if ! command -v gh >/dev/null 2>&1; then
+            VER=2.63.2
+            curl -fsSL "https://github.com/cli/cli/releases/download/v${VER}/gh_${VER}_linux_amd64.tar.gz" \
+              | sudo tar -xz -C /usr/local --strip-components=1
+          fi
+          gh --version
+
       - name: Download previous target_files.zip (if incremental)
         if: inputs.ota_mode == 'incremental' || inputs.ota_mode == 'both'
         shell: bash
