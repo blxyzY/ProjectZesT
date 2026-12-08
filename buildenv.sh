@@ -7,7 +7,7 @@
 _GET_SRC_DIR()
 {
     local TOPFILE="unica/configs/version.sh"
-    if [ -n "$SRC_DIR" ] && [ -f "$SRC_DIR/$TOPFILE" ]; then
+    if [ -n "${SRC_DIR:-}" ] && [ -f "$SRC_DIR/$TOPFILE" ]; then
         # The following circumlocution ensures we remove symlinks from SRC_DIR.
         (cd "$SRC_DIR"; PWD= /bin/pwd)
     else
