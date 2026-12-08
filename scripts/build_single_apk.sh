@@ -125,8 +125,8 @@ _NORM_REL()
     while [[ "${f:0:1}" == "/" ]]; do
         f="${f:1}"
     done
-    if [ "$p" = "system" ]; then
-        f="${f#system/}"
+    if [ "$p" = "system" ] || [ "$p" = "system_ext" ]; then
+        f="${f#"$p"/}"
     fi
     echo "$p/$f"
 }
@@ -258,6 +258,7 @@ _RUN_CUSTOMIZE_SCRIPT()
             if _IS_TARGET "$1" "$2"; then
                 _CLEAR_NON_TARGET
                 _REAL_APPLY_PATCH "$@" || exit 1
+                echo "patch" >> "$APKTOOL_DIR/.applied_ops"
             else
                 _MARK_NON_TARGET
                 return 0
@@ -269,6 +270,7 @@ _RUN_CUSTOMIZE_SCRIPT()
             if _IS_TARGET "$1" "$2"; then
                 _CLEAR_NON_TARGET
                 _REAL_SMALI_PATCH "$@" || exit 1
+                echo "smali_patch" >> "$APKTOOL_DIR/.applied_ops"
             else
                 _MARK_NON_TARGET
                 return 0
@@ -375,6 +377,7 @@ _APPLY_SMALI_FOR_TARGET()
     while IFS= read -r p; do
         [ -n "$p" ] || continue
         _REAL_APPLY_PATCH "$PARTITION" "$FILE" "$p"
+        echo "patch" >> "$APKTOOL_DIR/.applied_ops"
     done < <(find "$PATCHES_PATH/$TARGET" -type f -name "*.patch" | sort -n)
 }
 
@@ -416,7 +419,7 @@ _PROCESS_MODULE_ROOT()
         fi
 
         LOG_STEP_OUT
-    done < <(find "$ROOT_DIR" -mindepth 1 -maxdepth 1 -type d | sort)
+    done < <(find "$ROOT_DIR" -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
 }
 
 # Run all 4 module roots in exact make_rom.sh order
@@ -424,6 +427,14 @@ _PROCESS_MODULE_ROOT "$SRC_DIR/platform/$TARGET_PLATFORM/patches"
 _PROCESS_MODULE_ROOT "$SRC_DIR/target/$TARGET_CODENAME/patches"
 _PROCESS_MODULE_ROOT "$SRC_DIR/unica/patches"
 _PROCESS_MODULE_ROOT "$SRC_DIR/unica/mods"
+
+APPLIED_PATCHES=0
+APPLIED_SMALI=0
+if [ -f "$APKTOOL_DIR/.applied_ops" ]; then
+    APPLIED_PATCHES="$(grep -c '^patch$' "$APKTOOL_DIR/.applied_ops" || true)"
+    APPLIED_SMALI="$(grep -c '^smali_patch$' "$APKTOOL_DIR/.applied_ops" || true)"
+fi
+LOG "- Summary for $TARGET_BASENAME: ${APPLIED_PATCHES} .patch file(s), ${APPLIED_SMALI} SMALI_PATCH op(s) applied"
 
 # Rebuild & sign/zipalign ONLY this APK/JAR
 LOG "- Rebuilding $TARGET_BASENAME"
