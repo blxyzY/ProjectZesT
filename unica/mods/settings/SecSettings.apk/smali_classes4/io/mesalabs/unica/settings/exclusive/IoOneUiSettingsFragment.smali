@@ -256,7 +256,7 @@
     invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_anim_spring_coalesce"
-    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_anim_retarget"
     invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
@@ -538,7 +538,7 @@
     const-string v4, "ioneui_anim_time_dilate"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const-string v4, "ioneui_anim_spring_coalesce"
-    invoke-static {v1, v4, v3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const-string v4, "ioneui_app_genie_droplet"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const-string v4, "ioneui_app_genie_trajectory"

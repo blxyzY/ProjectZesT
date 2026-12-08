@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Fix Control Center master ON/OFF toggle in NativeBridge.syncSplitState
+
+diff --git a/smali_classes6/dev/flexy/controlcenter/NativeBridge.smali b/smali_classes6/dev/flexy/controlcenter/NativeBridge.smali
+--- a/smali_classes6/dev/flexy/controlcenter/NativeBridge.smali
++++ b/smali_classes6/dev/flexy/controlcenter/NativeBridge.smali
+@@ -1774,6 +1774,10 @@
+     .line 133
+     sget v1, Ldev/flexy/controlcenter/NativeBridge;->realSplitState:I
+ 
++    invoke-static {v0, v1}, Ldev/flexy/controlcenter/NativeBridge;->filterSplitState(Landroid/view/View;I)I
++
++    move-result v1
++
+     invoke-static {v0, v1}, Ldev/flexy/controlcenter/ControlCenter;->onSplitState(Landroid/view/View;I)V
+     :try_end_0
+     .catchall {:try_start_0 .. :try_end_0} :catchall_0

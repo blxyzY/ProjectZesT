@@ -232,3 +232,29 @@ index fbf837c..899ec1e 100644
      .line 187
      sget-object v9, Ldev/android/dynamicisland/settings/SettingsSearchCatalog$Route;->HOME:Ldev/android/dynamicisland/settings/SettingsSearchCatalog$Route;
  
+diff --git a/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali b/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali
+--- a/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali
++++ b/smali_classes5/dev/android/dynamicisland/settings/GlobalPrefs.smali
+@@ -97,11 +97,18 @@
+ .method public static context()Landroid/content/Context;
+     .registers 2
+ 
+     .line 17
+     sget-object v0, Ldev/android/dynamicisland/settings/GlobalPrefs;->context:Landroid/content/Context;
+ 
+-    if-eqz v0, :cond_7
++    if-nez v0, :cond_app_ok
+ 
+-    sget-object v0, Ldev/android/dynamicisland/settings/GlobalPrefs;->context:Landroid/content/Context;
++    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
+ 
++    move-result-object v0
++
++    if-eqz v0, :cond_7
++
++    sput-object v0, Ldev/android/dynamicisland/settings/GlobalPrefs;->context:Landroid/content/Context;
++
++    :cond_app_ok
+     return-object v0
+ 
+     :cond_7
