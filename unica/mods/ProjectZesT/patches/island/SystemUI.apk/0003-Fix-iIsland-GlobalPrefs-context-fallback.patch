@@ -1,28 +1,196 @@
 From: ProjectZesT <zest@local>
-Subject: [PATCH] Add ActivityThread.currentApplication() fallback in SystemUI iIsland GlobalPrefs.context()
+Subject: [PATCH] Fix SystemUI iIsland GlobalPrefs, prevent auto-disable, hide NowBar & hide on Lockscreen/ControlCenter/NotifCenter
 
+diff --git a/smali_classes6/dev/android/dynamicisland/island/IslandController.smali b/smali_classes6/dev/android/dynamicisland/island/IslandController.smali
+index 5c087be6b..aa3e21548 100644
+--- a/smali_classes6/dev/android/dynamicisland/island/IslandController.smali
++++ b/smali_classes6/dev/android/dynamicisland/island/IslandController.smali
+@@ -3767,6 +3767,12 @@
+     :goto_0
+     invoke-virtual {v0, v1}, Ldev/android/dynamicisland/island/source/EventSource;->setShadeOpen(Z)V
+ 
++    sput-boolean v1, Ldev/android/dynamicisland/island/IslandPlacement;->shadeOpen:Z
++
++    iget-object v0, p0, Ldev/android/dynamicisland/island/IslandController;->placement:Ldev/android/dynamicisland/island/IslandPlacement;
++
++    invoke-virtual {v0}, Ldev/android/dynamicisland/island/IslandPlacement;->updateSuppression()V
++
+     .line 449
+     iget-object v0, p0, Ldev/android/dynamicisland/island/IslandController;->placement:Ldev/android/dynamicisland/island/IslandPlacement;
+ 
+diff --git a/smali_classes6/dev/android/dynamicisland/island/IslandPlacement.smali b/smali_classes6/dev/android/dynamicisland/island/IslandPlacement.smali
+index 76da9e1eb..a5be8b23e 100644
+--- a/smali_classes6/dev/android/dynamicisland/island/IslandPlacement.smali
++++ b/smali_classes6/dev/android/dynamicisland/island/IslandPlacement.smali
+@@ -40,6 +40,8 @@
+ 
+ .field private barState:I
+ 
++.field public static shadeOpen:Z
++
+ .field private centerXPortrait:F
+ 
+ .field private centerYPortrait:F
+@@ -2821,21 +2823,6 @@
+     move-result v3
+ 
+     .line 288
+-    iget v4, p0, Ldev/android/dynamicisland/island/IslandPlacement;->barState:I
+-
+-    if-ne v4, v2, :cond_3
+-
+-    invoke-static {}, Ldev/android/dynamicisland/settings/ModuleSettings;->showOnLockScreen()Z
+-
+-    move-result v4
+-
+-    if-eqz v4, :cond_3
+-
+-    move v4, v2
+-
+-    goto :goto_2
+-
+-    :cond_3
+     move v4, v1
+ 
+     .line 289
+@@ -2922,6 +2909,10 @@
+     goto :goto_5
+ 
+     :cond_d
++    sget-boolean v3, Ldev/android/dynamicisland/island/IslandPlacement;->shadeOpen:Z
++
++    if-nez v3, :cond_c
++
+     move v3, v1
+ 
+     .line 293
+diff --git a/smali_classes6/dev/android/dynamicisland/island/NativeBridge.smali b/smali_classes6/dev/android/dynamicisland/island/NativeBridge.smali
+index d7220c549..1eb7ef52a 100644
+--- a/smali_classes6/dev/android/dynamicisland/island/NativeBridge.smali
++++ b/smali_classes6/dev/android/dynamicisland/island/NativeBridge.smali
+@@ -1468,41 +1468,6 @@
+ .method static synthetic lambda$fail$7()V
+     .registers 3
+ 
+-    .line 260
+-    :try_start_0
+-    invoke-static {}, Ldev/android/dynamicisland/island/NativeBridge;->stop()V
+-    :try_end_3
+-    .catchall {:try_start_0 .. :try_end_3} :catchall_4
+-
+-    goto :goto_a
+-
+-    :catchall_4
+-    move-exception v0
+-
+-    const-string v1, "cleanup"
+-
+-    invoke-static {v1, v0}, Ldev/android/dynamicisland/xposed/XLog;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+-
+-    .line 261
+-    :goto_a
+-    sget-object v0, Ldev/android/dynamicisland/island/NativeBridge;->context:Landroid/content/Context;
+-
+-    if-eqz v0, :cond_1a
+-
+-    sget-object v0, Ldev/android/dynamicisland/island/NativeBridge;->context:Landroid/content/Context;
+-
+-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v0
+-
+-    const-string v1, "unica_dynamic_island"
+-
+-    const/4 v2, 0x0
+-
+-    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-
+-    .line 262
+-    :cond_1a
+     return-void
+ .end method
+ 
+@@ -2008,7 +1973,7 @@
+     .registers 1
+ 
+     .line 75
+-    sget-boolean v0, Ldev/android/dynamicisland/island/NativeBridge;->active:Z
++    sget-boolean v0, Ldev/android/dynamicisland/island/NativeBridge;->enabled:Z
+ 
+     if-eqz v0, :cond_a
+ 
+@@ -2373,12 +2338,14 @@
+ 
+     const-string v1, "unica_dynamic_island"
+ 
+-    const/4 v2, 0x0
++    const/4 v2, 0x1
+ 
+     invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v0
+ 
++    const/4 v2, 0x0
++
+     const/4 v1, 0x1
+ 
+     if-ne v0, v1, :cond_23
 diff --git a/smali_classes6/dev/android/dynamicisland/settings/GlobalPrefs.smali b/smali_classes6/dev/android/dynamicisland/settings/GlobalPrefs.smali
+index e6b574fd2..72569fa5d 100644
 --- a/smali_classes6/dev/android/dynamicisland/settings/GlobalPrefs.smali
 +++ b/smali_classes6/dev/android/dynamicisland/settings/GlobalPrefs.smali
-@@ -98,12 +98,19 @@
-     .registers 2
- 
+@@ -100,10 +100,17 @@
      .line 17
      sget-object v0, Ldev/android/dynamicisland/settings/GlobalPrefs;->context:Landroid/content/Context;
  
--    if-eqz v0, :cond_7
 +    if-nez v0, :cond_app_ok
- 
--    sget-object v0, Ldev/android/dynamicisland/settings/GlobalPrefs;->context:Landroid/content/Context;
++
 +    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
- 
++
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_7
-+
+     if-eqz v0, :cond_7
+ 
+-    sget-object v0, Ldev/android/dynamicisland/settings/GlobalPrefs;->context:Landroid/content/Context;
 +    sput-object v0, Ldev/android/dynamicisland/settings/GlobalPrefs;->context:Landroid/content/Context;
-+
+ 
 +    :cond_app_ok
      return-object v0
  
      :cond_7
+@@ -297,35 +304,7 @@
+ 
+     move-result v0
+ 
+-    .line 21
+-    if-eqz v0, :cond_26
+-
+     return v0
+-
+-    :cond_26
+-    new-instance v0, Ljava/lang/IllegalArgumentException;
+-
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v2, "Missing island string: "
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+-
+-    throw v0
+ .end method
+ 
+ 
