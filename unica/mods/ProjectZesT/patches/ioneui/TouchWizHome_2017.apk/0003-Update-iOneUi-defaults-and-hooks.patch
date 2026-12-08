@@ -1,11 +1,22 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ProjectZesT <zest@local>
-Subject: [PATCH] Tune iOneUi spring physics and pacing to fluid 30s reference
+Subject: [PATCH] Update iOneUi default preset (Genie 200%/66%/67%, Ba31k OFF, Shell fix ON, Spring coalesce OFF)
 
 diff --git a/smali_classes6/io/orvex/oneui/settings/ModulePrefs.smali b/smali_classes6/io/orvex/oneui/settings/ModulePrefs.smali
-index ab46086..e542002 100644
+index ab46086..e20bc9a 100644
 --- a/smali_classes6/io/orvex/oneui/settings/ModulePrefs.smali
 +++ b/smali_classes6/io/orvex/oneui/settings/ModulePrefs.smali
+@@ -18,9 +18,9 @@
+ 
+ .field public static final DEF_ANIM_RETARGET:Z = true
+ 
+-.field public static final DEF_ANIM_SHELL_FIX:Z = false
++.field public static final DEF_ANIM_SHELL_FIX:Z = true
+ 
+-.field public static final DEF_ANIM_SPRING_COALESCE:Z = true
++.field public static final DEF_ANIM_SPRING_COALESCE:Z = false
+ 
+ .field public static final DEF_ANIM_TIMEOUT_TRIM:Z = false
+ 
 @@ -42,13 +42,13 @@
  
  .field public static final DEF_BA31K_APP_BLUR:Z = true
@@ -23,15 +34,6 @@ index ab46086..e542002 100644
  
  .field public static final DEF_BA31K_DROPLET:Z = true
  
-@@ -56,7 +56,7 @@
- 
- .field public static final DEF_BA31K_DURATION:I = 0x64
- 
--.field public static final DEF_BA31K_ENABLED:Z = false
-+.field public static final DEF_BA31K_ENABLED:Z = true
- 
- .field public static final DEF_BA31K_GENIE:Z = true
- 
 @@ -66,11 +66,11 @@
  
  .field public static final DEF_BA31K_OPEN:Z = true
@@ -47,61 +49,35 @@ index ab46086..e542002 100644
  
  .field public static final DEF_ENABLED:Z = true
  
-@@ -78,7 +78,7 @@
+@@ -78,21 +78,21 @@
  
  .field public static final DEF_GENIE_CLOSE:Z = true
  
 -.field public static final DEF_GENIE_CLOSE_SPEED:I = 0x64
-+.field public static final DEF_GENIE_CLOSE_SPEED:I = 0x69
++.field public static final DEF_GENIE_CLOSE_SPEED:I = 0x43
  
- .field public static final DEF_GENIE_DROPLET:Z = true
+-.field public static final DEF_GENIE_DROPLET:Z = true
++.field public static final DEF_GENIE_DROPLET:Z = false
  
-@@ -86,13 +86,13 @@
+ .field public static final DEF_GENIE_ENABLED:Z = true
  
  .field public static final DEF_GENIE_OPEN:Z = true
  
 -.field public static final DEF_GENIE_OPEN_SPEED:I = 0x64
-+.field public static final DEF_GENIE_OPEN_SPEED:I = 0x69
++.field public static final DEF_GENIE_OPEN_SPEED:I = 0x42
  
- .field public static final DEF_GENIE_STRENGTH:I = 0x64
+-.field public static final DEF_GENIE_STRENGTH:I = 0x64
++.field public static final DEF_GENIE_STRENGTH:I = 0xc8
  
--.field public static final DEF_GENIE_TRAJECTORY:Z = false
-+.field public static final DEF_GENIE_TRAJECTORY:Z = true
+ .field public static final DEF_GENIE_TRAJECTORY:Z = false
  
 -.field public static final DEF_HIGH_REFRESH_PACING:Z = false
 +.field public static final DEF_HIGH_REFRESH_PACING:Z = true
  
  .field public static final DEF_HOME_ICON_ANIM_CLOSE:Z = true
  
-@@ -130,7 +130,7 @@
- 
- .field public static final DEF_NO_TARGET_FADE_START:I = 0x12
- 
--.field public static final DEF_THERMAL_PACING:Z = true
-+.field public static final DEF_THERMAL_PACING:Z = false
- 
- .field public static final DEF_UNLOCK_ANCHOR_X:I = 0x32
- 
-@@ -1046,7 +1046,7 @@
-     .line 523
-     const-string v0, "frame_pacing_thermal_throttle"
- 
--    const/4 v1, 0x1
-+    const/4 v1, 0x0
- 
-     invoke-static {v0, v1}, Lio/orvex/oneui/settings/ModulePrefs;->getBoolean(Ljava/lang/String;Z)Z
- 
-@@ -1054,6 +1054,8 @@
- 
-     if-eqz v0, :cond_0
- 
-+    const/4 v1, 0x1
-+
-     goto :goto_0
- 
-     :cond_0
 diff --git a/smali_classes6/io/orvex/oneui/xposed/NativeBridge.smali b/smali_classes6/io/orvex/oneui/xposed/NativeBridge.smali
-index b032d2e..7b4c1f0 100644
+index b032d2e..2e86861 100644
 --- a/smali_classes6/io/orvex/oneui/xposed/NativeBridge.smali
 +++ b/smali_classes6/io/orvex/oneui/xposed/NativeBridge.smali
 @@ -53,45 +53,6 @@
@@ -150,7 +126,7 @@ index b032d2e..7b4c1f0 100644
  .method private static addHook(Ljava/lang/String;Lio/orvex/oneui/xposed/shim/XC_MethodHook;)V
      .locals 5
      if-eqz p0, :cond_4
-@@ -423,3 +384,107 @@
+@@ -423,3 +384,113 @@
      :goto_0
      return p1
  .end method
@@ -164,16 +140,14 @@ index b032d2e..7b4c1f0 100644
 +    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +    move-result-object v0
 +    if-eqz v0, :cond_1
-+    const-string v1, "ioneui_spring_seeded_v5"
++    const-string v1, "ioneui_spring_seeded_v6"
 +    invoke-static {v0, v1}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 +    move-result-object v2
 +    if-nez v2, :cond_1
 +    const/4 v2, 0x1
-+    const-string v1, "ioneui_spring_seeded_v5"
++    const-string v1, "ioneui_spring_seeded_v6"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_module_enabled"
-+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const-string v1, "ioneui_ba31k_enabled"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_ba31k_open"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -191,11 +165,11 @@ index b032d2e..7b4c1f0 100644
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_app_tilt_close"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const-string v1, "ioneui_app_genie_droplet"
-+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const-string v1, "ioneui_app_genie_trajectory"
-+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_frame_pacing_enabled"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_thermal_pacing"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_frame_pacing_thermal_throttle"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_high_refresh_pacing"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -205,23 +179,31 @@ index b032d2e..7b4c1f0 100644
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_anim_time_dilate"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const-string v1, "ioneui_anim_spring_coalesce"
++    const-string v1, "ioneui_anim_shell_fix"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_no_target_close_enabled"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/4 v2, 0x1
-+    const-string v1, "ioneui_thermal_pacing"
++    const/4 v2, 0x0
++    const-string v1, "ioneui_ba31k_enabled"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const-string v1, "ioneui_frame_pacing_thermal_throttle"
++    const-string v1, "ioneui_app_genie_droplet"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/16 v2, 0x64
++    const-string v1, "ioneui_app_genie_trajectory"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_anim_spring_coalesce"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_anim_recents_fix"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const/16 v2, 0xc8
 +    const-string v1, "ioneui_app_tilt_reference_strength"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/16 v2, 0x69
++    const/16 v2, 0x42
 +    const-string v1, "ioneui_app_genie_open_speed"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const/16 v2, 0x43
 +    const-string v1, "ioneui_app_genie_close_speed"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const/16 v2, 0x69
 +    const-string v1, "ioneui_ba31k_speed"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_ba31k_open_speed"
@@ -259,14 +241,14 @@ index b032d2e..7b4c1f0 100644
 +    return-void
 +.end method
 diff --git a/smali_classes6/io/orvex/oneui/xposed/hooks/OneUiGenieTransitionHooks.smali b/smali_classes6/io/orvex/oneui/xposed/hooks/OneUiGenieTransitionHooks.smali
-index 6ca9fb0..53dd8ab 100644
+index 6ca9fb0..ead51a4 100644
 --- a/smali_classes6/io/orvex/oneui/xposed/hooks/OneUiGenieTransitionHooks.smali
 +++ b/smali_classes6/io/orvex/oneui/xposed/hooks/OneUiGenieTransitionHooks.smali
 @@ -11325,6 +11325,8 @@
      .line 3412
      const-string v3, "app_genie_open_speed"
  
-+    const/16 v5, 0x69
++    const/16 v5, 0x42
 +
      invoke-static {v3, v5}, Lio/orvex/oneui/settings/ModulePrefs;->getInt(Ljava/lang/String;I)I
  
@@ -275,7 +257,7 @@ index 6ca9fb0..53dd8ab 100644
      .line 3417
      const-string v3, "app_genie_close_speed"
  
-+    const/16 v5, 0x69
++    const/16 v5, 0x43
 +
      invoke-static {v3, v5}, Lio/orvex/oneui/settings/ModulePrefs;->getInt(Ljava/lang/String;I)I
  

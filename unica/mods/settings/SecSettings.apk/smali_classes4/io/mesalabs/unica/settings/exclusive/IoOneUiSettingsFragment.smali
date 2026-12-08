@@ -36,37 +36,37 @@
     invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_app_genie_droplet"
-    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_app_genie_trajectory"
-    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     # Genie sliders
     const-string v5, "%"
     const-string v1, "ioneui_app_tilt_reference_strength"
     const/4 v2, 0x0
     const/16 v3, 0xc8
-    const/16 v4, 0x64
+    const/16 v4, 0xc8
     move-object v0, p0
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
     const-string v1, "ioneui_app_genie_open_speed"
     const/16 v2, 0x32
     const/16 v3, 0xc8
-    const/16 v4, 0x69
+    const/16 v4, 0x42
     move-object v0, p0
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
     const-string v1, "ioneui_app_genie_close_speed"
     const/16 v2, 0x32
     const/16 v3, 0xc8
-    const/16 v4, 0x69
+    const/16 v4, 0x43
     move-object v0, p0
     invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindSlider(Ljava/lang/String;IIILjava/lang/String;)V
 
-    # Ba31k spring physics toggles (enabled by default for fluid bouncy spring)
+    # Ba31k spring physics toggles (OFF by default; sub-toggles ON)
     const-string v1, "ioneui_ba31k_enabled"
-    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_ba31k_open"
     invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
@@ -256,7 +256,7 @@
     invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_anim_spring_coalesce"
-    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_anim_retarget"
     invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
@@ -265,7 +265,7 @@
     invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_anim_shell_fix"
-    invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
+    invoke-virtual {p0, v1, v6}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
 
     const-string v1, "ioneui_anim_recents_fix"
     invoke-virtual {p0, v1, v7}, Lio/mesalabs/unica/settings/exclusive/IoOneUiSettingsFragment;->bindToggle(Ljava/lang/String;Z)V
@@ -537,13 +537,7 @@
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const-string v4, "ioneui_anim_time_dilate"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const-string v4, "ioneui_anim_spring_coalesce"
-    invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const-string v4, "ioneui_app_genie_droplet"
-    invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const-string v4, "ioneui_app_genie_trajectory"
-    invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const-string v4, "ioneui_ba31k_enabled"
+    const-string v4, "ioneui_anim_shell_fix"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
     # Thermal pacing = 1 (battery & thermal friendly)
@@ -551,20 +545,30 @@
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const-string v4, "ioneui_frame_pacing_thermal_throttle"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const-string v4, "ioneui_anim_shell_fix"
+
+    # Boolean toggles = 0
+    const-string v4, "ioneui_anim_spring_coalesce"
     invoke-static {v1, v4, v3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const-string v4, "ioneui_anim_recents_fix"
     invoke-static {v1, v4, v3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const-string v4, "ioneui_app_genie_droplet"
+    invoke-static {v1, v4, v3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const-string v4, "ioneui_app_genie_trajectory"
+    invoke-static {v1, v4, v3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const-string v4, "ioneui_ba31k_enabled"
+    invoke-static {v1, v4, v3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    # Sliders (Fluid Bouncy Spring Defaults)
-    const/16 v2, 0x64
+    # Sliders (Custom Genie & Ba31k Defaults)
+    const/16 v2, 0xc8
     const-string v4, "ioneui_app_tilt_reference_strength"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    const/16 v2, 0x69
+    const/16 v2, 0x42
     const-string v4, "ioneui_app_genie_open_speed"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const/16 v2, 0x43
     const-string v4, "ioneui_app_genie_close_speed"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const/16 v2, 0x69
     const-string v4, "ioneui_ba31k_speed"
     invoke-static {v1, v4, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     const-string v4, "ioneui_ba31k_open_speed"
