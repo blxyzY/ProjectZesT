@@ -150,7 +150,7 @@ jobs:
       - name: Build dependencies
         shell: bash
         run: |
-          set -euo pipefail
+          set -eo pipefail
           source ./buildenv.sh "${{ inputs.target }}"
           ./scripts/build_dependencies.sh
 
@@ -165,7 +165,7 @@ jobs:
       - name: Extract stock firmwares & clean odin archive
         shell: bash
         run: |
-          set -euo pipefail
+          set -eo pipefail
           source ./buildenv.sh "${{ inputs.target }}"
           ./scripts/extract_fw.sh
           # Immediately reclaim ~10-15 GB disk space
@@ -175,7 +175,7 @@ jobs:
       - name: Build ROM & target_files.zip
         shell: bash
         run: |
-          set -euo pipefail
+          set -eo pipefail
           source ./buildenv.sh "${{ inputs.target }}"
           ./scripts/make_rom.sh
 
@@ -238,7 +238,7 @@ jobs:
       - name: Build OTA package(s)
         shell: bash
         run: |
-          set -euo pipefail
+          set -eo pipefail
           source ./buildenv.sh "${{ inputs.target }}"
 
           FULL_ZIP=""
