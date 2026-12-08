@@ -201,6 +201,7 @@ eval "$(declare -f APPLY_PATCH | sed '1s/APPLY_PATCH/_REAL_APPLY_PATCH/')"
 eval "$(declare -f DECODE_APK | sed '1s/DECODE_APK/_REAL_DECODE_APK/')"
 eval "$(declare -f SMALI_PATCH | sed '1s/SMALI_PATCH/_REAL_SMALI_PATCH/')"
 eval "$(declare -f EVAL | sed '1s/EVAL/_REAL_EVAL/')"
+eval "$(declare -f ABORT | sed '1s/ABORT/_REAL_ABORT/')"
 
 _IS_TARGET()
 {
@@ -209,40 +210,153 @@ _IS_TARGET()
     [ "$norm" = "$TARGET_NORM" ]
 }
 
-DECODE_APK()
+_ARGS_REF_OTHER_APK()
 {
-    _IS_TARGET "$1" "$2" || return 0
-    _REAL_DECODE_APK "$@"
+    local a
+    for a in "$@"; do
+        if [[ "$a" == *"$APKTOOL_DIR/"* ]] && [[ "$a" != *"$TARGET_BASENAME"* ]]; then
+            return 0
+        fi
+    done
+    return 1
 }
 
-APPLY_PATCH()
+_ARGS_REF_TARGET_APK()
 {
-    _IS_TARGET "$1" "$2" || return 0
-    _REAL_APPLY_PATCH "$@"
+    local a
+    for a in "$@"; do
+        if [[ "$a" == *"$APKTOOL_DIR/"* ]] && [[ "$a" == *"$TARGET_BASENAME"* ]]; then
+            return 0
+        fi
+    done
+    return 1
 }
 
-SMALI_PATCH()
-{
-    _IS_TARGET "$1" "$2" || return 0
-    _REAL_SMALI_PATCH "$@"
-}
+_MARK_NON_TARGET() { touch "$APKTOOL_DIR/.last_non_target"; }
+_CLEAR_NON_TARGET() { rm -f "$APKTOOL_DIR/.last_non_target"; }
 
-# Skip unrelated file/prop/download mutations during single-APK mode
-ADD_TO_WORK_DIR() { return 0; }
-DELETE_FROM_WORK_DIR() { return 0; }
-SET_PROP() { return 0; }
-SET_FLOATING_FEATURE_CONFIG() { return 0; }
-SET_METADATA() { return 0; }
-DOWNLOAD_FILE() { return 0; }
-
-# Guard EVAL so direct cp/mkdir/rm into APKTOOL_DIR only runs for our target APK
-EVAL()
+_RUN_CUSTOMIZE_SCRIPT()
 {
-    local cmd="$1"
-    if [[ "$cmd" == *"$APKTOOL_DIR/"* ]] && [[ "$cmd" != *"$TARGET_BASENAME"* ]]; then
-        return 0
-    fi
-    _REAL_EVAL "$cmd"
+    local script_path="$1"
+    (
+        set +e
+        _CLEAR_NON_TARGET
+
+        DECODE_APK()
+        {
+            if _IS_TARGET "$1" "$2"; then
+                _CLEAR_NON_TARGET
+                _REAL_DECODE_APK "$@" || exit 1
+            else
+                _MARK_NON_TARGET
+                return 0
+            fi
+        }
+
+        APPLY_PATCH()
+        {
+            if _IS_TARGET "$1" "$2"; then
+                _CLEAR_NON_TARGET
+                _REAL_APPLY_PATCH "$@" || exit 1
+            else
+                _MARK_NON_TARGET
+                return 0
+            fi
+        }
+
+        SMALI_PATCH()
+        {
+            if _IS_TARGET "$1" "$2"; then
+                _CLEAR_NON_TARGET
+                _REAL_SMALI_PATCH "$@" || exit 1
+            else
+                _MARK_NON_TARGET
+                return 0
+            fi
+        }
+
+        ABORT()
+        {
+            if [ -f "$APKTOOL_DIR/.last_non_target" ]; then
+                return 0
+            fi
+            _REAL_ABORT "$@"
+            exit 1
+        }
+
+        # Skip unrelated file/prop/binary/download mutations during single-APK mode
+        ADD_TO_WORK_DIR() { return 0; }
+        DELETE_FROM_WORK_DIR() { return 0; }
+        SET_PROP() { return 0; }
+        SET_PROP_IF_DIFF() { return 0; }
+        SET_FLOATING_FEATURE_CONFIG() { return 0; }
+        SET_METADATA() { return 0; }
+        DOWNLOAD_FILE() { return 0; }
+        HEX_PATCH() { return 0; }
+
+        # Guard EVAL so direct cp/mkdir/rm/sed/ln into APKTOOL_DIR or WORK_DIR only runs for our target APK
+        EVAL()
+        {
+            local cmd="$1"
+            if [[ "$cmd" == *"$APKTOOL_DIR/"* ]] && [[ "$cmd" != *"$TARGET_BASENAME"* ]]; then
+                _MARK_NON_TARGET
+                return 0
+            fi
+            if [[ "$cmd" == *"$WORK_DIR/"* ]] && [[ "$cmd" != *"$TARGET_BASENAME"* ]]; then
+                return 0
+            fi
+            if [[ "$cmd" == *"$APKTOOL_DIR/"* ]] && [[ "$cmd" == *"$TARGET_BASENAME"* ]]; then
+                _CLEAR_NON_TARGET
+            fi
+            _REAL_EVAL "$cmd" || exit 1
+        }
+
+        # Guard direct shell lookups against other (non-decoded) APKs in APKTOOL_DIR
+        find()
+        {
+            if _ARGS_REF_OTHER_APK "$@"; then
+                _MARK_NON_TARGET
+                return 0
+            fi
+            if _ARGS_REF_TARGET_APK "$@"; then
+                _CLEAR_NON_TARGET
+            fi
+            command find "$@"
+        }
+
+        grep()
+        {
+            if _ARGS_REF_OTHER_APK "$@"; then
+                _MARK_NON_TARGET
+                return 1
+            fi
+            if _ARGS_REF_TARGET_APK "$@"; then
+                _CLEAR_NON_TARGET
+            fi
+            command grep "$@"
+        }
+
+        awk()
+        {
+            if _ARGS_REF_OTHER_APK "$@"; then
+                _MARK_NON_TARGET
+                return 0
+            fi
+            command awk "$@"
+        }
+
+        sed()
+        {
+            if _ARGS_REF_OTHER_APK "$@"; then
+                _MARK_NON_TARGET
+                return 0
+            fi
+            command sed "$@"
+        }
+
+        . "$script_path"
+        exit 0
+    )
 }
 
 _APPLY_SMALI_FOR_TARGET()
@@ -291,7 +405,7 @@ _PROCESS_MODULE_ROOT()
         LOG_STEP_IN "- Applying module \"$MODNAME\" to $TARGET_BASENAME"
 
         if [ -f "$MODPATH/customize.sh" ] && grep -q "$TARGET_BASENAME" "$MODPATH/customize.sh" 2>/dev/null; then
-            . "$MODPATH/customize.sh"
+            _RUN_CUSTOMIZE_SCRIPT "$MODPATH/customize.sh"
         fi
 
         if [ -d "$MODPATH/smali" ]; then
