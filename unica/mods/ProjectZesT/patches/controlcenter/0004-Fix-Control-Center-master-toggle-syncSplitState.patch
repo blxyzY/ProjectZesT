@@ -1,18 +1,64 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ProjectZesT <zest@local>
-Subject: [PATCH] Fix Control Center master ON/OFF toggle in NativeBridge.syncSplitState
+Subject: [PATCH] Fix Control Center master toggle and unify Notification Center ON/OFF
 
-diff --git a/smali_classes6/dev/flexy/controlcenter/NativeBridge.smali b/smali_classes6/dev/flexy/controlcenter/NativeBridge.smali
---- a/smali_classes6/dev/flexy/controlcenter/NativeBridge.smali
-+++ b/smali_classes6/dev/flexy/controlcenter/NativeBridge.smali
-@@ -1774,6 +1774,10 @@
-     .line 133
-     sget v1, Ldev/flexy/controlcenter/NativeBridge;->realSplitState:I
+1. Route ControlCenter.onSplitState() directly through NativeBridge.filterSplitState()
+   so Entry, LegacyQs, and NativeBridge.syncSplitState() all obey unica_control_center=0.
+2. Guard ControlCenter.applySplitState() and onRootVisibility() with NativeBridge.isEnabled()
+   so CCView stays hidden and stock Quick Panel stays visible even before onSplitState fires.
+3. Unify NotifCenter.update() with NativeBridge.isEnabled() so Control Center ON/OFF
+   controls both Control Center and Notification Center together.
+
+diff --git a/smali_classes6/dev/flexy/controlcenter/ControlCenter.smali b/smali_classes6/dev/flexy/controlcenter/ControlCenter.smali
+--- a/smali_classes6/dev/flexy/controlcenter/ControlCenter.smali
++++ b/smali_classes6/dev/flexy/controlcenter/ControlCenter.smali
+@@ -138,6 +138,12 @@
  
-+    invoke-static {v0, v1}, Ldev/flexy/controlcenter/NativeBridge;->filterSplitState(Landroid/view/View;I)I
+     .line 208
+     :cond_1
++    invoke-static {}, Ldev/flexy/controlcenter/NativeBridge;->isEnabled()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_3
++
+     sget v0, Ldev/flexy/controlcenter/ControlCenter;->splitState:I
+ 
+     const/4 v2, 0x3
+@@ -1342,6 +1348,12 @@
+ 
+     if-nez v0, :cond_1
+ 
++    invoke-static {}, Ldev/flexy/controlcenter/NativeBridge;->isEnabled()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_1
++
+     sget v0, Ldev/flexy/controlcenter/ControlCenter;->splitState:I
+ 
+     const/4 v3, 0x3
+@@ -1518,6 +1530,10 @@
+ 
+     const/4 v2, 0x0
+ 
++    invoke-static {p0, p1}, Ldev/flexy/controlcenter/NativeBridge;->filterSplitState(Landroid/view/View;I)I
++
++    move-result p1
++
+     .line 181
+     sget v1, Ldev/flexy/controlcenter/ControlCenter;->splitState:I
+ 
+diff --git a/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
+--- a/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
++++ b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
+@@ -25789,7 +25789,9 @@
+ 
+     .line 949
+     :cond_0
+-    sget-boolean v1, Ldev/flexy/controlcenter/NotifCenter;->enabled:Z
++    invoke-static {}, Ldev/flexy/controlcenter/NativeBridge;->isEnabled()Z
 +
 +    move-result v1
-+
-     invoke-static {v0, v1}, Ldev/flexy/controlcenter/ControlCenter;->onSplitState(Landroid/view/View;I)V
-     :try_end_0
-     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+ 
+     if-eqz v1, :cond_2
+ 

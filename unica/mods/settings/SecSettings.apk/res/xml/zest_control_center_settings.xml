@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen android:title="iOS Control Center" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <SecSwitchPreference android:persistent="false" android:title="Enable Control Center" android:key="unica_control_center" android:summary="Use native iOS Control Center 2.73 panel" android:defaultValue="true" />
+    <SecSwitchPreference android:persistent="false" android:title="Enable Control Center" android:key="unica_control_center" android:summary="Use native iOS Control Center &amp; Notification Center" android:defaultValue="true" />
     <SecPreferenceCategory android:title="Appearance &amp; Motion">
         <SecPreference android:persistent="false" android:title="Backdrop Blur Mode" android:key="backdrop" android:summary="System Live Blur" />
         <SecSwitchPreference android:persistent="false" android:title="Liquid Glass Refraction" android:key="glass_refract" android:summary="Real-time optical refraction along tile edges" android:defaultValue="false" />
@@ -9,7 +9,6 @@
         <SecPreference android:persistent="false" android:title="Panel Language" android:key="lang" android:summary="System Default" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Notification Center">
-        <SecSwitchPreference android:persistent="false" android:title="iOS Notification Center" android:key="notif_center" android:summary="Replace notification shade with native iOS style" android:defaultValue="true" />
         <SecSwitchPreference android:persistent="false" android:title="Notification Center Blur" android:key="nc_blur" android:summary="Apply live backdrop blur behind notifications" android:defaultValue="true" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Haptics">
