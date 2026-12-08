@@ -19,7 +19,7 @@ t=re.search(r"(:cond_\w+)\n\s+const/4 p0, 0x1\n\s+return p0\n", s[m.end():end])
 assert t, "return-true label"
 yes=t.group(1)
 # Samsung codec ids: SBC 0, AAC 0x2, aptX 0x8, aptX HD 0x10, LDAC 0x40, SSC 0x80, hifi 0x100. Stock only lets
-# sbc/aptx/ssc/hifi offload; the A52s vendor HAL offloads AAC/aptX HD/LDAC too (persist.vendor.bt.a2dp_offload_cap).
+# sbc/aptx/ssc/hifi offload; the A23 vendor HAL offloads AAC/aptX HD/LDAC too (persist.vendor.bt.a2dp_offload_cap).
 guard="""
     # unica: AAC / aptX HD / LDAC are hardware-offloaded on this vendor (A14 behaviour); the software path can't drive them
     const/4 v0, 0x2
