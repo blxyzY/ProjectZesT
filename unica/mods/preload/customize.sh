@@ -4,6 +4,12 @@ LOG "- Downloading Samsung Internet app"
 DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.sbrowser")" \
     "$WORK_DIR/system/system/preload/SBrowser/SBrowser.apk"
 
+# ProjectZesT Preloaded Apps (Zile & ZestApps)
+LOG "- Preloading Zile and ZestApps"
+EVAL "mkdir -p \"$WORK_DIR/system/system/preload/Zile\" \"$WORK_DIR/system/system/preload/ZestApps\""
+EVAL "cp -a \"$MODPATH/system/system/preload/Zile/Zile.apk\" \"$WORK_DIR/system/system/preload/Zile/Zile.apk\""
+EVAL "cp -a \"$MODPATH/system/system/preload/ZestApps/ZestApps.apk\" \"$WORK_DIR/system/system/preload/ZestApps/ZestApps.apk\""
+
 while IFS= read -r i; do
     i="${i//$WORK_DIR\/system\//}"
 
