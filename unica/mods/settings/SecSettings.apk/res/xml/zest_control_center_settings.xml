@@ -19,7 +19,8 @@
         <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Haptic Strength" android:key="haptic_strength" android:defaultValue="100" />
         <SecPreference android:persistent="false" android:title="Test Haptic Vibration" android:key="haptic_try" android:summary="Preview current haptic feel and strength" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Customization &amp; Icons">
-        <SecPreference android:persistent="false" android:title="Control Center 2.73 Studio" android:key="open_cc_editor" android:summary="Customize control apps, Notification Center icon packs, and SF Symbols font" />
+    <SecPreferenceCategory android:title="Custom Control Apps">
+        <SecPreference android:persistent="false" android:title="Customize Control Shortcuts" android:key="cc_custom_apps" android:summary="Choose which app opens for Camera, Calculator, Notes, Wallet, and more" />
+        <SecPreference android:persistent="false" android:title="Reset Control Shortcuts" android:key="cc_reset_apps" android:summary="Restore default apps for all Control Center shortcuts" />
     </SecPreferenceCategory>
 </PreferenceScreen>

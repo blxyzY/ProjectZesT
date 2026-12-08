@@ -3,12 +3,12 @@
 .source "ZestControlCenterFragment.java"
 
 # interfaces
-.implements Landroidx/preference/Preference$OnPreferenceChangeListener;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefIntToggle(Ljava/lang/String;Z)V
+    value = Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->showKindSelector()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,33 +20,21 @@
 # instance fields
 .field final synthetic this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
 
-.field final synthetic val$key:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;)V
-    .registers 3
+.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)V
+    .registers 2
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 181
+    .line 195
     iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$4;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
-
-    iput-object p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$4;->val$key:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -55,50 +43,26 @@
 
 
 # virtual methods
-.method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-    .registers 4
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .registers 5
 
-    .line 184
+    .line 198
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$4;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
 
-    invoke-static {p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->-$$Nest$mprefs(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)Landroid/content/SharedPreferences;
+    invoke-static {}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->-$$Nest$sfgetAPP_KINDS()[Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v0
 
-    .line 185
-    if-eqz p1, :cond_24
+    aget-object v0, v0, p2
 
-    instance-of v0, p2, Ljava/lang/Boolean;
+    invoke-static {}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->-$$Nest$sfgetAPP_LABELS()[Ljava/lang/String;
 
-    if-eqz v0, :cond_24
+    move-result-object v1
 
-    .line 186
-    invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    aget-object p2, v1, p2
 
-    move-result-object p1
+    invoke-static {p1, v0, p2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->-$$Nest$mshowAppPickerForKind(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;Ljava/lang/String;)V
 
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$4;->val$key:Ljava/lang/String;
-
-    check-cast p2, Ljava/lang/Boolean;
-
-    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result p2
-
-    invoke-interface {p1, v0, p2}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p1
-
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
-
-    .line 187
-    iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$4;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
-
-    invoke-static {p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->-$$Nest$mnotifyChanged(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)V
-
-    .line 189
-    :cond_24
-    const/4 p1, 0x1
-
-    return p1
+    .line 199
+    return-void
 .end method
