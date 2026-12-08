@@ -1,0 +1,120 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Fix iOS Volume lag recovery and enable appVolume by default
+
+diff --git a/smali_classes8/com/s23hype/iosvolume/NativeVolumeBridge.smali b/smali_classes8/com/s23hype/iosvolume/NativeVolumeBridge.smali
+index f92ac3f..c26f750 100644
+--- a/smali_classes8/com/s23hype/iosvolume/NativeVolumeBridge.smali
++++ b/smali_classes8/com/s23hype/iosvolume/NativeVolumeBridge.smali
+@@ -142,9 +142,20 @@
+     .line 48
+     if-eqz v0, :cond_2b
+ 
++    invoke-virtual {v0}, Lcom/s23hype/iosvolume/VolumeSession;->isActive()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_26
++
+     .line 49
+     return-object v0
+ 
++    :cond_26
++    sget-object v0, Lcom/s23hype/iosvolume/NativeVolumeBridge;->SESSIONS:Ljava/util/WeakHashMap;
++
++    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
++
+     .line 51
+     :cond_2b
+     if-eqz p1, :cond_33
+@@ -220,7 +231,7 @@
+ .end method
+ 
+ .method public static onExpandAfterChanged(Landroid/app/Dialog;Ljava/lang/Object;)V
+-    .registers 3
++    .registers 4
+ 
+     .line 231
+     if-eqz p0, :cond_27
+@@ -245,8 +256,15 @@
+     check-cast v0, Lcom/s23hype/iosvolume/VolumeSession;
+ 
+     .line 233
+-    if-nez v0, :cond_18
++    if-eqz v0, :cond_13
++
++    invoke-virtual {v0}, Lcom/s23hype/iosvolume/VolumeSession;->isActive()Z
++
++    move-result v1
++
++    if-nez v1, :cond_18
+ 
++    :cond_13
+     .line 234
+     const/4 v0, 0x1
+ 
+@@ -415,7 +433,7 @@
+ .end method
+ 
+ .method public static onPanelViewChanged(Ljava/lang/Object;Ljava/lang/Object;)V
+-    .registers 3
++    .registers 4
+ 
+     .line 143
+     :try_start_0
+@@ -456,8 +474,15 @@
+     check-cast v0, Lcom/s23hype/iosvolume/VolumeSession;
+ 
+     .line 148
+-    if-nez v0, :cond_23
++    if-eqz v0, :cond_1e
++
++    invoke-virtual {v0}, Lcom/s23hype/iosvolume/VolumeSession;->isActive()Z
+ 
++    move-result v1
++
++    if-nez v1, :cond_23
++
++    :cond_1e
+     .line 149
+     const/4 v0, 0x0
+ 
+@@ -495,7 +520,7 @@
+ .end method
+ 
+ .method public static onStandardChanged(Landroid/app/Dialog;Ljava/lang/Object;)V
+-    .registers 3
++    .registers 4
+ 
+     .line 85
+     if-eqz p0, :cond_27
+@@ -520,8 +545,15 @@
+     check-cast v0, Lcom/s23hype/iosvolume/VolumeSession;
+ 
+     .line 87
+-    if-nez v0, :cond_18
++    if-eqz v0, :cond_13
++
++    invoke-virtual {v0}, Lcom/s23hype/iosvolume/VolumeSession;->isActive()Z
++
++    move-result v1
++
++    if-nez v1, :cond_18
+ 
++    :cond_13
+     .line 88
+     const/4 v0, 0x0
+ 
+diff --git a/smali_classes8/com/s23hype/iosvolume/VolumeSettings$Companion.smali b/smali_classes8/com/s23hype/iosvolume/VolumeSettings$Companion.smali
+index 4d2c9f4..8c5ffd2 100644
+--- a/smali_classes8/com/s23hype/iosvolume/VolumeSettings$Companion.smali
++++ b/smali_classes8/com/s23hype/iosvolume/VolumeSettings$Companion.smali
+@@ -278,7 +278,7 @@
+ 
+     const-string v13, "appVolume"
+ 
+-    invoke-interface {v1, v13, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-interface {v1, v13, v10}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v13
+ 

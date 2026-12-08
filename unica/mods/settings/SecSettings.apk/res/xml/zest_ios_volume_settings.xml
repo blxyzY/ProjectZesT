@@ -24,7 +24,7 @@
         <SecSwitchPreference android:persistent="false" android:title="Battery-Friendly Sampling" android:key="batteryGlass" android:summary="Lower backdrop capture frequency to save power" android:defaultValue="false" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="Position &amp; Behavior">
-        <SecSwitchPreference android:persistent="false" android:title="Place on Right Side" android:key="right" android:summary="Show volume bar on the right edge (off = left edge)" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="Place on Right Side" android:key="right" android:summary="Show volume bar on the right edge (off = left edge)" android:defaultValue="false" />
         <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Vertical Position" android:key="height" android:defaultValue="38" />
         <SecSwitchPreference android:persistent="false" android:title="Horizontal Bar in Landscape" android:key="horizontalBar" android:summary="Switch to a top horizontal bar when rotated" android:defaultValue="false" />
         <SecSwitchPreference android:persistent="false" android:title="Exact iOS Bar Geometry" android:key="exactIosBar" android:summary="Reference-accurate iOS proportions and spring curves" android:defaultValue="false" />

@@ -1,0 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Keep iOS battery cap neutral outline color while charging
+
+diff --git a/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali b/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali
+--- a/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali
++++ b/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali
+@@ -2066,7 +2066,7 @@
+     .line 133
+     sget-object v3, Ldev/flexy/pixelstatusicons/PixelBattery;->paint:Landroid/graphics/Paint;
+ 
+-    invoke-virtual {v11}, Ldev/flexy/pixelstatusicons/PixelBattery$Colors;->getFill()I
++    invoke-virtual {v11}, Ldev/flexy/pixelstatusicons/PixelBattery$Colors;->getBackgroundOnly()I
+ 
+     move-result v5
+ 

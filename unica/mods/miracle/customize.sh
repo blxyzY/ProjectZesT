@@ -286,6 +286,7 @@ ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libvideo-highlight-arm64-v8a.so"
 ADD_TO_WORK_DIR "m2qxxx" "system" "system/lib64/libvideoframedec.so" 0 0 644 "u:object_r:system_lib_file:s0"
 
 # Unlock Full Galaxy AI floating features (remove A366B mid-range AI restrictions)
+SET_PROP "system" "persist.sys.unica.galaxyai" "true"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_DISABLE_NATIVE_AI" --delete
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_AWESOME_INTELLIGENCE" --delete
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_AI_AGENT" "TRUE"

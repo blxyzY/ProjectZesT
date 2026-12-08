@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Enable iOS Volume appVolume by default
+
+diff --git a/smali_classes7/com/s23hype/iosvolume/VolumeSettings$Companion.smali b/smali_classes7/com/s23hype/iosvolume/VolumeSettings$Companion.smali
+index 4d2c9f4..8c5ffd2 100644
+--- a/smali_classes7/com/s23hype/iosvolume/VolumeSettings$Companion.smali
++++ b/smali_classes7/com/s23hype/iosvolume/VolumeSettings$Companion.smali
+@@ -278,7 +278,7 @@
+ 
+     const-string v13, "appVolume"
+ 
+-    invoke-interface {v1, v13, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-interface {v1, v13, v10}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v13
+ 
