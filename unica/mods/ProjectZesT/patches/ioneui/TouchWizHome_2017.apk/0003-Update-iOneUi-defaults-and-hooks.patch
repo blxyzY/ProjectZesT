@@ -150,7 +150,7 @@ index b032d2e..7b4c1f0 100644
  .method private static addHook(Ljava/lang/String;Lio/orvex/oneui/xposed/shim/XC_MethodHook;)V
      .locals 5
      if-eqz p0, :cond_4
-@@ -423,3 +384,115 @@
+@@ -423,3 +384,111 @@
      :goto_0
      return p1
  .end method
@@ -164,12 +164,12 @@ index b032d2e..7b4c1f0 100644
 +    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +    move-result-object v0
 +    if-eqz v0, :cond_1
-+    const-string v1, "ioneui_spring_seeded_v6"
++    const-string v1, "ioneui_spring_seeded_v7"
 +    invoke-static {v0, v1}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 +    move-result-object v2
 +    if-nez v2, :cond_1
 +    const/4 v2, 0x1
-+    const-string v1, "ioneui_spring_seeded_v6"
++    const-string v1, "ioneui_spring_seeded_v7"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_module_enabled"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -179,9 +179,9 @@ index b032d2e..7b4c1f0 100644
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_ba31k_close"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const/4 v2, 0x0
 +    const-string v1, "ioneui_ba31k_genie"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/4 v2, 0x0
 +    const-string v1, "ioneui_ba31k_droplet"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const/4 v2, 0x1
@@ -196,9 +196,9 @@ index b032d2e..7b4c1f0 100644
 +    const/4 v2, 0x0
 +    const-string v1, "ioneui_app_genie_droplet"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/4 v2, 0x1
 +    const-string v1, "ioneui_app_genie_trajectory"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const/4 v2, 0x1
 +    const-string v1, "ioneui_frame_pacing_enabled"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_high_refresh_pacing"
@@ -218,27 +218,26 @@ index b032d2e..7b4c1f0 100644
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_frame_pacing_thermal_throttle"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/16 v2, 0x76
++    const/16 v2, 0x64
 +    const-string v1, "ioneui_app_tilt_reference_strength"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const/16 v2, 0x69
 +    const-string v1, "ioneui_app_genie_open_speed"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_app_genie_close_speed"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_ba31k_speed"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_ba31k_open_speed"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const-string v1, "ioneui_ba31k_close_speed"
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const-string v1, "ioneui_ba31k_stiffness"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const/16 v2, 0x73
-+    const-string v1, "ioneui_app_genie_close_speed"
-+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const-string v1, "ioneui_ba31k_close_speed"
-+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/16 v2, 0x50
 +    const-string v1, "ioneui_ba31k_bounce"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/16 v2, 0x60
++    const/16 v2, 0x52
 +    const-string v1, "ioneui_ba31k_damping"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    const/16 v2, 0x1a4
@@ -253,11 +252,8 @@ index b032d2e..7b4c1f0 100644
 +    const/16 v2, 0x208
 +    const-string v1, "ioneui_wallpaper_close_duration"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/16 v2, 0x14
++    const/16 v2, 0x25
 +    const-string v1, "ioneui_no_target_close_end_scale"
-+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    const/16 v2, 0x16
-+    const-string v1, "ioneui_no_target_close_corner_dp"
 +    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +    invoke-static {}, Lio/orvex/oneui/xposed/NativeBridge;->bumpSettingsVersion()V
 +    :cond_1
