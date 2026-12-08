@@ -243,6 +243,11 @@
 
     invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefIntToggle(Ljava/lang/String;Z)V
 
+    .line 104
+    const-string v0, "notif_center"
+
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefIntToggle(Ljava/lang/String;Z)V
+
     .line 105
     const-string v0, "nc_blur"
 
