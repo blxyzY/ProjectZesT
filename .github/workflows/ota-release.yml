@@ -187,7 +187,7 @@ jobs:
       - name: Add swapspace (anti-OOM for Build ROM)
         uses: pierotofy/set-swap-space@v1.0
         with:
-          swap-size-gb: 12
+          swap-size-gb: 8
 
       - name: Build ROM & target_files.zip
         shell: bash
