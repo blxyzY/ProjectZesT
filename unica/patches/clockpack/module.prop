@@ -1,4 +1,0 @@
-id=clockpack
-name=ClockPack
-author=nhglong
-description=Replace AODService with ClockPack for devices without Always On Display support.
