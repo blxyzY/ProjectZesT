@@ -89,6 +89,11 @@ jobs:
         uses: jlumbroso/free-disk-space@main
         with:
           tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
           swap-storage: false
 
       - name: Free remaining space, configure swap & /mnt out storage
@@ -169,8 +174,9 @@ jobs:
           set -eo pipefail
           source ./buildenv.sh "${{ inputs.target }}"
           ./scripts/build_dependencies.sh
-          # Reclaim Rust/Cargo & apt caches after tools are built
+          # Reclaim Rust/Cargo, external build trees & apt caches after tools are built
           rm -rf "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.rustup" || true
+          find external -maxdepth 3 -type d \( -name build -o -name target -o -name out \) -exec rm -rf {} + 2>/dev/null || true
           sudo apt-get clean || true
           df -h
 

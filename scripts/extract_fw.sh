@@ -68,6 +68,9 @@ EXTRACT_OS_PARTITIONS()
 
     if FILE_EXISTS_IN_TAR "$AP_TAR" "super.img" || FILE_EXISTS_IN_TAR "$AP_TAR" "super.img.lz4"; then
         EXTRACT_FILE_FROM_TAR "$AP_TAR" "super.img" || exit 1
+        if [ -n "${GITHUB_ACTIONS:-}" ]; then
+            rm -f "$AP_TAR" "$ODIN_DIR/${MODEL}_${CSC}/CP_"*.md5 "$ODIN_DIR/${MODEL}_${CSC}/CSC_"*.md5 "$ODIN_DIR/${MODEL}_${CSC}/HOME_CSC_"*.md5
+        fi
         UNSPARSE_IMAGE "$FW_DIR/${MODEL}_${CSC}/super.img" || exit 1
 
         LOG "- Unpacking super.img..."
