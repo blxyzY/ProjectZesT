@@ -302,6 +302,25 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_MIDAS_PRO" "TRUE
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_BIXBY_TOUCH" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMMTOBSERVER" "TRUE"
 
+# Adds SmartManagerCN
+LOG_STEP_IN "- Adding SmartManagerCN"
+
+DELETE_FROM_WORK_DIR "system" "system/priv-app/SmartManager_v5"
+
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.samsung.android.applock.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.samsung.android.sm_cn.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.samsung.android.sm_cn.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.sec.android.app.firewall.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.sec.android.app.firewall.xml" 0 0 644 "u:object_r:system_file:s0"
+
+ADD_TO_WORK_DIR "m3qxxx" "system" "app/AppLock/AppLock.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "priv-app/Firewall/Firewall.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "priv-app/SmartManagerCN/SmartManagerCN.apk" 0 0 644 "u:object_r:system_file:s0"
+
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SMARTMANAGER_CONFIG_PACKAGE_NAME" "com.samsung.android.sm_cn"
+
+LOG_STEP_OUT
+
 # Keep Galaxy AI / Samsung Keyboard Translate backends exempt from Doze/App Standby throttling
 cat << 'EOF' > "$WORK_DIR/system/system/etc/sysconfig/zest_galaxyai_powersave.xml"
 <?xml version="1.0" encoding="utf-8"?>
