@@ -85,52 +85,22 @@ jobs:
         with:
           submodules: 'recursive'
 
-      - name: Free extra disk space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: true
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          docker-images: true
-          swap-storage: false
-
-      - name: Free remaining space, configure swap & /mnt out storage
+      - name: Free disk space (1/3)
         run: |
-          set -euo pipefail
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/share/swift || true
           sudo docker image prune --all --force || true
           sudo docker builder prune -a --force || true
 
-          # Prefer /mnt ephemeral SSD for swap and out/ when available
-          MNT_AVAIL=0
-          if [ -d /mnt ]; then
-            MNT_AVAIL="$(df --output=avail -BG /mnt | tail -n1 | tr -dc '0-9')"
-          fi
+      - name: Free disk space (2/3)
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          swap-storage: false
 
-          if [ "${MNT_AVAIL:-0}" -ge 50 ]; then
-            SWAP_PATH="/mnt/swapfile"
-            SWAP_SIZE="6G"
-            sudo mkdir -p /mnt/unica_out
-            sudo chown -R "$USER:$USER" /mnt/unica_out
-            ln -sfn /mnt/unica_out "$PWD/out"
-            echo "Using /mnt/unica_out for build output (${MNT_AVAIL}G available on /mnt)"
-          elif [ "${MNT_AVAIL:-0}" -ge 12 ]; then
-            SWAP_PATH="/mnt/swapfile"
-            SWAP_SIZE="6G"
-          else
-            SWAP_PATH="/swapfile"
-            SWAP_SIZE="4G"
-          fi
-
-          sudo fallocate -l "$SWAP_SIZE" "$SWAP_PATH"
-          sudo chmod 600 "$SWAP_PATH"
-          sudo mkswap "$SWAP_PATH"
-          sudo swapon "$SWAP_PATH"
-          sudo sysctl -w vm.swappiness=20 || true
-          free -h
-          df -h
+      - name: Free disk space (3/3)
+        uses: rokibhasansagar/slimhub_actions@main
+        with:
+          retain: 'compiler_cmake'
 
       - name: Set up build environment
         run: |
@@ -213,6 +183,11 @@ jobs:
           ./scripts/extract_fw.sh --ignore-source
           rm -rf "$ODIN_DIR"
           df -h
+
+      - name: Add swapspace (anti-OOM for Build ROM)
+        uses: pierotofy/set-swap-space@v1.0
+        with:
+          swap-size-gb: 12
 
       - name: Build ROM & target_files.zip
         shell: bash
