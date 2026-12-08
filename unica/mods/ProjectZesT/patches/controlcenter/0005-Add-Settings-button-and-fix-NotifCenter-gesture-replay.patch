@@ -1,16 +1,30 @@
 From: ProjectZesT <zest@local>
-Subject: [PATCH] Add Settings gear button to Control Center 2.73, fix NotifCenter swipe replay & keep real status bar icons
+Subject: [PATCH] Add Settings gear button to Control Center 2.73, fix NotifCenter gesture/icons, and sync Dynamic Island panel suppression
 
-1. CCView.smali: draw native "gear" Settings button beside Power (301.84f, 36.49f)
-   and open android.settings.SETTINGS via ConnState.openSettings() on tap.
-2. NotifCenter.smali: replace no-op XposedBridge.invokeOriginalMethod() in route()
-   with guarded direct View.dispatchTouchEvent(p2) replay so swipe-up to close
-   Notification Center and swipe-sideways to Control Center work natively.
-3. NotifCenter.smali: disable incomplete fake drawStatus() and stop hiding real
-   SystemUI status bar icons so NFC, Bluetooth, Wi-Fi, Alarm, etc. never go missing.
-
+diff --git a/smali_classes6/dev/flexy/controlcenter/CCHost.smali b/smali_classes6/dev/flexy/controlcenter/CCHost.smali
+index 22f89ea..c042347 100644
+--- a/smali_classes6/dev/flexy/controlcenter/CCHost.smali
++++ b/smali_classes6/dev/flexy/controlcenter/CCHost.smali
+@@ -2813,6 +2813,8 @@
+     :cond_1
+     sput-boolean p0, Ldev/flexy/controlcenter/CCHost;->shown:Z
+ 
++    invoke-static {}, Ldev/flexy/controlcenter/ControlCenter;->syncIslandPanel()V
++
+     .line 376
+     if-eqz p0, :cond_2
+ 
+@@ -3282,6 +3284,8 @@
+ 
+     sput-boolean v0, Ldev/flexy/controlcenter/CCHost;->shown:Z
+ 
++    invoke-static {}, Ldev/flexy/controlcenter/ControlCenter;->syncIslandPanel()V
++
+     .line 435
+     sget-boolean v0, Ldev/flexy/controlcenter/CCHost;->notif:Z
+ 
 diff --git a/smali_classes6/dev/flexy/controlcenter/CCView.smali b/smali_classes6/dev/flexy/controlcenter/CCView.smali
-index 9c881642b..7ceaef290 100644
+index 9c88164..7ceaef2 100644
 --- a/smali_classes6/dev/flexy/controlcenter/CCView.smali
 +++ b/smali_classes6/dev/flexy/controlcenter/CCView.smali
 @@ -853,6 +853,10 @@
@@ -322,8 +336,63 @@ index 9c881642b..7ceaef290 100644
      .line 6657
      :catch_1
      move-exception v0
+diff --git a/smali_classes6/dev/flexy/controlcenter/ControlCenter.smali b/smali_classes6/dev/flexy/controlcenter/ControlCenter.smali
+index 30759b7..6089ede 100644
+--- a/smali_classes6/dev/flexy/controlcenter/ControlCenter.smali
++++ b/smali_classes6/dev/flexy/controlcenter/ControlCenter.smali
+@@ -121,6 +121,41 @@
+     return v0
+ .end method
+ 
++.method static syncIslandPanel()V
++    .locals 3
++
++    const/4 v0, 0x1
++
++    sget v1, Ldev/flexy/controlcenter/ControlCenter;->expansion:F
++
++    const v2, 0x3c23d70a    # 0.01f
++
++    cmpl-float v1, v1, v2
++
++    if-gtz v1, :cond_open
++
++    invoke-static {}, Ldev/flexy/controlcenter/CCHost;->shown()Z
++
++    move-result v1
++
++    if-nez v1, :cond_open
++
++    sget-boolean v1, Ldev/flexy/controlcenter/NotifCenter;->shownAny:Z
++
++    if-nez v1, :cond_open
++
++    const/4 v0, 0x0
++
++    :cond_open
++    :try_start_0
++    invoke-static {v0}, Ldev/android/dynamicisland/island/IslandPlacement;->setPanelOpen(Z)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    return-void
++.end method
++
+ .method private static applySplitState(Landroid/view/ViewGroup;)V
+     .locals 6
+ 
+@@ -1160,6 +1195,8 @@
+ 
+     sput v0, Ldev/flexy/controlcenter/ControlCenter;->expansion:F
+ 
++    invoke-static {}, Ldev/flexy/controlcenter/ControlCenter;->syncIslandPanel()V
++
+     .line 263
+     sput-boolean p1, Ldev/flexy/controlcenter/ControlCenter;->tracking:Z
+ 
 diff --git a/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
-index 4e57c1bc1..7a7181289 100644
+index 4e57c1b..09ae0ca 100644
 --- a/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
 +++ b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
 @@ -387,6 +387,8 @@
@@ -335,7 +404,16 @@ index 4e57c1bc1..7a7181289 100644
  .field private static registered:Z
  
  .field private static scannedAt:J
-@@ -1052,17 +1054,17 @@
+@@ -777,6 +779,8 @@
+ 
+ .field private shown:Z
+ 
++.field static volatile shownAny:Z
++
+ .field private shownAt:J
+ 
+ .field private skipDown:I
+@@ -1052,17 +1056,17 @@
      sput-object v1, Ldev/flexy/controlcenter/NotifCenter;->AT_ME:[I
  
      .line 997
@@ -357,7 +435,7 @@ index 4e57c1bc1..7a7181289 100644
  
      const-string v6, "qs_header"
  
-@@ -1088,9 +1090,9 @@
+@@ -1088,9 +1092,9 @@
  
      const-string v17, "notification_panel_header"
  
@@ -369,7 +447,7 @@ index 4e57c1bc1..7a7181289 100644
  
      filled-new-array/range {v2 .. v21}, [Ljava/lang/String;
  
-@@ -1115,9 +1117,9 @@
+@@ -1115,9 +1119,9 @@
  
      const-string v7, "NotificationsScrim"
  
@@ -381,7 +459,7 @@ index 4e57c1bc1..7a7181289 100644
  
      const-string v10, "QSHeader"
  
-@@ -9862,6 +9864,8 @@
+@@ -9862,6 +9866,8 @@
  .method private drawStatus(Landroid/graphics/Canvas;F)V
      .locals 19
  
@@ -390,7 +468,7 @@ index 4e57c1bc1..7a7181289 100644
      .line 2369
      move-object/from16 v0, p0
  
-@@ -20337,6 +20341,15 @@
+@@ -20337,6 +20343,15 @@
          }
      .end annotation
  
@@ -406,7 +484,7 @@ index 4e57c1bc1..7a7181289 100644
      .line 795
      sget-object v0, Ldev/flexy/controlcenter/NotifCenter;->self:Ljava/lang/ref/WeakReference;
  
-@@ -20532,16 +20545,14 @@
+@@ -20532,16 +20547,14 @@
  
      .line 830
      :try_start_1
@@ -427,7 +505,7 @@ index 4e57c1bc1..7a7181289 100644
      .line 832
      invoke-virtual {p2}, Landroid/view/MotionEvent;->recycle()V
  
-@@ -20555,6 +20566,8 @@
+@@ -20555,6 +20568,8 @@
      :catchall_0
      move-exception p0
  
@@ -436,3 +514,25 @@ index 4e57c1bc1..7a7181289 100644
      invoke-virtual {p2}, Landroid/view/MotionEvent;->recycle()V
  
      .line 833
+@@ -22125,6 +22140,10 @@
+     .line 1246
+     iput-boolean v1, p0, Ldev/flexy/controlcenter/NotifCenter;->shown:Z
+ 
++    sput-boolean v1, Ldev/flexy/controlcenter/NotifCenter;->shownAny:Z
++
++    invoke-static {}, Ldev/flexy/controlcenter/ControlCenter;->syncIslandPanel()V
++
+     .line 1247
+     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+ 
+@@ -22410,6 +22429,10 @@
+     .line 1290
+     iput-boolean p2, p0, Ldev/flexy/controlcenter/NotifCenter;->shown:Z
+ 
++    sput-boolean p2, Ldev/flexy/controlcenter/NotifCenter;->shownAny:Z
++
++    invoke-static {}, Ldev/flexy/controlcenter/ControlCenter;->syncIslandPanel()V
++
+     .line 1291
+     iget p1, p0, Ldev/flexy/controlcenter/NotifCenter;->gen:I
+ 

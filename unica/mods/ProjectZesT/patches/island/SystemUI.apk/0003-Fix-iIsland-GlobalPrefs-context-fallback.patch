@@ -1,8 +1,8 @@
 From: ProjectZesT <zest@local>
-Subject: [PATCH] Fix SystemUI iIsland GlobalPrefs, prevent auto-disable, hide NowBar & hide on Lockscreen/ControlCenter/NotifCenter
+Subject: [PATCH] Fix SystemUI iIsland GlobalPrefs, prevent auto-disable, hide NowBar & force hide on Lockscreen/ControlCenter/NotifCenter
 
 diff --git a/smali_classes6/dev/android/dynamicisland/island/IslandController.smali b/smali_classes6/dev/android/dynamicisland/island/IslandController.smali
-index 5c087be6b..aa3e21548 100644
+index 5c087be..aa3e215 100644
 --- a/smali_classes6/dev/android/dynamicisland/island/IslandController.smali
 +++ b/smali_classes6/dev/android/dynamicisland/island/IslandController.smali
 @@ -3767,6 +3767,12 @@
@@ -19,19 +19,71 @@ index 5c087be6b..aa3e21548 100644
      iget-object v0, p0, Ldev/android/dynamicisland/island/IslandController;->placement:Ldev/android/dynamicisland/island/IslandPlacement;
  
 diff --git a/smali_classes6/dev/android/dynamicisland/island/IslandPlacement.smali b/smali_classes6/dev/android/dynamicisland/island/IslandPlacement.smali
-index 76da9e1eb..a5be8b23e 100644
+index 76da9e1..daf4bc1 100644
 --- a/smali_classes6/dev/android/dynamicisland/island/IslandPlacement.smali
 +++ b/smali_classes6/dev/android/dynamicisland/island/IslandPlacement.smali
-@@ -40,6 +40,8 @@
+@@ -40,6 +40,12 @@
  
  .field private barState:I
  
++.field private static activeInstance:Ldev/android/dynamicisland/island/IslandPlacement;
++
++.field public static panelOpen:Z
++
 +.field public static shadeOpen:Z
 +
  .field private centerXPortrait:F
  
  .field private centerYPortrait:F
-@@ -2821,21 +2823,6 @@
+@@ -229,10 +235,31 @@
+ 
+     iput-object p1, p0, Ldev/android/dynamicisland/island/IslandPlacement;->fader:Ldev/android/dynamicisland/island/window/StatusBarIconFader;
+ 
++    sput-object p0, Ldev/android/dynamicisland/island/IslandPlacement;->activeInstance:Ldev/android/dynamicisland/island/IslandPlacement;
++
+     .line 104
+     return-void
+ .end method
+ 
++.method public static setPanelOpen(Z)V
++    .locals 1
++
++    sget-boolean v0, Ldev/android/dynamicisland/island/IslandPlacement;->panelOpen:Z
++
++    if-eq v0, p0, :cond_done
++
++    sput-boolean p0, Ldev/android/dynamicisland/island/IslandPlacement;->panelOpen:Z
++
++    sget-object v0, Ldev/android/dynamicisland/island/IslandPlacement;->activeInstance:Ldev/android/dynamicisland/island/IslandPlacement;
++
++    if-eqz v0, :cond_done
++
++    invoke-virtual {v0}, Ldev/android/dynamicisland/island/IslandPlacement;->updateSuppression()V
++
++    :cond_done
++    return-void
++.end method
++
+ .method private applyWindowHeight()V
+     .locals 4
+ 
+@@ -836,10 +863,14 @@
+     :cond_1
+     iget-object v1, p0, Ldev/android/dynamicisland/island/IslandPlacement;->window:Ldev/android/dynamicisland/island/window/IslandWindow;
+ 
+-    const/4 v2, 0x1
++    iget-boolean v2, p0, Ldev/android/dynamicisland/island/IslandPlacement;->lastSuppressed:Z
++
++    xor-int/lit8 v2, v2, 0x1
+ 
+     invoke-virtual {v1, v2}, Ldev/android/dynamicisland/island/window/IslandWindow;->setShown(Z)V
+ 
++    const/4 v2, 0x1
++
+     .line 543
+     iget-object v1, p0, Ldev/android/dynamicisland/island/IslandPlacement;->view:Ldev/android/dynamicisland/island/view/IslandView;
+ 
+@@ -2821,21 +2852,6 @@
      move-result v3
  
      .line 288
@@ -53,7 +105,7 @@ index 76da9e1eb..a5be8b23e 100644
      move v4, v1
  
      .line 289
-@@ -2922,6 +2909,10 @@
+@@ -2922,6 +2938,14 @@
      goto :goto_5
  
      :cond_d
@@ -61,11 +113,15 @@ index 76da9e1eb..a5be8b23e 100644
 +
 +    if-nez v3, :cond_c
 +
++    sget-boolean v3, Ldev/android/dynamicisland/island/IslandPlacement;->panelOpen:Z
++
++    if-nez v3, :cond_c
++
      move v3, v1
  
      .line 293
 diff --git a/smali_classes6/dev/android/dynamicisland/island/NativeBridge.smali b/smali_classes6/dev/android/dynamicisland/island/NativeBridge.smali
-index d7220c549..1eb7ef52a 100644
+index d7220c5..1eb7ef5 100644
 --- a/smali_classes6/dev/android/dynamicisland/island/NativeBridge.smali
 +++ b/smali_classes6/dev/android/dynamicisland/island/NativeBridge.smali
 @@ -1468,41 +1468,6 @@
@@ -136,7 +192,7 @@ index d7220c549..1eb7ef52a 100644
  
      if-ne v0, v1, :cond_23
 diff --git a/smali_classes6/dev/android/dynamicisland/settings/GlobalPrefs.smali b/smali_classes6/dev/android/dynamicisland/settings/GlobalPrefs.smali
-index e6b574fd2..72569fa5d 100644
+index e6b574f..72569fa 100644
 --- a/smali_classes6/dev/android/dynamicisland/settings/GlobalPrefs.smali
 +++ b/smali_classes6/dev/android/dynamicisland/settings/GlobalPrefs.smali
 @@ -100,10 +100,17 @@
