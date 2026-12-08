@@ -165,6 +165,30 @@ if $BUILD_ROM; then
     echo -n "$(GET_WORK_DIR_HASH)" > "$WORK_DIR/.completed"
 fi
 
+if [[ "${CI:-}" == "true" ]]; then
+    LOG "- Reclaiming CI disk space before packaging"
+    rm -rf "$APKTOOL_DIR" "$ODIN_DIR"
+    if [ -d "$FW_DIR" ]; then
+        for fw_path in "$FW_DIR"/*; do
+            [ -d "$fw_path" ] || continue
+            for sub in "$fw_path"/*; do
+                [ -e "$sub" ] || continue
+                sub_name="$(basename "$sub")"
+                if [[ "$sub_name" == "system" ]]; then
+                    find "$sub" -mindepth 1 ! -path "$sub/system" ! -path "$sub/system/build.prop" -delete 2>/dev/null || true
+                elif [[ "$sub_name" == "vendor" ]]; then
+                    if [ -z "${TARGET_EXTRA_VENDOR:-}" ] || [[ "$(basename "$fw_path")" != "$TARGET_FIRMWARE_PATH" ]]; then
+                        find "$sub" -mindepth 1 ! -path "$sub/build.prop" -delete 2>/dev/null || true
+                    fi
+                else
+                    rm -rf "$sub"
+                fi
+            done
+        done
+    fi
+    df -h / | tail -n 1
+fi
+
 if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
     ZIP_FILE_NAME="${TARGET_CODENAME}_"
     if [ "$(GET_PROP "system" "ro.unica.version")" ]; then

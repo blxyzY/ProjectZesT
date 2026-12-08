@@ -75,29 +75,65 @@ jobs:
       - name: Build dependencies
         shell: bash
         run: |
-          set -e
+          set -eo pipefail
           source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/build_dependencies.sh
+          rm -rf "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.rustup" || true
+          find external -maxdepth 3 -type d \( -name build -o -name target -o -name out \) -exec rm -rf {} + 2>/dev/null || true
+          sudo apt-get clean || true
+          df -h
 
-      - name: Download stock firmwares
+      - name: Download source firmware
         uses: nick-fields/retry@v4
         with:
-          timeout_minutes: 60
+          timeout_minutes: 45
           max_attempts: 3
           retry_on: error
-          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ matrix.target }}" && ./scripts/download_fw.sh'
+          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ matrix.target }}" && ./scripts/download_fw.sh --ignore-target'
 
-      - name: Extract stock firmwares
+      - name: Extract source firmware & clean odin archive
         shell: bash
         run: |
-          set -e
+          set -eo pipefail
           source ./buildenv.sh "${{ matrix.target }}"
-          ./scripts/extract_fw.sh
+          ./scripts/extract_fw.sh --ignore-target
+          rm -rf "$ODIN_DIR"
+          df -h
+
+      - name: Download target firmware
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 45
+          max_attempts: 3
+          retry_on: error
+          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ matrix.target }}" && ./scripts/download_fw.sh --ignore-source'
+
+      - name: Extract target firmware & clean odin archive
+        shell: bash
+        run: |
+          set -eo pipefail
+          source ./buildenv.sh "${{ matrix.target }}"
+          ./scripts/extract_fw.sh --ignore-source
+          rm -rf "$ODIN_DIR"
+          df -h
+
+      - name: Add swapspace
+        uses: pierotofy/set-swap-space@v1.0
+        with:
+          swap-size-gb: 8
 
       - name: Build ROM
         run: |
-          source ./buildenv.sh ${{ matrix.target }}
+          source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/make_rom.sh
+
+      - name: Free disk space before flashable zip
+        shell: bash
+        run: |
+          set -eo pipefail
+          source ./buildenv.sh "${{ matrix.target }}"
+          rm -rf "$FW_DIR" "$ODIN_DIR" "$WORK_DIR" "$APKTOOL_DIR" "$TMP_DIR"
+          df -h
 
       - name: Build flashable zip
         shell: bash
