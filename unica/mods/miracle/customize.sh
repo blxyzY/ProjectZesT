@@ -211,4 +211,5 @@ LOG_STEP_IN "- Adding GalaxyAI Full"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/PhotoEditor_Full"
 ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk" 0 0 644 "u:object_r:system_file:s0"
+SET_PROP "system" "persist.sys.unica.galaxyai" "true"
 LOG_STEP_OUT

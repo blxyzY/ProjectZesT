@@ -91,6 +91,8 @@ SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
 SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "smali_classes6/dev/flexy/pixelstatusicons/IconRemap.smali" "replaceall" \
     '"stat_sys_hotspot"' '"_skip_stat_hotspot"' > /dev/null
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/statusicons/0005-Keep-battery-cap-neutral-color.patch" || return 1
 
 if [ -d "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes3/com/android/systemui/statusbar/policy" ]; then
     EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes7/com/android/systemui/statusbar\""
@@ -110,11 +112,15 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/iosvolume/SystemUI.apk/0001-Add-native-iOS-Volume-Bar-renderer.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/iosvolume/SystemUI.apk/0002-Connect-native-iOS-Volume-Bar-to-SystemUI.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/iosvolume/SystemUI.apk/0003-Fix-iOS-Volume-lag-recovery-and-appVolume-default.patch" || return 1
 
 EVAL "mkdir -p \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/assets/licenses\""
 EVAL "cp -a \"$MODPATH/SecSettings.apk/assets/licenses/\"*.txt \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/assets/licenses/\""
 APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
     "$MODPATH/patches/iosvolume/SecSettings.apk/0001-Add-native-iOS-Volume-Bar-settings.patch" || return 1
+APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
+    "$MODPATH/patches/iosvolume/SecSettings.apk/0002-Enable-appVolume-by-default.patch" || return 1
 SET_PROP "system" "ro.unica.ios_volume" "true"
 
 # ==============================================================================

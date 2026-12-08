@@ -248,7 +248,7 @@
     .line 100
     const-string v0, "right"
 
-    invoke-direct {p0, v0, v6}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/settings/exclusive/ZestIosVolumeFragment;->bindPrefToggle(Ljava/lang/String;Z)V
 
     .line 101
     const-string v0, "height"
