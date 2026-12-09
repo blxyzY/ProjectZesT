@@ -9,31 +9,31 @@ on:
         default: 'a23'
         type: string
       ota_mode:
-        description: 'OTA package type (incremental = ~100-300MB diff from previous target_files)'
+        description: 'OTA package type'
         required: true
-        default: 'full'
+        default: 'both'
         type: choice
         options:
           - full
           - incremental
           - both
       prev_target_files_tag:
-        description: 'GitHub Release tag containing previous target_files.zip (for incremental)'
+        description: 'GitHub Release tag containing previous target_files (for incremental)'
         required: false
         default: 'target-files-a23'
         type: string
       save_target_files:
-        description: 'Save target_files.zip to rolling tag for future incremental OTAs'
+        description: 'Save target_files.zip to rolling tag for future incremental OTA'
         required: false
         default: true
         type: boolean
       release_tag:
-        description: 'Release tag (leave empty to auto-generate)'
+        description: 'Release tag'
         required: false
         default: ''
         type: string
       rom_version:
-        description: 'Display ROM version (e.g. V4.1; leave empty to use ro.unica.version)'
+        description: 'Display ROM version'
         required: false
         default: ''
         type: string
@@ -50,17 +50,17 @@ on:
       android_version:
         description: 'Android version shown in Update information'
         required: false
-        default: '16'
+        default: '17'
         type: string
       changelog:
         description: 'Changelog items separated by semicolon (;)'
         required: false
-        default: 'Latest ProjectZesT system improvements;Performance and stability optimizations'
+        default: ''
         type: string
       ota_repo:
-        description: 'Repository hosting updates/{device}.json'
+        description: 'Repository'
         required: false
-        default: 'BlxyzY/static_resources'
+        default: 'blxyzY/static_resources'
         type: string
       ota_branch:
         description: 'Branch in ota_repo'
@@ -101,6 +101,22 @@ jobs:
         uses: rokibhasansagar/slimhub_actions@main
         with:
           retain: 'compiler_cmake'
+
+      - name: Add swapspace
+        run: |
+          set -euo pipefail
+          df -h / /mnt
+          SWAP_DIR="/mnt"
+          if [ "$(df -BG --output=avail /mnt | tail -n 1 | tr -dc '0-9')" -lt 10 ]; then
+            SWAP_DIR=""
+          fi
+          SWAP_PATH="${SWAP_DIR}/swapfile"
+          sudo fallocate -l 6G "$SWAP_PATH" || sudo dd if=/dev/zero of="$SWAP_PATH" bs=1M count=6144 status=none
+          sudo chmod 600 "$SWAP_PATH"
+          sudo mkswap "$SWAP_PATH"
+          sudo swapon "$SWAP_PATH"
+          free -h
+          swapon --show
 
       - name: Set up build environment
         run: |
@@ -144,7 +160,6 @@ jobs:
           set -eo pipefail
           source ./buildenv.sh "${{ inputs.target }}"
           ./scripts/build_dependencies.sh
-          # Reclaim Rust/Cargo, external build trees & apt caches after tools are built
           rm -rf "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.rustup" || true
           find external -maxdepth 3 -type d \( -name build -o -name target -o -name out \) -exec rm -rf {} + 2>/dev/null || true
           sudo apt-get clean || true
@@ -158,7 +173,7 @@ jobs:
           retry_on: error
           command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ inputs.target }}" && ./scripts/download_fw.sh --ignore-target'
 
-      - name: Extract source firmware & clean odin archive
+      - name: Extract source firmware
         shell: bash
         run: |
           set -eo pipefail
@@ -175,7 +190,7 @@ jobs:
           retry_on: error
           command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ inputs.target }}" && ./scripts/download_fw.sh --ignore-source'
 
-      - name: Extract target firmware & clean odin archive
+      - name: Extract target firmware
         shell: bash
         run: |
           set -eo pipefail
@@ -183,11 +198,6 @@ jobs:
           ./scripts/extract_fw.sh --ignore-source
           rm -rf "$ODIN_DIR"
           df -h
-
-      - name: Add swapspace (anti-OOM for Build ROM)
-        uses: pierotofy/set-swap-space@v1.0
-        with:
-          swap-size-gb: 8
 
       - name: Build ROM & target_files.zip
         shell: bash
@@ -214,7 +224,7 @@ jobs:
             echo "SEC_PATCH=$SEC_PATCH"
           } >> "$GITHUB_ENV"
 
-          # Reclaim ~25-30 GB before OTA packaging & blockimgdiff
+          # Kosongkan ~25-30 GB sebelum pengemasan OTA & blockimgdiff
           rm -rf "$FW_DIR" "$APKTOOL_DIR" "$WORK_DIR"
           df -h
           free -h
@@ -230,7 +240,7 @@ jobs:
           fi
           gh --version
 
-      - name: Download previous target_files.zip (if incremental)
+      - name: Download previous target_files
         if: inputs.ota_mode == 'incremental' || inputs.ota_mode == 'both'
         shell: bash
         env:
@@ -249,9 +259,9 @@ jobs:
 
           if [ ${#PARTS[@]} -gt 0 ]; then
             echo "Reassembling ${#PARTS[@]} split target_files parts..."
-            cat "$PREV_DIR"/*target_files.zip.* > "$PREV_DIR/prev-target_files.zip"
+            cat "$PREV_DIR"/*target_files.zip.* > "$PREV_DIR/prev-target-files.zip"
             rm -f "$PREV_DIR"/*target_files.zip.*
-            PREV_ZIP="$PREV_DIR/prev-target_files.zip"
+            PREV_ZIP="$PREV_DIR/prev-target-files.zip"
           elif [ ${#SINGLE[@]} -gt 0 ]; then
             PREV_ZIP="${SINGLE[0]}"
           else
@@ -263,7 +273,7 @@ jobs:
           ls -lh "$PREV_ZIP"
           echo "PREV_TARGET_FILES_ZIP=$PREV_ZIP" >> "$GITHUB_ENV"
 
-      - name: Build OTA package(s)
+      - name: Build OTA package
         shell: bash
         run: |
           set -eo pipefail
@@ -277,7 +287,6 @@ jobs:
             ./scripts/build_flashable_zip.sh -i "$PREV_TARGET_FILES_ZIP" "$TARGET_FILES_ZIP"
             INC_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "*-INCREMENTAL_*.zip" -print -quit)"
             ls -lh "$INC_ZIP"
-            # Clean prev target_files right after diff to save disk
             rm -rf "$RUNNER_TEMP/prev_target_files"
           fi
 
@@ -288,8 +297,6 @@ jobs:
             ls -lh "$FULL_ZIP"
           fi
 
-          # Primary OTA zip published to updates/{device}.json:
-          # Prefer incremental when mode is 'incremental', else full
           PRIMARY_OTA="${FULL_ZIP:-$INC_ZIP}"
           if [ "${{ inputs.ota_mode }}" = "incremental" ]; then
             PRIMARY_OTA="$INC_ZIP"
@@ -314,7 +321,17 @@ jobs:
             echo "OTA_FILENAME=$OTA_FILENAME"
           } >> "$GITHUB_ENV"
 
-      - name: Split (>1900 MiB) & Upload to GitHub Release
+      - name: Upload OTA zip to Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProjectZesT-${{ inputs.target }}-${{ inputs.rom_version || env.BUILD_VER }}
+          path: |
+            ${{ env.FULL_ZIP }}
+            ${{ env.INC_ZIP }}
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload to GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -354,7 +371,6 @@ jobs:
           [ -n "${FULL_ZIP:-}" ] && [ -f "$FULL_ZIP" ] && stage_zip "$FULL_ZIP"
           [ -n "${INC_ZIP:-}" ] && [ -f "$INC_ZIP" ] && stage_zip "$INC_ZIP"
 
-          # Build single or '|'-separated URLs for PRIMARY_OTA
           shopt -s nullglob
           PRIMARY_PARTS=("$STAGE/${OTA_FILENAME}".[0-9][0-9][0-9])
           if [ ${#PRIMARY_PARTS[@]} -gt 0 ]; then
@@ -443,13 +459,13 @@ jobs:
               "filename": os.environ["OTA_FILENAME"],
               "id": os.environ["OTA_SHA256"],
               "sha256": os.environ["OTA_SHA256"],
-              "romtype": "UNOFFICIAL",
+              "romtype": "OFFICIAL",
               "size": int(os.environ.get("OTA_SIZE", "0") or 0),
               "url": os.environ["OTA_URL"],
               "version": os.environ["DISPLAY_VER"],
               "oneui_title": os.environ.get("ONEUI_TITLE", "One UI 9"),
               "oneui_version": os.environ.get("ONEUI_VER", "9"),
-              "android_version": os.environ.get("ANDROID_VER", "16"),
+              "android_version": os.environ.get("ANDROID_VER", "17"),
               "security_patch": os.environ.get("SEC_PATCH", ""),
               "changelog": changelog,
           }
@@ -464,10 +480,12 @@ jobs:
             mkdir -p "$SR_DIR/updates"
             cp "$JSON_OUT" "$SR_DIR/updates/${TARGET_DEV}.json"
             cd "$SR_DIR"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add "updates/${TARGET_DEV}.json"
             if ! git diff --cached --quiet; then
               git commit -m "updates: ${TARGET_DEV}: ProjectZesT ${DISPLAY_VER} (${{ inputs.ota_mode }})"
-              git push origin "$OTA_BRANCH"
+              git -c http.https://github.com/.extraheader= push origin "$OTA_BRANCH"
               echo "Pushed updates/${TARGET_DEV}.json to ${OTA_REPO}@${OTA_BRANCH}"
             else
               echo "No changes to updates/${TARGET_DEV}.json"
