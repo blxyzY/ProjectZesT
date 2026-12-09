@@ -4,13 +4,13 @@ Subject: [PATCH] Normalize AOD SDK clock item stretch font data
 diff --git a/smali_classes2/aod/ys2.smali b/smali_classes2/aod/ys2.smali
 --- a/smali_classes2/aod/ys2.smali	2026-10-05 13:56:56.035055445 +0200
 +++ b/smali_classes2/aod/ys2.smali	2026-10-05 13:56:56.067149049 +0200
-@@ -124 +124 @@
+@@ -124,1 +124,1 @@
 -    .locals 33
 +    .locals 39
 @@ -791,6 +791,56 @@
-
+ 
      invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
+ 
 +    iget-object v10, v0, Laod/ys2;->o:Laod/ue3;
 +
 +    iget-object v10, v10, Laod/ue3;->a:Ljava/lang/Object;
@@ -62,15 +62,15 @@ diff --git a/smali_classes2/aod/ys2.smali b/smali_classes2/aod/ys2.smali
 +    move-result-object v9
 +
      const/16 v10, 0x2bc
-
+ 
      if-ne v2, v10, :cond_f
 diff --git a/smali_classes2/io/mesalabs/unica/aod/ClockFontSettingsSync.smali b/smali_classes2/io/mesalabs/unica/aod/ClockFontSettingsSync.smali
 --- a/smali_classes2/io/mesalabs/unica/aod/ClockFontSettingsSync.smali	2026-10-05 13:56:56.033429801 +0200
 +++ b/smali_classes2/io/mesalabs/unica/aod/ClockFontSettingsSync.smali	2026-10-05 13:56:56.066755316 +0200
-@@ -307,6 +307,44 @@
+@@ -307,5 +307,43 @@
      return-object p1
  .end method
-
+ 
 +
 +.method public static normalizeStretchEnabled(Landroid/content/Context;Ljava/lang/Boolean;)Ljava/lang/Boolean;
 +    .registers 4
@@ -111,3 +111,4 @@ diff --git a/smali_classes2/io/mesalabs/unica/aod/ClockFontSettingsSync.smali b/
 +
  .method public static syncAodStretchFontType(Landroid/content/Context;)V
      .locals 6
+ 
