@@ -240,24 +240,6 @@ ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/VisionModel-Stub/VisionModel-
 ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/WallpaperMagician-Stub/WallpaperMagician-Stub.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m2qxxx" "system" "system/system_ext/overlay/AOD_Wallpaper.apk" 0 0 644 "u:object_r:system_file:s0"
 
-# AI & Vision Models
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/ailasso" 0 0 755 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/objectremoval" 0 0 755 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/shadowremoval" 0 0 755 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/style_transfer" 0 0 755 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/palm_classifier.tflite" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/mss_v0.12.2_4ch.sorione" 0 0 644 "u:object_r:system_file:s0"
-
-# Audio & Public Libraries Configs
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/audio_effects.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/audio_effects_common.conf" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-audiomirroring.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-secinput.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-smps.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-snap.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-spenocr.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/public.libraries-spensdk.samsung.txt" 0 0 644 "u:object_r:system_file:s0"
-
 # Permissions, Default-Permissions & Sysconfig
 ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/default-permissions/default-permissions-com.samsung.android.smartcopywriting.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m2qxxx" "system" "system/etc/sysconfig/preinstalled-packages-com.samsung.android.smartcopywriting.xml" 0 0 644 "u:object_r:system_file:s0"
@@ -301,6 +283,7 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_WALLPAPER" "TRUE
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_MIDAS_PRO" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_BIXBY_TOUCH" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMMTOBSERVER" "TRUE"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_WALLPAPER_STYLE" "VIDEO,DEPTH"
 
 # Adds SmartManagerCN
 LOG_STEP_IN "- Adding SmartManagerCN"
