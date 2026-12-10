@@ -222,3 +222,26 @@ ADD_TO_WORK_DIR "m3qxxx" "vendor" "etc/saiv/image_understanding/db/dvs/dvs_od_cn
 ADD_TO_WORK_DIR "m3qxxx" "vendor" "etc/saiv/image_understanding/db/dvs/dvs_segmenter_cnn.dlc" 0 2000 644 "u:object_r:vendor_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "vendor" "etc/saiv/image_understanding/db/dvs/dis_refiner_cnn.dlc" 0 2000 644 "u:object_r:vendor_file:s0"
 
+# Adds SmartManagerCN
+LOG_STEP_IN "- Adding SmartManagerCN"
+
+DELETE_FROM_WORK_DIR "system" "system/priv-app/SmartManager_v5"
+DELETE_FROM_WORK_DIR "system" "system/app/SmartManager_v6_DeviceSecurity"
+
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.samsung.android.applock.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.samsung.android.sm_cn.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.samsung.android.sm_cn.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.sec.android.app.firewall.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.sec.android.app.firewall.xml" 0 0 644 "u:object_r:system_file:s0"
+
+ADD_TO_WORK_DIR "m3qxxx" "system" "app/AppLock/AppLock.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "priv-app/Firewall/Firewall.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "priv-app/SmartManagerCN/SmartManagerCN.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "app/SmartManager_v6_DeviceSecurity_CN/SmartManager_v6_DeviceSecurity_CN.apk" 0 0 644 "u:object_r:system_file:s0"
+
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SMARTMANAGER_CONFIG_PACKAGE_NAME" "com.samsung.android.sm_cn"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SECURITY_CONFIG_DEVICEMONITOR_PACKAGE_NAME" "com.samsung.android.sm.devicesecurity.tcm"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_NAL_PRELOADAPP_REGULATION" "TRUE"
+
+LOG_STEP_OUT
+
