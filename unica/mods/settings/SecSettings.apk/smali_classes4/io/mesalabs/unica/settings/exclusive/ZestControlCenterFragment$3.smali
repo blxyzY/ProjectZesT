@@ -3,12 +3,12 @@
 .source "ZestControlCenterFragment.java"
 
 # interfaces
-.implements Landroidx/preference/Preference$OnPreferenceClickListener;
+.implements Landroidx/preference/Preference$OnPreferenceChangeListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindChoice(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V
+    value = Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindGlobalToggle(Ljava/lang/String;Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,34 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
 
-.field final synthetic val$defVal:I
-
 .field final synthetic val$key:Ljava/lang/String;
-
-.field final synthetic val$labels:[Ljava/lang/String;
-
-.field final synthetic val$p:Landroidx/preference/Preference;
-
-.field final synthetic val$title:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;I[Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference;)V
-    .registers 7
+.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;)V
+    .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
-            0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
             0x1010
         }
         names = {
-            null,
-            null,
-            null,
-            null,
             null,
             null
         }
@@ -59,18 +43,10 @@
         }
     .end annotation
 
-    .line 140
+    .line 161
     iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
 
     iput-object p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$key:Ljava/lang/String;
-
-    iput p3, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$defVal:I
-
-    iput-object p4, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$labels:[Ljava/lang/String;
-
-    iput-object p5, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$title:Ljava/lang/String;
-
-    iput-object p6, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$p:Landroidx/preference/Preference;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -79,95 +55,63 @@
 
 
 # virtual methods
-.method public onPreferenceClick(Landroidx/preference/Preference;)Z
-    .registers 7
+.method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
+    .registers 5
 
-    .line 143
+    .line 164
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
 
     invoke-virtual {p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getContext()Landroid/content/Context;
 
     move-result-object p1
 
-    .line 144
-    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
+    .line 165
+    const/4 v0, 0x1
 
-    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->-$$Nest$mprefs(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)Landroid/content/SharedPreferences;
+    if-eqz p1, :cond_24
 
-    move-result-object v0
+    instance-of v1, p2, Ljava/lang/Boolean;
 
-    .line 145
-    const/4 v1, 0x1
+    if-eqz v1, :cond_24
 
-    if-eqz p1, :cond_44
-
-    if-nez v0, :cond_12
-
-    goto :goto_44
-
-    .line 146
-    :cond_12
-    iget-object v2, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$key:Ljava/lang/String;
-
-    iget v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$defVal:I
-
-    invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-
-    move-result v2
-
-    .line 147
-    if-ltz v2, :cond_21
-
-    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$labels:[Ljava/lang/String;
-
-    array-length v3, v3
-
-    if-lt v2, v3, :cond_23
-
-    :cond_21
-    iget v2, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$defVal:I
-
-    .line 148
-    :cond_23
-    new-instance v3, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v3, p1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$title:Ljava/lang/String;
-
-    .line 149
-    invoke-virtual {v3, p1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    .line 167
+    :try_start_d
+    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p1
 
-    iget-object v3, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$labels:[Ljava/lang/String;
+    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;->val$key:Ljava/lang/String;
 
-    new-instance v4, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3$1;
+    check-cast p2, Ljava/lang/Boolean;
 
-    invoke-direct {v4, p0, v0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3$1;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$3;Landroid/content/SharedPreferences;)V
+    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
 
-    .line 150
-    invoke-virtual {p1, v3, v2, v4}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    move-result p2
 
-    move-result-object p1
+    if-eqz p2, :cond_1d
 
-    .line 159
-    const/high16 v0, 0x1040000
+    move p2, v0
 
-    const/4 v2, 0x0
+    goto :goto_1e
 
-    invoke-virtual {p1, v0, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    :cond_1d
+    const/4 p2, 0x0
 
-    move-result-object p1
+    :goto_1e
+    invoke-static {p1, v1, p2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    :try_end_21
+    .catchall {:try_start_d .. :try_end_21} :catchall_22
 
-    .line 160
-    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    goto :goto_23
 
-    .line 161
-    return v1
+    .line 168
+    :catchall_22
+    move-exception p1
 
-    .line 145
-    :cond_44
-    :goto_44
-    return v1
+    :goto_23
+    nop
+
+    .line 170
+    :cond_24
+    return v0
 .end method

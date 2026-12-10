@@ -3,12 +3,12 @@
 .source "ZestControlCenterFragment.java"
 
 # interfaces
-.implements Landroidx/preference/Preference$OnPreferenceChangeListener;
+.implements Landroidx/preference/Preference$OnPreferenceClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindGlobalToggle(Ljava/lang/String;Z)V
+    value = Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindAll()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,33 +20,21 @@
 # instance fields
 .field final synthetic this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
 
-.field final synthetic val$key:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;Ljava/lang/String;)V
-    .registers 3
+.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)V
+    .registers 2
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 100
+    .line 110
     iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$1;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
-
-    iput-object p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$1;->val$key:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -55,63 +43,79 @@
 
 
 # virtual methods
-.method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-    .registers 5
+.method public onPreferenceClick(Landroidx/preference/Preference;)Z
+    .registers 7
 
-    .line 103
+    .line 113
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$1;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
 
     invoke-virtual {p1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->getContext()Landroid/content/Context;
 
     move-result-object p1
 
-    .line 104
-    const/4 v0, 0x1
+    .line 114
+    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$1;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;
 
-    if-eqz p1, :cond_24
+    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->-$$Nest$mprefs(Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;)Landroid/content/SharedPreferences;
 
-    instance-of v1, p2, Ljava/lang/Boolean;
+    move-result-object v0
 
-    if-eqz v1, :cond_24
+    .line 115
+    if-eqz p1, :cond_36
 
-    .line 106
-    :try_start_d
-    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    if-eqz v0, :cond_36
 
-    move-result-object p1
+    .line 117
+    :try_start_10
+    new-instance v1, Landroid/content/Intent;
 
-    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment$1;->val$key:Ljava/lang/String;
+    const-string v2, "dev.flexy.controlcenter.HAPTIC_TRY"
 
-    check-cast p2, Ljava/lang/Boolean;
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
+    .line 118
+    const-string v2, "style"
 
-    move-result p2
+    const-string v3, "haptic_style"
 
-    if-eqz p2, :cond_1d
+    const/4 v4, 0x0
 
-    move p2, v0
+    invoke-interface {v0, v3, v4}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
-    goto :goto_1e
+    move-result v3
 
-    :cond_1d
-    const/4 p2, 0x0
+    invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    :goto_1e
-    invoke-static {p1, v1, p2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    :try_end_21
-    .catchall {:try_start_d .. :try_end_21} :catchall_22
+    .line 119
+    const-string v2, "strength"
 
-    goto :goto_23
+    const-string v3, "haptic_strength"
 
-    .line 107
-    :catchall_22
+    const/16 v4, 0x64
+
+    invoke-interface {v0, v3, v4}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result v0
+
+    invoke-virtual {v1, v2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+
+    .line 120
+    invoke-virtual {p1, v1}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+    :try_end_33
+    .catchall {:try_start_10 .. :try_end_33} :catchall_34
+
+    goto :goto_35
+
+    .line 121
+    :catchall_34
     move-exception p1
 
-    :goto_23
+    :goto_35
     nop
 
-    .line 109
-    :cond_24
-    return v0
+    .line 123
+    :cond_36
+    const/4 p1, 0x1
+
+    return p1
 .end method
