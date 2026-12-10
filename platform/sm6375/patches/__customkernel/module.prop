@@ -1,0 +1,4 @@
+id=kernel_a23xq
+name=Custom Kernel 6.1 (a23xq)
+author=MOMSTEALER16
+description=Install boot, dtbo, vendor_boot, and vendor images
