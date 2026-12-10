@@ -177,7 +177,7 @@ ADD_TO_WORK_DIR "m2qxxx" "system" \
 ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/etc/sysconfig/moments.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/Moments/Moments.apk" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "$MODPATH" "system" \
+ADD_TO_WORK_DIR "m3qxxx" "system" \
     "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" 0 0 644 "u:object_r:system_file:s0"
 # Remove split parts, only the joined APK must remain in the image
 rm -f "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk."[0-9][0-9]
@@ -212,4 +212,13 @@ DELETE_FROM_WORK_DIR "system" "system/priv-app/PhotoEditor_Full"
 ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk" 0 0 644 "u:object_r:system_file:s0"
 SET_PROP "system" "persist.sys.unica.galaxyai" "true"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_DISABLE_NATIVE_AI" --delete
 LOG_STEP_OUT
+
+# Media & AI Native Libraries
+ADD_TO_WORK_DIR "m3qxxx" "system" "lib64/libdvs.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "vendor" "etc/saiv/image_understanding/db/dvs/dvs.info" 0 2000 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "vendor" "etc/saiv/image_understanding/db/dvs/dvs_od_cnn.dlc" 0 2000 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "vendor" "etc/saiv/image_understanding/db/dvs/dvs_segmenter_cnn.dlc" 0 2000 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "vendor" "etc/saiv/image_understanding/db/dvs/dis_refiner_cnn.dlc" 0 2000 644 "u:object_r:vendor_file:s0"
+
