@@ -50,15 +50,6 @@ SET_PROP "system" "debug.sf.enable_gl_backpressure" "1"
 SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
 SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "false"
 
-# Patch DressRoom to use StubObjectCaptureImpl instead of slow CPU ArcSoftObjectCaptureImpl
-# Keeps libobjectcapture*.arcsoft.so intact for Gallery Image Clipper while making wallpaper changes instant
-DECODE_APK "system" "system/priv-app/DressRoom/DressRoom.apk"
-DRESSROOM_OCP="$(find "$APKTOOL_DIR/system/priv-app/DressRoom/DressRoom.apk" -type f -path '*/deepsky/objectcapture/ObjectCaptureProvider.smali' -print -quit)"
-if [ -n "$DRESSROOM_OCP" ]; then
-    sed -i 's|ArcSoftObjectCaptureImpl|StubObjectCaptureImpl|g' "$DRESSROOM_OCP"
-fi
-unset DRESSROOM_OCP
-
 # Install boot-completed kernel VM / I/O / schedutil init rc
 cp -f "$MODPATH/init.sm6225.perf.rc" "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"
 SET_METADATA "system" "system/etc/init/init.sm6225.perf.rc" 0 0 644 "u:object_r:system_file:s0"

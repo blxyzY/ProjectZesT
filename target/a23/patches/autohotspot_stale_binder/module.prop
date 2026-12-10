@@ -1,0 +1,4 @@
+id=autohotspot_stale_binder
+name=Auto Hotspot: drop the MCF binder on unbind
+author=kusti420, Zest
+description=Auto Hotspot: drop the MCF binder on unbind
