@@ -1,0 +1,4 @@
+id=zz_dressroom_stub
+name=DressRoom: Stub object capture (fast wallpaper)
+author=ZesT
+description=DressRoom uses StubObjectCaptureImpl that never reports a subject, so wallpaper changes skip the slow CPU ArcSoft engine. libobjectcapture*.arcsoft.so stays for Gallery. Must run after home_depth_clock (it replaces DressRoom.apk with the Store build), hence the zz_ prefix.
