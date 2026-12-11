@@ -245,3 +245,13 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_SUPPORT_NAL_PRELOADAPP_
 
 LOG_STEP_OUT
 
+# Adds AppSamsung
+LOG_STEP_IN "- Adding Some AppSamsung"
+
+ADD_TO_WORK_DIR "m3qxxx" "system" "app/ClockPackage/ClockPackage.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "app/SamsungCalculator/SamsungCalculator.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "app/SamsungCalendar/SamsungCalendar.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" "app/VoiceNote/VoiceNote.apk" 0 0 644 "u:object_r:system_file:s0"
+
+LOG_STEP_OUT
+

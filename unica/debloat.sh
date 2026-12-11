@@ -65,6 +65,12 @@ SYSTEM_DEBLOAT+="
 system/app/MAPSAgent
 "
 
+# AppUpdateCenter
+SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.samsung.android.app.updatecenter.xml
+system/priv-app/AppUpdateCenter
+"
+
 # BCService
 SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.sec.bcservice.xml
@@ -94,6 +100,11 @@ app/Gmail2
 # Google Assistant shortcut
 PRODUCT_DEBLOAT+="
 app/AssistantShell
+"
+
+# Google Chrome
+PRODUCT_DEBLOAT+="
+app/Chrome
 "
 
 # Google Duo
@@ -128,12 +139,6 @@ system/priv-app/FactoryTestProvider
 # Language packs
 SYSTEM_DEBLOAT+="$(find "$WORK_DIR/system" -type d -name "*TTSVoice*" | sed "s|$WORK_DIR/system/||g")"
 
-# Samsung Kids
-SYSTEM_DEBLOAT+="
-system/etc/permissions/signature-permissions-com.sec.android.app.kidshome.xml
-system/app/KidsHome_Installer
-"
-
 # LED Cover Service
 [ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NFC_LED_COVER_LEVEL")" -lt "30" ] && SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.sec.android.cover.ledcover.xml
@@ -147,6 +152,12 @@ system/priv-app/YourPhone_P1_5
 "
 
 ADD_TO_WORK_DIR "gta9pxxx" "system" "system/priv-app/YourPhone_Stub/YourPhone_Stub.apk" 0 0 644 "u:object_r:system_file:s0"
+
+# Live Transcribe
+SYSTEM_DEBLOAT+="
+system/app/LiveTranscribe
+system/etc/sysconfig/feature-a11y-preload.xml
+"
 
 # Meta
 SYSTEM_DEBLOAT+="
@@ -194,14 +205,31 @@ system/priv-app/AREmojiEditor
 system/priv-app/AvatarEmojiSticker
 "
 
+# Samsung Calendar
+SYSTEM_DEBLOAT+="
+system/app/SamsungCalendar
+"
+
+# Samsung Clock
+SYSTEM_DEBLOAT+="
+system/app/ClockPackage
+"
+
 # Samsung Free
 SYSTEM_DEBLOAT+="
 system/app/MinusOnePage
 "
 
+# Samsung Language Core
+SYSTEM_DEBLOAT+="
+system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml
+system/priv-app/OfflineLanguageModel_stub
+"
 
 # Samsung Messages
 SYSTEM_DEBLOAT+="
+system/etc/default-permissions/default-permissions-com.samsung.android.messaging.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.messaging.xml
 system/priv-app/SamsungMessages
 "
 
@@ -249,7 +277,6 @@ system/priv-app/DigitalKey
 system/priv-app/PaymentFramework
 system/priv-app/SamsungCarKeyFw
 "
-
 SYSTEM_EXT_DEBLOAT+="
 framework/org.carconnectivity.android.digitalkey.rangingintent.jar
 framework/org.carconnectivity.android.digitalkey.secureelement.jar
