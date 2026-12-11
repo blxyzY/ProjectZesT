@@ -255,3 +255,15 @@ ADD_TO_WORK_DIR "m3qxxx" "system" "app/VoiceNote/VoiceNote.apk" 0 0 644 "u:objec
 
 LOG_STEP_OUT
 
+# Adds OfflineLanguageModel
+LOG_STEP_IN "- Adding OfflineLanguageModel"
+
+ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/etc/permissions/privapp_whitelist_com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/priv-app/OfflineLanguageModel_stub/OfflineLanguageModel_stub.apk" 0 0 644 "u:object_r:system_file:s0"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_OFFLINE_LANGUAGEMODEL" "TRUE"
+LOG_STEP_OUT
+
