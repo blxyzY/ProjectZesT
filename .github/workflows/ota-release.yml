@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Target device codename'
+        description: 'Target device codename(s), comma-separated (e.g. a23,a23xq)'
         required: true
         default: 'a23'
         type: string
@@ -18,9 +18,9 @@ on:
           - incremental
           - both
       prev_target_files_tag:
-        description: 'GitHub Release tag containing previous target_files (for incremental)'
+        description: 'GitHub Release tag containing previous target_files (for incremental). Leave empty to auto-derive "target-files-<device>" per device.'
         required: false
-        default: 'target-files-a23'
+        default: ''
         type: string
       save_target_files:
         description: 'Save target_files.zip to rolling tag for future incremental OTA'
@@ -28,7 +28,7 @@ on:
         default: true
         type: boolean
       release_tag:
-        description: 'Release tag'
+        description: 'Release tag. Leave empty for an auto-generated per-device tag. If set, the device codename is still appended so multiple devices never collide.'
         required: false
         default: ''
         type: string
@@ -68,16 +68,41 @@ on:
         default: 'seventeen'
         type: string
 
-concurrency:
-  group: ota-release-${{ inputs.target }}
-  cancel-in-progress: false
-
 jobs:
+  parse-targets:
+    runs-on: ubuntu-24.04
+    outputs:
+      targets: ${{ steps.parse.outputs.targets }}
+    steps:
+      - id: parse
+        shell: bash
+        env:
+          TARGETS_RAW: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          raw = os.environ["TARGETS_RAW"]
+          targets = [t.strip() for t in raw.split(",") if t.strip()]
+          if not targets:
+              raise SystemExit("No target device codename given")
+          print("targets=" + json.dumps(targets))
+          PY
+          cat "$GITHUB_OUTPUT"
+
   build-ota:
+    needs: parse-targets
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJson(needs.parse-targets.outputs.targets) }}
+    concurrency:
+      group: ota-release-${{ matrix.target }}
+      cancel-in-progress: false
 
     steps:
       - name: Checkout repo
@@ -158,7 +183,7 @@ jobs:
         shell: bash
         run: |
           set -eo pipefail
-          source ./buildenv.sh "${{ inputs.target }}"
+          source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/build_dependencies.sh
           rm -rf "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.rustup" || true
           find external -maxdepth 3 -type d \( -name build -o -name target -o -name out \) -exec rm -rf {} + 2>/dev/null || true
@@ -171,13 +196,13 @@ jobs:
           timeout_minutes: 45
           max_attempts: 3
           retry_on: error
-          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ inputs.target }}" && ./scripts/download_fw.sh --ignore-target'
+          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ matrix.target }}" && ./scripts/download_fw.sh --ignore-target'
 
       - name: Extract source firmware
         shell: bash
         run: |
           set -eo pipefail
-          source ./buildenv.sh "${{ inputs.target }}"
+          source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/extract_fw.sh --ignore-target
           rm -rf "$ODIN_DIR"
           df -h
@@ -188,13 +213,13 @@ jobs:
           timeout_minutes: 45
           max_attempts: 3
           retry_on: error
-          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ inputs.target }}" && ./scripts/download_fw.sh --ignore-source'
+          command: bash -e -o pipefail -c 'source ./buildenv.sh "${{ matrix.target }}" && ./scripts/download_fw.sh --ignore-source'
 
       - name: Extract target firmware
         shell: bash
         run: |
           set -eo pipefail
-          source ./buildenv.sh "${{ inputs.target }}"
+          source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/extract_fw.sh --ignore-source
           rm -rf "$ODIN_DIR"
           df -h
@@ -203,10 +228,10 @@ jobs:
         shell: bash
         run: |
           set -eo pipefail
-          source ./buildenv.sh "${{ inputs.target }}"
+          source ./buildenv.sh "${{ matrix.target }}"
           ./scripts/make_rom.sh
 
-          TARGET_FILES_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "${{ inputs.target }}_*-target_files.zip" -print -quit)"
+          TARGET_FILES_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "${{ matrix.target }}_*-target_files.zip" -print -quit)"
           if [ -z "$TARGET_FILES_ZIP" ] || [ ! -f "$TARGET_FILES_ZIP" ]; then
             echo "::error::target-files zip not found in $OUT_DIR"
             exit 1
@@ -224,7 +249,6 @@ jobs:
             echo "SEC_PATCH=$SEC_PATCH"
           } >> "$GITHUB_ENV"
 
-          # Kosongkan ~25-30 GB sebelum pengemasan OTA & blockimgdiff
           rm -rf "$FW_DIR" "$APKTOOL_DIR" "$WORK_DIR"
           df -h
           free -h
@@ -249,7 +273,11 @@ jobs:
           set -euo pipefail
           PREV_DIR="$RUNNER_TEMP/prev_target_files"
           mkdir -p "$PREV_DIR"
+
           TAG="${{ inputs.prev_target_files_tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="target-files-${{ matrix.target }}"
+          fi
           echo "Downloading previous target_files from release tag: $TAG"
           gh release download "$TAG" --dir "$PREV_DIR" --pattern "*target_files*"
 
@@ -277,54 +305,81 @@ jobs:
         shell: bash
         run: |
           set -eo pipefail
-          source ./buildenv.sh "${{ inputs.target }}"
+          source ./buildenv.sh "${{ matrix.target }}"
 
           FULL_ZIP=""
           INC_ZIP=""
+          INC_FROM_VERSION=""
 
           if [ "${{ inputs.ota_mode }}" = "incremental" ] || [ "${{ inputs.ota_mode }}" = "both" ]; then
             echo "Building Incremental OTA zip..."
             ./scripts/build_flashable_zip.sh -i "$PREV_TARGET_FILES_ZIP" "$TARGET_FILES_ZIP"
             INC_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "*-INCREMENTAL_*.zip" -print -quit)"
+            if [ -z "$INC_ZIP" ] || [ ! -f "$INC_ZIP" ]; then
+              echo "::error::Incremental OTA zip not found after build"
+              ls -la "$OUT_DIR"
+              exit 1
+            fi
             ls -lh "$INC_ZIP"
+
+            PREV_BUILD_INFO="$(unzip -p "$PREV_TARGET_FILES_ZIP" "build_info.txt" 2>/dev/null || true)"
+            INC_FROM_VERSION="$(grep "^version=" <<< "$PREV_BUILD_INFO" | cut -d "=" -f 2- || true)"
+
             rm -rf "$RUNNER_TEMP/prev_target_files"
           fi
 
           if [ "${{ inputs.ota_mode }}" = "full" ] || [ "${{ inputs.ota_mode }}" = "both" ]; then
             echo "Building Full OTA zip..."
             ./scripts/build_flashable_zip.sh "$TARGET_FILES_ZIP"
-            FULL_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "*_${{ inputs.target }}*.zip" ! -name "*-INCREMENTAL_*" ! -name "*-target_files.zip" -print -quit)"
+            FULL_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "*_${{ matrix.target }}*.zip" ! -name "*-INCREMENTAL_*" ! -name "*-target_files.zip" -print -quit)"
+            if [ -z "$FULL_ZIP" ] || [ ! -f "$FULL_ZIP" ]; then
+              echo "::error::Full OTA zip not found after build"
+              ls -la "$OUT_DIR"
+              exit 1
+            fi
             ls -lh "$FULL_ZIP"
           fi
 
           PRIMARY_OTA="${FULL_ZIP:-$INC_ZIP}"
-          if [ "${{ inputs.ota_mode }}" = "incremental" ]; then
-            PRIMARY_OTA="$INC_ZIP"
-          fi
-
           if [ -z "$PRIMARY_OTA" ] || [ ! -f "$PRIMARY_OTA" ]; then
             echo "::error::Primary OTA zip not found!"
             ls -la "$OUT_DIR"
             exit 1
           fi
 
-          OTA_SIZE="$(stat -c%s "$PRIMARY_OTA")"
-          OTA_SHA256="$(sha256sum "$PRIMARY_OTA" | awk '{print $1}')"
-          OTA_FILENAME="$(basename "$PRIMARY_OTA")"
-
           {
             echo "FULL_ZIP=$FULL_ZIP"
             echo "INC_ZIP=$INC_ZIP"
             echo "PRIMARY_OTA=$PRIMARY_OTA"
-            echo "OTA_SIZE=$OTA_SIZE"
-            echo "OTA_SHA256=$OTA_SHA256"
-            echo "OTA_FILENAME=$OTA_FILENAME"
+          } >> "$GITHUB_ENV"
+
+          if [ -n "$FULL_ZIP" ]; then
+            {
+              echo "FULL_FILENAME=$(basename "$FULL_ZIP")"
+              echo "FULL_SIZE=$(stat -c%s "$FULL_ZIP")"
+              echo "FULL_SHA256=$(sha256sum "$FULL_ZIP" | awk '{print $1}')"
+            } >> "$GITHUB_ENV"
+          fi
+
+          if [ -n "$INC_ZIP" ]; then
+            {
+              echo "INC_FILENAME=$(basename "$INC_ZIP")"
+              echo "INC_SIZE=$(stat -c%s "$INC_ZIP")"
+              echo "INC_SHA256=$(sha256sum "$INC_ZIP" | awk '{print $1}')"
+              echo "INC_FROM_VERSION=$INC_FROM_VERSION"
+            } >> "$GITHUB_ENV"
+          fi
+
+          {
+            echo "OTA_SIZE=$(stat -c%s "$PRIMARY_OTA")"
+            echo "OTA_SHA256=$(sha256sum "$PRIMARY_OTA" | awk '{print $1}')"
+            echo "OTA_FILENAME=$(basename "$PRIMARY_OTA")"
           } >> "$GITHUB_ENV"
 
       - name: Upload OTA zip to Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ProjectZesT-${{ inputs.target }}-${{ inputs.rom_version || env.BUILD_VER }}
+          name: ProjectZesT-${{ matrix.target }}-${{ inputs.rom_version || env.BUILD_VER }}
           path: |
             ${{ env.FULL_ZIP }}
             ${{ env.INC_ZIP }}
@@ -344,7 +399,9 @@ jobs:
           DATE_STR="$(date -u +%Y%m%d)"
           TAG="${{ inputs.release_tag }}"
           if [ -z "$TAG" ]; then
-            TAG="ProjectZesT-${{ inputs.target }}-${DATE_STR}-${SHORT_SHA}"
+            TAG="ProjectZesT-${{ matrix.target }}-${DATE_STR}-${SHORT_SHA}"
+          else
+            TAG="${TAG}-${{ matrix.target }}"
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
 
@@ -368,37 +425,55 @@ jobs:
             fi
           }
 
+          url_for_staged() {
+            local filename="$1"
+            local parts=("$STAGE/${filename}".[0-9][0-9][0-9])
+            local url=""
+            if [ ${#parts[@]} -gt 0 ]; then
+              for p in "${parts[@]}"; do
+                local part_name
+                part_name="$(basename "$p")"
+                if [ -n "$url" ]; then
+                  url="${url}|${BASE_DL}/${part_name}"
+                else
+                  url="${BASE_DL}/${part_name}"
+                fi
+              done
+            else
+              url="${BASE_DL}/${filename}"
+            fi
+            echo "$url"
+          }
+
+          shopt -s nullglob
+
           [ -n "${FULL_ZIP:-}" ] && [ -f "$FULL_ZIP" ] && stage_zip "$FULL_ZIP"
           [ -n "${INC_ZIP:-}" ] && [ -f "$INC_ZIP" ] && stage_zip "$INC_ZIP"
 
-          shopt -s nullglob
-          PRIMARY_PARTS=("$STAGE/${OTA_FILENAME}".[0-9][0-9][0-9])
-          if [ ${#PRIMARY_PARTS[@]} -gt 0 ]; then
-            OTA_URL=""
-            for p in "${PRIMARY_PARTS[@]}"; do
-              part_name="$(basename "$p")"
-              if [ -n "$OTA_URL" ]; then
-                OTA_URL="${OTA_URL}|${BASE_DL}/${part_name}"
-              else
-                OTA_URL="${BASE_DL}/${part_name}"
-              fi
-            done
-          else
-            OTA_URL="${BASE_DL}/${OTA_FILENAME}"
-          fi
+          OTA_URL="$(url_for_staged "$OTA_FILENAME")"
           echo "OTA_URL=$OTA_URL" >> "$GITHUB_ENV"
+
+          if [ -n "${FULL_FILENAME:-}" ]; then
+            FULL_URL="$(url_for_staged "$FULL_FILENAME")"
+            echo "FULL_URL=$FULL_URL" >> "$GITHUB_ENV"
+          fi
+
+          if [ -n "${INC_FILENAME:-}" ]; then
+            INC_URL="$(url_for_staged "$INC_FILENAME")"
+            echo "INC_URL=$INC_URL" >> "$GITHUB_ENV"
+          fi
 
           DISPLAY_VER="${{ inputs.rom_version }}"
           [ -z "$DISPLAY_VER" ] && DISPLAY_VER="$BUILD_VER"
           echo "DISPLAY_VER=$DISPLAY_VER" >> "$GITHUB_ENV"
 
-          NOTES="ProjectZesT ${DISPLAY_VER} (${{ inputs.target }}) — OTA mode: ${{ inputs.ota_mode }}\nSHA-256 (${OTA_FILENAME}): \`${OTA_SHA256}\`"
+          NOTES="ProjectZesT ${DISPLAY_VER} (${{ matrix.target }}) — OTA mode: ${{ inputs.ota_mode }}\nSHA-256 (${OTA_FILENAME}): \`${OTA_SHA256}\`"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$STAGE"/* --clobber
           else
             gh release create "$TAG" "$STAGE"/* \
-              --title "ProjectZesT ${DISPLAY_VER} (${{ inputs.target }})" \
+              --title "ProjectZesT ${DISPLAY_VER} (${{ matrix.target }})" \
               --notes "$(printf '%b' "$NOTES")"
           fi
 
@@ -411,7 +486,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TF_TAG="target-files-${{ inputs.target }}"
+          TF_TAG="target-files-${{ matrix.target }}"
           TF_STAGE="$RUNNER_TEMP/tf_stage"
           mkdir -p "$TF_STAGE"
 
@@ -430,7 +505,7 @@ jobs:
           fi
           gh release create "$TF_TAG" "$TF_STAGE"/* \
             --prerelease \
-            --title "Target Files (${{ inputs.target }} - ${DISPLAY_VER})" \
+            --title "Target Files (${{ matrix.target }} - ${DISPLAY_VER})" \
             --notes "Rolling target_files archive for incremental OTA builds (timestamp: ${BUILD_TS})."
 
           rm -rf "$TF_STAGE"
@@ -441,7 +516,7 @@ jobs:
           OTA_TOKEN: ${{ secrets.STATIC_RESOURCES_TOKEN }}
           OTA_REPO: ${{ inputs.ota_repo }}
           OTA_BRANCH: ${{ inputs.ota_branch }}
-          TARGET_DEV: ${{ inputs.target }}
+          TARGET_DEV: ${{ matrix.target }}
           ONEUI_TITLE: ${{ inputs.oneui_title }}
           ONEUI_VER: ${{ inputs.oneui_version }}
           ANDROID_VER: ${{ inputs.android_version }}
@@ -454,22 +529,62 @@ jobs:
           import json, os
 
           changelog = [s.strip() for s in os.environ.get("CHANGELOG_RAW", "").split(";") if s.strip()]
-          entry = {
-              "datetime": int(os.environ.get("BUILD_TS", "0") or 0),
-              "filename": os.environ["OTA_FILENAME"],
-              "id": os.environ["OTA_SHA256"],
-              "sha256": os.environ["OTA_SHA256"],
-              "romtype": "OFFICIAL",
-              "size": int(os.environ.get("OTA_SIZE", "0") or 0),
-              "url": os.environ["OTA_URL"],
-              "version": os.environ["DISPLAY_VER"],
-              "oneui_title": os.environ.get("ONEUI_TITLE", "One UI 9"),
-              "oneui_version": os.environ.get("ONEUI_VER", "9"),
-              "android_version": os.environ.get("ANDROID_VER", "17"),
-              "security_patch": os.environ.get("SEC_PATCH", ""),
-              "changelog": changelog,
-          }
-          print(json.dumps({"response": [entry]}, indent=2))
+
+          def base_entry():
+              return {
+                  "datetime": int(os.environ.get("BUILD_TS", "0") or 0),
+                  "version": os.environ["DISPLAY_VER"],
+                  "oneui_title": os.environ.get("ONEUI_TITLE", "One UI 9"),
+                  "oneui_version": os.environ.get("ONEUI_VER", "9"),
+                  "android_version": os.environ.get("ANDROID_VER", "17"),
+                  "security_patch": os.environ.get("SEC_PATCH", ""),
+                  "changelog": changelog,
+              }
+
+          entries = []
+
+          full_zip = os.environ.get("FULL_ZIP", "")
+          if full_zip and os.environ.get("FULL_SHA256"):
+              e = base_entry()
+              e.update({
+                  "filename": os.environ["FULL_FILENAME"],
+                  "id": os.environ["FULL_SHA256"],
+                  "sha256": os.environ["FULL_SHA256"],
+                  "romtype": "OFFICIAL",
+                  "size": int(os.environ.get("FULL_SIZE", "0") or 0),
+                  "url": os.environ.get("FULL_URL", os.environ.get("OTA_URL", "")),
+                  "is_incremental": False,
+              })
+              entries.append(e)
+
+          inc_zip = os.environ.get("INC_ZIP", "")
+          if inc_zip and os.environ.get("INC_SHA256"):
+              e = base_entry()
+              e.update({
+                  "filename": os.environ["INC_FILENAME"],
+                  "id": os.environ["INC_SHA256"],
+                  "sha256": os.environ["INC_SHA256"],
+                  "romtype": "INCREMENTAL",
+                  "size": int(os.environ.get("INC_SIZE", "0") or 0),
+                  "url": os.environ.get("INC_URL", os.environ.get("OTA_URL", "")),
+                  "is_incremental": True,
+                  "incremental_from": os.environ.get("INC_FROM_VERSION", ""),
+              })
+              entries.append(e)
+
+          if not entries:
+              e = base_entry()
+              e.update({
+                  "filename": os.environ["OTA_FILENAME"],
+                  "id": os.environ["OTA_SHA256"],
+                  "sha256": os.environ["OTA_SHA256"],
+                  "romtype": "OFFICIAL",
+                  "size": int(os.environ.get("OTA_SIZE", "0") or 0),
+                  "url": os.environ["OTA_URL"],
+              })
+              entries.append(e)
+
+          print(json.dumps({"response": entries}, indent=2))
           PY
 
           cat "$JSON_OUT"
@@ -485,8 +600,19 @@ jobs:
             git add "updates/${TARGET_DEV}.json"
             if ! git diff --cached --quiet; then
               git commit -m "updates: ${TARGET_DEV}: ProjectZesT ${DISPLAY_VER} (${{ inputs.ota_mode }})"
-              git -c http.https://github.com/.extraheader= push origin "$OTA_BRANCH"
-              echo "Pushed updates/${TARGET_DEV}.json to ${OTA_REPO}@${OTA_BRANCH}"
+              for attempt in 1 2 3 4 5; do
+                if git -c http.https://github.com/.extraheader= push origin "$OTA_BRANCH"; then
+                  echo "Pushed updates/${TARGET_DEV}.json to ${OTA_REPO}@${OTA_BRANCH}"
+                  break
+                fi
+                if [ "$attempt" = 5 ]; then
+                  echo "::error::Failed to push updates/${TARGET_DEV}.json after $attempt attempts"
+                  exit 1
+                fi
+                echo "Push rejected (attempt $attempt), rebasing onto latest $OTA_BRANCH..."
+                sleep $(( RANDOM % 5 + 1 ))
+                git -c http.https://github.com/.extraheader= pull --rebase origin "$OTA_BRANCH"
+              done
             else
               echo "No changes to updates/${TARGET_DEV}.json"
             fi
@@ -508,3 +634,4 @@ jobs:
             cat "$JSON_OUT"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
