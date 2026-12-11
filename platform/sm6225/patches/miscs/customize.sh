@@ -26,6 +26,11 @@ SET_PROP "vendor" "ro.security.vaultkeeper.native" "0"
 SET_PROP "vendor" "ro.security.vaultkeeper.feature" "0"
 LOG_STEP_OUT
 
+LOG_STEP_IN "- Disable a2dp offload by default"
+SET_PROP "system" "persist.bluetooth.a2dp_offload.disabled" "true"
+SET_PROP "system" "persist.bluetooth.leaudio_offload.disabled" "true"
+LOG_STEP_OUT
+
 # Android 17 ueventd only reads /system/etc/ueventd.rc, which imports
 # /vendor/etc/ueventd.rc and /odm/etc/ueventd.rc. The legacy /vendor/ueventd.rc
 # of the Android 11 vendor is no longer parsed, so /dev/qseecom, /dev/ion,
