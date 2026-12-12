@@ -363,5 +363,6 @@ system/lib64/libsimba.cfa.media.samsung.so 0 0 644 capabilities=0x0
 system/lib64/libsimba.decoder.media.samsung.so 0 0 644 capabilities=0x0
 system/lib64/libsimba.media.samsung.so 0 0 644 capabilities=0x0
 system/lib64/libultrahdr.so 0 0 644 capabilities=0x0
+system/etc/da2s_518_a16w8_sm8550.dlc 0 0 0644
 system/priv-app/SamsungIntelliVoiceServices 0 0 755 capabilities=0x0
 system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk 0 0 644 capabilities=0x0
