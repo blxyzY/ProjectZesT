@@ -1,5 +1,16 @@
 APPLY_PATCH "system" "system/framework/framework.jar" \
     "$MODPATH/framework.jar/0001-Introduce-PlayIntegrityHooks.patch"
+
+# Android 17 (API 37) ART blocks Field.set() on public static final fields in Build/Build$VERSION.
+# Strip 'final' from spoofed fields so PlayIntegrityHooks.setPropValue/setVersionField* succeed.
+for _f in "$APKTOOL_DIR/system/framework/framework.jar"/smali*/android/os/Build.smali; do
+    [ -f "$_f" ] && sed -i -E 's/^(\.field public static )final (([a-z]+ )?(PRODUCT|DEVICE|MANUFACTURER|BRAND|MODEL|ID|FINGERPRINT|TAGS|TYPE):)/\1\2/' "$_f"
+done
+for _f in "$APKTOOL_DIR/system/framework/framework.jar"/smali*/android/os/Build\$VERSION.smali; do
+    [ -f "$_f" ] && sed -i -E 's/^(\.field public static )final (([a-z]+ )?(RELEASE|INCREMENTAL|SECURITY_PATCH|DEVICE_INITIAL_SDK_INT):)/\1\2/' "$_f"
+done
+unset _f
+
 SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali/android/app/Instrumentation.smali" "replace" \
     'newApplication(Ljava/lang/Class;Landroid/content/Context;)Landroid/app/Application;' \
