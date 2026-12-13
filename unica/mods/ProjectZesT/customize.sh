@@ -10,6 +10,7 @@ ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/zest_fonts/iOSColorEmoji.ttf" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/zest_fonts/iOSFont.ttf" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/init/init.zest.fonts.rc" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/init/init.zest.ram.rc" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/app/SFPro/SFPro.apk" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/sysconfig/preinstalled-packages-com.monotype.android.font.sfpro.xml" 0 0 644 "u:object_r:system_file:s0"
 
@@ -18,40 +19,29 @@ if ! grep -q '(allow init system_file (file (mounton)))' "$WORK_DIR/system/syste
 fi
 
 # ==============================================================================
-# iOS Control Center
+# iOS Control Center 3.24 (native SystemUI renderer)
 # ==============================================================================
 DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk" || return 1
 if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/controlcenter/NativeBridge.smali" > /dev/null; then
     ABORT "Control Center is already in the decoded target. Rebuild from a clean target."
     return 1
 fi
+LOG "- Installing Control Center 3.24 native SystemUI renderer"
+EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes6\""
+EVAL "tar -xJf \"$MODPATH/controlcenter/controlcenter-renderer-smali.tar.xz\" -C \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes6\""
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/controlcenter/0001-Add-native-Control-Center-renderer.patch" || return 1
+    "$MODPATH/controlcenter/0002-Connect-native-Control-Center-to-SystemUI.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/controlcenter/0002-Connect-native-Control-Center-to-SystemUI.patch" || return 1
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/controlcenter/0003-Connect-Control-Center-2.61-NotifCenter-to-SystemUI.patch" || return 1
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/controlcenter/0004-Fix-Control-Center-master-toggle-syncSplitState.patch" || return 1
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/controlcenter/0005-Add-Settings-button-and-fix-NotifCenter-gesture-replay.patch" || return 1
+    "$MODPATH/controlcenter/0003-Connect-Control-Center-2.61-NotifCenter-to-SystemUI.patch" || return 1
 SET_PROP "system" "ro.unica.control_center" "true"
 
 # ==============================================================================
-#  Dynamic Island iIsland
+#  Dynamic Island (DynamicX 2.5.1 native SystemUI renderer — no standalone APK)
 # ==============================================================================
-if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/dynamicisland/island/NativeBridge.smali" > /dev/null; then
-    ABORT "The old APK-based island is already in the decoded target. Rebuild from a clean target."
-    return 1
-fi
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/island/SystemUI.apk/0001-Add-native-iIsland-0.3-renderer.patch" || return 1
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/island/SystemUI.apk/0002-Connect-native-Dynamic-Island-to-SystemUI.patch" || return 1
-
+LOG "- Adding DynamicX Inter font assets to SystemUI.apk"
+EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/fonts\""
+EVAL "cp -a \"$MODPATH/SystemUI.apk/assets/fonts/\"*.ttf \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/fonts/\""
 DECODE_APK "system" "priv-app/SecSettings/SecSettings.apk" || return 1
-APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
-    "$MODPATH/patches/island/SecSettings.apk/0001-Add-native-iIsland-0.3-settings.patch" || return 1
 SET_PROP "system" "ro.unica.dynamic_island" "true"
 
 # ==============================================================================
@@ -176,16 +166,16 @@ fi
 rm -- "$REZOSS_DRESSROOM_PATCH"
 unset REZOSS_DRESSROOM_PATCH
 
-# The full native port owns editor controls and AOD normalization on a23/SDK37.
+# The full native port owns editor controls and AOD normalization on a23/a23xq/SDK37.
 REZOSS_DRESSROOM_NATIVE_FULL=false
-if [[ ("$TARGET_CODENAME" == "a23" || "$TARGET_CODENAME" == "a23") &&
+if [[ ("$TARGET_CODENAME" == "a23" || "$TARGET_CODENAME" == "a23xq") &&
         ! -f "$SRC_DIR/unica/mods/Dressroom-Advanced/disable" ]]; then
     REZOSS_DRESSROOM_NATIVE_FULL=true
 fi
 if ! "$REZOSS_DRESSROOM_NATIVE_FULL"; then
-LOG "- Add lockscreen clock height and widget size controls"
-APPLY_PATCH "system" "system/priv-app/DressRoom/DressRoom.apk" \
-    "$MODPATH/dressroom/DressRoom.apk/0003-Add-clock-height-and-widget-size-controls.patch"
+    LOG "- Add lockscreen clock height and widget size controls"
+    APPLY_PATCH "system" "system/priv-app/DressRoom/DressRoom.apk" \
+        "$MODPATH/dressroom/DressRoom.apk/0003-Add-clock-height-and-widget-size-controls.patch"
 fi
 LOG "- Remove canceled lockscreen Depth Effect integration"
 DELETE_FROM_WORK_DIR "system" "system/lib64/libunica_depth_effect.so"
@@ -278,4 +268,65 @@ source "$SRC_DIR/unica/mods/Dressroom-Advanced/integrate.sh" systemui || return 
 source "$SRC_DIR/unica/mods/Dressroom-Advanced/integrate.sh" wallpaper || return 1 # SpriteWallpaper.apk
 
 unset REZOSS_AOD_TEMP REZOSS_AOD_DECODE REZOSS_AOD_PATCH_DIR REZOSS_AOD_PROFILE_ARGS REZOSS_DRESSROOM_NATIVE_FULL
+
+# ==============================================================================
+#  DynamicX 2.5.1 Native SystemUI Renderer (dedicated contiguous DEX)
+# ==============================================================================
+LOG "- Installing DynamicX 2.5.1 native SystemUI renderer and hooks"
+_DX_SYSUI="$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk"
+if compgen -G "$_DX_SYSUI/smali*/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali" > /dev/null; then
+    ABORT "DynamicX 2.5.1 is already in the decoded SystemUI.apk. Rebuild from a clean target."
+    return 1
+fi
+_DX_MAX_DEX=1
+for _d in "$_DX_SYSUI"/smali_classes*; do
+    [ -d "$_d" ] || continue
+    _n="${_d##*smali_classes}"
+    if [[ "$_n" =~ ^[0-9]+$ ]] && (( _n > _DX_MAX_DEX )); then
+        _DX_MAX_DEX="$_n"
+    fi
+done
+_DX_DEX_DIR="$_DX_SYSUI/smali_classes$((_DX_MAX_DEX + 1))"
+EVAL "mkdir -p \"$_DX_DEX_DIR\""
+EVAL "tar -xJf \"$MODPATH/dynamicx/dynamicx-renderer-smali.tar.xz\" -C \"$_DX_DEX_DIR\""
+EVAL "python3 \"$MODPATH/dynamicx/connect_systemui.py\" \"$_DX_SYSUI\""
+unset _DX_SYSUI _DX_MAX_DEX _DX_DEX_DIR _d _n
+
+# ==============================================================================
+#  4GB / 6GB RAM & LMKD / SLMK / Dalvik Optimization (from 12GB+ flagship base)
+# ==============================================================================
+LOG "- Applying 4GB / 6GB RAM, LMKD, SLMK, and Dalvik memory optimizations"
+# Reduce Dalvik odex/vdex madvise pinning from 100MB (flagship) to 16MB
+SET_PROP "system" "dalvik.vm.madvise.odexfile.size" "16777216"
+SET_PROP "system" "dalvik.vm.madvise.vdexfile.size" "16777216"
+SET_PROP "system" "persist.device_config.runtime_native_boot.iorap_readahead_enable" "false"
+
+# Tune LMKD for responsive reclaim on 4GB / 6GB RAM
+SET_PROP "system" "ro.lmk.use_psi" "true"
+SET_PROP "system" "ro.lmk.kill_heaviest_task" "true"
+SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "50"
+SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "300"
+SET_PROP "system" "ro.lmk.swap_free_low_percentage" "15"
+
+# Limit excessive background services & cached processes
+SET_PROP "system" "ro.sys.fw.bg_apps_limit" "24"
+SET_PROP "system" "persist.sys.fw.bservice_enable" "true"
+SET_PROP "system" "persist.sys.fw.bservice_limit" "5"
+SET_PROP "system" "persist.sys.fw.bservice_age" "5000"
+
+# Tune Samsung SLMK / DHA & Chimera for 4GB (1st tier) and 6GB (2nd tier)
+SET_PROP "vendor" "ro.slmk.dha_cached_min" "2"
+SET_PROP "vendor" "ro.slmk.dha_cached_max" "8"
+SET_PROP "vendor" "ro.slmk.dha_empty_min" "4"
+SET_PROP "vendor" "ro.slmk.dha_empty_max" "10"
+SET_PROP "vendor" "ro.slmk.2nd.dha_cached_max" "10"
+SET_PROP "vendor" "ro.slmk.2nd.dha_empty_max" "14"
+SET_PROP "vendor" "ro.slmk.3rd.dha_cached_max" "12"
+SET_PROP "vendor" "ro.slmk.max_snapshot_num" "2"
+SET_PROP "vendor" "ro.slmk.chimera.protect_activitytime_ms" "180000"
+SET_PROP "vendor" "ro.slmk.swap_free_low_percentage" "15"
+SET_PROP "vendor" "ro.slmk.2nd.swap_free_low_percentage" "15"
+SET_PROP "vendor" "ro.zram.mark_idle_delay_mins" "30"
+SET_PROP "vendor" "ro.zram.first_wb_delay_mins" "360"
+
 
