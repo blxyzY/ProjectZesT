@@ -20,6 +20,8 @@
 *.otf binary
 *.ttc binary
 *.zip binary
+*.xz binary
+*.tar.xz binary
 
 # ROM-specific prebuilt blobs
 prebuilts/bootable/deprecated-ota/updater binary
