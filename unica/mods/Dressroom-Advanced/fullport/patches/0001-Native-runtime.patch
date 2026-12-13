@@ -62947,7 +62947,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 --- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/FontFiles.smali
-@@ -0,0 +1,1109 @@
+@@ -0,0 +1,1177 @@
 +.class final Ldev/denver/dressroomadvanced/FontFiles;
 +.super Ljava/lang/Object;
 +.source "FontFiles.java"
@@ -63190,25 +63190,99 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 +
 +.method static file(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
-+    .registers 5
++    .registers 6
 +
-+    .line 78
++    .line 83
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/FontFiles;->uri(Ljava/lang/String;)Landroid/net/Uri;
 +
-+    .line 79
++    .line 84
 +    new-instance v0, Ljava/io/File;
 +
++    invoke-static {p0}, Ldev/denver/dressroomadvanced/FontFiles;->fontDir(Landroid/content/Context;)Ljava/io/File;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++
++    .line 85
++    invoke-virtual {v0}, Ljava/io/File;->isFile()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_13
++
++    return-object v0
++
++    .line 87
++    :cond_13
++    :try_start_13
 +    new-instance v1, Ljava/io/File;
++
++    new-instance v2, Ljava/io/File;
 +
 +    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 +
 +    move-result-object p0
 +
-+    const-string v2, "clock-fonts"
++    const-string v3, "clock-fonts"
 +
-+    invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++    invoke-direct {v2, p0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 +
-+    invoke-direct {v0, v1, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++    invoke-direct {v1, v2, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++
++    .line 88
++    invoke-virtual {v1}, Ljava/io/File;->isFile()Z
++
++    move-result p0
++    :try_end_27
++    .catch Ljava/lang/RuntimeException; {:try_start_13 .. :try_end_27} :catch_2b
++
++    if-eqz p0, :cond_2a
++
++    return-object v1
++
++    .line 90
++    :cond_2a
++    goto :goto_2c
++
++    .line 89
++    :catch_2b
++    move-exception p0
++
++    .line 91
++    :goto_2c
++    return-object v0
++.end method
++
++.method private static fontDir(Landroid/content/Context;)Ljava/io/File;
++    .registers 3
++
++    .line 78
++    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_a
++
++    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object p0
++
++    .line 79
++    :cond_a
++    new-instance v0, Ljava/io/File;
++
++    invoke-virtual {p0}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
++
++    move-result-object p0
++
++    const-string v1, "clock-fonts"
++
++    invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 +
 +    return-object v0
 +.end method
@@ -63221,34 +63295,28 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 83
-+    new-instance v0, Ljava/io/File;
++    .line 95
++    invoke-static {p0}, Ldev/denver/dressroomadvanced/FontFiles;->fontDir(Landroid/content/Context;)Ljava/io/File;
 +
-+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
++    move-result-object v0
 +
-+    move-result-object v1
-+
-+    const-string v2, "clock-fonts"
-+
-+    invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-+
-+    .line 84
++    .line 96
 +    invoke-virtual {v0}, Ljava/io/File;->isDirectory()Z
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_20
++    if-nez v1, :cond_19
 +
 +    invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_18
++    if-eqz v1, :cond_11
 +
-+    goto :goto_20
++    goto :goto_19
 +
-+    .line 85
-+    :cond_18
++    .line 97
++    :cond_11
 +    new-instance p0, Ljava/io/IOException;
 +
 +    const-string p1, "Could not store font"
@@ -63257,9 +63325,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 86
-+    :cond_20
-+    :goto_20
++    .line 98
++    :cond_19
++    :goto_19
 +    const-string v1, "import-"
 +
 +    const-string v2, ".tmp"
@@ -63268,18 +63336,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v1
 +
-+    .line 88
-+    :try_start_28
++    .line 100
++    :try_start_21
 +    const-string v0, "SHA-256"
 +
 +    invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
 +
 +    move-result-object v0
 +
-+    .line 89
++    .line 101
 +    nop
 +
-+    .line 90
++    .line 102
 +    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v2
@@ -63287,60 +63355,60 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-virtual {v2, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
 +
 +    move-result-object v2
-+    :try_end_37
-+    .catchall {:try_start_28 .. :try_end_37} :catchall_171
++    :try_end_30
++    .catchall {:try_start_21 .. :try_end_30} :catchall_16a
 +
-+    .line 91
-+    :try_start_37
++    .line 103
++    :try_start_30
 +    new-instance v3, Ljava/io/FileOutputStream;
 +
 +    invoke-direct {v3, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
-+    :try_end_3c
-+    .catchall {:try_start_37 .. :try_end_3c} :catchall_163
++    :try_end_35
++    .catchall {:try_start_30 .. :try_end_35} :catchall_15c
 +
-+    .line 92
-+    if-eqz v2, :cond_151
++    .line 104
++    if-eqz v2, :cond_14a
 +
-+    .line 93
++    .line 105
 +    const/16 v4, 0x4000
 +
-+    :try_start_40
++    :try_start_39
 +    new-array v4, v4, [B
 +
 +    const/4 v5, 0x0
 +
 +    move v6, v5
 +
-+    .line 95
-+    :goto_44
++    .line 107
++    :goto_3d
 +    invoke-virtual {v2, v4}, Ljava/io/InputStream;->read([B)I
 +
 +    move-result v7
 +
 +    const/4 v8, -0x1
 +
-+    if-eq v7, v8, :cond_60
++    if-eq v7, v8, :cond_59
 +
-+    .line 96
++    .line 108
 +    const/high16 v8, 0x2000000
 +
 +    sub-int/2addr v8, v7
 +
-+    if-gt v6, v8, :cond_58
++    if-gt v6, v8, :cond_51
 +
-+    .line 97
++    .line 109
 +    add-int/2addr v6, v7
 +
-+    .line 98
++    .line 110
 +    invoke-virtual {v0, v4, v5, v7}, Ljava/security/MessageDigest;->update([BII)V
 +
-+    .line 99
++    .line 111
 +    invoke-virtual {v3, v4, v5, v7}, Ljava/io/FileOutputStream;->write([BII)V
 +
-+    goto :goto_44
++    goto :goto_3d
 +
-+    .line 96
-+    :cond_58
++    .line 108
++    :cond_51
 +    new-instance p0, Ljava/io/IOException;
 +
 +    const-string p1, "Font exceeds 32 MB"
@@ -63348,28 +63416,28 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 +
 +    throw p0
-+    :try_end_60
-+    .catchall {:try_start_40 .. :try_end_60} :catchall_14e
++    :try_end_59
++    .catchall {:try_start_39 .. :try_end_59} :catchall_147
 +
-+    .line 101
-+    :cond_60
-+    :try_start_60
++    .line 113
++    :cond_59
++    :try_start_59
 +    invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
-+    :try_end_63
-+    .catchall {:try_start_60 .. :try_end_63} :catchall_163
++    :try_end_5c
++    .catchall {:try_start_59 .. :try_end_5c} :catchall_15c
 +
-+    if-eqz v2, :cond_68
++    if-eqz v2, :cond_61
 +
-+    :try_start_65
++    :try_start_5e
 +    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 +
-+    .line 102
-+    :cond_68
++    .line 114
++    :cond_61
 +    const/16 v2, 0xc
 +
-+    if-lt v6, v2, :cond_146
++    if-lt v6, v2, :cond_13f
 +
-+    .line 103
++    .line 115
 +    new-instance v2, Ljava/io/DataInputStream;
 +
 +    new-instance v3, Ljava/io/FileInputStream;
@@ -63377,36 +63445,36 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {v3, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 +
 +    invoke-direct {v2, v3}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
-+    :try_end_76
-+    .catchall {:try_start_65 .. :try_end_76} :catchall_171
++    :try_end_6f
++    .catchall {:try_start_5e .. :try_end_6f} :catchall_16a
 +
-+    .line 105
-+    :try_start_76
++    .line 117
++    :try_start_6f
 +    invoke-virtual {v2}, Ljava/io/DataInputStream;->readInt()I
 +
 +    move-result v3
 +
-+    .line 106
++    .line 118
 +    const/high16 v4, 0x10000
 +
-+    if-eq v3, v4, :cond_96
++    if-eq v3, v4, :cond_8f
 +
-+    const v4, 0x4f54544f    # 3.562295E9f
++    const v4, 0x4f54544f    # 3.56229504E9f
 +
-+    if-eq v3, v4, :cond_96
++    if-eq v3, v4, :cond_8f
 +
 +    const v4, 0x74746366
 +
-+    if-eq v3, v4, :cond_96
++    if-eq v3, v4, :cond_8f
 +
 +    const v4, 0x74727565
 +
-+    if-ne v3, v4, :cond_8e
++    if-ne v3, v4, :cond_87
 +
-+    goto :goto_96
++    goto :goto_8f
 +
-+    .line 110
-+    :cond_8e
++    .line 122
++    :cond_87
 +    new-instance p0, Ljava/io/IOException;
 +
 +    const-string p1, "Choose a TTF, OTF or TTC font"
@@ -63414,16 +63482,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 +
 +    throw p0
-+    :try_end_96
-+    .catchall {:try_start_76 .. :try_end_96} :catchall_13a
++    :try_end_8f
++    .catchall {:try_start_6f .. :try_end_8f} :catchall_133
 +
-+    .line 111
-+    :cond_96
-+    :goto_96
-+    :try_start_96
++    .line 123
++    :cond_8f
++    :goto_8f
++    :try_start_8f
 +    invoke-virtual {v2}, Ljava/io/DataInputStream;->close()V
 +
-+    .line 112
++    .line 124
 +    new-instance v2, Landroid/graphics/Typeface$Builder;
 +
 +    invoke-direct {v2, v1}, Landroid/graphics/Typeface$Builder;-><init>(Ljava/io/File;)V
@@ -63432,9 +63500,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v2
 +
-+    if-eqz v2, :cond_132
++    if-eqz v2, :cond_12b
 +
-+    .line 114
++    .line 126
 +    invoke-static {}, Ljava/util/HexFormat;->of()Ljava/util/HexFormat;
 +
 +    move-result-object v2
@@ -63447,28 +63515,28 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v2
 +
-+    .line 115
++    .line 127
 +    invoke-static {p0, v2}, Ldev/denver/dressroomadvanced/FontFiles;->file(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
 +
 +    move-result-object v0
 +
-+    .line 116
++    .line 128
 +    invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_c9
++    if-nez v3, :cond_c2
 +
 +    invoke-virtual {v1, v0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_c1
++    if-eqz v0, :cond_ba
 +
-+    goto :goto_c9
++    goto :goto_c2
 +
-+    .line 117
-+    :cond_c1
++    .line 129
++    :cond_ba
 +    new-instance p0, Ljava/io/IOException;
 +
 +    const-string p1, "Could not import font"
@@ -63477,18 +63545,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 118
-+    :cond_c9
-+    :goto_c9
++    .line 130
++    :cond_c2
++    :goto_c2
 +    const-string v3, "Custom font"
-+    :try_end_cb
-+    .catchall {:try_start_96 .. :try_end_cb} :catchall_171
++    :try_end_c4
++    .catchall {:try_start_8f .. :try_end_c4} :catchall_16a
 +
-+    .line 119
++    .line 131
 +    nop
 +
-+    .line 120
-+    :try_start_cc
++    .line 132
++    :try_start_c5
 +    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v6
@@ -63499,7 +63567,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v8
 +
-+    .line 121
++    .line 133
 +    const/4 v9, 0x0
 +
 +    const/4 v10, 0x0
@@ -63511,83 +63579,83 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-virtual/range {v6 .. v11}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
 +
 +    move-result-object p0
-+    :try_end_de
-+    .catch Ljava/lang/RuntimeException; {:try_start_cc .. :try_end_de} :catch_105
-+    .catchall {:try_start_cc .. :try_end_de} :catchall_171
++    :try_end_d7
++    .catch Ljava/lang/RuntimeException; {:try_start_c5 .. :try_end_d7} :catch_fe
++    .catchall {:try_start_c5 .. :try_end_d7} :catchall_16a
 +
-+    .line 127
-+    if-eqz p0, :cond_ff
++    .line 139
++    if-eqz p0, :cond_f8
 +
-+    :try_start_e0
++    :try_start_d9
 +    invoke-interface {p0}, Landroid/database/Cursor;->moveToFirst()Z
 +
 +    move-result p1
 +
-+    if-eqz p1, :cond_ff
++    if-eqz p1, :cond_f8
 +
 +    invoke-interface {p0, v5}, Landroid/database/Cursor;->isNull(I)Z
 +
 +    move-result p1
 +
-+    if-nez p1, :cond_ff
++    if-nez p1, :cond_f8
 +
-+    .line 128
++    .line 140
 +    invoke-interface {p0, v5}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 +
 +    move-result-object v3
-+    :try_end_f0
-+    .catchall {:try_start_e0 .. :try_end_f0} :catchall_f1
++    :try_end_e9
++    .catchall {:try_start_d9 .. :try_end_e9} :catchall_ea
 +
-+    goto :goto_ff
++    goto :goto_f8
 +
-+    .line 119
-+    :catchall_f1
++    .line 131
++    :catchall_ea
 +    move-exception v0
 +
 +    move-object p1, v0
 +
-+    if-eqz p0, :cond_fe
++    if-eqz p0, :cond_f7
 +
-+    :try_start_f5
++    :try_start_ee
 +    invoke-interface {p0}, Landroid/database/Cursor;->close()V
-+    :try_end_f8
-+    .catchall {:try_start_f5 .. :try_end_f8} :catchall_f9
++    :try_end_f1
++    .catchall {:try_start_ee .. :try_end_f1} :catchall_f2
 +
-+    goto :goto_fe
++    goto :goto_f7
 +
-+    :catchall_f9
++    :catchall_f2
 +    move-exception v0
 +
 +    move-object p0, v0
 +
-+    :try_start_fb
++    :try_start_f4
 +    invoke-virtual {p1, p0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 +
-+    :cond_fe
-+    :goto_fe
++    :cond_f7
++    :goto_f7
 +    throw p1
 +
-+    .line 129
-+    :cond_ff
-+    :goto_ff
-+    if-eqz p0, :cond_104
++    .line 141
++    :cond_f8
++    :goto_f8
++    if-eqz p0, :cond_fd
 +
 +    invoke-interface {p0}, Landroid/database/Cursor;->close()V
-+    :try_end_104
-+    .catch Ljava/lang/RuntimeException; {:try_start_fb .. :try_end_104} :catch_105
-+    .catchall {:try_start_fb .. :try_end_104} :catchall_171
++    :try_end_fd
++    .catch Ljava/lang/RuntimeException; {:try_start_f4 .. :try_end_fd} :catch_fe
++    .catchall {:try_start_f4 .. :try_end_fd} :catchall_16a
 +
-+    .line 130
-+    :cond_104
-+    goto :goto_106
++    .line 142
++    :cond_fd
++    goto :goto_ff
 +
-+    .line 129
-+    :catch_105
++    .line 141
++    :catch_fe
 +    move-exception v0
 +
-+    .line 131
-+    :goto_106
-+    :try_start_106
++    .line 143
++    :goto_ff
++    :try_start_ff
 +    const-string p0, "[\\p{Cntrl}]"
 +
 +    const-string p1, " "
@@ -63600,49 +63668,49 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p0
 +
-+    .line 132
++    .line 144
 +    invoke-virtual {p0}, Ljava/lang/String;->length()I
 +
 +    move-result p1
 +
 +    const/16 v0, 0x64
 +
-+    if-le p1, v0, :cond_11e
++    if-le p1, v0, :cond_117
 +
 +    invoke-virtual {p0, v5, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 +
 +    move-result-object p0
 +
-+    .line 133
-+    :cond_11e
++    .line 145
++    :cond_117
 +    new-instance p1, Landroid/os/Bundle;
 +
 +    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
 +
-+    .line 134
++    .line 146
 +    const-string v0, "fontFile"
 +
 +    invoke-virtual {p1, v0, v2}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 135
++    .line 147
 +    const-string v0, "fontFileName"
 +
 +    invoke-virtual {p1, v0, p0}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-+    :try_end_12d
-+    .catchall {:try_start_106 .. :try_end_12d} :catchall_171
++    :try_end_126
++    .catchall {:try_start_ff .. :try_end_126} :catchall_16a
 +
-+    .line 136
++    .line 148
 +    nop
 +
-+    .line 138
++    .line 150
 +    invoke-virtual {v1}, Ljava/io/File;->delete()Z
 +
-+    .line 136
++    .line 148
 +    return-object p1
 +
-+    .line 113
-+    :cond_132
-+    :try_start_132
++    .line 125
++    :cond_12b
++    :try_start_12b
 +    new-instance p0, Ljava/io/IOException;
 +
 +    const-string p1, "Android could not load this font"
@@ -63650,35 +63718,35 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 +
 +    throw p0
-+    :try_end_13a
-+    .catchall {:try_start_132 .. :try_end_13a} :catchall_171
++    :try_end_133
++    .catchall {:try_start_12b .. :try_end_133} :catchall_16a
 +
-+    .line 103
-+    :catchall_13a
++    .line 115
++    :catchall_133
 +    move-exception v0
 +
 +    move-object p0, v0
 +
-+    :try_start_13c
++    :try_start_135
 +    invoke-virtual {v2}, Ljava/io/DataInputStream;->close()V
-+    :try_end_13f
-+    .catchall {:try_start_13c .. :try_end_13f} :catchall_140
++    :try_end_138
++    .catchall {:try_start_135 .. :try_end_138} :catchall_139
 +
-+    goto :goto_145
++    goto :goto_13e
 +
-+    :catchall_140
++    :catchall_139
 +    move-exception v0
 +
 +    move-object p1, v0
 +
-+    :try_start_142
++    :try_start_13b
 +    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 +
-+    :goto_145
++    :goto_13e
 +    throw p0
 +
-+    .line 102
-+    :cond_146
++    .line 114
++    :cond_13f
 +    new-instance p0, Ljava/io/IOException;
 +
 +    const-string p1, "Not a font file"
@@ -63686,20 +63754,20 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 +
 +    throw p0
-+    :try_end_14e
-+    .catchall {:try_start_142 .. :try_end_14e} :catchall_171
++    :try_end_147
++    .catchall {:try_start_13b .. :try_end_147} :catchall_16a
 +
-+    .line 90
-+    :catchall_14e
++    .line 102
++    :catchall_147
 +    move-exception v0
 +
 +    move-object p0, v0
 +
-+    goto :goto_159
++    goto :goto_152
 +
-+    .line 92
-+    :cond_151
-+    :try_start_151
++    .line 104
++    :cond_14a
++    :try_start_14a
 +    new-instance p0, Ljava/io/IOException;
 +
 +    const-string p1, "Could not read font"
@@ -63707,68 +63775,68 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 +
 +    throw p0
-+    :try_end_159
-+    .catchall {:try_start_151 .. :try_end_159} :catchall_14e
++    :try_end_152
++    .catchall {:try_start_14a .. :try_end_152} :catchall_147
 +
-+    .line 90
-+    :goto_159
-+    :try_start_159
++    .line 102
++    :goto_152
++    :try_start_152
 +    invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
-+    :try_end_15c
-+    .catchall {:try_start_159 .. :try_end_15c} :catchall_15d
++    :try_end_155
++    .catchall {:try_start_152 .. :try_end_155} :catchall_156
 +
-+    goto :goto_162
++    goto :goto_15b
 +
-+    :catchall_15d
++    :catchall_156
 +    move-exception v0
 +
 +    move-object p1, v0
 +
-+    :try_start_15f
++    :try_start_158
 +    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 +
-+    :goto_162
++    :goto_15b
 +    throw p0
-+    :try_end_163
-+    .catchall {:try_start_15f .. :try_end_163} :catchall_163
++    :try_end_15c
++    .catchall {:try_start_158 .. :try_end_15c} :catchall_15c
 +
-+    :catchall_163
++    :catchall_15c
 +    move-exception v0
 +
 +    move-object p0, v0
 +
-+    if-eqz v2, :cond_170
++    if-eqz v2, :cond_169
 +
-+    :try_start_167
++    :try_start_160
 +    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
-+    :try_end_16a
-+    .catchall {:try_start_167 .. :try_end_16a} :catchall_16b
++    :try_end_163
++    .catchall {:try_start_160 .. :try_end_163} :catchall_164
 +
-+    goto :goto_170
++    goto :goto_169
 +
-+    :catchall_16b
++    :catchall_164
 +    move-exception v0
 +
 +    move-object p1, v0
 +
-+    :try_start_16d
++    :try_start_166
 +    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 +
-+    :cond_170
-+    :goto_170
++    :cond_169
++    :goto_169
 +    throw p0
-+    :try_end_171
-+    .catchall {:try_start_16d .. :try_end_171} :catchall_171
++    :try_end_16a
++    .catchall {:try_start_166 .. :try_end_16a} :catchall_16a
 +
-+    .line 138
-+    :catchall_171
++    .line 150
++    :catchall_16a
 +    move-exception v0
 +
 +    move-object p0, v0
 +
 +    invoke-virtual {v1}, Ljava/io/File;->delete()Z
 +
-+    .line 139
++    .line 151
 +    throw p0
 +.end method
 +
@@ -116847,39 +116915,72 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 --- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/NativeProfileStore.smali
-@@ -0,0 +1,3367 @@
+@@ -0,0 +1,3892 @@
 +.class final Ldev/denver/dressroomadvanced/NativeProfileStore;
 +.super Ljava/lang/Object;
 +.source "NativeProfileStore.java"
 +
 +
++# static fields
++.field private static final DB_NAME:Ljava/lang/String; = "dressroom_advanced_profiles_v1.json"
++
++
 +# instance fields
++.field private final appContext:Landroid/content/Context;
++
 +.field private final file:Landroid/util/AtomicFile;
 +
 +
 +# direct methods
 +.method constructor <init>(Landroid/content/Context;)V
-+    .registers 5
++    .registers 4
 +
-+    .line 13
++    .line 15
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    new-instance v0, Landroid/util/AtomicFile;
++    .line 16
++    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 +
-+    new-instance v1, Ljava/io/File;
++    move-result-object v0
++
++    if-eqz v0, :cond_d
++
++    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object p1
++
++    :cond_d
++    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeProfileStore;->appContext:Landroid/content/Context;
++
++    .line 17
++    iget-object p1, p0, Ldev/denver/dressroomadvanced/NativeProfileStore;->appContext:Landroid/content/Context;
++
++    invoke-virtual {p1}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++
++    move-result-object p1
++
++    .line 18
++    new-instance v0, Ljava/io/File;
 +
 +    invoke-virtual {p1}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 +
 +    move-result-object p1
 +
-+    const-string v2, "dressroom_advanced_profiles_v1.json"
++    const-string v1, "dressroom_advanced_profiles_v1.json"
 +
-+    invoke-direct {v1, p1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++    invoke-direct {v0, p1, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 +
-+    invoke-direct {v0, v1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
++    .line 19
++    invoke-direct {p0, v0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->migrateFromCeIfNeeded(Ljava/io/File;)V
 +
-+    iput-object v0, p0, Ldev/denver/dressroomadvanced/NativeProfileStore;->file:Landroid/util/AtomicFile;
++    .line 20
++    new-instance p1, Landroid/util/AtomicFile;
 +
++    invoke-direct {p1, v0}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
++
++    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeProfileStore;->file:Landroid/util/AtomicFile;
++
++    .line 21
 +    return-void
 +.end method
 +
@@ -116891,7 +116992,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 229
++    .line 293
 +    new-instance v0, Landroid/os/Bundle;
 +
 +    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
@@ -116900,7 +117001,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v1
 +
-+    .line 230
++    .line 294
 +    :goto_9
 +    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 +
@@ -116908,7 +117009,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v2, :cond_17c
 +
-+    .line 231
++    .line 295
 +    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 +
 +    move-result-object v2
@@ -116925,7 +117026,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v4
 +
-+    .line 232
++    .line 296
 +    invoke-virtual {v4}, Ljava/lang/String;->hashCode()I
 +
 +    move-result v5
@@ -117101,7 +117202,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    packed-switch v4, :pswitch_data_1b0
 +
-+    .line 245
++    .line 309
 +    new-instance p0, Lorg/json/JSONException;
 +
 +    const-string v0, "Unknown profile value type"
@@ -117110,7 +117211,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 244
++    .line 308
 +    :pswitch_b5
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 +
@@ -117140,7 +117241,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto/16 :goto_17a
 +
-+    .line 243
++    .line 307
 +    :pswitch_cf
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 +
@@ -117170,7 +117271,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto/16 :goto_17a
 +
-+    .line 242
++    .line 306
 +    :pswitch_e9
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 +
@@ -117200,7 +117301,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto/16 :goto_17a
 +
-+    .line 241
++    .line 305
 +    :pswitch_103
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 +
@@ -117232,7 +117333,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_17a
 +
-+    .line 240
++    .line 304
 +    :pswitch_11d
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 +
@@ -117268,7 +117369,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_17a
 +
-+    .line 239
++    .line 303
 +    :pswitch_13e
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
 +
@@ -117278,7 +117379,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_17a
 +
-+    .line 238
++    .line 302
 +    :pswitch_146
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
 +
@@ -117288,7 +117389,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_17a
 +
-+    .line 237
++    .line 301
 +    :pswitch_14e
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getDouble(Ljava/lang/String;)D
 +
@@ -117298,7 +117399,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_17a
 +
-+    .line 236
++    .line 300
 +    :pswitch_156
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getDouble(Ljava/lang/String;)D
 +
@@ -117310,7 +117411,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_17a
 +
-+    .line 235
++    .line 299
 +    :pswitch_15f
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
 +
@@ -117320,7 +117421,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_17a
 +
-+    .line 234
++    .line 298
 +    :pswitch_167
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 +
@@ -117330,7 +117431,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_17a
 +
-+    .line 233
++    .line 297
 +    :pswitch_16f
 +    invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 +
@@ -117342,11 +117443,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v0, v2, v3}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 +
-+    .line 247
++    .line 311
 +    :goto_17a
 +    goto/16 :goto_9
 +
-+    .line 248
++    .line 312
 +    :cond_17c
 +    return-object v0
 +
@@ -117393,12 +117494,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 202
++    .line 266
 +    new-instance v0, Lorg/json/JSONObject;
 +
 +    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 +
-+    .line 203
++    .line 267
 +    invoke-virtual {p0}, Landroid/os/Bundle;->keySet()Ljava/util/Set;
 +
 +    move-result-object v1
@@ -117421,7 +117522,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast v2, Ljava/lang/String;
 +
-+    .line 204
++    .line 268
 +    invoke-virtual {p0, v2}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v3
@@ -117430,13 +117531,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_d
 +
-+    .line 205
++    .line 269
 +    :cond_20
 +    new-instance v4, Lorg/json/JSONObject;
 +
 +    invoke-direct {v4}, Lorg/json/JSONObject;-><init>()V
 +
-+    .line 206
++    .line 270
 +    instance-of v5, v3, Landroid/os/Bundle;
 +
 +    const-string v6, "value"
@@ -117459,7 +117560,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto/16 :goto_135
 +
-+    .line 207
++    .line 271
 +    :cond_3d
 +    instance-of v5, v3, Ljava/lang/String;
 +
@@ -117475,18 +117576,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto/16 :goto_ec
 +
-+    .line 211
++    .line 275
 +    :cond_4b
 +    instance-of v5, v3, Ljava/util/ArrayList;
 +
 +    if-eqz v5, :cond_84
 +
-+    .line 212
++    .line 276
 +    new-instance v5, Lorg/json/JSONArray;
 +
 +    invoke-direct {v5}, Lorg/json/JSONArray;-><init>()V
 +
-+    .line 213
++    .line 277
 +    check-cast v3, Ljava/util/ArrayList;
 +
 +    invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -117504,12 +117605,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v8
 +
-+    .line 214
++    .line 278
 +    instance-of v9, v8, Landroid/os/Bundle;
 +
 +    if-eqz v9, :cond_72
 +
-+    .line 215
++    .line 279
 +    check-cast v8, Landroid/os/Bundle;
 +
 +    invoke-static {v8}, Ldev/denver/dressroomadvanced/NativeProfileStore;->encode(Landroid/os/Bundle;)Lorg/json/JSONObject;
@@ -117518,10 +117619,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v5, v8}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 +
-+    .line 216
++    .line 280
 +    goto :goto_5a
 +
-+    .line 214
++    .line 278
 +    :cond_72
 +    new-instance p0, Ljava/lang/IllegalArgumentException;
 +
@@ -117531,7 +117632,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 217
++    .line 281
 +    :cond_7a
 +    const-string v3, "bundles"
 +
@@ -117539,7 +117640,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v4, v6, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
-+    .line 218
++    .line 282
 +    goto/16 :goto_135
 +
 +    :cond_84
@@ -117561,7 +117662,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_ae
 +
-+    .line 223
++    .line 287
 +    :cond_95
 +    new-instance p0, Ljava/lang/IllegalArgumentException;
 +
@@ -117587,7 +117688,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 219
++    .line 283
 +    :cond_ae
 +    :goto_ae
 +    new-instance v8, Lorg/json/JSONArray;
@@ -117598,12 +117699,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v9
 +
-+    .line 220
++    .line 284
 +    const/16 v10, 0x4000
 +
 +    if-gt v9, v10, :cond_e4
 +
-+    .line 221
++    .line 285
 +    const/4 v10, 0x0
 +
 +    :goto_bc
@@ -117619,7 +117720,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_bc
 +
-+    .line 222
++    .line 286
 +    :cond_c8
 +    if-eqz v5, :cond_cd
 +
@@ -117653,10 +117754,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v4, v6, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
-+    .line 223
++    .line 287
 +    goto :goto_135
 +
-+    .line 220
++    .line 284
 +    :cond_e4
 +    new-instance p0, Ljava/lang/IllegalArgumentException;
 +
@@ -117666,7 +117767,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 208
++    .line 272
 +    :cond_ec
 +    :goto_ec
 +    instance-of v8, v3, Ljava/lang/Float;
@@ -117708,7 +117809,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto/16 :goto_d
 +
-+    .line 209
++    .line 273
 +    :cond_110
 +    if-eqz v5, :cond_115
 +
@@ -117754,17 +117855,17 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :goto_12f
 +    invoke-virtual {v4, v7, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
-+    .line 210
++    .line 274
 +    invoke-virtual {v4, v6, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
-+    .line 224
++    .line 288
 +    :goto_135
 +    invoke-virtual {v0, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
-+    .line 225
++    .line 289
 +    goto/16 :goto_d
 +
-+    .line 226
++    .line 290
 +    :cond_13a
 +    return-object v0
 +.end method
@@ -117772,7 +117873,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method static identity(Ljava/lang/String;Landroid/os/Bundle;)Ljava/lang/String;
 +    .registers 9
 +
-+    .line 43
++    .line 73
 +    const-string v0, "extras"
 +
 +    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -117815,7 +117916,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p0
 +
-+    .line 44
++    .line 74
 +    :cond_26
 +    const-string v0, "clock"
 +
@@ -117844,7 +117945,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 45
++    .line 75
 +    :cond_3f
 +    :goto_3f
 +    if-eqz p1, :cond_cd
@@ -117859,7 +117960,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-ltz v5, :cond_cd
 +
-+    .line 46
++    .line 76
 +    invoke-virtual {p1, v1, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 +
 +    move-result v1
@@ -117870,7 +117971,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v2
 +
-+    .line 47
++    .line 77
 +    if-ltz v1, :cond_c5
 +
 +    const/4 v5, 0x2
@@ -117881,7 +117982,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-gt v2, v5, :cond_c5
 +
-+    .line 48
++    .line 78
 +    invoke-virtual {p1, v3}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
 +    move-result v3
@@ -117924,14 +118025,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v1
 +
-+    .line 49
++    .line 79
 +    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result p0
 +
 +    if-eqz p0, :cond_c4
 +
-+    .line 50
++    .line 80
 +    const-string p0, "type"
 +
 +    invoke-virtual {p1, p0, v4}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
@@ -117944,12 +118045,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result p1
 +
-+    .line 51
++    .line 81
 +    if-ltz p0, :cond_bc
 +
 +    if-ltz p1, :cond_bc
 +
-+    .line 52
++    .line 82
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -117980,7 +118081,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_c4
 +
-+    .line 51
++    .line 81
 +    :cond_bc
 +    new-instance p0, Ljava/lang/IllegalArgumentException;
 +
@@ -117990,12 +118091,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 54
++    .line 84
 +    :cond_c4
 +    :goto_c4
 +    return-object v1
 +
-+    .line 47
++    .line 77
 +    :cond_c5
 +    new-instance p0, Ljava/lang/IllegalArgumentException;
 +
@@ -118005,7 +118106,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p0
 +
-+    .line 45
++    .line 75
 +    :cond_cd
 +    new-instance p0, Ljava/lang/IllegalArgumentException;
 +
@@ -118016,7 +118117,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    throw p0
 +.end method
 +
-+.method private inheritedWidgets(Landroid/os/Bundle;)Lorg/json/JSONObject;
++.method private inheritedClock(Landroid/os/Bundle;)Lorg/json/JSONObject;
 +    .registers 15
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -118024,7 +118125,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 92
++    .line 127
 +    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
 +
 +    move-result-object v0
@@ -118035,14 +118136,264 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 93
++    .line 128
 +    const-string v1, "wallpaperId"
 +
 +    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
 +    move-result v2
 +
-+    .line 94
++    .line 129
++    const-string v3, "layoutScreen"
++
++    const/4 v4, 0x0
++
++    invoke-virtual {p1, v3, v4}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
++
++    move-result v3
++
++    const-string v5, "layoutOrientation"
++
++    invoke-virtual {p1, v5, v4}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
++
++    move-result v5
++
++    .line 130
++    const-string v6, "type"
++
++    const/4 v7, -0x1
++
++    invoke-virtual {p1, v6, v7}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
++
++    move-result v6
++
++    const-string v8, "font"
++
++    invoke-virtual {p1, v8, v7}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
++
++    move-result p1
++
++    new-instance v8, Ljava/lang/StringBuilder;
++
++    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v9, ":"
++
++    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v8
++
++    invoke-virtual {v8, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    .line 131
++    nop
++
++    .line 132
++    invoke-virtual {v0}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
++
++    move-result-object v3
++
++    const/4 v5, 0x0
++
++    move-object v6, v5
++
++    :cond_5c
++    :goto_5c
++    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v8
++
++    if-eqz v8, :cond_a1
++
++    .line 133
++    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v8
++
++    check-cast v8, Ljava/lang/String;
++
++    .line 134
++    const-string v10, "clock:"
++
++    invoke-virtual {v8, v10}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v10
++
++    if-eqz v10, :cond_5c
++
++    invoke-virtual {v8, p1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
++
++    move-result v10
++
++    if-nez v10, :cond_77
++
++    goto :goto_5c
++
++    .line 135
++    :cond_77
++    invoke-virtual {v8, v9}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v10
++
++    .line 136
++    array-length v11, v10
++
++    const/4 v12, 0x6
++
++    if-eq v11, v12, :cond_80
++
++    goto :goto_5c
++
++    .line 138
++    :cond_80
++    const/4 v11, 0x1
++
++    :try_start_81
++    aget-object v10, v10, v11
++
++    invoke-static {v10}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
++
++    move-result v10
++    :try_end_87
++    .catch Ljava/lang/NumberFormatException; {:try_start_81 .. :try_end_87} :catch_9f
++
++    .line 139
++    if-ge v10, v2, :cond_8b
++
++    move v12, v11
++
++    goto :goto_8c
++
++    :cond_8b
++    move v12, v4
++
++    :goto_8c
++    if-ge v7, v2, :cond_8f
++
++    goto :goto_90
++
++    :cond_8f
++    move v11, v4
++
++    .line 140
++    :goto_90
++    if-eq v10, v2, :cond_9e
++
++    if-eqz v6, :cond_9c
++
++    if-eqz v12, :cond_98
++
++    if-eqz v11, :cond_9c
++
++    :cond_98
++    if-ne v12, v11, :cond_9e
++
++    if-le v10, v7, :cond_9e
++
++    :cond_9c
++    move-object v6, v8
++
++    move v7, v10
++
++    .line 141
++    :cond_9e
++    goto :goto_5c
++
++    .line 138
++    :catch_9f
++    move-exception v8
++
++    goto :goto_5c
++
++    .line 142
++    :cond_a1
++    if-nez v6, :cond_a4
++
++    return-object v5
++
++    .line 143
++    :cond_a4
++    new-instance p1, Lorg/json/JSONObject;
++
++    invoke-virtual {v0, v6}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-direct {p1, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
++
++    .line 144
++    invoke-virtual {p1, v1}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
++
++    .line 145
++    const-string v0, "scene"
++
++    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
++
++    .line 146
++    return-object p1
++.end method
++
++.method private inheritedWidgets(Landroid/os/Bundle;)Lorg/json/JSONObject;
++    .registers 15
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Lorg/json/JSONException;
++        }
++    .end annotation
++
++    .line 156
++    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
++
++    move-result-object v0
++
++    const-string v1, "profiles"
++
++    invoke-virtual {v0, v1}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
++
++    move-result-object v0
++
++    .line 157
++    const-string v1, "wallpaperId"
++
++    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
++
++    move-result v2
++
++    .line 158
 +    const-string v3, "layoutScreen"
 +
 +    const/4 v4, 0x0
@@ -118083,10 +118434,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p1
 +
-+    .line 95
++    .line 159
 +    nop
 +
-+    .line 96
++    .line 160
 +    invoke-virtual {v0}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
 +
 +    move-result-object v3
@@ -118105,14 +118456,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v9, :cond_85
 +
-+    .line 97
++    .line 161
 +    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 +
 +    move-result-object v9
 +
 +    check-cast v9, Ljava/lang/String;
 +
-+    .line 98
++    .line 162
 +    const-string v10, "widgets:"
 +
 +    invoke-virtual {v9, v10}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -118129,13 +118480,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_40
 +
-+    .line 99
++    .line 163
 +    :cond_5b
 +    invoke-virtual {v9, v6}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 +
 +    move-result-object v10
 +
-+    .line 100
++    .line 164
 +    array-length v11, v10
 +
 +    const/4 v12, 0x4
@@ -118144,7 +118495,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_40
 +
-+    .line 102
++    .line 166
 +    :cond_64
 +    const/4 v11, 0x1
 +
@@ -118157,7 +118508,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_6b
 +    .catch Ljava/lang/NumberFormatException; {:try_start_65 .. :try_end_6b} :catch_83
 +
-+    .line 104
++    .line 168
 +    if-ge v10, v2, :cond_6f
 +
 +    move v12, v11
@@ -118175,7 +118526,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :cond_73
 +    move v11, v4
 +
-+    .line 105
++    .line 169
 +    :goto_74
 +    if-eq v10, v2, :cond_82
 +
@@ -118195,23 +118546,23 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move v7, v10
 +
-+    .line 106
++    .line 170
 +    :cond_82
 +    goto :goto_40
 +
-+    .line 102
++    .line 166
 +    :catch_83
 +    move-exception v9
 +
 +    goto :goto_40
 +
-+    .line 107
++    .line 171
 +    :cond_85
 +    if-nez v8, :cond_88
 +
 +    return-object v5
 +
-+    .line 108
++    .line 172
 +    :cond_88
 +    new-instance p1, Lorg/json/JSONObject;
 +
@@ -118225,7 +118576,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-direct {p1, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 +
-+    .line 109
++    .line 173
 +    new-instance v0, Lorg/json/JSONObject;
 +
 +    invoke-virtual {p1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
@@ -118245,14 +118596,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v2, :cond_e8
 +
-+    .line 110
++    .line 174
 +    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 +
 +    move-result-object v2
 +
 +    check-cast v2, Ljava/lang/String;
 +
-+    .line 111
++    .line 175
 +    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result v3
@@ -118275,7 +118626,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-nez v3, :cond_e4
 +
-+    .line 112
++    .line 176
 +    const-string v3, "depthMask"
 +
 +    invoke-virtual {v2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -118292,7 +118643,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-nez v3, :cond_e4
 +
-+    .line 113
++    .line 177
 +    const-string v3, "livePlate"
 +
 +    invoke-virtual {v2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -118312,11 +118663,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :cond_e4
 +    invoke-virtual {p1, v2}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
 +
-+    .line 114
++    .line 178
 +    :cond_e7
 +    goto :goto_a2
 +
-+    .line 115
++    .line 179
 +    :cond_e8
 +    return-object p1
 +.end method
@@ -118324,7 +118675,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private load()Lorg/json/JSONObject;
 +    .registers 9
 +
-+    .line 15
++    .line 45
 +    const-string v0, "schema"
 +
 +    const/4 v1, 0x1
@@ -118347,13 +118698,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_e
 +    .catchall {:try_start_9 .. :try_end_e} :catchall_5c
 +
-+    .line 16
++    .line 46
 +    const/16 v4, 0x2000
 +
 +    :try_start_10
 +    new-array v4, v4, [B
 +
-+    .line 17
++    .line 47
 +    :goto_12
 +    invoke-virtual {v2, v4}, Ljava/io/FileInputStream;->read([B)I
 +
@@ -118363,7 +118714,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eq v5, v6, :cond_2f
 +
-+    .line 18
++    .line 48
 +    invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->size()I
 +
 +    move-result v6
@@ -118374,14 +118725,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-gt v6, v7, :cond_27
 +
-+    .line 19
++    .line 49
 +    const/4 v6, 0x0
 +
 +    invoke-virtual {v3, v4, v6, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 +
 +    goto :goto_12
 +
-+    .line 18
++    .line 48
 +    :cond_27
 +    new-instance v4, Ljava/io/IOException;
 +
@@ -118391,7 +118742,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw v4
 +
-+    .line 21
++    .line 51
 +    :cond_2f
 +    new-instance v4, Lorg/json/JSONObject;
 +
@@ -118403,7 +118754,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-direct {v4, v5}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 +
-+    .line 22
++    .line 52
 +    invoke-virtual {v4, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
 +
 +    move-result v5
@@ -118412,10 +118763,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-ne v5, v1, :cond_4a
 +
-+    .line 23
++    .line 53
 +    nop
 +
-+    .line 24
++    .line 54
 +    :try_start_41
 +    invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->close()V
 +    :try_end_44
@@ -118430,11 +118781,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .catch Ljava/io/IOException; {:try_start_46 .. :try_end_49} :catch_68
 +    .catch Lorg/json/JSONException; {:try_start_46 .. :try_end_49} :catch_68
 +
-+    .line 23
++    .line 53
 +    :cond_49
 +    return-object v4
 +
-+    .line 22
++    .line 52
 +    :cond_4a
 +    :try_start_4a
 +    new-instance v4, Ljava/lang/IllegalStateException;
@@ -118447,7 +118798,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_52
 +    .catchall {:try_start_4a .. :try_end_52} :catchall_52
 +
-+    .line 15
++    .line 45
 +    :catchall_52
 +    move-exception v4
 +
@@ -118495,11 +118846,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .catch Ljava/io/IOException; {:try_start_64 .. :try_end_68} :catch_68
 +    .catch Lorg/json/JSONException; {:try_start_64 .. :try_end_68} :catch_68
 +
-+    .line 29
++    .line 59
 +    :catch_68
 +    move-exception v0
 +
-+    .line 31
++    .line 61
 +    new-instance v1, Ljava/lang/IllegalStateException;
 +
 +    const-string v2, "Could not read Dressroom Advanced profiles"
@@ -118508,16 +118859,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw v1
 +
-+    .line 24
++    .line 54
 +    :catch_71
 +    move-exception v2
 +
-+    .line 25
++    .line 55
 +    new-instance v2, Lorg/json/JSONObject;
 +
 +    invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
 +
-+    .line 26
++    .line 56
 +    :try_start_77
 +    invoke-virtual {v2, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 +
@@ -118531,13 +118882,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_84
 +    .catch Lorg/json/JSONException; {:try_start_77 .. :try_end_84} :catch_86
 +
-+    .line 27
++    .line 57
 +    nop
 +
-+    .line 28
++    .line 58
 +    return-object v2
 +
-+    .line 27
++    .line 57
 +    :catch_86
 +    move-exception v0
 +
@@ -118548,10 +118899,177 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    throw v1
 +.end method
 +
++.method private migrateFromCeIfNeeded(Ljava/io/File;)V
++    .registers 7
++
++    .line 23
++    invoke-virtual {p1}, Ljava/io/File;->isFile()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_7
++
++    return-void
++
++    .line 25
++    :cond_7
++    :try_start_7
++    new-instance v0, Ljava/io/File;
++
++    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeProfileStore;->appContext:Landroid/content/Context;
++
++    invoke-virtual {v1}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
++
++    move-result-object v1
++
++    const-string v2, "dressroom_advanced_profiles_v1.json"
++
++    invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++
++    .line 26
++    invoke-virtual {v0}, Ljava/io/File;->isFile()Z
++
++    move-result v1
++
++    if-nez v1, :cond_1b
++
++    return-void
++
++    .line 27
++    :cond_1b
++    invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
++
++    move-result-object v1
++
++    .line 28
++    if-eqz v1, :cond_2a
++
++    invoke-virtual {v1}, Ljava/io/File;->isDirectory()Z
++
++    move-result v2
++
++    if-nez v2, :cond_2a
++
++    invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
++
++    .line 29
++    :cond_2a
++    new-instance v1, Landroid/util/AtomicFile;
++
++    invoke-direct {v1, p1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
++    :try_end_2f
++    .catch Ljava/lang/RuntimeException; {:try_start_7 .. :try_end_2f} :catch_62
++
++    .line 30
++    nop
++
++    .line 31
++    const/4 p1, 0x0
++
++    :try_start_31
++    new-instance v2, Ljava/io/FileInputStream;
++
++    invoke-direct {v2, v0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
++    :try_end_36
++    .catch Ljava/io/IOException; {:try_start_31 .. :try_end_36} :catch_5b
++    .catch Ljava/lang/RuntimeException; {:try_start_31 .. :try_end_36} :catch_62
++
++    .line 32
++    :try_start_36
++    invoke-virtual {v1}, Landroid/util/AtomicFile;->startWrite()Ljava/io/FileOutputStream;
++
++    move-result-object p1
++
++    .line 33
++    const/16 v0, 0x2000
++
++    new-array v0, v0, [B
++
++    .line 35
++    :goto_3e
++    invoke-virtual {v2, v0}, Ljava/io/FileInputStream;->read([B)I
++
++    move-result v3
++
++    const/4 v4, -0x1
++
++    if-eq v3, v4, :cond_4a
++
++    const/4 v4, 0x0
++
++    invoke-virtual {p1, v0, v4, v3}, Ljava/io/FileOutputStream;->write([BII)V
++
++    goto :goto_3e
++
++    .line 36
++    :cond_4a
++    invoke-virtual {v1, p1}, Landroid/util/AtomicFile;->finishWrite(Ljava/io/FileOutputStream;)V
++    :try_end_4d
++    .catchall {:try_start_36 .. :try_end_4d} :catchall_51
++
++    .line 37
++    :try_start_4d
++    invoke-virtual {v2}, Ljava/io/FileInputStream;->close()V
++    :try_end_50
++    .catch Ljava/io/IOException; {:try_start_4d .. :try_end_50} :catch_5b
++    .catch Ljava/lang/RuntimeException; {:try_start_4d .. :try_end_50} :catch_62
++
++    .line 39
++    goto :goto_61
++
++    .line 31
++    :catchall_51
++    move-exception v0
++
++    :try_start_52
++    invoke-virtual {v2}, Ljava/io/FileInputStream;->close()V
++    :try_end_55
++    .catchall {:try_start_52 .. :try_end_55} :catchall_56
++
++    goto :goto_5a
++
++    :catchall_56
++    move-exception v2
++
++    :try_start_57
++    invoke-virtual {v0, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :goto_5a
++    throw v0
++    :try_end_5b
++    .catch Ljava/io/IOException; {:try_start_57 .. :try_end_5b} :catch_5b
++    .catch Ljava/lang/RuntimeException; {:try_start_57 .. :try_end_5b} :catch_62
++
++    .line 37
++    :catch_5b
++    move-exception v0
++
++    .line 38
++    if-eqz p1, :cond_61
++
++    :try_start_5e
++    invoke-virtual {v1, p1}, Landroid/util/AtomicFile;->failWrite(Ljava/io/FileOutputStream;)V
++    :try_end_61
++    .catch Ljava/lang/RuntimeException; {:try_start_5e .. :try_end_61} :catch_62
++
++    .line 42
++    :cond_61
++    :goto_61
++    goto :goto_63
++
++    .line 40
++    :catch_62
++    move-exception p1
++
++    .line 43
++    :goto_63
++    return-void
++.end method
++
 +.method private static put(Lorg/json/JSONObject;Ljava/lang/String;Landroid/os/Bundle;)V
 +    .registers 28
 +
-+    .line 143
++    .line 207
 +    move-object/from16 v0, p0
 +
 +    move-object/from16 v1, p1
@@ -118582,18 +119100,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v2, :cond_292
 +
-+    .line 145
++    .line 209
 +    :try_start_1e
 +    invoke-static/range {p1 .. p2}, Ldev/denver/dressroomadvanced/NativeProfileStore;->identity(Ljava/lang/String;Landroid/os/Bundle;)Ljava/lang/String;
 +
 +    move-result-object v14
 +
-+    .line 146
++    .line 210
 +    new-instance v15, Landroid/os/Bundle;
 +
 +    invoke-direct {v15, v2}, Landroid/os/Bundle;-><init>(Landroid/os/Bundle;)V
 +
-+    .line 147
++    .line 211
 +    invoke-virtual {v9, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result v16
@@ -118610,7 +119128,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v16, :cond_142
 +
-+    .line 148
++    .line 212
 +    :try_start_35
 +    invoke-virtual {v0, v5}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 +
@@ -118622,7 +119140,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_3d
 +    .catch Lorg/json/JSONException; {:try_start_35 .. :try_end_3d} :catch_289
 +
-+    .line 149
++    .line 213
 +    move-object/from16 v16, v2
 +
 +    const-string v2, "fontAxisProfiles"
@@ -118649,7 +119167,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v10
 +
-+    .line 150
++    .line 214
 +    :goto_54
 +    if-nez v10, :cond_5e
 +
@@ -118670,7 +119188,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-object v10, v11
 +
-+    .line 151
++    .line 215
 +    :goto_66
 +    const-string v11, "fontFile"
 +
@@ -118678,7 +119196,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v11
 +
-+    .line 152
++    .line 216
 +    invoke-virtual {v15, v8}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 +
 +    move-result v22
@@ -118757,7 +119275,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_8f
 +
-+    .line 153
++    .line 217
 +    :goto_b3
 +    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 +
@@ -118777,13 +119295,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v10, v1, v6}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 +
-+    .line 154
++    .line 218
 +    :cond_c6
 +    invoke-virtual {v15, v2, v10}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 +    :try_end_c9
 +    .catch Lorg/json/JSONException; {:try_start_78 .. :try_end_c9} :catch_289
 +
-+    .line 155
++    .line 219
 +    const-string v1, "fontWidths"
 +
 +    if-nez v16, :cond_d0
@@ -118805,7 +119323,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_cd
 +
-+    .line 156
++    .line 220
 +    :goto_d9
 +    if-nez v2, :cond_e1
 +
@@ -118822,20 +119340,20 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-object v2, v6
 +
-+    .line 157
++    .line 221
 +    :goto_e7
 +    invoke-virtual {v15, v4, v12}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v4
 +
-+    .line 158
++    .line 222
 +    const-string v6, "fontWidth"
 +
 +    invoke-virtual {v15, v6}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v6
 +
-+    .line 159
++    .line 223
 +    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v7
@@ -118860,7 +119378,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v7, :cond_111
 +
-+    .line 160
++    .line 224
 +    check-cast v6, Ljava/lang/Number;
 +
 +    invoke-virtual {v6}, Ljava/lang/Number;->floatValue()F
@@ -118869,11 +119387,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v2, v4, v6}, Landroid/os/Bundle;->putFloat(Ljava/lang/String;F)V
 +
-+    .line 161
++    .line 225
 +    :cond_111
 +    invoke-virtual {v15, v1, v2}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 +
-+    .line 162
++    .line 226
 +    invoke-virtual {v11}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v1
@@ -118898,7 +119416,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-nez v1, :cond_14c
 +
-+    .line 163
++    .line 227
 +    :cond_12c
 +    const-string v1, "manual"
 +
@@ -118910,7 +119428,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v15, v1, v2}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 +
-+    .line 164
++    .line 228
 +    const-string v1, "manualHeights"
 +
 +    invoke-virtual {v15, v1}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
@@ -118921,7 +119439,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_14c
 +
-+    .line 147
++    .line 211
 +    :cond_142
 +    move-object/from16 v23, v4
 +
@@ -118933,7 +119451,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-object/from16 v24, v13
 +
-+    .line 167
++    .line 231
 +    :cond_14c
 +    :goto_14c
 +    invoke-virtual {v0, v5}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -118946,7 +119464,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v1, v14, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
-+    .line 168
++    .line 232
 +    move-object/from16 v1, p1
 +
 +    invoke-virtual {v9, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -118963,13 +119481,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v2, :cond_225
 +
-+    .line 169
++    .line 233
 +    :try_start_165
 +    invoke-virtual {v15, v6}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
 +    move-result v2
 +
-+    .line 170
++    .line 234
 +    const/4 v7, 0x0
 +
 +    invoke-virtual {v15, v4, v7}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
@@ -119016,14 +119534,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v2
 +
-+    .line 171
++    .line 235
 +    move-object/from16 v7, v22
 +
 +    invoke-virtual {v15, v7, v12}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v8
 +
-+    .line 172
++    .line 236
 +    move-object/from16 v10, v23
 +
 +    invoke-virtual {v15, v10}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
@@ -119040,19 +119558,19 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v13, :cond_21b
 +
-+    .line 173
++    .line 237
 +    new-instance v13, Landroid/os/Bundle;
 +
 +    invoke-direct {v13}, Landroid/os/Bundle;-><init>()V
 +
-+    .line 174
++    .line 238
 +    invoke-virtual {v15, v6}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
 +    move-result v14
 +
 +    invoke-virtual {v13, v6, v14}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 +
-+    .line 175
++    .line 239
 +    move-object/from16 v16, v3
 +
 +    const/4 v14, 0x0
@@ -119063,29 +119581,29 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v13, v4, v3}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 +
-+    .line 176
++    .line 240
 +    invoke-virtual {v15, v9, v14}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 +
 +    move-result v3
 +
 +    invoke-virtual {v13, v9, v3}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 +
-+    .line 177
++    .line 241
 +    const/4 v3, 0x1
 +
 +    invoke-virtual {v13, v10, v3}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 +
-+    .line 178
++    .line 242
 +    invoke-virtual {v13, v7, v8}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 179
++    .line 243
 +    const-string v7, "liveDepthRef"
 +
 +    invoke-virtual {v15, v7, v12}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v7
 +
-+    .line 180
++    .line 244
 +    const-string v8, "experimentalLiveEffect"
 +
 +    invoke-virtual {v15, v8}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
@@ -119094,31 +119612,31 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v8, :cond_20f
 +
-+    .line 181
++    .line 245
 +    invoke-virtual {v7, v11}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 +
 +    move-result v8
 +
 +    if-eqz v8, :cond_20f
 +
-+    .line 182
++    .line 246
 +    const-string v8, "experimentalLiveEffect"
 +
 +    invoke-virtual {v13, v8, v3}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 +
-+    .line 183
++    .line 247
 +    const-string v3, "liveDepthRef"
 +
 +    invoke-virtual {v13, v3, v7}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 184
++    .line 248
 +    const-string v3, "livePlateRef"
 +
 +    invoke-virtual {v15, v3, v12}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v3
 +
-+    .line 185
++    .line 249
 +    invoke-virtual {v3, v11}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 +
 +    move-result v7
@@ -119129,7 +119647,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v13, v7, v3}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 186
++    .line 250
 +    :cond_200
 +    move-object/from16 v3, v20
 +
@@ -119139,14 +119657,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v7, :cond_20f
 +
-+    .line 187
++    .line 251
 +    invoke-virtual {v15, v3}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;)F
 +
 +    move-result v7
 +
 +    invoke-virtual {v13, v3, v7}, Landroid/os/Bundle;->putFloat(Ljava/lang/String;F)V
 +
-+    .line 189
++    .line 253
 +    :cond_20f
 +    invoke-virtual {v0, v5}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 +
@@ -119158,14 +119676,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v3, v2, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
-+    .line 190
++    .line 254
 +    goto :goto_227
 +
-+    .line 172
++    .line 236
 +    :cond_21b
 +    move-object/from16 v16, v3
 +
-+    .line 191
++    .line 255
 +    invoke-virtual {v0, v5}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 +
 +    move-result-object v3
@@ -119174,11 +119692,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_227
 +
-+    .line 168
++    .line 232
 +    :cond_225
 +    move-object/from16 v16, v3
 +
-+    .line 194
++    .line 258
 +    :goto_227
 +    const-string v2, "widgets"
 +
@@ -119188,7 +119706,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v1, :cond_287
 +
-+    .line 195
++    .line 259
 +    move-object/from16 v2, p2
 +
 +    invoke-virtual {v2, v6}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
@@ -119229,7 +119747,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v1
 +
-+    .line 196
++    .line 260
 +    move-object/from16 v2, v18
 +
 +    invoke-virtual {v15, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
@@ -119246,7 +119764,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_287
 +
-+    .line 197
++    .line 261
 +    :cond_267
 +    new-instance v3, Landroid/os/Bundle;
 +
@@ -119278,15 +119796,15 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_287
 +    .catch Lorg/json/JSONException; {:try_start_165 .. :try_end_287} :catch_289
 +
-+    .line 199
++    .line 263
 +    :cond_287
 +    :goto_287
 +    nop
 +
-+    .line 200
++    .line 264
 +    return-void
 +
-+    .line 199
++    .line 263
 +    :catch_289
 +    move-exception v0
 +
@@ -119298,7 +119816,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw v1
 +
-+    .line 143
++    .line 207
 +    :cond_292
 +    new-instance v0, Ljava/lang/IllegalArgumentException;
 +
@@ -119312,10 +119830,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private save(Lorg/json/JSONObject;)V
 +    .registers 5
 +
-+    .line 35
++    .line 65
 +    nop
 +
-+    .line 37
++    .line 67
 +    const/4 v0, 0x0
 +
 +    :try_start_2
@@ -119329,14 +119847,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p1
 +
-+    .line 38
++    .line 68
 +    array-length v1, p1
 +
 +    const/high16 v2, 0x800000
 +
 +    if-gt v1, v2, :cond_21
 +
-+    .line 39
++    .line 69
 +    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeProfileStore;->file:Landroid/util/AtomicFile;
 +
 +    invoke-virtual {v1}, Landroid/util/AtomicFile;->startWrite()Ljava/io/FileOutputStream;
@@ -119349,13 +119867,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {p1, v0}, Landroid/util/AtomicFile;->finishWrite(Ljava/io/FileOutputStream;)V
 +
-+    .line 40
++    .line 70
 +    nop
 +
-+    .line 41
++    .line 71
 +    return-void
 +
-+    .line 38
++    .line 68
 +    :cond_21
 +    new-instance p1, Ljava/io/IOException;
 +
@@ -119367,7 +119885,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_29
 +    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_29} :catch_29
 +
-+    .line 40
++    .line 70
 +    :catch_29
 +    move-exception p1
 +
@@ -119394,7 +119912,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    monitor-enter p0
 +
-+    .line 133
++    .line 197
 +    :try_start_1
 +    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
 +
@@ -119404,7 +119922,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-direct {p0, v0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->save(Lorg/json/JSONObject;)V
 +
-+    .line 134
++    .line 198
 +    new-instance p1, Landroid/os/Bundle;
 +
 +    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
@@ -119421,7 +119939,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p1
 +
-+    .line 132
++    .line 196
 +    :catchall_18
 +    move-exception p1
 +
@@ -119447,7 +119965,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    monitor-enter p0
 +
-+    .line 137
++    .line 201
 +    if-eqz p1, :cond_45
 +
 +    :try_start_3
@@ -119465,12 +119983,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-gt v0, v1, :cond_45
 +
-+    .line 138
++    .line 202
 +    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
 +
 +    move-result-object v0
 +
-+    .line 139
++    .line 203
 +    invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 +
 +    move-result-object p1
@@ -119504,7 +120022,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_19
 +
-+    .line 140
++    .line 204
 +    :cond_35
 +    invoke-direct {p0, v0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->save(Lorg/json/JSONObject;)V
 +
@@ -119524,7 +120042,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p1
 +
-+    .line 137
++    .line 201
 +    :cond_45
 +    :try_start_45
 +    new-instance p1, Ljava/lang/IllegalArgumentException;
@@ -119535,7 +120053,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p1
 +
-+    .line 136
++    .line 200
 +    :catchall_4d
 +    move-exception p1
 +
@@ -119547,12 +120065,21 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 +
 +.method declared-synchronized read(Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
-+    .registers 10
++    .registers 11
 +
 +    monitor-enter p0
 +
-+    .line 58
++    .line 88
 +    :try_start_1
++    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeProfileStore;->file:Landroid/util/AtomicFile;
++
++    invoke-virtual {v0}, Landroid/util/AtomicFile;->getBaseFile()Ljava/io/File;
++
++    move-result-object v0
++
++    invoke-direct {p0, v0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->migrateFromCeIfNeeded(Ljava/io/File;)V
++
++    .line 89
 +    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
 +
 +    move-result-object v0
@@ -119571,56 +120098,446 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 59
-+    const/4 v1, 0x0
++    .line 90
++    nop
 +
-+    if-nez v0, :cond_55
++    .line 91
++    const/4 v1, 0x1
 +
-+    const-string v2, "widgets"
++    const/4 v2, 0x0
 +
-+    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    if-nez v0, :cond_33
 +
-+    move-result v2
++    const-string v3, "clock"
 +
-+    if-eqz v2, :cond_55
++    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_33
++
++    .line 92
++    invoke-direct {p0, p2}, Ldev/denver/dressroomadvanced/NativeProfileStore;->inheritedClock(Landroid/os/Bundle;)Lorg/json/JSONObject;
++
++    move-result-object v0
++
++    .line 93
++    if-eqz v0, :cond_31
++
++    move v3, v1
++
++    goto :goto_34
++
++    :cond_31
++    move v3, v2
++
++    goto :goto_34
++
++    .line 95
++    :cond_33
++    move v3, v2
++
++    :goto_34
++    if-nez v0, :cond_75
++
++    const-string v4, "widgets"
++
++    invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_75
 +
 +    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
 +
 +    move-result-object v0
 +
-+    const-string v2, "profiles"
++    const-string v4, "profiles"
 +
-+    invoke-virtual {v0, v2}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
++    invoke-virtual {v0, v4}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 +
 +    move-result-object v0
 +
-+    const-string v2, "wallpaperId"
++    const-string v4, "wallpaperId"
 +
-+    invoke-virtual {p2, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
++    invoke-virtual {p2, v4}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
-+    move-result v2
++    move-result v4
 +
-+    const-string v3, "layoutScreen"
++    const-string v5, "layoutScreen"
 +
-+    invoke-virtual {p2, v3, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
++    invoke-virtual {p2, v5, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 +
-+    move-result v3
++    move-result v5
 +
-+    new-instance v4, Ljava/lang/StringBuilder;
++    new-instance v6, Ljava/lang/StringBuilder;
 +
-+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
++    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    const-string v5, "widget-depth:"
++    const-string v7, "widget-depth:"
 +
-+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v6
++
++    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 +
 +    move-result-object v4
 +
-+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    const-string v6, ":"
 +
-+    move-result-object v2
++    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    const-string v4, ":"
++    move-result-object v4
++
++    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v4
++
++    invoke-virtual {v0, v4}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
++
++    move-result-object v0
++
++    .line 96
++    :cond_75
++    if-nez v0, :cond_88
++
++    const-string v4, "widgets"
++
++    invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_88
++
++    .line 97
++    invoke-direct {p0, p2}, Ldev/denver/dressroomadvanced/NativeProfileStore;->inheritedWidgets(Landroid/os/Bundle;)Lorg/json/JSONObject;
++
++    move-result-object v0
++
++    .line 98
++    if-eqz v0, :cond_87
++
++    move v3, v1
++
++    goto :goto_88
++
++    :cond_87
++    move v3, v2
++
++    .line 100
++    :cond_88
++    :goto_88
++    if-nez v0, :cond_91
++
++    new-instance p1, Landroid/os/Bundle;
++
++    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
++    :try_end_8f
++    .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_8f} :catch_1d7
++    .catchall {:try_start_1 .. :try_end_8f} :catchall_1d5
++
++    monitor-exit p0
++
++    return-object p1
++
++    .line 101
++    :cond_91
++    :try_start_91
++    invoke-static {v0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->decode(Lorg/json/JSONObject;)Landroid/os/Bundle;
++
++    move-result-object v0
++
++    .line 102
++    if-nez v3, :cond_d5
++
++    .line 103
++    if-nez p2, :cond_9c
++
++    const-string v3, ""
++
++    goto :goto_a4
++
++    :cond_9c
++    const-string v3, "scene"
++
++    const-string v4, ""
++
++    invoke-virtual {p2, v3, v4}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    .line 104
++    :goto_a4
++    const-string v4, "scene"
++
++    const-string v5, ""
++
++    invoke-virtual {v0, v4, v5}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v4
++
++    .line 105
++    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v5
++
++    if-nez v5, :cond_d5
++
++    const-string v5, "null"
++
++    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-nez v5, :cond_d5
++
++    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v5
++
++    if-nez v5, :cond_d5
++
++    const-string v5, "null"
++
++    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-nez v5, :cond_d5
++
++    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_d5
++
++    new-instance p1, Landroid/os/Bundle;
++
++    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
++    :try_end_d3
++    .catch Lorg/json/JSONException; {:try_start_91 .. :try_end_d3} :catch_1d7
++    .catchall {:try_start_91 .. :try_end_d3} :catchall_1d5
++
++    monitor-exit p0
++
++    return-object p1
++
++    .line 107
++    :cond_d5
++    :try_start_d5
++    const-string v3, "clock"
++
++    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_173
++
++    if-eqz p2, :cond_173
++
++    .line 108
++    const-string v3, "fontPath"
++
++    const-string v4, ""
++
++    invoke-virtual {p2, v3, v4}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    .line 109
++    const-string v4, "fontFile"
++
++    const-string v5, ""
++
++    invoke-virtual {v0, v4, v5}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v4
++
++    .line 110
++    const-string v5, "followDisplayFont"
++
++    invoke-virtual {v0, v5}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++
++    move-result v5
++
++    if-eqz v5, :cond_10f
++
++    const-string v4, "fontSourceIdentity"
++
++    const-string v5, ""
++
++    invoke-virtual {v0, v4, v5}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v4
++
++    new-instance v5, Ljava/lang/StringBuilder;
++
++    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v6, "display:"
++
++    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v5
++
++    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    goto :goto_126
++
++    :cond_10f
++    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v5
++
++    if-eqz v5, :cond_117
++
++    move-object v4, v3
++
++    goto :goto_12a
++
++    :cond_117
++    new-instance v5, Ljava/lang/StringBuilder;
++
++    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v6, "file:"
++
++    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v5
++
++    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    :goto_126
++    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v4
++
++    .line 111
++    :goto_12a
++    const-string v5, "fontAxisProfiles"
++
++    invoke-virtual {v0, v5}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
++
++    move-result-object v5
++
++    .line 112
++    const-string v6, "fontAxes"
++
++    invoke-virtual {v0, v6}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
++
++    .line 113
++    const-string v6, "fontWidths"
++
++    invoke-virtual {v0, v6}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
++
++    move-result-object v6
++
++    .line 114
++    const-string v7, "fontWidth"
++
++    invoke-virtual {v0, v7}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
++
++    .line 115
++    if-eqz v6, :cond_157
++
++    invoke-virtual {v6, v3}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
++
++    move-result v7
++
++    if-eqz v7, :cond_157
++
++    const-string v7, "fontWidth"
++
++    invoke-virtual {v6, v3}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v6
++
++    check-cast v6, Ljava/lang/Number;
++
++    invoke-virtual {v6}, Ljava/lang/Number;->floatValue()F
++
++    move-result v6
++
++    invoke-virtual {v0, v7, v6}, Landroid/os/Bundle;->putFloat(Ljava/lang/String;F)V
++
++    .line 116
++    :cond_157
++    if-eqz v5, :cond_168
++
++    invoke-virtual {v5, v4}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
++
++    move-result v6
++
++    if-eqz v6, :cond_168
++
++    const-string v6, "fontAxes"
++
++    invoke-virtual {v5, v4}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
++
++    move-result-object v4
++
++    invoke-virtual {v0, v6, v4}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
++
++    .line 117
++    :cond_168
++    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v4
++
++    if-nez v4, :cond_173
++
++    const-string v4, "fontPath"
++
++    invoke-virtual {v0, v4, v3}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 119
++    :cond_173
++    const-string v3, "widgets"
++
++    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_1ce
++
++    .line 120
++    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
++
++    move-result-object p1
++
++    const-string v3, "profiles"
++
++    invoke-virtual {p1, v3}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
++
++    move-result-object p1
++
++    const-string v3, "wallpaperId"
++
++    invoke-virtual {p2, v3}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
++
++    move-result v3
++
++    const-string v4, "layoutScreen"
++
++    invoke-virtual {p2, v4, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
++
++    move-result p2
++
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v4, "widget-depth:"
 +
 +    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
@@ -119630,335 +120547,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v2
 +
-+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    const-string v3, ":"
++
++    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v2
 +
-+    invoke-virtual {v0, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
-+
-+    move-result-object v0
-+
-+    .line 60
-+    :cond_55
-+    if-nez v0, :cond_63
-+
-+    const-string v2, "widgets"
-+
-+    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result v2
-+
-+    if-eqz v2, :cond_63
-+
-+    invoke-direct {p0, p2}, Ldev/denver/dressroomadvanced/NativeProfileStore;->inheritedWidgets(Landroid/os/Bundle;)Lorg/json/JSONObject;
-+
-+    move-result-object v0
-+
-+    .line 61
-+    :cond_63
-+    if-nez v0, :cond_6c
-+
-+    new-instance p1, Landroid/os/Bundle;
-+
-+    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
-+    :try_end_6a
-+    .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_6a} :catch_1a1
-+    .catchall {:try_start_1 .. :try_end_6a} :catchall_19f
-+
-+    monitor-exit p0
-+
-+    return-object p1
-+
-+    .line 62
-+    :cond_6c
-+    :try_start_6c
-+    invoke-static {v0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->decode(Lorg/json/JSONObject;)Landroid/os/Bundle;
-+
-+    move-result-object v0
-+
-+    .line 63
-+    if-nez p2, :cond_75
-+
-+    const-string v2, ""
-+
-+    goto :goto_7d
-+
-+    :cond_75
-+    const-string v2, "scene"
-+
-+    const-string v3, ""
-+
-+    invoke-virtual {p2, v2, v3}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v2
-+
-+    .line 64
-+    :goto_7d
-+    const-string v3, "scene"
-+
-+    const-string v4, ""
-+
-+    invoke-virtual {v0, v3, v4}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v3
-+
-+    .line 65
-+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
-+
-+    move-result v4
-+
-+    if-nez v4, :cond_9e
-+
-+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
-+
-+    move-result v4
-+
-+    if-nez v4, :cond_9e
-+
-+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result v2
-+
-+    if-nez v2, :cond_9e
-+
-+    new-instance p1, Landroid/os/Bundle;
-+
-+    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
-+    :try_end_9c
-+    .catch Lorg/json/JSONException; {:try_start_6c .. :try_end_9c} :catch_1a1
-+    .catchall {:try_start_6c .. :try_end_9c} :catchall_19f
-+
-+    monitor-exit p0
-+
-+    return-object p1
-+
-+    .line 66
-+    :cond_9e
-+    :try_start_9e
-+    const-string v2, "clock"
-+
-+    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result v2
-+
-+    if-eqz v2, :cond_13c
-+
-+    if-eqz p2, :cond_13c
-+
-+    .line 67
-+    const-string v2, "fontPath"
-+
-+    const-string v3, ""
-+
-+    invoke-virtual {p2, v2, v3}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v2
-+
-+    .line 68
-+    const-string v3, "fontFile"
-+
-+    const-string v4, ""
-+
-+    invoke-virtual {v0, v3, v4}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v3
-+
-+    .line 69
-+    const-string v4, "followDisplayFont"
-+
-+    invoke-virtual {v0, v4}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
-+
-+    move-result v4
-+
-+    if-eqz v4, :cond_d8
-+
-+    const-string v3, "fontSourceIdentity"
-+
-+    const-string v4, ""
-+
-+    invoke-virtual {v0, v3, v4}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v3
-+
-+    new-instance v4, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v5, "display:"
-+
-+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v4
-+
-+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v3
-+
-+    goto :goto_ef
-+
-+    :cond_d8
-+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
-+
-+    move-result v4
-+
-+    if-eqz v4, :cond_e0
-+
-+    move-object v3, v2
-+
-+    goto :goto_f3
-+
-+    :cond_e0
-+    new-instance v4, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v5, "file:"
-+
-+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v4
-+
-+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v3
-+
-+    :goto_ef
-+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v3
-+
-+    .line 70
-+    :goto_f3
-+    const-string v4, "fontAxisProfiles"
-+
-+    invoke-virtual {v0, v4}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
-+
-+    move-result-object v4
-+
-+    .line 71
-+    const-string v5, "fontAxes"
-+
-+    invoke-virtual {v0, v5}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
-+
-+    .line 72
-+    const-string v5, "fontWidths"
-+
-+    invoke-virtual {v0, v5}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
-+
-+    move-result-object v5
-+
-+    .line 73
-+    const-string v6, "fontWidth"
-+
-+    invoke-virtual {v0, v6}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
-+
-+    .line 74
-+    if-eqz v5, :cond_120
-+
-+    invoke-virtual {v5, v2}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
-+
-+    move-result v6
-+
-+    if-eqz v6, :cond_120
-+
-+    const-string v6, "fontWidth"
-+
-+    invoke-virtual {v5, v2}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
-+
-+    move-result-object v5
-+
-+    check-cast v5, Ljava/lang/Number;
-+
-+    invoke-virtual {v5}, Ljava/lang/Number;->floatValue()F
-+
-+    move-result v5
-+
-+    invoke-virtual {v0, v6, v5}, Landroid/os/Bundle;->putFloat(Ljava/lang/String;F)V
-+
-+    .line 75
-+    :cond_120
-+    if-eqz v4, :cond_131
-+
-+    invoke-virtual {v4, v3}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
-+
-+    move-result v5
-+
-+    if-eqz v5, :cond_131
-+
-+    const-string v5, "fontAxes"
-+
-+    invoke-virtual {v4, v3}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
-+
-+    move-result-object v3
-+
-+    invoke-virtual {v0, v5, v3}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
-+
-+    .line 76
-+    :cond_131
-+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
-+
-+    move-result v3
-+
-+    if-nez v3, :cond_13c
-+
-+    const-string v3, "fontPath"
-+
-+    invoke-virtual {v0, v3, v2}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-+
-+    .line 78
-+    :cond_13c
-+    const-string v2, "widgets"
-+
-+    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result p1
-+
-+    if-eqz p1, :cond_197
-+
-+    .line 79
-+    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
-+
-+    move-result-object p1
-+
-+    const-string v2, "profiles"
-+
-+    invoke-virtual {p1, v2}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
-+
-+    move-result-object p1
-+
-+    const-string v2, "wallpaperId"
-+
-+    invoke-virtual {p2, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
-+
-+    move-result v2
-+
-+    const-string v3, "layoutScreen"
-+
-+    invoke-virtual {p2, v3, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
-+
-+    move-result p2
-+
-+    new-instance v1, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v3, "widget-depth:"
-+
-+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v1
-+
-+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-+
-+    move-result-object v1
-+
-+    const-string v2, ":"
-+
-+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v1
-+
-+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 +
 +    move-result-object p2
 +
@@ -119970,8 +120565,8 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p1
 +
-+    .line 80
-+    if-eqz p1, :cond_197
++    .line 121
++    if-eqz p1, :cond_1ce
 +
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeProfileStore;->decode(Lorg/json/JSONObject;)Landroid/os/Bundle;
 +
@@ -119979,50 +120574,48 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    const-string p2, "depth"
 +
-+    const-string v1, "depth"
++    const-string v2, "depth"
 +
-+    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
++    invoke-virtual {p1, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
-+    move-result v1
++    move-result v2
 +
-+    invoke-virtual {v0, p2, v1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
++    invoke-virtual {v0, p2, v2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 +
 +    const-string p2, "depthLayouts"
 +
-+    const-string v1, "depthLayouts"
++    const-string v2, "depthLayouts"
 +
-+    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
++    invoke-virtual {p1, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
 +    move-result p1
 +
 +    invoke-virtual {v0, p2, p1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 +
-+    .line 82
-+    :cond_197
++    .line 123
++    :cond_1ce
 +    const-string p1, "found"
 +
-+    const/4 p2, 0x1
-+
-+    invoke-virtual {v0, p1, p2}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
-+    :try_end_19d
-+    .catch Lorg/json/JSONException; {:try_start_9e .. :try_end_19d} :catch_1a1
-+    .catchall {:try_start_9e .. :try_end_19d} :catchall_19f
++    invoke-virtual {v0, p1, v1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
++    :try_end_1d3
++    .catch Lorg/json/JSONException; {:try_start_d5 .. :try_end_1d3} :catch_1d7
++    .catchall {:try_start_d5 .. :try_end_1d3} :catchall_1d5
 +
 +    monitor-exit p0
 +
 +    return-object v0
 +
-+    .line 57
-+    :catchall_19f
++    .line 87
++    :catchall_1d5
 +    move-exception p1
 +
-+    goto :goto_1aa
++    goto :goto_1e0
 +
-+    .line 83
-+    :catch_1a1
++    .line 124
++    :catch_1d7
 +    move-exception p1
 +
-+    :try_start_1a2
++    :try_start_1d8
 +    new-instance p2, Ljava/lang/IllegalStateException;
 +
 +    const-string v0, "Invalid stored profile"
@@ -120031,11 +120624,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p2
 +
-+    .line 57
-+    :goto_1aa
++    .line 87
++    :goto_1e0
 +    monitor-exit p0
-+    :try_end_1ab
-+    .catchall {:try_start_1a2 .. :try_end_1ab} :catchall_19f
++    :try_end_1e1
++    .catchall {:try_start_1d8 .. :try_end_1e1} :catchall_1d5
 +
 +    throw p1
 +.end method
@@ -120045,7 +120638,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    monitor-enter p0
 +
-+    .line 118
++    .line 182
 +    if-eqz p1, :cond_7c
 +
 +    :try_start_3
@@ -120059,7 +120652,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-ltz v0, :cond_7c
 +
-+    .line 120
++    .line 184
 +    const-string v0, "layoutScreen"
 +
 +    const/4 v1, 0x0
@@ -120068,7 +120661,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v0
 +
-+    .line 121
++    .line 185
 +    const-string v2, "layoutOrientation"
 +
 +    invoke-virtual {p1, v2, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
@@ -120077,7 +120670,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_19
 +    .catchall {:try_start_3 .. :try_end_19} :catchall_84
 +
-+    .line 122
++    .line 186
 +    if-ltz v0, :cond_74
 +
 +    const/4 v2, 0x2
@@ -120088,7 +120681,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-gt v1, v2, :cond_74
 +
-+    .line 125
++    .line 189
 +    :try_start_22
 +    const-string v2, "wallpaperId"
 +
@@ -120134,7 +120727,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p1
 +
-+    .line 126
++    .line 190
 +    invoke-direct {p0}, Ldev/denver/dressroomadvanced/NativeProfileStore;->load()Lorg/json/JSONObject;
 +
 +    move-result-object v0
@@ -120149,7 +120742,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p1
 +
-+    .line 127
++    .line 191
 +    if-nez p1, :cond_65
 +
 +    new-instance p1, Landroid/os/Bundle;
@@ -120171,11 +120764,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p1
 +
-+    .line 128
++    .line 192
 +    :catch_6b
 +    move-exception p1
 +
-+    .line 129
++    .line 193
 +    :try_start_6c
 +    new-instance v0, Ljava/lang/IllegalStateException;
 +
@@ -120185,7 +120778,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw v0
 +
-+    .line 123
++    .line 187
 +    :cond_74
 +    new-instance p1, Ljava/lang/IllegalArgumentException;
 +
@@ -120195,7 +120788,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p1
 +
-+    .line 119
++    .line 183
 +    :cond_7c
 +    new-instance p1, Ljava/lang/IllegalArgumentException;
 +
@@ -120205,7 +120798,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    throw p1
 +
-+    .line 117
++    .line 181
 +    :catchall_84
 +    move-exception p1
 +

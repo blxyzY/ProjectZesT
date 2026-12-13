@@ -74,13 +74,25 @@ final class FontFiles {
         return SettingsProvider.URI.buildUpon().appendPath("fonts").appendPath(id).build();
     }
 
+    private static File fontDir(Context context) {
+        Context app = context.getApplicationContext() != null ? context.getApplicationContext() : context;
+        return new File(app.createDeviceProtectedStorageContext().getFilesDir(), "clock-fonts");
+    }
+
     static File file(Context context, String id) {
         uri(id);
-        return new File(new File(context.getFilesDir(), "clock-fonts"), id);
+        File de = new File(fontDir(context), id);
+        if (de.isFile()) return de;
+        try {
+            File ce = new File(new File(context.getFilesDir(), "clock-fonts"), id);
+            if (ce.isFile()) return ce;
+        } catch (RuntimeException ignored) {
+        }
+        return de;
     }
 
     static Bundle importFont(Context context, Uri uri) throws Exception {
-        File directory = new File(context.getFilesDir(), "clock-fonts");
+        File directory = fontDir(context);
         if (!directory.isDirectory() && !directory.mkdirs())
             throw new IOException("Could not store font");
         File temporary = File.createTempFile("import-", ".tmp", directory);

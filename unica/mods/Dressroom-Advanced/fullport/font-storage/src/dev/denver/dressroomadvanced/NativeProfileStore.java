@@ -7,10 +7,40 @@ import org.json.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 
-/** Atomic, credential-encrypted JSON in DressRoom private /data/user/<user>/files. */
+/** Atomic, device-protected JSON in DressRoom private /data/user_de/<user>/files (with CE migration). */
 final class NativeProfileStore {
+    private static final String DB_NAME = "dressroom_advanced_profiles_v1.json";
+    private final Context appContext;
     private final AtomicFile file;
-    NativeProfileStore(Context context) { file = new AtomicFile(new File(context.getFilesDir(), "dressroom_advanced_profiles_v1.json")); }
+    NativeProfileStore(Context context) {
+        appContext = context.getApplicationContext() != null ? context.getApplicationContext() : context;
+        Context deContext = appContext.createDeviceProtectedStorageContext();
+        File deFile = new File(deContext.getFilesDir(), DB_NAME);
+        migrateFromCeIfNeeded(deFile);
+        file = new AtomicFile(deFile);
+    }
+    private void migrateFromCeIfNeeded(File deFile) {
+        if (deFile.isFile()) return;
+        try {
+            File ceFile = new File(appContext.getFilesDir(), DB_NAME);
+            if (!ceFile.isFile()) return;
+            File parent = deFile.getParentFile();
+            if (parent != null && !parent.isDirectory()) parent.mkdirs();
+            AtomicFile target = new AtomicFile(deFile);
+            FileOutputStream out = null;
+            try (FileInputStream in = new FileInputStream(ceFile)) {
+                out = target.startWrite();
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+                target.finishWrite(out);
+            } catch (IOException e) {
+                if (out != null) target.failWrite(out);
+            }
+        } catch (RuntimeException ignored) {
+            // Credential-encrypted storage unavailable during Direct Boot; will migrate after unlock.
+        }
+    }
     private JSONObject load() {
         try (FileInputStream input = file.openRead(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] block = new byte[8192]; int size;
@@ -55,14 +85,25 @@ final class NativeProfileStore {
     }
     synchronized Bundle read(String scope, Bundle identity) {
         try {
+            migrateFromCeIfNeeded(file.getBaseFile());
             JSONObject profile = load().getJSONObject("profiles").optJSONObject(identity(scope, identity));
+            boolean inherited = false;
+            if (profile == null && "clock".equals(scope)) {
+                profile = inheritedClock(identity);
+                inherited = profile != null;
+            }
             if (profile == null && "widgets".equals(scope)) profile=load().getJSONObject("profiles").optJSONObject("widget-depth:"+identity.getInt("wallpaperId")+":"+identity.getInt("layoutScreen",0));
-            if (profile == null && "widgets".equals(scope)) profile = inheritedWidgets(identity);
+            if (profile == null && "widgets".equals(scope)) {
+                profile = inheritedWidgets(identity);
+                inherited = profile != null;
+            }
             if (profile == null) return new Bundle();
             Bundle result = decode(profile);
-            String requested = identity == null ? "" : identity.getString("scene", "");
-            String saved = result.getString("scene", "");
-            if (!requested.isEmpty() && !saved.isEmpty() && !requested.equals(saved)) return new Bundle();
+            if (!inherited) {
+                String requested = identity == null ? "" : identity.getString("scene", "");
+                String saved = result.getString("scene", "");
+                if (!requested.isEmpty() && !"null".equals(requested) && !saved.isEmpty() && !"null".equals(saved) && !requested.equals(saved)) return new Bundle();
+            }
             if ("clock".equals(scope) && identity != null) {
                 String fontPath = identity.getString("fontPath", "");
                 String imported = result.getString("fontFile", "");
@@ -82,6 +123,29 @@ final class NativeProfileStore {
             result.putBoolean("found", true); return result;
         } catch (JSONException error) { throw new IllegalStateException("Invalid stored profile", error); }
     }
+    private JSONObject inheritedClock(Bundle identity) throws JSONException {
+        JSONObject profiles = load().getJSONObject("profiles");
+        int wallpaper = identity.getInt("wallpaperId");
+        String suffix = ":" + identity.getInt("layoutScreen", 0) + ":" + identity.getInt("layoutOrientation", 0)
+                + ":" + identity.getInt("type", -1) + ":" + identity.getInt("font", -1);
+        String best = null; int bestId = -1;
+        for (java.util.Iterator<String> keys = profiles.keys(); keys.hasNext();) {
+            String key = keys.next();
+            if (!key.startsWith("clock:") || !key.endsWith(suffix)) continue;
+            String[] parts = key.split(":");
+            if (parts.length != 6) continue;
+            int id;
+            try { id = Integer.parseInt(parts[1]); } catch (NumberFormatException ignored) { continue; }
+            boolean older = id < wallpaper, bestOlder = bestId < wallpaper;
+            if (id != wallpaper && (best == null || (older && !bestOlder) || (older == bestOlder && id > bestId))) { best = key; bestId = id; }
+        }
+        if (best == null) return null;
+        JSONObject copy = new JSONObject(profiles.getJSONObject(best).toString());
+        copy.remove("wallpaperId");
+        copy.remove("scene");
+        return copy;
+    }
+
     /**
      * A wallpaper set outside DressRoom (Device care, Gallery, restore) gets a new wallpaper id
      * without a widget profile. Samsung keeps the widget cell positions, so falling back to the
