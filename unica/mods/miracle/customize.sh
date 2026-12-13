@@ -126,8 +126,7 @@ SET_FLOATING_FEATURE_CONFIG \
 ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/app/SketchBook/SketchBook.apk" \
     0 0 644 "u:object_r:system_file:s0"
-    
-    
+
 # Media Context Analyzer
 LOG_STEP_IN "- Adding Media Context Analyzer feature"
 ADD_TO_WORK_DIR "a56xnaxx" "system" "system/etc/mediacontextanalyzer/Detection.tflite" 0 0 644 "u:object_r:system_file:s0"
@@ -235,7 +234,21 @@ ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.sec
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.sec.android.app.firewall.xml" 0 0 644 "u:object_r:system_file:s0"
 
 ADD_TO_WORK_DIR "m3qxxx" "system" "app/AppLock/AppLock.apk" 0 0 644 "u:object_r:system_file:s0"
+# Move AppLock to priv-app (matches privapp-permissions-com.samsung.android.applock.xml)
+# and re-sign with the active ROM platform key so sharedUserId="android.uid.system" installs cleanly.
+EVAL "mkdir -p \"$WORK_DIR/system/system/priv-app/AppLock\""
+EVAL "mv \"$WORK_DIR/system/system/app/AppLock/AppLock.apk\" \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk\""
+DELETE_FROM_WORK_DIR "system" "system/app/AppLock"
+_APPLOCK_CERT_PREFIX="aosp"
+$ROM_IS_OFFICIAL && _APPLOCK_CERT_PREFIX="unica"
+EVAL "signapk \"$SRC_DIR/security/${_APPLOCK_CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${_APPLOCK_CERT_PREFIX}_platform.pk8\" \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk\" \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk.signed\""
+EVAL "mv -f \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk.signed\" \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk\""
+unset _APPLOCK_CERT_PREFIX
+SET_METADATA "system" "system/priv-app/AppLock" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/priv-app/AppLock/AppLock.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "priv-app/Firewall/Firewall.apk" 0 0 644 "u:object_r:system_file:s0"
+APPLY_PATCH "system" "system/priv-app/Firewall/Firewall.apk" \
+    "$MODPATH/firewall/Firewall.apk/0001-Fix-SprDrawable-styleable-fallback-on-Android-17.patch"
 ADD_TO_WORK_DIR "m3qxxx" "system" "priv-app/SmartManagerCN/SmartManagerCN.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "app/SmartManager_v6_DeviceSecurity_CN/SmartManager_v6_DeviceSecurity_CN.apk" 0 0 644 "u:object_r:system_file:s0"
 
