@@ -363780,7 +363780,7 @@ diff --git a/smali_classes5/dev/flexy/controlcenter/SettingsProvider.smali b/sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes5/dev/flexy/controlcenter/SettingsProvider.smali
-@@ -0,0 +1,527 @@
+@@ -0,0 +1,503 @@
 +.class public final Ldev/flexy/controlcenter/SettingsProvider;
 +.super Landroid/content/ContentProvider;
 +.source "SettingsProvider.java"
@@ -364244,7 +364244,7 @@ new file mode 100644
 +.end method
 +
 +.method private static packMotion(Landroid/content/SharedPreferences;I)I
-+    .locals 4
++    .locals 3
 +
 +    const/4 v0, 0x0
 +
@@ -364260,55 +364260,30 @@ new file mode 100644
 +    move p1, v0
 +
 +    :goto_0
-+    const-string v2, "legacy_motion"
-+
-+    invoke-interface {p0, v2, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-+
-+    move-result v2
-+
-+    if-eqz v2, :cond_1
-+
-+    or-int/lit8 p1, p1, 0x2
-+
-+    :cond_1
-+    const-string v2, "glass_edge27"
++    const-string v2, "ios_restart"
 +
 +    invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 +
 +    move-result v2
 +
-+    if-eqz v2, :cond_2
++    if-nez v2, :cond_1
++
++    or-int/lit8 p1, p1, 0x2
++
++    :cond_1
++    const-string v2, "live_blur"
++
++    invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
++
++    move-result v2
++
++    if-nez v2, :cond_2
 +
 +    or-int/lit8 p1, p1, 0x4
 +
 +    :cond_2
-+    const-string v2, "glass_clarity"
-+
-+    const/16 v3, 0x32
-+
-+    invoke-interface {p0, v2, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-+
-+    move-result v2
-+
-+    const/16 v3, 0x64
-+
-+    invoke-static {v3, v2}, Ljava/lang/Math;->min(II)I
-+
-+    move-result v2
-+
-+    invoke-static {v0, v2}, Ljava/lang/Math;->max(II)I
-+
-+    move-result v2
-+
-+    add-int/2addr v2, v1
-+
-+    shl-int/lit8 v2, v2, 0x8
-+
-+    or-int/2addr p1, v2
-+
 +    return p1
 +.end method
-
 diff --git a/smali_classes5/dev/flexy/controlcenter/ShotGate$$Lambda$1.smali b/smali_classes5/dev/flexy/controlcenter/ShotGate$$Lambda$1.smali
 new file mode 100644
 --- /dev/null

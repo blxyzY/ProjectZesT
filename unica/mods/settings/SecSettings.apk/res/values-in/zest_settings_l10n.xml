@@ -203,6 +203,8 @@
     <string name="zest_cc_glass_clarity_summary">Atur transparansi dan intensitas kaca pada tile Control Center</string>
     <string name="zest_cc_legacy_motion_title">Animasi Klasik</string>
     <string name="zest_cc_legacy_motion_summary">Gunakan transisi panel klasik yang lebih ringan dibanding pegas elastis</string>
+    <string name="zest_cc_live_blur_title">Live Blur</string>
+    <string name="zest_cc_live_blur_summary">Blur latar belakang waktu nyata di belakang Control Center dan Pusat Notifikasi</string>
     <string name="zest_di_reset_title">Reset ke default</string>
     <string name="zest_di_reset_summary">Kembalikan semua ukuran, posisi, dan pengaturan plugin Dynamic Island ke bawaan</string>
 </resources>

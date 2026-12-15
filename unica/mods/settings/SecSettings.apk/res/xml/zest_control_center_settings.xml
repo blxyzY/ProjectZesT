@@ -4,23 +4,10 @@
     <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_enable_title" android:key="unica_control_center" android:summary="@string/zest_cc_enable_summary" android:defaultValue="true" />
     <SecPreferenceCategory android:title="@string/zest_cc_cat_appearance">
         <SecPreference android:persistent="false" android:title="@string/zest_cc_backdrop_title" android:key="backdrop" android:summary="@string/zest_cc_backdrop_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_live_blur_title" android:key="live_blur" android:summary="@string/zest_cc_live_blur_summary" android:defaultValue="true" />
         <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_glass_refract_title" android:key="glass_refract" android:summary="@string/zest_cc_glass_refract_summary" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_glass_edge27_title" android:key="glass_edge27" android:summary="@string/zest_cc_glass_edge27_summary" android:defaultValue="true" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_cc_glass_clarity_title" android:key="glass_clarity" android:summary="@string/zest_cc_glass_clarity_summary" android:defaultValue="50" />
         <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_ios_motion_title" android:key="ios_motion" android:summary="@string/zest_cc_ios_motion_summary" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_legacy_motion_title" android:key="legacy_motion" android:summary="@string/zest_cc_legacy_motion_summary" android:defaultValue="false" />
         <SecPreference android:persistent="false" android:title="@string/zest_cc_lang_title" android:key="lang" android:summary="@string/zest_cc_lang_summary" />
-    </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="@string/zest_cc_cat_notif">
-        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_notif_center_title" android:key="notif_center" android:summary="@string/zest_cc_notif_center_summary" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_nc_blur_title" android:key="nc_blur" android:summary="@string/zest_cc_nc_blur_summary" android:defaultValue="true" />
-    </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="@string/zest_cc_cat_haptics">
-        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_haptic_on_title" android:key="haptic_on" android:summary="@string/zest_cc_haptic_on_summary" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_haptic_touch_title" android:key="haptic_touch" android:summary="@string/zest_cc_haptic_touch_summary" android:defaultValue="true" />
-        <SecPreference android:persistent="false" android:title="@string/zest_cc_haptic_style_title" android:key="haptic_style" android:summary="@string/zest_cc_haptic_style_summary" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_cc_haptic_strength_title" android:key="haptic_strength" android:summary="@string/zest_cc_haptic_strength_summary" android:defaultValue="100" />
-        <SecPreference android:persistent="false" android:title="@string/zest_cc_haptic_try_title" android:key="haptic_try" android:summary="@string/zest_cc_haptic_try_summary" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="@string/zest_cc_cat_apps">
         <SecPreference android:persistent="false" android:title="@string/zest_cc_custom_apps_title" android:key="cc_custom_apps" android:summary="@string/zest_cc_custom_apps_summary" />

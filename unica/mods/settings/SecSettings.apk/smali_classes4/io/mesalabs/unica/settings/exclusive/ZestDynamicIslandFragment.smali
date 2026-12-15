@@ -532,7 +532,7 @@
 
     const-string v10, "island_y"
 
-    const/16 v11, -0x28
+    const/16 v11, -0x78
 
     const/16 v12, 0x50
 
@@ -541,7 +541,7 @@
     invoke-direct/range {v9 .. v14}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindSeek(Ljava/lang/String;IIILjava/lang/String;)V
 
     .line 134
-    const/16 v13, 0x64
+    const/16 v13, 0x5a
 
     const-string v14, " dp"
 
@@ -567,13 +567,13 @@
     invoke-direct/range {v9 .. v14}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindSeek(Ljava/lang/String;IIILjava/lang/String;)V
 
     .line 136
-    const/16 v13, 0xa0
+    const/16 v13, 0x7e
 
     const-string v14, " dp"
 
     const-string v10, "island_compact_width"
 
-    const/16 v11, 0x64
+    const/16 v11, 0x3c
 
     const/16 v12, 0x104
 
