@@ -96,7 +96,22 @@ public final class NativeDynamicXBridge {
 
     public static void setPanelOpen(boolean open) {
         sControlPanelOpen = open;
-        invalidateHost();
+        WeakReference<View> ref = sIslandHostRef;
+        final View host = ref != null ? ref.get() : null;
+        if (host != null) {
+            MAIN.post(new Runnable() {
+                @Override
+                public void run() {
+                    boolean hide = sControlPanelOpen && !isKeyguardLocked();
+                    host.setAlpha(hide ? 0f : 1f);
+                    View root = host.getRootView();
+                    if (root != null && root != host) {
+                        root.setAlpha(hide ? 0f : 1f);
+                    }
+                    host.invalidate();
+                }
+            });
+        }
     }
 
     private static void invalidateHost() {
@@ -173,6 +188,10 @@ public final class NativeDynamicXBridge {
 
     public static void initSystemUi(Application app) {
         if (app == null || sInitialized) return;
+        String procName = Application.getProcessName();
+        if (procName != null && !"com.android.systemui".equals(procName)) {
+            return;
+        }
         sInitialized = true;
         sApp = app;
         try {
@@ -228,39 +247,9 @@ public final class NativeDynamicXBridge {
      * idle, never during music-only playback, and hidden immediately when expanded).
      */
     public static void drawActiveIndicator(View host, Canvas canvas, Path pillPath) {
-        if (host == null || canvas == null || pillPath == null) return;
-        sIslandHostRef = new WeakReference<>(host);
-        if (shouldSuppressDraw(host)) return;
-        if (SystemClock.uptimeMillis() > sNotifIndicatorUntilMs) return;
-        if (host.getVisibility() != View.VISIBLE || host.getAlpha() <= 0.05f) return;
-
-        TMP_BOUNDS.setEmpty();
-        pillPath.computeBounds(TMP_BOUNDS, true);
-        float density = host.getResources().getDisplayMetrics().density;
-        float w = TMP_BOUNDS.width();
-        float h = TMP_BOUNDS.height();
-        // Only show on active compact pill (width > 150dp, height 22..56dp); hide when idle or expanded.
-        if (w <= 150f * density || h < 22f * density || h > 56f * density) return;
-
-        float cx = host.getWidth() > 0 ? host.getWidth() * 0.5f : TMP_BOUNDS.centerX();
-        float barW = 28f * density;
-        float barH = 3.5f * density;
-        float gap = 5f * density;
-        float top = TMP_BOUNDS.bottom + gap;
-        if (top + barH + 3f * density > host.getHeight()) return;
-
-        float glowPadX = 3f * density;
-        float glowPadY = 2f * density;
-        TMP_GLOW.set(
-                cx - barW * 0.5f - glowPadX,
-                top - glowPadY,
-                cx + barW * 0.5f + glowPadX,
-                top + barH + glowPadY);
-        canvas.drawRoundRect(
-                TMP_GLOW, (barH + glowPadY * 2f) * 0.5f, (barH + glowPadY * 2f) * 0.5f, GLOW_PAINT);
-
-        TMP_BAR.set(cx - barW * 0.5f, top, cx + barW * 0.5f, top + barH);
-        canvas.drawRoundRect(TMP_BAR, barH * 0.5f, barH * 0.5f, BAR_PAINT);
+        if (host != null) {
+            sIslandHostRef = new WeakReference<>(host);
+        }
     }
 
     private static void maybeTriggerNotificationIndicator(Object sbnObj) {
