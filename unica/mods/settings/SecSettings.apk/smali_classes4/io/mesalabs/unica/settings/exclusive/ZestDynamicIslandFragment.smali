@@ -619,13 +619,13 @@
     invoke-direct/range {v9 .. v14}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindSeek(Ljava/lang/String;IIILjava/lang/String;)V
 
     .line 140
-    const/16 v13, 0xc
+    const/4 v13, 0x0
 
     const-string v14, " dp"
 
     const-string v10, "island_expanded_margin"
 
-    const/4 v11, 0x4
+    const/4 v11, 0x0
 
     const/16 v12, 0x20
 
@@ -924,7 +924,53 @@
 
     invoke-direct {p0, v2, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindPlugin(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
+    const-string v0, "zest_di_reset_defaults"
+
+    invoke-virtual {p0, v0}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_zest_no_reset
+
+    new-instance v1, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$ResetListener;
+
+    invoke-direct {v1, p0}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$ResetListener;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;)V
+
+    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$OnPreferenceClickListener;)V
+
+    :cond_zest_no_reset
     .line 184
+    return-void
+.end method
+
+.method public resetDefaults()V
+    .registers 4
+
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+
+    invoke-direct {p0, v0}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->writePrefs(Lorg/json/JSONObject;)V
+
+    invoke-direct {p0}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindAll()V
+
+    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_reset_done
+
+    const-string v1, "Dynamic Island reset to default"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    :cond_reset_done
     return-void
 .end method
 
@@ -1201,13 +1247,17 @@
 
     .line 235
     :cond_19
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setPersistent(Z)V
+
     invoke-virtual {v0, p2}, Landroidx/preference/SeekBarPreference;->setMin(I)V
 
     .line 236
     invoke-virtual {v0, p3}, Landroidx/preference/SeekBarPreference;->setMax(I)V
 
     .line 237
-    const/4 p2, 0x0
+    const/4 p2, 0x1
 
     invoke-virtual {v0, p4, p2}, Landroidx/preference/SeekBarPreference;->setValueInternal(IZ)V
 
