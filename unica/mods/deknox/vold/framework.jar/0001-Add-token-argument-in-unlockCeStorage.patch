@@ -75,7 +75,7 @@ diff --git a/smali_classes3/android/os/IVold.smali b/smali_classes3/android/os/I
 index 72d8cbb7..2865e429 100644
 --- a/smali_classes3/android/os/IVold.smali
 +++ b/smali_classes3/android/os/IVold.smali
-@@ -988,7 +988,7 @@
+@@ -988,10 +988,9 @@
      .end annotation
  .end method
  

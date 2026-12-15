@@ -98,7 +98,7 @@ index e5e12046a..352f3b87d 100644
  
      invoke-virtual {p0}, Landroid/os/storage/IStorageManager$Stub;->unlockCeStorage_enforcePermission()V
  
-@@ -15952,7 +15952,9 @@
+@@ -15952,10 +15952,11 @@
  
      iget-object v0, p0, Lcom/android/server/StorageManagerService;->mVold:Landroid/os/IVold;
  
