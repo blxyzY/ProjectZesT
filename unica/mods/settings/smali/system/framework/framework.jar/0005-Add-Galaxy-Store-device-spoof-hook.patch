@@ -136,7 +136,7 @@ diff --git a/smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali b/smali_cl
      goto :goto_3
 
      :cond_5
-@@ -333,6 +410,160 @@
+@@ -333,6 +410,192 @@
      return-void
  .end method
 
@@ -238,13 +238,45 @@ diff --git a/smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali b/smali_cl
 +
 +    move-result v0
 +
++    if-nez v0, :cond_spoof_apps
++
++    const-string v0, "com.samsung.android.offline.languagemodel"
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_spoof_apps
++
++    const-string v0, "com.samsung.android.scs"
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_spoof_apps
++
++    const-string v0, "com.samsung.android.app.interpreter"
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_spoof_apps
++
++    const-string v0, "com.samsung.android.bixby.agent"
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
 +    if-eqz v0, :cond_0
 +
 +    :cond_spoof_apps
 +
 +    const-string v0, "persist.sys.unica.galaxy_store_spoof"
 +
-+    const/4 v1, 0x0
++    const/4 v1, 0x1
 +
 +    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
 +
@@ -297,7 +329,7 @@ diff --git a/smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali b/smali_cl
  .method public static blacklist onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;
      .locals 3
 
-@@ -368,3 +599,311 @@
+@@ -368,3 +631,311 @@
 +    invoke-static {}, Lio/mesalabs/unica/SamsungPropsHooks;->isGooglePhotosSpoofEnabled()Z
 +
 +    move-result v0
