@@ -8,16 +8,14 @@ service rezoss_bootanim /system/bin/bootanimation_zip
     ioprio rt 0
 
 on post-fs-data
-    mkdir /data/misc/bootanim 0775 system graphics
+    mkdir /data/misc/bootanim 0755 system graphics
     chown system graphics /data/misc/bootanim
-    chmod 0775 /data/misc/bootanim
+    chmod 0755 /data/misc/bootanim
     chmod 0644 /data/misc/bootanim/rezoss.zip
     restorecon_recursive /data/misc/bootanim
-    exec_background -- /system/bin/sh /system/etc/unica/zest_bootanimation.sh --apply
 
-on post-fs-data && property:persist.sys.zest.custom_bootanim=1
-    stop bootanim
-    start rezoss_bootanim
+on load_persist_props_action
+    exec_background -- /system/bin/sh /system/etc/unica/zest_bootanimation.sh --apply
 
 on property:sys.boot_completed=1
     stop rezoss_bootanim

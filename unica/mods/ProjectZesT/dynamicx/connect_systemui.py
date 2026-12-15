@@ -93,6 +93,74 @@ def main() -> int:
                 oa_txt = oa_txt[:oa_m.end()] + inject + oa_txt[oa_m.end():]
                 oa_smali.write_text(oa_txt)
                 print(f"  - Hooked {oa_smali.relative_to(sysui)}#updateParentViewVisibility (hide Now Bar when Dynamic Island ON)")
+        # 1c. Redirect/suppress Samsung Now Bar app-exit chip coordinates when Dynamic Island is ON
+        if "zest_exit_allow" not in oa_txt:
+            exit_m = re.search(
+                r'(^\.method [^\n]*sendChipInfoForAppExitAnimation\([^\n]*\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                oa_txt,
+                re.M,
+            )
+            if exit_m:
+                inject_exit = (
+                    "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_exit_allow\n\n"
+                    "    return-void\n\n"
+                    "    :zest_exit_allow\n"
+                )
+                oa_txt = oa_txt[:exit_m.end()] + inject_exit + oa_txt[exit_m.end():]
+                oa_smali.write_text(oa_txt)
+                print(f"  - Hooked {oa_smali.relative_to(sysui)}#sendChipInfoForAppExitAnimation (suppress Now Bar exit target)")
+
+    # 1d. Suppress Samsung stock Heads-Up floating notification popup when Dynamic Island is ON
+    hu_smali = find_smali(sysui, "com/android/systemui/statusbar/notification/headsup/HeadsUpManagerImpl.smali")
+    if hu_smali:
+        hu_txt = hu_smali.read_text()
+        if "zest_headsup_allow" not in hu_txt:
+            hu_m = re.search(
+                r'(^\.method public (?:final )?showNotification\([^\n]*\)V\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                hu_txt,
+                re.M,
+            )
+            if hu_m:
+                inject_hu = (
+                    "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressHeadsUp()Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_headsup_allow\n\n"
+                    "    return-void\n\n"
+                    "    :zest_headsup_allow\n"
+                )
+                hu_txt = hu_txt[:hu_m.end()] + inject_hu + hu_txt[hu_m.end():]
+                hu_smali.write_text(hu_txt)
+                print(f"  - Hooked {hu_smali.relative_to(sysui)}#showNotification (suppress stock Samsung heads-up when Dynamic Island ON)")
+
+    # 1e. Hide Samsung Screen Record chip in Now Bar / status bar when Dynamic Island is ON
+    for sr_rel in (
+        "com/android/systemui/statusbar/chips/screenrecord/ui/viewmodel/ScreenRecordChipViewModel.smali",
+        "com/android/systemui/statusbar/chips/ui/viewmodel/OngoingActivityChipsViewModel.smali",
+        "com/android/systemui/statusbar/phone/ongoingactivity/OngoingChipAdapter.smali",
+    ):
+        sr_smali = find_smali(sysui, sr_rel)
+        if sr_smali:
+            sr_txt = sr_smali.read_text()
+            if "zest_sr_allow" not in sr_txt:
+                sr_m = re.search(
+                    r'(^\.method public (?:final )?getItemCount\(\)I\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                    sr_txt,
+                    re.M,
+                )
+                if sr_m:
+                    inject_sr = (
+                        "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z\n\n"
+                        "    move-result v0\n\n"
+                        "    if-eqz v0, :zest_sr_allow\n\n"
+                        "    const/4 v0, 0x0\n\n"
+                        "    return v0\n\n"
+                        "    :zest_sr_allow\n"
+                    )
+                    sr_txt = sr_txt[:sr_m.end()] + inject_sr + sr_txt[sr_m.end():]
+                    sr_smali.write_text(sr_txt)
+                    print(f"  - Hooked {sr_smali.relative_to(sysui)}#getItemCount (hide Now Bar ongoing chips including screen record)")
 
     # 2. Void method / constructor hooks
     hooks = [
@@ -100,6 +168,12 @@ def main() -> int:
             "com/android/systemui/statusbar/NotificationListener.smali",
             "onListenerConnected()V",
             "com.android.systemui.statusbar.NotificationListener#onListenerConnected",
+            0,
+        ),
+        (
+            "com/android/systemui/statusbar/NotificationListener.smali",
+            "registerAsSystemService()V",
+            "com.android.systemui.statusbar.NotificationListener#registerAsSystemService",
             0,
         ),
         (

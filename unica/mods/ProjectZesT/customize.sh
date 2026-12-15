@@ -122,6 +122,8 @@ APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
     "$MODPATH/patches/ioneui/TouchWizHome_2017.apk/0002-Connect-native-iOneUi-to-TouchWizHome.patch" || return 1
 APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
     "$MODPATH/patches/ioneui/TouchWizHome_2017.apk/0003-Update-iOneUi-defaults-and-hooks.patch" || return 1
+LOG "- Connecting DynamicX close-to-island animation into TouchWizHome_2017.apk"
+EVAL "python3 \"$MODPATH/dynamicx/connect_launcher.py\" \"$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk\"" || return 1
 
 if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/io/orvex/oneui/xposed/NativeBridge.smali" > /dev/null; then
     ABORT "iOneUi is already in the decoded SystemUI.apk. Rebuild from a clean target."

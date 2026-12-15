@@ -83,6 +83,10 @@ public final class NativeDynamicXBridge {
         }
     }
 
+    public static boolean shouldSuppressHeadsUp() {
+        return isMasterEnabled() && !isKeyguardLocked();
+    }
+
     public static boolean isKeyguardLocked() {
         Context ctx = sApp;
         if (ctx == null) return false;
@@ -149,10 +153,49 @@ public final class NativeDynamicXBridge {
      * On the lock screen, Lock Screen Auth (Fingerprint/Face ID) remains visible while other
      * non-auth plugins are filtered out via XSharedPreferences.
      */
+    private static volatile long sLastExitPkgSyncMs = 0L;
+    private static volatile String sLastExitPkg = null;
+
+    private static void syncActiveExitPackage() {
+        Context ctx = sApp;
+        if (ctx == null) return;
+        long now = SystemClock.uptimeMillis();
+        if (now - sLastExitPkgSyncMs < 1200L) return;
+        sLastExitPkgSyncMs = now;
+        try {
+            String activePkg = "";
+            android.media.session.MediaSessionManager msm =
+                    (android.media.session.MediaSessionManager)
+                            ctx.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            if (msm != null) {
+                List<android.media.session.MediaController> list = msm.getActiveSessions(null);
+                if (list != null) {
+                    for (android.media.session.MediaController ctrl : list) {
+                        if (ctrl == null) continue;
+                        android.media.session.PlaybackState st = ctrl.getPlaybackState();
+                        if (st != null && st.getState() == android.media.session.PlaybackState.STATE_PLAYING) {
+                            String pkg = ctrl.getPackageName();
+                            if (pkg != null && !pkg.isEmpty()) {
+                                activePkg = pkg;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if (!activePkg.equals(sLastExitPkg)) {
+                sLastExitPkg = activePkg;
+                Settings.Secure.putString(ctx.getContentResolver(), "unica_dynamicx_exit_pkg", activePkg);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static boolean shouldSuppressDraw(View host) {
         if (host != null) {
             sIslandHostRef = new WeakReference<>(host);
         }
+        syncActiveExitPackage();
         if (!isMasterEnabled()) return true;
         // On lock screen, NotificationShade has expansion=1.0 which sets sControlPanelOpen=true;
         // allow Lock Screen Auth (Face ID / Fingerprint) island to render while locked.
@@ -378,6 +421,232 @@ public final class NativeDynamicXBridge {
     private static String fallbackString(int resId) {
         if (resId == 0x7f0b03e5) return "Recording";
         return "";
+    }
+
+    private static final Paint HEART_FILL_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Paint HEART_STROKE_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Path HEART_PATH = new Path();
+    private static volatile boolean sMediaLiked = false;
+    private static volatile boolean sMediaLikeDown = false;
+
+    static {
+        HEART_FILL_PAINT.setStyle(Paint.Style.FILL);
+        HEART_FILL_PAINT.setColor(0xFFFF375F);
+        HEART_STROKE_PAINT.setStyle(Paint.Style.STROKE);
+        HEART_STROKE_PAINT.setColor(0xCCFFFFFF);
+        HEART_STROKE_PAINT.setStrokeCap(Paint.Cap.ROUND);
+        HEART_STROKE_PAINT.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    private static boolean isExpandedMediaView(View view) {
+        if (view == null) return false;
+        float d = view.getResources().getDisplayMetrics().density;
+        return view.getWidth() >= 220f * d && view.getHeight() >= 115f * d;
+    }
+
+    private static void getMediaLikeCenter(View view, float[] outXY) {
+        float d = view.getResources().getDisplayMetrics().density;
+        outXY[0] = 32f * d;
+        outXY[1] = view.getHeight() - 36f * d;
+    }
+
+    public static void drawMediaLikeButton(View view, Canvas canvas) {
+        if (canvas == null || !isExpandedMediaView(view)) return;
+        float d = view.getResources().getDisplayMetrics().density;
+        float[] center = new float[2];
+        getMediaLikeCenter(view, center);
+        float cx = center[0];
+        float cy = center[1];
+        float s = 9.5f * d;
+
+        HEART_PATH.reset();
+        HEART_PATH.moveTo(cx, cy + s * 0.85f);
+        HEART_PATH.cubicTo(
+                cx - s * 1.15f, cy + s * 0.15f,
+                cx - s * 1.15f, cy - s * 0.75f,
+                cx - s * 0.45f, cy - s * 0.75f);
+        HEART_PATH.cubicTo(
+                cx - s * 0.15f, cy - s * 0.75f,
+                cx, cy - s * 0.45f,
+                cx, cy - s * 0.35f);
+        HEART_PATH.cubicTo(
+                cx, cy - s * 0.45f,
+                cx + s * 0.15f, cy - s * 0.75f,
+                cx + s * 0.45f, cy - s * 0.75f);
+        HEART_PATH.cubicTo(
+                cx + s * 1.15f, cy - s * 0.75f,
+                cx + s * 1.15f, cy + s * 0.15f,
+                cx, cy + s * 0.85f);
+        HEART_PATH.close();
+
+        if (sMediaLiked) {
+            canvas.drawPath(HEART_PATH, HEART_FILL_PAINT);
+        } else {
+            HEART_STROKE_PAINT.setStrokeWidth(1.9f * d);
+            canvas.drawPath(HEART_PATH, HEART_STROKE_PAINT);
+        }
+    }
+
+    public static boolean handleMediaLikeTouch(View view, android.view.MotionEvent event) {
+        if (event == null || !isExpandedMediaView(view)) return false;
+        float d = view.getResources().getDisplayMetrics().density;
+        float[] center = new float[2];
+        getMediaLikeCenter(view, center);
+        float dx = event.getX() - center[0];
+        float dy = event.getY() - center[1];
+        float hitRadius = 24f * d;
+        boolean inside = (dx * dx + dy * dy) <= (hitRadius * hitRadius);
+
+        switch (event.getActionMasked()) {
+            case android.view.MotionEvent.ACTION_DOWN:
+                if (inside) {
+                    sMediaLikeDown = true;
+                    return true;
+                }
+                sMediaLikeDown = false;
+                return false;
+            case android.view.MotionEvent.ACTION_MOVE:
+                return sMediaLikeDown;
+            case android.view.MotionEvent.ACTION_UP:
+                if (sMediaLikeDown) {
+                    sMediaLikeDown = false;
+                    if (inside) {
+                        sMediaLiked = !sMediaLiked;
+                        try {
+                            view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+                        } catch (Throwable ignored) {
+                        }
+                        triggerActiveMediaLike(view.getContext(), sMediaLiked);
+                        view.invalidate();
+                    }
+                    return true;
+                }
+                return false;
+            case android.view.MotionEvent.ACTION_CANCEL:
+                boolean was = sMediaLikeDown;
+                sMediaLikeDown = false;
+                return was;
+            default:
+                return false;
+        }
+    }
+
+    private static void triggerActiveMediaLike(Context ctx, boolean liked) {
+        if (ctx == null) return;
+        try {
+            android.media.session.MediaSessionManager msm =
+                    (android.media.session.MediaSessionManager)
+                            ctx.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            if (msm == null) return;
+            List<android.media.session.MediaController> list = msm.getActiveSessions(null);
+            if (list == null || list.isEmpty()) return;
+            android.media.session.MediaController ctrl = list.get(0);
+            if (ctrl == null) return;
+            android.media.session.PlaybackState st = ctrl.getPlaybackState();
+            if (st != null && st.getCustomActions() != null) {
+                for (android.media.session.PlaybackState.CustomAction ca : st.getCustomActions()) {
+                    String a = (ca.getAction() != null ? ca.getAction() : "")
+                            + " "
+                            + (ca.getName() != null ? ca.getName() : "");
+                    String low = a.toLowerCase(java.util.Locale.ROOT);
+                    if (low.contains("like") || low.contains("heart") || low.contains("fav") || low.contains("love") || low.contains("thumb_up")) {
+                        ctrl.getTransportControls().sendCustomAction(ca, ca.getExtras());
+                        return;
+                    }
+                }
+            }
+            ctrl.getTransportControls().setRating(android.media.Rating.newHeartRating(liked));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static volatile boolean sInSyntheticDispatch = false;
+    private static volatile float sSwipeDownX = 0f;
+    private static volatile float sSwipeDownY = 0f;
+    private static volatile int sSwipeState = 0; // 0=none, 1=down(expand), 2=up(dismiss)
+
+    public static boolean interceptIslandSwipe(View host, android.view.MotionEvent ev) {
+        if (host == null || ev == null || sInSyntheticDispatch) return false;
+        float d = host.getResources().getDisplayMetrics().density;
+        int action = ev.getActionMasked();
+        switch (action) {
+            case android.view.MotionEvent.ACTION_DOWN:
+                sSwipeDownX = ev.getRawX();
+                sSwipeDownY = ev.getRawY();
+                sSwipeState = 0;
+                return false;
+            case android.view.MotionEvent.ACTION_MOVE: {
+                if (sSwipeState != 0) return true;
+                float dx = ev.getRawX() - sSwipeDownX;
+                float dy = ev.getRawY() - sSwipeDownY;
+                float thresh = 18f * d;
+                if (Math.abs(dy) > thresh && Math.abs(dy) > Math.abs(dx) * 1.15f) {
+                    long now = SystemClock.uptimeMillis();
+                    if (dy > 0f) {
+                        // Swipe DOWN: expand notification/island to show full details & actions
+                        sSwipeState = 1;
+                        sInSyntheticDispatch = true;
+                        try {
+                            android.view.MotionEvent cancel = android.view.MotionEvent.obtain(ev);
+                            cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
+                            host.dispatchTouchEvent(cancel);
+                            cancel.recycle();
+
+                            float tx = host.getWidth() * 0.5f;
+                            float ty = Math.min(ev.getY(), host.getHeight() * 0.5f);
+                            android.view.MotionEvent down = android.view.MotionEvent.obtain(
+                                    now, now, android.view.MotionEvent.ACTION_DOWN, tx, ty, 0);
+                            android.view.MotionEvent up = android.view.MotionEvent.obtain(
+                                    now, now + 25L, android.view.MotionEvent.ACTION_UP, tx, ty, 0);
+                            host.dispatchTouchEvent(down);
+                            host.dispatchTouchEvent(up);
+                            down.recycle();
+                            up.recycle();
+                        } catch (Throwable ignored) {
+                        } finally {
+                            sInSyntheticDispatch = false;
+                        }
+                        return true;
+                    } else {
+                        // Swipe UP: cancel tap (NEVER open app) and dismiss/collapse popup
+                        sSwipeState = 2;
+                        sInSyntheticDispatch = true;
+                        try {
+                            android.view.MotionEvent cancel = android.view.MotionEvent.obtain(ev);
+                            cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
+                            host.dispatchTouchEvent(cancel);
+                            cancel.recycle();
+                        } catch (Throwable ignored) {
+                        } finally {
+                            sInSyntheticDispatch = false;
+                        }
+                        try {
+                            host.animate().translationY(-28f * d).alpha(0f).setDuration(140L)
+                                    .withEndAction(new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            host.setTranslationY(0f);
+                                            host.setAlpha(1f);
+                                            host.invalidate();
+                                        }
+                                    }).start();
+                        } catch (Throwable ignored) {
+                        }
+                        return true;
+                    }
+                }
+                return false;
+            }
+            case android.view.MotionEvent.ACTION_UP:
+            case android.view.MotionEvent.ACTION_CANCEL:
+                if (sSwipeState != 0) {
+                    sSwipeState = 0;
+                    return true;
+                }
+                return false;
+            default:
+                return false;
+        }
     }
 
     public static XC_MethodHook.MethodHookParam onBefore0(String key, Object thisObj) {

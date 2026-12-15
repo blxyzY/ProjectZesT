@@ -39,6 +39,24 @@ public class XSharedPreferences {
 
     private static Map<String, Object> buildDefaults() {
         Map<String, Object> m = new HashMap<>();
+        // Plugins enabled by default (notifications, media, etc. inside Dynamic Island)
+        for (String key : NON_LOCK_PLUGINS) {
+            m.put(key, Boolean.TRUE);
+        }
+
+        // Geometry defaults (X/Y/margin = 0 as requested)
+        m.put("island_x", Integer.valueOf(0));
+        m.put("island_y", Integer.valueOf(0));
+        m.put("island_width", Integer.valueOf(90));
+        m.put("island_height", Integer.valueOf(32));
+        m.put("island_compact_width", Integer.valueOf(126));
+        m.put("island_compact_height", Integer.valueOf(36));
+        m.put("island_expanded_margin", Integer.valueOf(0));
+
+        // Route all notifications full-width inside Dynamic Island (disable small dock pill)
+        m.put("notification_display_mode", "island");
+        m.put("notification_dock_auto_expand", Boolean.FALSE);
+
         // Lock Screen defaults (from user reference)
         m.put("plugin_lock_screen_enabled", Boolean.TRUE);
         m.put("lock_screen_compact_width", Integer.valueOf(126));
@@ -107,6 +125,43 @@ public class XSharedPreferences {
             } catch (Throwable ignored) {
             }
         }
+        // Propagate global compact width/height to per-plugin compact size keys so resizing
+        // in Settings persists across media/notification/plugin updates without snapping back
+        Object cw = map.get("island_compact_width");
+        if (cw instanceof Integer) {
+            String[] cwKeys = {
+                "media_compact_width",
+                "notification_compact_width",
+                "battery_compact_width",
+                "screen_record_compact_width",
+                "hotspot_compact_width",
+                "dnd_compact_width",
+                "bluetooth_compact_width",
+                "download_compact_width",
+                "transit_compact_width",
+            };
+            for (String k : cwKeys) {
+                if (!map.containsKey(k)) {
+                    map.put(k, cw);
+                }
+            }
+        }
+        Object ch = map.get("island_compact_height");
+        if (ch instanceof Integer) {
+            String[] chKeys = {
+                "media_compact_height",
+                "battery_compact_height",
+            };
+            for (String k : chKeys) {
+                if (!map.containsKey(k)) {
+                    map.put(k, ch);
+                }
+            }
+        }
+        // Force notifications into Dynamic Island mode (never show the small dock pill)
+        map.put("notification_display_mode", "island");
+        map.put("notification_dock_auto_expand", Boolean.FALSE);
+
         // Reflect live biometric detection (fingerprint vs face_id_compact) when mode is auto or unset
         Object curAuth = map.get("lock_auth_mode");
         if (curAuth == null || "auto".equals(curAuth)) {

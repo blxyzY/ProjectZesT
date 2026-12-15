@@ -75,7 +75,13 @@ start_custom_bootanim()
         if is_stock_bootanim_running; then
             setprop ctl.stop bootanim 2>/dev/null
             setprop ctl.start rezoss_bootanim 2>/dev/null
-            log_msg "started AOSP zip bootanimation service"
+            sleep 1
+            if is_custom_bootanim_running; then
+                log_msg "started AOSP zip bootanimation service"
+                return 0
+            fi
+            log_msg "rezoss_bootanim exited early; falling back to stock bootanim"
+            setprop ctl.start bootanim 2>/dev/null
             return 0
         fi
         is_boot_completed && return 0
@@ -88,6 +94,7 @@ start_custom_bootanim()
 
 # Priority 1: User-selected bootanimation.zip from ProjectZesT Exclusive Settings
 if [ "$(getprop "$CUSTOM_PROP" 2>/dev/null)" = "1" ] && [ -s "$CACHE_ZIP" ]; then
+    chmod 0755 "$CACHE_DIR" 2>/dev/null || true
     chmod 0644 "$CACHE_ZIP" 2>/dev/null || true
     restorecon "$CACHE_ZIP" 2>/dev/null || true
     start_custom_bootanim
@@ -109,8 +116,5 @@ while [ "$WAITED" -le "$WAIT_TIMEOUT" ]; do
     WAITED=$((WAITED + 1))
 done
 
-# Priority 3: Keep stock Samsung QMG bootanimation
-if [ -e "$CACHE_ZIP" ] && ! is_custom_bootanim_running; then
-    rm -f "$CACHE_ZIP" 2>/dev/null
-fi
+# Priority 3: Keep stock Samsung QMG bootanimation (never delete user's cached zip)
 exit 0
