@@ -298,38 +298,43 @@ unset _DX_SYSUI _DX_MAX_DEX _DX_DEX_DIR _d _n
 #  4GB / 6GB RAM & LMKD / SLMK / Dalvik Optimization (from 12GB+ flagship base)
 # ==============================================================================
 LOG "- Applying 4GB / 6GB RAM, LMKD, SLMK, and Dalvik memory optimizations"
-# Reduce Dalvik odex/vdex madvise pinning from 100MB (flagship) to 16MB
+# Reduce Dalvik odex/vdex madvise pinning & cap per-app heap growth on 4GB / 6GB RAM
 SET_PROP "system" "dalvik.vm.madvise.odexfile.size" "16777216"
 SET_PROP "system" "dalvik.vm.madvise.vdexfile.size" "16777216"
+SET_PROP "system" "dalvik.vm.heapgrowthlimit" "256m"
+SET_PROP "system" "dalvik.vm.heaptargetutilization" "0.75"
 SET_PROP "system" "persist.device_config.runtime_native_boot.iorap_readahead_enable" "false"
 
 # Tune LMKD for responsive reclaim on 4GB / 6GB RAM
 SET_PROP "system" "ro.lmk.use_psi" "true"
 SET_PROP "system" "ro.lmk.kill_heaviest_task" "true"
 SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "50"
-SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "300"
-SET_PROP "system" "ro.lmk.swap_free_low_percentage" "15"
+SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "250"
+SET_PROP "system" "ro.lmk.swap_free_low_percentage" "20"
 
 # Limit excessive background services & cached processes
-SET_PROP "system" "ro.sys.fw.bg_apps_limit" "24"
+SET_PROP "system" "ro.sys.fw.bg_apps_limit" "16"
 SET_PROP "system" "persist.sys.fw.bservice_enable" "true"
-SET_PROP "system" "persist.sys.fw.bservice_limit" "5"
+SET_PROP "system" "persist.sys.fw.bservice_limit" "4"
 SET_PROP "system" "persist.sys.fw.bservice_age" "5000"
+SET_PROP "system" "ro.config.fha_enable" "true"
+SET_PROP "system" "ro.config.dha_cached_max" "6"
+SET_PROP "system" "ro.config.dha_empty_max" "10"
 
 # Tune Samsung SLMK / DHA & Chimera for 4GB (1st tier) and 6GB (2nd tier)
 SET_PROP "vendor" "ro.slmk.dha_cached_min" "2"
-SET_PROP "vendor" "ro.slmk.dha_cached_max" "8"
-SET_PROP "vendor" "ro.slmk.dha_empty_min" "4"
-SET_PROP "vendor" "ro.slmk.dha_empty_max" "10"
-SET_PROP "vendor" "ro.slmk.2nd.dha_cached_max" "10"
-SET_PROP "vendor" "ro.slmk.2nd.dha_empty_max" "14"
-SET_PROP "vendor" "ro.slmk.3rd.dha_cached_max" "12"
-SET_PROP "vendor" "ro.slmk.max_snapshot_num" "2"
-SET_PROP "vendor" "ro.slmk.chimera.protect_activitytime_ms" "180000"
-SET_PROP "vendor" "ro.slmk.swap_free_low_percentage" "15"
-SET_PROP "vendor" "ro.slmk.2nd.swap_free_low_percentage" "15"
-SET_PROP "vendor" "ro.zram.mark_idle_delay_mins" "30"
-SET_PROP "vendor" "ro.zram.first_wb_delay_mins" "360"
+SET_PROP "vendor" "ro.slmk.dha_cached_max" "6"
+SET_PROP "vendor" "ro.slmk.dha_empty_min" "3"
+SET_PROP "vendor" "ro.slmk.dha_empty_max" "8"
+SET_PROP "vendor" "ro.slmk.2nd.dha_cached_max" "8"
+SET_PROP "vendor" "ro.slmk.2nd.dha_empty_max" "10"
+SET_PROP "vendor" "ro.slmk.3rd.dha_cached_max" "10"
+SET_PROP "vendor" "ro.slmk.max_snapshot_num" "1"
+SET_PROP "vendor" "ro.slmk.chimera.protect_activitytime_ms" "120000"
+SET_PROP "vendor" "ro.slmk.swap_free_low_percentage" "20"
+SET_PROP "vendor" "ro.slmk.2nd.swap_free_low_percentage" "20"
+SET_PROP "vendor" "ro.zram.mark_idle_delay_mins" "15"
+SET_PROP "vendor" "ro.zram.first_wb_delay_mins" "180"
 
 # ==============================================================================
 #  Mountless AOSP Boot Animation (.zip) Support + Exclusive Settings Access

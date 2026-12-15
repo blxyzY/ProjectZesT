@@ -151,7 +151,7 @@ def main() -> int:
                 )
                 if sr_m:
                     inject_sr = (
-                        "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z\n\n"
+                        "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z\n\n"
                         "    move-result v0\n\n"
                         "    if-eqz v0, :zest_sr_allow\n\n"
                         "    const/4 v0, 0x0\n\n"
@@ -161,6 +161,38 @@ def main() -> int:
                     sr_txt = sr_txt[:sr_m.end()] + inject_sr + sr_txt[sr_m.end():]
                     sr_smali.write_text(sr_txt)
                     print(f"  - Hooked {sr_smali.relative_to(sysui)}#getItemCount (hide Now Bar ongoing chips including screen record)")
+
+    # 1f. Suppress Screen Record in Samsung FaceWidget / NowBar ongoing notification feed
+    for nb_rel in (
+        "com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper.smali",
+        "com/android/systemui/facewidget/plugin/FaceWidgetNotificationControllerWrapper.smali",
+    ):
+        nb_smali = find_smali(sysui, nb_rel)
+        if nb_smali:
+            nb_txt = nb_smali.read_text()
+            if "zest_rec_nb_allow" not in nb_txt and "updateNowBarItem" in nb_txt:
+                nb_m = re.search(
+                    r'(^\.method public (?:final )?updateNowBarItem\([^\n]*\)V\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                    nb_txt,
+                    re.M,
+                )
+                if nb_m:
+                    inject_nb = (
+                        "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z\n\n"
+                        "    move-result v0\n\n"
+                        "    if-eqz v0, :zest_rec_nb_allow\n\n"
+                        "    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;\n\n"
+                        "    move-result-object v0\n\n"
+                        "    const-string v1, \"smartcapture\"\n\n"
+                        "    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z\n\n"
+                        "    move-result v0\n\n"
+                        "    if-eqz v0, :zest_rec_nb_allow\n\n"
+                        "    return-void\n\n"
+                        "    :zest_rec_nb_allow\n"
+                    )
+                    nb_txt = nb_txt[:nb_m.end()] + inject_nb + nb_txt[nb_m.end():]
+                    nb_smali.write_text(nb_txt)
+                    print(f"  - Hooked {nb_smali.relative_to(sysui)}#updateNowBarItem (hide Screen Record in Now Bar)")
 
     # 2. Void method / constructor hooks
     hooks = [

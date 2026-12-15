@@ -121,21 +121,47 @@ final class NativeProfileStore {
     private JSONObject inheritedClock(Bundle identity) throws JSONException {
         JSONObject profiles = load().getJSONObject("profiles");
         int wallpaper = identity.getInt("wallpaperId");
-        String suffix = ":" + identity.getInt("layoutScreen", 0) + ":" + identity.getInt("layoutOrientation", 0)
-                + ":" + identity.getInt("type", -1) + ":" + identity.getInt("font", -1);
+        int screen = identity.getInt("layoutScreen", 0);
+        int orient = identity.getInt("layoutOrientation", 0);
+        int type = identity.getInt("type", -1);
+        int font = identity.getInt("font", -1);
+        String exactSuffix = ":" + screen + ":" + orient + ":" + type + ":" + font;
+        String typePrefix = ":" + screen + ":" + orient + ":" + type + ":";
         String best = null; int bestId = -1;
+        String bestAnyFont = null; int bestAnyFontId = -1;
+        String bestAnyOrient = null; int bestAnyOrientId = -1;
         for (java.util.Iterator<String> keys = profiles.keys(); keys.hasNext();) {
             String key = keys.next();
-            if (!key.startsWith("clock:") || !key.endsWith(suffix)) continue;
+            if (!key.startsWith("clock:")) continue;
             String[] parts = key.split(":");
             if (parts.length != 6) continue;
-            int id;
-            try { id = Integer.parseInt(parts[1]); } catch (NumberFormatException ignored) { continue; }
-            boolean older = id < wallpaper, bestOlder = bestId < wallpaper;
-            if (id != wallpaper && (best == null || (older && !bestOlder) || (older == bestOlder && id > bestId))) { best = key; bestId = id; }
+            int id, kScreen, kType;
+            try {
+                id = Integer.parseInt(parts[1]);
+                kScreen = Integer.parseInt(parts[2]);
+                kType = Integer.parseInt(parts[4]);
+            } catch (NumberFormatException ignored) { continue; }
+            boolean older = id < wallpaper;
+            if (key.endsWith(exactSuffix)) {
+                boolean bestOlder = bestId < wallpaper;
+                if (id != wallpaper && (best == null || (older && !bestOlder) || (older == bestOlder && id > bestId))) {
+                    best = key; bestId = id;
+                }
+            } else if (key.contains(typePrefix)) {
+                boolean bestOlder = bestAnyFontId < wallpaper;
+                if (bestAnyFont == null || id == wallpaper || (older && !bestOlder) || (older == bestOlder && id > bestAnyFontId)) {
+                    bestAnyFont = key; bestAnyFontId = id;
+                }
+            } else if (kScreen == screen && kType == type) {
+                boolean bestOlder = bestAnyOrientId < wallpaper;
+                if (bestAnyOrient == null || id == wallpaper || (older && !bestOlder) || (older == bestOlder && id > bestAnyOrientId)) {
+                    bestAnyOrient = key; bestAnyOrientId = id;
+                }
+            }
         }
-        if (best == null) return null;
-        JSONObject copy = new JSONObject(profiles.getJSONObject(best).toString());
+        String chosen = best != null ? best : (bestAnyFont != null ? bestAnyFont : bestAnyOrient);
+        if (chosen == null) return null;
+        JSONObject copy = new JSONObject(profiles.getJSONObject(chosen).toString());
         copy.remove("wallpaperId");
         copy.remove("scene");
         return copy;

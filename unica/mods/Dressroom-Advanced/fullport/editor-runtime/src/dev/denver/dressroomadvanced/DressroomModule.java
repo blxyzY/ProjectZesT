@@ -724,10 +724,12 @@ public final class DressroomModule {
         if (fontPath != null && !fontPath.isEmpty()) query.putString("fontPath", fontPath);
         android.os.Bundle saved =
                 SettingsBridge.read(editorContext == null ? context : editorContext, query);
+        if (saved != null && !saved.getBoolean("found")) saved = null;
         if (saved == null && scene != null && !scene.isEmpty()) {
             android.os.Bundle fallbackQuery = new android.os.Bundle(query);
             fallbackQuery.putString("scene", "");
             saved = SettingsBridge.read(editorContext == null ? context : editorContext, fallbackQuery);
+            if (saved != null && !saved.getBoolean("found")) saved = null;
         }
         // Reading an old profile must not reset the currently active wallpaper or other clocks.
         if (saved != null && depthProfileInvalid(saved)) DepthSafety.disable(saved);

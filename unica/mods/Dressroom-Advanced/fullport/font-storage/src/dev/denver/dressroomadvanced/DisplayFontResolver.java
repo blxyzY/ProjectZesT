@@ -99,8 +99,24 @@ public final class DisplayFontResolver {
                     .invoke(null, context, 1);
             selected = value instanceof String ? (String)value : "";
             if (!selected.isEmpty() && !"default".equals(selected)) {
-                Source applied = resolve(context, new File(selected, "DroidSans.ttf").getPath());
-                if (applied != null) return applied;
+                File selFile = new File(selected);
+                if (selFile.isFile()) {
+                    Source applied = resolve(context, selFile.getPath());
+                    if (applied != null) return applied;
+                } else if (selFile.isDirectory()) {
+                    Source applied = resolve(context, new File(selFile, "DroidSans.ttf").getPath());
+                    if (applied != null) return applied;
+                    File[] files = selFile.listFiles();
+                    if (files != null) {
+                        for (File f : files) {
+                            String n = f.getName().toLowerCase(Locale.ROOT);
+                            if (f.isFile() && (n.endsWith(".ttf") || n.endsWith(".otf") || n.endsWith(".ttc") || n.endsWith(".apk"))) {
+                                Source s = resolve(context, f.getPath());
+                                if (s != null) return s;
+                            }
+                        }
+                    }
+                }
             }
         } catch (ReflectiveOperationException | RuntimeException unavailable) { /* stock fallback below */ }
         String theme = Settings.System.getString(context.getContentResolver(), "theme_font");
@@ -139,12 +155,59 @@ public final class DisplayFontResolver {
             }
             File file = new File(path);
             String canonical = file.getCanonicalPath();
-            // File sources are Samsung's existing clock/theme paths, not arbitrary provider input.
+            // File sources are Samsung's existing clock/theme paths, including FlipFont APKs.
             if (!canonical.startsWith("/system/fonts/") && !canonical.startsWith("/data/overlays/")
-                    && !canonical.startsWith("/data/app/") && !canonical.startsWith("/data/app_fonts/")) return null;
-            if (canonical.endsWith(".apk")) return null; // No arbitrary first-font fallback.
+                    && !canonical.startsWith("/data/app/") && !canonical.startsWith("/data/app_fonts/")
+                    && !canonical.startsWith("/system/etc/unica/")) return null;
+            if (canonical.endsWith(".apk")) {
+                byte[] apkFont = extractFontFromApk(file);
+                if (apkFont == null) return null;
+                return new Source("apk:" + canonical + ":" + file.lastModified(), apkFont, Typeface.DEFAULT);
+            }
             return new Source("file:" + canonical + ":" + file.lastModified(), read(new FileInputStream(file)), Typeface.DEFAULT);
         } catch (Exception error) { return null; }
+    }
+
+    static byte[] extractFontFromApk(File apkFile) {
+        try (ZipFile zip = new ZipFile(apkFile)) {
+            // 1. Prefer FlipFont XML descriptor in assets/xml/*.xml -> assets/fonts/<filename>
+            Enumeration<? extends ZipEntry> entries = zip.entries();
+            ZipEntry firstFont = null;
+            while (entries.hasMoreElements()) {
+                ZipEntry e = entries.nextElement();
+                if (e.isDirectory()) continue;
+                String name = e.getName();
+                String low = name.toLowerCase(Locale.ROOT);
+                if (low.startsWith("assets/xml/") && low.endsWith(".xml") && e.getSize() < 256 * 1024) {
+                    try (InputStream input = zip.getInputStream(e)) {
+                        XmlPullParser parser = Xml.newPullParser();
+                        parser.setInput(input, "UTF-8");
+                        while (parser.next() != XmlPullParser.END_DOCUMENT) {
+                            if (parser.getEventType() == XmlPullParser.START_TAG && "filename".equals(parser.getName())) {
+                                String fn = parser.nextText().trim();
+                                if (!fn.isEmpty() && !fn.contains("..")) {
+                                    ZipEntry target = zip.getEntry("assets/fonts/" + fn);
+                                    if (target != null && !target.isDirectory()) {
+                                        return read(zip.getInputStream(target));
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    } catch (Exception ignored) {
+                    }
+                } else if (firstFont == null && (low.endsWith(".ttf") || low.endsWith(".otf") || low.endsWith(".ttc"))) {
+                    if (low.startsWith("assets/fonts/") || low.startsWith("assets/") || low.startsWith("res/font/")) {
+                        firstFont = e;
+                    }
+                }
+            }
+            if (firstFont != null) {
+                return read(zip.getInputStream(firstFont));
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
     }
     private static byte[] read(InputStream input) throws IOException {
         try (InputStream source = input; ByteArrayOutputStream out = new ByteArrayOutputStream()) {

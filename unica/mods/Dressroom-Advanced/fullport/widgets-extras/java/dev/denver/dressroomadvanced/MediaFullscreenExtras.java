@@ -985,7 +985,24 @@ final class MediaFullscreenExtras {
         try{s.normalContent=new WeakReference<>((View)Reflect.call(card,"getNormalContentRootView"));s.returnHeight=((Number)Reflect.call(card,"getNormalCardHeight")).floatValue();}catch(Exception e){s.returnHeight=small.getHeight()*1.8f;}
         collapsing.put(small,s);if(RuntimeExtras.enabled(big.getContext(),"fullscreenArt")){MediaBlurHost.hold(small);s.thumbnailMuted=true;}
     }
-    static void nativeCollapseEnd(View small){Art s=collapsing.remove(small);if(s==null)return;if(s.thumbnailMuted){MediaBlurHost.release(small);s.thumbnailMuted=false;}s.small.clear();s.closing=false;s.startScale=1;s.overlayActive=false;s.overlayHost.clear();s.returningCard.clear();s.normalContent.clear();}
+    static void nativeCollapseEnd(View small){
+        Art s=collapsing.remove(small);
+        if(s==null){
+            if(small!=null){MediaBlurHost.release(small);small.setAlpha(1f);small.setVisibility(View.VISIBLE);}
+            return;
+        }
+        View normal=s.normalContent.get();
+        View card=s.returningCard.get();
+        if(s.thumbnailMuted){MediaBlurHost.release(small);s.thumbnailMuted=false;}
+        if(small!=null){MediaBlurHost.release(small);small.setAlpha(1f);small.setVisibility(View.VISIBLE);}
+        if(normal!=null){MediaBlurHost.release(normal);normal.setAlpha(1f);normal.setVisibility(View.VISIBLE);}
+        if(card!=null){MediaBlurHost.release(card);card.setAlpha(1f);card.setVisibility(View.VISIBLE);}
+        for(var ref:hosts.values()){
+            Backdrop h=ref.get();
+            if(h!=null&&h.current==s){h.restore();h.setVisibility(View.INVISIBLE);}
+        }
+        s.small.clear();s.closing=false;s.startScale=1;s.overlayActive=false;s.overlayHost.clear();s.returningCard.clear();s.normalContent.clear();
+    }
     static void nativeExpandEnd(View big){Art s=art.get(big);if(s!=null){s.closing=false;s.overlayActive=false;s.overlayHost.clear();s.startScale=1;}}
 
     static void nativeExpansion(Object transaction){

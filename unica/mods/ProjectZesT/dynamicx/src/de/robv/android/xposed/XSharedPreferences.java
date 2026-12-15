@@ -53,9 +53,13 @@ public class XSharedPreferences {
         m.put("island_compact_height", Integer.valueOf(36));
         m.put("island_expanded_margin", Integer.valueOf(0));
 
-        // Route all notifications full-width inside Dynamic Island (disable small dock pill)
+        // Route all notifications full-width inside Dynamic Island, auto-expand, short 4s duration
         m.put("notification_display_mode", "island");
-        m.put("notification_dock_auto_expand", Boolean.FALSE);
+        m.put("notification_dock_auto_expand", Boolean.TRUE);
+        m.put("notification_dock_auto_expand_duration_sec", Integer.valueOf(4));
+        m.put("notification_duration_sec", Integer.valueOf(4));
+        m.put("auto_expand_plugins", "notification_plugin,call_plugin,battery_plugin,bluetooth_plugin,dnd_plugin,hotspot_plugin");
+        m.put("auto_expand_duration_sec", Integer.valueOf(4));
 
         // Lock Screen defaults (from user reference)
         m.put("plugin_lock_screen_enabled", Boolean.TRUE);
@@ -79,9 +83,9 @@ public class XSharedPreferences {
         m.put("iphone_18_behavior", Boolean.FALSE);
         m.put("triple_island_enabled", Boolean.FALSE);
 
-        // Interaction defaults (from user reference)
+        // Interaction defaults (auto-expand notifications directly, tap to open app)
         m.put("expand_mode", "one_tap");
-        m.put("bubble_direct_expand", Boolean.FALSE);
+        m.put("bubble_direct_expand", Boolean.TRUE);
         m.put("open_app_mode", "tap");
         m.put("open_app_in_compact", Boolean.FALSE);
         m.put("suppress_when_app_open", Boolean.TRUE);
@@ -158,9 +162,29 @@ public class XSharedPreferences {
                 }
             }
         }
-        // Force notifications into Dynamic Island mode (never show the small dock pill)
+        // Apply internal camera-cutout vertical offset (-60) while Settings shows 0 dp
+        Object rawY = map.get("island_y");
+        int userY = (rawY instanceof Number) ? ((Number) rawY).intValue() : 0;
+        map.put("island_y", Integer.valueOf(userY - 60));
+
+        // Force notifications into Dynamic Island mode with auto-expand and snappy 4s timeout
         map.put("notification_display_mode", "island");
-        map.put("notification_dock_auto_expand", Boolean.FALSE);
+        map.put("bubble_direct_expand", Boolean.TRUE);
+        map.put("notification_dock_auto_expand", Boolean.TRUE);
+        if (!map.containsKey("auto_expand_plugins")) {
+            map.put("auto_expand_plugins", "notification_plugin,call_plugin,battery_plugin,bluetooth_plugin,dnd_plugin,hotspot_plugin");
+        } else {
+            String curAuto = String.valueOf(map.get("auto_expand_plugins"));
+            if (!curAuto.contains("notification_plugin")) {
+                map.put("auto_expand_plugins", curAuto.isEmpty() ? "notification_plugin" : curAuto + ",notification_plugin");
+            }
+        }
+        if (!map.containsKey("auto_expand_duration_sec")) {
+            map.put("auto_expand_duration_sec", Integer.valueOf(4));
+        }
+        if (!map.containsKey("notification_duration_sec")) {
+            map.put("notification_duration_sec", Integer.valueOf(4));
+        }
 
         // Reflect live biometric detection (fingerprint vs face_id_compact) when mode is auto or unset
         Object curAuth = map.get("lock_auth_mode");

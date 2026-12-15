@@ -313,27 +313,9 @@ final class NativeClockPanel {
                     EditorLiveDepth.setStrength(liveEffectStrength);
                     depthMask = initialDepthMask = saved.getByteArray("depthMask");
                     startSavedLiveEffect(saved);
-                    float savedScale = saved.getFloat("clockScale", 0f);
-                    if (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f) {
-                        clockScale = initialClockScale = savedScale;
-                        if (bool(data, "isEditableScale")) {
-                            try {
-                                float curScale = number(data, "getScale").floatValue();
-                                if (!Float.isFinite(curScale) || Math.abs(curScale - savedScale) > 0.005f) {
-                                    resize(data, savedScale);
-                                }
-                            } catch (Exception ignored) {
-                            }
-                        }
-                    } else {
-                        float cur = number(data, "getScale").floatValue();
-                        clockScale = initialClockScale = (Float.isFinite(cur) && cur >= 0.5f) ? cur : 1f;
-                    }
-                    float savedStretchY = saved.getFloat("clockStretchY", 1f);
-                    clockStretchY = initialClockStretchY =
-                            (Float.isFinite(savedStretchY) && savedStretchY >= 1.0f && savedStretchY <= 2.5f)
-                                    ? savedStretchY
-                                    : 1f;
+                    float cur = number(data, "getScale").floatValue();
+                    clockScale = initialClockScale = (Float.isFinite(cur) && cur >= 0.5f) ? cur : 1f;
+                    clockStretchY = initialClockStretchY = 1f;
                     font = Reflect.call(data, "getClockFontData");
                     if (FontAxisSettings.nativeStretch(saved)
                             && saved.getBoolean("manual")
@@ -410,7 +392,8 @@ final class NativeClockPanel {
             if (followDisplayFont || !fontFile.isEmpty()) suppressImportedStretch(data);
             updateDepthPreview(data);
             if (renderer instanceof View clockView) {
-                applyEditorClockTransform(clockView, data);
+                clockView.setScaleX(1f);
+                clockView.setScaleY(1f);
                 attachDragStretchHandle(clockView);
             }
             Object color = Reflect.call(data, "getClockColorData");
@@ -418,13 +401,14 @@ final class NativeClockPanel {
             section("Size & position");
             boolean editable = bool(data, "isEditableScale");
             float min = number(data, "getMinScale").floatValue();
-            float max = Math.max(number(data, "getMaxScale").floatValue(), 2.2f);
-            float scale = (clockScale >= 0.5f && clockScale <= 2.5f) ? clockScale : number(data, "getScale").floatValue();
+            float nativeMax = number(data, "getMaxScale").floatValue();
+            float max = Math.min(Math.max(nativeMax, min + 0.1f), 1.45f);
+            float scale = Math.max(min, Math.min(max, number(data, "getScale").floatValue()));
             if (editable && Float.isFinite(min) && Float.isFinite(max) && max > min) {
                 slider("Clock size", min, max, scale, true, v -> {
-                    clockScale = v;
-                    edit("scale", d -> resize(d, v));
-                    if (renderer instanceof View clockView) applyEditorClockTransform(clockView, data());
+                    float clamped = Math.max(min, Math.min(max, v));
+                    clockScale = clamped;
+                    edit("scale", d -> resize(d, clamped));
                 });
             }
             if (bool(data, "isEditablePosition")) {
@@ -589,7 +573,7 @@ final class NativeClockPanel {
                 TextView chooseFont =
                         action(
                                 "Choose font file",
-                                fontFile.isEmpty() ? "TTF, OTF or TTC" : fontFileName);
+                                fontFile.isEmpty() ? "TTF, OTF, TTC or APK" : fontFileName);
                 chooseFont.setOnClickListener(view -> pickFont());
                 if (!fontFile.isEmpty()) {
                     TextView restore = action("Use Samsung font", "");
@@ -883,33 +867,9 @@ final class NativeClockPanel {
 
     private void applyEditorClockTransform(View clock, Object data) {
         if (clock == null) return;
-        try {
-            float curScale = 1f;
-            if (data != null) {
-                float ds = number(data, "getScale").floatValue();
-                if (Float.isFinite(ds) && ds > 0.05f) curScale = ds;
-            }
-            float targetScale = (Float.isFinite(clockScale) && clockScale >= 0.5f && clockScale <= 2.5f)
-                    ? clockScale
-                    : curScale;
-            float ratioX = targetScale / curScale;
-            float stretchY = (Float.isFinite(clockStretchY) && clockStretchY >= 1.0f && clockStretchY <= 2.5f)
-                    ? clockStretchY
-                    : 1.0f;
-            float ratioY = ratioX * stretchY;
-            if (clock.getWidth() > 0) clock.setPivotX(clock.getWidth() * 0.5f);
-            clock.setPivotY(0f);
-            clock.setScaleX(ratioX);
-            clock.setScaleY(ratioY);
-            android.view.ViewParent p = clock.getParent();
-            for (int depth = 0; depth < 3 && p instanceof android.view.ViewGroup vg; depth++) {
-                vg.setClipChildren(false);
-                vg.setClipToPadding(false);
-                p = vg.getParent();
-            }
-            positionStretchHandle(clock);
-        } catch (Exception ignored) {
-        }
+        clock.setScaleX(1f);
+        clock.setScaleY(1f);
+        positionStretchHandle(clock);
     }
 
     private void removeStretchHandle() {
@@ -1008,19 +968,13 @@ final class NativeClockPanel {
                                     int[] prog = new int[mins.size()];
                                     java.util.Arrays.fill(prog, clampedProg);
                                     applyStretch(mins, maxs, prog);
-                                    if (rawProg > 200f) {
-                                        float extra = (rawProg - 200f) / 160f;
-                                        clockStretchY = Math.max(1.0f, Math.min(1.8f, 1.0f + extra));
-                                    } else {
-                                        clockStretchY = 1.0f;
-                                    }
-                                    applyEditorClockTransform(clock, d);
+                                    clockStretchY = 1.0f;
+                                    positionStretchHandle(clock);
                                     return true;
                                 }
                             }
-                            float nextStretch = dragState[1] + (dy / (180f * density));
-                            clockStretchY = Math.max(1.0f, Math.min(2.4f, nextStretch));
-                            applyEditorClockTransform(clock, d);
+                            clockStretchY = 1.0f;
+                            positionStretchHandle(clock);
                         } catch (Exception ignored) {
                         }
                         return true;
@@ -1658,16 +1612,10 @@ final class NativeClockPanel {
         settings.putInt("color", number(value, "getShadowColor").intValue());
         try {
             float draftScale = number(draft, "getScale").floatValue();
-            float saveScale = (Float.isFinite(clockScale) && clockScale >= 0.5f && clockScale <= 2.5f)
-                    ? clockScale
-                    : draftScale;
-            if (Float.isFinite(saveScale) && saveScale >= 0.5f && saveScale <= 2.5f) {
-                settings.putFloat("clockScale", saveScale);
+            if (Float.isFinite(draftScale) && draftScale >= 0.5f && draftScale <= 1.5f) {
+                settings.putFloat("clockScale", draftScale);
             }
-            float saveStretchY = (Float.isFinite(clockStretchY) && clockStretchY >= 1.0f && clockStretchY <= 2.5f)
-                    ? clockStretchY
-                    : 1.0f;
-            settings.putFloat("clockStretchY", saveStretchY);
+            settings.putFloat("clockStretchY", 1.0f);
         } catch (Exception ignored) {
         }
         module.stageSettings(context, settings);
@@ -1951,13 +1899,27 @@ final class NativeClockPanel {
                                 nativeFontStretchable);
                 });
         flush();
+        try {
+            Object updated = data();
+            expectedType = number(updated, "getClockType").intValue();
+            Object updatedFont = Reflect.call(updated, "getClockFontData");
+            expectedFont = number(updatedFont, "getClockFontType").intValue();
+            Object pObj = Reflect.call(updatedFont, "getClockFontPath");
+            expectedFontPath = pObj instanceof String ? (String) pObj : "";
+            stage(updated);
+        } catch (Throwable ignored) {
+        }
         if (renderer instanceof View clock) {
-            Object nativeFont = ClockBinding.of(clock).font(clock);
-            if (nativeFont != null) ClockBinding.of(clock).render(clock, nativeFont);
-            FontBinding.of(clock).refresh(clock);
-            refreshClockSurface(clock);
-            clock.requestLayout();
-            clock.invalidate();
+            try {
+                Object nativeFont = ClockBinding.of(clock).font(clock);
+                if (nativeFont != null) ClockBinding.of(clock).render(clock, nativeFont);
+                FontBinding.of(clock).refresh(clock);
+                refreshClockSurface(clock);
+                VariableFonts.preview(clock, fontPreviewSettings());
+                clock.requestLayout();
+                clock.invalidate();
+            } catch (Throwable ignored) {
+            }
         }
         refresh();
     }

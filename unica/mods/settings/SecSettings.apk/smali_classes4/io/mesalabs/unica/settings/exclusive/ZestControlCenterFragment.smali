@@ -201,11 +201,25 @@
     invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefIntToggle(Ljava/lang/String;Z)V
 
     .line 103
-    const-string v0, "glass_refract"
-
     const/4 v2, 0x0
 
-    invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefIntToggle(Ljava/lang/String;Z)V
+    const/4 v0, 0x2
+
+    new-array v3, v0, [Ljava/lang/String;
+
+    const-string v4, "Frosted Glass"
+
+    aput-object v4, v3, v2
+
+    const-string v4, "Liquid Glass"
+
+    aput-object v4, v3, v1
+
+    const-string v4, "glass_refract"
+
+    const-string v5, "Tile Style"
+
+    invoke-direct {p0, v4, v5, v3, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindChoice(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V
 
     const-string v0, "glass_edge27"
 

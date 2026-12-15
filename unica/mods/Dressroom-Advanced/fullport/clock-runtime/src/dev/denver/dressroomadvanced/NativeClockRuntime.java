@@ -352,26 +352,13 @@ public final class NativeClockRuntime {
                     restoringFont.remove(view);
                 }
             }
-            float savedScale = settings.getFloat("clockScale", 0f);
-            float savedStretchY = settings.getFloat("clockStretchY", 1f);
-            if (!Float.isFinite(savedStretchY) || savedStretchY < 1.0f || savedStretchY > 2.5f) {
-                savedStretchY = 1.0f;
-            }
             try {
                 String cat = String.valueOf(Reflect.call(view, "getCategory"));
                 if ("LOCK_SCREEN".equals(cat)) {
-                    float curScale = ((Number) Reflect.call(view, "getScale")).floatValue();
-                    if (!Float.isFinite(curScale) || curScale <= 0.05f) curScale = 1f;
-                    float ratioX = (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f)
-                            ? (savedScale / curScale)
-                            : 1.0f;
-                    float ratioY = ratioX * savedStretchY;
-                    clockTransforms.put(view, new float[] { ratioX, ratioY });
-                    applyClockTransform(view, ratioX, ratioY);
+                    if (view.getScaleX() != 1f) view.setScaleX(1f);
+                    if (view.getScaleY() != 1f) view.setScaleY(1f);
                     if (transformListeners.add(view)) {
                         view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-                            float[] tf = clockTransforms.get(v);
-                            if (tf != null) applyClockTransform(v, tf[0], tf[1]);
                             applyLockscreenLiquidClock(v);
                         });
                     }
@@ -424,37 +411,53 @@ public final class NativeClockRuntime {
         }
     }
 
+    private static final String LIQUID_GLASS_CLOCK_AGSL =
+            "uniform shader content;\n"
+            + "uniform float2 resolution;\n"
+            + "half4 main(float2 p) {\n"
+            + "    half4 c = content.eval(p);\n"
+            + "    if (c.a <= 0.005) return half4(0.0);\n"
+            + "    float stepPx = clamp(min(resolution.x, resolution.y) * 0.012, 1.5, 4.5);\n"
+            + "    float aL = content.eval(p + float2(-stepPx, 0.0)).a;\n"
+            + "    float aR = content.eval(p + float2(stepPx, 0.0)).a;\n"
+            + "    float aU = content.eval(p + float2(0.0, -stepPx)).a;\n"
+            + "    float aD = content.eval(p + float2(0.0, stepPx)).a;\n"
+            + "    float2 g = float2(aR - aL, aD - aU);\n"
+            + "    float edge = clamp(length(g) * 1.45, 0.0, 1.0);\n"
+            + "    float3 n = normalize(float3(-g * 2.8, 1.0));\n"
+            + "    float3 light = normalize(float3(-0.42, -0.70, 0.58));\n"
+            + "    float spec = pow(max(dot(n, light), 0.0), 10.0);\n"
+            + "    float fresnel = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.2);\n"
+            + "    float vGrad = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n"
+            + "    float3 base = mix(float3(c.rgb) * 1.05 + float3(0.10, 0.14, 0.20), float3(c.rgb) * 0.92 + float3(0.06, 0.10, 0.18), vGrad);\n"
+            + "    float3 glassCol = base + float3(0.32, 0.36, 0.42) * fresnel + float3(0.55) * spec * edge;\n"
+            + "    glassCol = clamp(glassCol, 0.0, 1.0);\n"
+            + "    float glassAlpha = c.a * clamp(0.46 + 0.48 * edge + 0.25 * fresnel, 0.0, 0.96);\n"
+            + "    return half4(half3(glassCol * glassAlpha), half(glassAlpha));\n"
+            + "}\n";
+
+    private static final java.util.Map<View, int[]> sLiquidClockDims =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
     private static void applyLockscreenLiquidClock(View root) {
         if (root == null) return;
         try {
-            applyLiquidGlassRecursive(root);
+            if (android.os.Build.VERSION.SDK_INT >= 33 && root.getWidth() > 0 && root.getHeight() > 0) {
+                int w = root.getWidth();
+                int h = root.getHeight();
+                int[] prev = sLiquidClockDims.get(root);
+                if (prev != null && prev[0] == w && prev[1] == h) {
+                    return;
+                }
+                android.graphics.RuntimeShader shader =
+                        new android.graphics.RuntimeShader(LIQUID_GLASS_CLOCK_AGSL);
+                shader.setFloatUniform("resolution", (float) w, (float) h);
+                android.graphics.RenderEffect effect =
+                        android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "content");
+                root.setRenderEffect(effect);
+                sLiquidClockDims.put(root, new int[] { w, h });
+            }
         } catch (Throwable ignored) {
-        }
-    }
-
-    private static void applyLiquidGlassRecursive(View node) {
-        if (node instanceof android.widget.TextView tv) {
-            float ts = tv.getTextSize();
-            float density = tv.getResources().getDisplayMetrics().density;
-            if (ts >= 28f * density && tv.getHeight() > 0) {
-                int baseColor = tv.getCurrentTextColor();
-                int r = android.graphics.Color.red(baseColor);
-                int g = android.graphics.Color.green(baseColor);
-                int b = android.graphics.Color.blue(baseColor);
-                int cTop = android.graphics.Color.argb(232, Math.min(255, r + 24), Math.min(255, g + 24), Math.min(255, b + 24));
-                int cMid = android.graphics.Color.argb(148, Math.max(0, r - 18), Math.max(0, g - 10), Math.min(255, b + 16));
-                int cBot = android.graphics.Color.argb(210, r, g, b);
-                tv.getPaint().setShader(new android.graphics.LinearGradient(
-                        0f, 0f, 0f, tv.getHeight(),
-                        new int[] { cTop, cMid, cBot },
-                        new float[] { 0f, 0.52f, 1f },
-                        android.graphics.Shader.TileMode.CLAMP));
-                tv.setShadowLayer(5f * density, 0f, 1.5f * density, 0x4D000000);
-            }
-        } else if (node instanceof android.view.ViewGroup vg) {
-            for (int i = 0; i < vg.getChildCount(); i++) {
-                applyLiquidGlassRecursive(vg.getChildAt(i));
-            }
         }
     }
 

@@ -83,8 +83,28 @@ public final class NativeDynamicXBridge {
         }
     }
 
+    public static boolean isPluginEnabled(String pluginKey) {
+        Context ctx = sApp;
+        if (ctx == null || pluginKey == null) return true;
+        try {
+            String raw = Settings.Secure.getString(ctx.getContentResolver(), XSharedPreferences.SECURE_KEY);
+            if (raw != null && !raw.isEmpty()) {
+                org.json.JSONObject obj = new org.json.JSONObject(raw);
+                if (obj.has(pluginKey)) {
+                    return obj.optBoolean(pluginKey, true);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return true;
+    }
+
     public static boolean shouldSuppressHeadsUp() {
-        return isMasterEnabled() && !isKeyguardLocked();
+        return isMasterEnabled() && isPluginEnabled("plugin_notification_enabled") && !isKeyguardLocked();
+    }
+
+    public static boolean shouldSuppressNowBarRecord() {
+        return isMasterEnabled() && isPluginEnabled("plugin_screen_record_enabled");
     }
 
     public static boolean isKeyguardLocked() {
@@ -155,15 +175,16 @@ public final class NativeDynamicXBridge {
      */
     private static volatile long sLastExitPkgSyncMs = 0L;
     private static volatile String sLastExitPkg = null;
+    private static volatile String sLastIslandRect = null;
 
     private static void syncActiveExitPackage() {
         Context ctx = sApp;
         if (ctx == null) return;
         long now = SystemClock.uptimeMillis();
-        if (now - sLastExitPkgSyncMs < 1200L) return;
+        if (now - sLastExitPkgSyncMs < 800L) return;
         sLastExitPkgSyncMs = now;
         try {
-            String activePkg = "";
+            StringBuilder pkgs = new StringBuilder();
             android.media.session.MediaSessionManager msm =
                     (android.media.session.MediaSessionManager)
                             ctx.getSystemService(Context.MEDIA_SESSION_SERVICE);
@@ -173,19 +194,76 @@ public final class NativeDynamicXBridge {
                     for (android.media.session.MediaController ctrl : list) {
                         if (ctrl == null) continue;
                         android.media.session.PlaybackState st = ctrl.getPlaybackState();
-                        if (st != null && st.getState() == android.media.session.PlaybackState.STATE_PLAYING) {
+                        int state = st != null ? st.getState() : 0;
+                        if (state == android.media.session.PlaybackState.STATE_PLAYING
+                                || state == android.media.session.PlaybackState.STATE_BUFFERING
+                                || state == android.media.session.PlaybackState.STATE_CONNECTING) {
                             String pkg = ctrl.getPackageName();
-                            if (pkg != null && !pkg.isEmpty()) {
-                                activePkg = pkg;
-                                break;
+                            if (pkg != null && !pkg.isEmpty() && pkgs.indexOf(pkg) < 0) {
+                                if (pkgs.length() > 0) pkgs.append(',');
+                                pkgs.append(pkg);
                             }
                         }
                     }
                 }
             }
+            // Also include active ongoing telecom/audio/recording apps if present
+            try {
+                android.telecom.TelecomManager tm =
+                        (android.telecom.TelecomManager) ctx.getSystemService(Context.TELECOM_SERVICE);
+                if (tm != null && tm.isInCall()) {
+                    String dialer = tm.getDefaultDialerPackage();
+                    if (dialer != null && !dialer.isEmpty() && pkgs.indexOf(dialer) < 0) {
+                        if (pkgs.length() > 0) pkgs.append(',');
+                        pkgs.append(dialer);
+                    }
+                    if (pkgs.indexOf("com.samsung.android.incallui") < 0) {
+                        if (pkgs.length() > 0) pkgs.append(',');
+                        pkgs.append("com.samsung.android.incallui");
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+            // Also include ongoing activity apps (Voice Recorder, Screen Record, Timer, Navigation, etc.)
+            for (String opkg : sOngoingActivePkgs) {
+                if (opkg != null && !opkg.isEmpty() && pkgs.indexOf(opkg) < 0) {
+                    if (pkgs.length() > 0) pkgs.append(',');
+                    pkgs.append(opkg);
+                }
+            }
+            String activePkg = pkgs.toString();
             if (!activePkg.equals(sLastExitPkg)) {
                 sLastExitPkg = activePkg;
                 Settings.Secure.putString(ctx.getContentResolver(), "unica_dynamicx_exit_pkg", activePkg);
+            }
+
+            // Publish exact Dynamic Island pill rect on screen so TouchWizHome flies directly into it
+            float density = ctx.getResources().getDisplayMetrics().density;
+            int screenW = ctx.getResources().getDisplayMetrics().widthPixels;
+            int offsetX = 0;
+            int offsetY = 0;
+            int compactW = 126;
+            int compactH = 36;
+            try {
+                String raw = Settings.Secure.getString(ctx.getContentResolver(), "unica_dynamicx_prefs");
+                if (raw != null && !raw.isEmpty()) {
+                    org.json.JSONObject obj = new org.json.JSONObject(raw);
+                    offsetX = obj.optInt("island_x", 0);
+                    offsetY = obj.optInt("island_y", 0);
+                    compactW = obj.optInt("island_compact_width", 126);
+                    compactH = obj.optInt("island_compact_height", 36);
+                }
+            } catch (Throwable ignored) {
+            }
+            float pillW = Math.max(90f, compactW) * density;
+            float pillH = Math.max(28f, compactH) * density;
+            float left = (screenW - pillW) * 0.5f + (offsetX * density);
+            float top = Math.max(4f * density, (10f + offsetY) * density);
+            String rectStr = Math.round(left) + "," + Math.round(top) + ","
+                    + Math.round(left + pillW) + "," + Math.round(top + pillH);
+            if (!rectStr.equals(sLastIslandRect)) {
+                sLastIslandRect = rectStr;
+                Settings.Secure.putString(ctx.getContentResolver(), "unica_dynamicx_island_rect", rectStr);
             }
         } catch (Throwable ignored) {
         }
@@ -214,6 +292,7 @@ public final class NativeDynamicXBridge {
     }
 
     public static void notifyPrefsChanged() {
+        syncHeadsUpSuppression();
         MAIN.post(new Runnable() {
             @Override
             public void run() {
@@ -227,6 +306,28 @@ public final class NativeDynamicXBridge {
                 refreshNowBar();
             }
         });
+    }
+
+    private static final java.util.Set<String> sOngoingActivePkgs =
+            java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<String, Boolean>());
+
+    private static void syncHeadsUpSuppression() {
+        Context ctx = sApp;
+        if (ctx == null) return;
+        try {
+            boolean suppressNotif = isMasterEnabled() && isPluginEnabled("plugin_notification_enabled");
+            int want = suppressNotif ? 0 : 1;
+            int cur = Settings.Global.getInt(ctx.getContentResolver(), "heads_up_notifications_enabled", 1);
+            if (cur != want) {
+                Settings.Global.putInt(ctx.getContentResolver(), "heads_up_notifications_enabled", want);
+            }
+            // Also toggle Samsung Brief Pop-up / Edge Lighting strictly with Dynamic Island Notification plugin
+            int curEdge = Settings.System.getInt(ctx.getContentResolver(), "edge_lighting", 1);
+            if (curEdge != want) {
+                Settings.System.putInt(ctx.getContentResolver(), "edge_lighting", want);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     public static void initSystemUi(Application app) {
@@ -248,6 +349,7 @@ public final class NativeDynamicXBridge {
                     Settings.Secure.getUriFor(XSharedPreferences.SECURE_KEY), false, obs);
             app.getContentResolver().registerContentObserver(
                     Settings.Secure.getUriFor("unica_dynamic_island"), false, obs);
+            syncHeadsUpSuppression();
 
             // Refresh plugin visibility immediately when locking/unlocking keyguard
             IntentFilter kgFilter = new IntentFilter();
@@ -303,8 +405,17 @@ public final class NativeDynamicXBridge {
             if (n == null) return;
             // Ignore ongoing/foreground/media notifications so music playback never triggers the bar
             if ((n.flags & (Notification.FLAG_ONGOING_EVENT
-                    | Notification.FLAG_FOREGROUND_SERVICE
-                    | Notification.FLAG_GROUP_SUMMARY)) != 0) {
+                    | Notification.FLAG_FOREGROUND_SERVICE)) != 0) {
+                String pkg = sbn.getPackageName();
+                if (pkg != null && (pkg.contains("voicenote") || pkg.contains("clock")
+                        || pkg.contains("smartcapture") || pkg.contains("screenrecord")
+                        || pkg.contains("maps") || pkg.contains("recorder")
+                        || pkg.contains("music") || pkg.contains("spotify"))) {
+                    sOngoingActivePkgs.add(pkg);
+                }
+                return;
+            }
+            if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) {
                 return;
             }
             if (n.extras != null && n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) {
@@ -354,6 +465,13 @@ public final class NativeDynamicXBridge {
     }
 
     public static void onAfter3(String key, Object thisObj, Object a0, Object a1, Object a2) {
+        if (key != null && key.endsWith("#onNotificationRemoved") && a0 instanceof StatusBarNotification) {
+            try {
+                String pkg = ((StatusBarNotification) a0).getPackageName();
+                if (pkg != null) sOngoingActivePkgs.remove(pkg);
+            } catch (Throwable ignored) {
+            }
+        }
         XposedBridge.dispatchBefore(key, thisObj, a0, a1, a2);
         XposedBridge.dispatchAfterVoid(key, thisObj, a0, a1, a2);
     }

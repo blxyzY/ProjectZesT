@@ -100,6 +100,7 @@ Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$orSNmSHd3QPogmhsG9Yl
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$pAJ-hZzZ3m1HH0VwnvFkVvd8_Ug(Ldev/denver/dressroomadvanced/NativeClockPanel;[FLandroid/view/View;FLandroid/view/View;[JLandroid/view/View;Landroid/view/MotionEvent;)Z
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$pe35fpBfGMQ0fFtetZbejVGQyq0(Ldev/denver/dressroomadvanced/NativeClockPanel;I)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$spU_7ivOIwzCWL58MbRtyLVj4SM(Ldev/denver/dressroomadvanced/NativeClockPanel;Z)V
+Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$tjN2MjbIJlClgxaR021J2KpVgL8(Ldev/denver/dressroomadvanced/NativeClockPanel;FFF)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$tvusFF1RoEjSjR09fX03qDAvmJQ(Ldev/denver/dressroomadvanced/NativeClockPanel;Z)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$wN8QeqX6F5w7xC70m_LoSD0O0MQ(Ldev/denver/dressroomadvanced/NativeClockPanel;Landroid/view/View;)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$wkqzO5G16Bf0iyKhqfbp83vL1Kg(Ldev/denver/dressroomadvanced/NativeClockPanel;FLjava/lang/Object;)V
@@ -107,13 +108,11 @@ Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$xgEh4dijfJdEqy4sZnYW
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$xwjrMtgjxFkewv3nMlDoO9MeIng(Ldev/denver/dressroomadvanced/NativeClockPanel;Landroid/view/View;Landroid/view/View;IIIIIIII)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$yroYendAL3mqC9VTsMD6CLkPnL0(Ldev/denver/dressroomadvanced/NativeClockPanel;IJ[ZLjava/lang/Object;Landroid/content/DialogInterface;)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$znXQktxFQmzWHVgOWxR28OkrJd8(Ldev/denver/dressroomadvanced/NativeClockPanel;Ljava/lang/Object;IJ)V
-Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$zvg3jlZZtD6ZrXRm2VwIiZCxc5g(Ldev/denver/dressroomadvanced/NativeClockPanel;F)V
 Ldev/denver/dressroomadvanced/NativeClockRuntime$2;->$r8$lambda$Ror1Hu2-v72bKwlJqNBqFsSLeTw(Ldev/denver/dressroomadvanced/NativeClockRuntime$2;)V
 Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$1asCF7dDZHa2Q3ErBJhF_-nTG1k(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
 Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$8XVDkTZvkhBySMPzoLazCUx7D9o(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ldev/denver/dressroomadvanced/DressroomModule;)V
 Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$LNTm496eH90HGJIQ5Nn7dgCYIn8(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
 Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$N-wSfkQipQfeGTqCAzf1PmEePqM(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
-Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$RD4IG_yfe5jL9I05QZJgz3guI14(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
 Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$V1dEME0h3kb3YZBnr8gAd-L2ynE(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;)V
 Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$bzy7skGh9XGPPa5Lw1F_3rqadPc(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
 Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$iHAvEDHUZ0h3gUoWKf8wH-UyRh8(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V

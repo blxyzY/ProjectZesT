@@ -112,15 +112,31 @@ final class FontFiles {
                 }
             }
             if (size < 12) throw new IOException("Not a font file");
+            int magic;
             try (java.io.DataInputStream input =
                     new java.io.DataInputStream(new java.io.FileInputStream(temporary))) {
-                int magic = input.readInt();
-                if (magic != 0x00010000
-                        && magic != 0x4f54544f
-                        && magic != 0x74746366
-                        && magic != 0x74727565)
-                    throw new IOException("Choose a TTF, OTF or TTC font");
+                magic = input.readInt();
             }
+            // Support FlipFont / custom font .apk packages (ZIP magic PK\x03\x04)
+            if (magic == 0x504b0304) {
+                byte[] extracted = DisplayFontResolver.extractFontFromApk(temporary);
+                if (extracted == null || extracted.length < 12)
+                    throw new IOException("No TTF/OTF font found inside APK");
+                digest.reset();
+                digest.update(extracted);
+                try (FileOutputStream out = new FileOutputStream(temporary)) {
+                    out.write(extracted);
+                }
+                try (java.io.DataInputStream input =
+                        new java.io.DataInputStream(new java.io.FileInputStream(temporary))) {
+                    magic = input.readInt();
+                }
+            }
+            if (magic != 0x00010000
+                    && magic != 0x4f54544f
+                    && magic != 0x74746366
+                    && magic != 0x74727565)
+                throw new IOException("Choose a TTF, OTF, TTC or APK font");
             if (new Typeface.Builder(temporary).build() == null)
                 throw new IOException("Android could not load this font");
             byte[] hash = digest.digest();
