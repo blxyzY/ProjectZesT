@@ -177,9 +177,41 @@ ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/etc/sysconfig/moments.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m2qxxx" "system" "system/priv-app/Moments/Moments.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/etc/default-permissions/default-permissions-com.samsung.android.smartsuggestions.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/etc/permissions/privapp-permissions-com.samsung.android.smartsuggestions.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" \
     "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" 0 0 644 "u:object_r:system_file:s0"
 # Remove split parts, only the joined APK must remain in the image
 rm -f "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk."[0-9][0-9]
+
+# Patch SmartSuggestions DEX (Contents Visibility, Now Nudge, Developer Mode) & sign
+_SS_APK="$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
+if [ -f "$_SS_APK" ] && unzip -l "$_SS_APK" classes15.dex >/dev/null 2>&1; then
+    LOG "- Patching SmartSuggestions DEX (Contents Visibility, Now Nudge, Developer Mode)"
+    _SS_TMP="$TMP_DIR/zest_smartsuggestions_dex"
+    _SS_CERT_PREFIX="aosp"
+    $ROM_IS_OFFICIAL && _SS_CERT_PREFIX="unica"
+    EVAL "rm -rf \"$_SS_TMP\" && mkdir -p \"$_SS_TMP\""
+    EVAL "unzip -q -p \"$_SS_APK\" classes12.dex > \"$_SS_TMP/classes12.dex\""
+    EVAL "unzip -q -p \"$_SS_APK\" classes3.dex > \"$_SS_TMP/classes3.dex\""
+    EVAL "unzip -q -p \"$_SS_APK\" classes15.dex > \"$_SS_TMP/classes15.dex\""
+    EVAL "unzip -q -p \"$_SS_APK\" classes16.dex > \"$_SS_TMP/classes16.dex\""
+    EVAL "unzip -q -p \"$_SS_APK\" AndroidManifest.xml > \"$_SS_TMP/AndroidManifest.xml\""
+    if [ -s "$_SS_TMP/classes15.dex" ]; then
+        EVAL "python3 \"$MODPATH/smartsuggestions/patch_contents_visibility_dex.py\" \"$_SS_TMP/classes15.dex\""
+        EVAL "python3 \"$MODPATH/smartsuggestions/patch_now_nudge_dex.py\" \"$_SS_TMP/classes16.dex\""
+        EVAL "python3 \"$MODPATH/smartsuggestions/patch_smartsuggestions_dev_mode.py\" \"$_SS_TMP/classes12.dex\" \"$_SS_TMP/classes3.dex\" \"$_SS_TMP/classes15.dex\" \"$_SS_TMP/AndroidManifest.xml\""
+        EVAL "cp -a \"$_SS_APK\" \"$_SS_TMP/SamsungSmartSuggestions.apk\""
+        EVAL "cd \"$_SS_TMP\" && zip -q -0 \"SamsungSmartSuggestions.apk\" classes12.dex classes3.dex classes15.dex classes16.dex AndroidManifest.xml"
+        EVAL "signapk \"$SRC_DIR/security/${_SS_CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${_SS_CERT_PREFIX}_platform.pk8\" \"$_SS_TMP/SamsungSmartSuggestions.apk\" \"$_SS_TMP/SamsungSmartSuggestions.signed.apk\""
+        EVAL "mv -f \"$_SS_TMP/SamsungSmartSuggestions.signed.apk\" \"$_SS_APK\""
+    fi
+    EVAL "rm -rf \"$_SS_TMP\""
+    unset _SS_TMP _SS_CERT_PREFIX
+fi
+unset _SS_APK
+
 # HACK [
 # Samsung has released an update for the Smart suggestions app in March 2026.
 # The versioning of the "basic-global-release" flavor differs from the "full-global-release" one.
@@ -190,6 +222,15 @@ DECODE_APK "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggest
 LOG "- Patching versionCode in SamsungSmartSuggestions.apk"
 EVAL "sed -i \"s/710500000/711100100/g\" \"$APKTOOL_DIR/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk/apktool.yml\""
 # ]
+
+# Apply hardware-independent SmartSuggestions patches that match the bundled APK version
+for _SS_PATCH in "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/"*.patch; do
+    [ -f "$_SS_PATCH" ] || continue
+    if LC_ALL=C git apply --directory="$APKTOOL_DIR/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" --check --unsafe-paths "$_SS_PATCH" 2>/dev/null; then
+        APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" "$_SS_PATCH"
+    fi
+done
+unset _SS_PATCH
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_PERSONALIZED_DATA_CORE" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NOW_NUDGE_VERSION" "2"
 LOG_STEP_OUT
@@ -212,6 +253,7 @@ ADD_TO_WORK_DIR "m2qxxx" "system" \
     "system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk" 0 0 644 "u:object_r:system_file:s0"
 SET_PROP "system" "persist.sys.unica.galaxyai" "true"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_DISABLE_NATIVE_AI" --delete
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MMFW_SUPPORT_TARGET_TRACKING" "TRUE"
 LOG_STEP_OUT
 
 # Media & AI Native Libraries
@@ -228,24 +270,24 @@ DELETE_FROM_WORK_DIR "system" "system/priv-app/SmartManager_v5"
 DELETE_FROM_WORK_DIR "system" "system/app/SmartManager_v6_DeviceSecurity"
 
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.samsung.android.applock.xml" 0 0 644 "u:object_r:system_file:s0"
+if ! grep -q 'com.samsung.android.permission.BIOMETRICS_PRIVILEGED' \
+        "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.applock.xml"; then
+    sed -i 's|</privapp-permissions>|        <permission name="com.samsung.android.permission.BIOMETRICS_PRIVILEGED" />\n    </privapp-permissions>|' \
+        "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.applock.xml"
+fi
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.samsung.android.sm_cn.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.samsung.android.sm_cn.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.sec.android.app.firewall.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.sec.android.app.firewall.xml" 0 0 644 "u:object_r:system_file:s0"
 
-ADD_TO_WORK_DIR "m3qxxx" "system" "app/AppLock/AppLock.apk" 0 0 644 "u:object_r:system_file:s0"
-# Move AppLock to priv-app (matches privapp-permissions-com.samsung.android.applock.xml)
-# and re-sign with the active ROM platform key so sharedUserId="android.uid.system" installs cleanly.
-EVAL "mkdir -p \"$WORK_DIR/system/system/priv-app/AppLock\""
-EVAL "mv \"$WORK_DIR/system/system/app/AppLock/AppLock.apk\" \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk\""
+# Install Samsung-signed SAppLock.apk directly into priv-app without re-signing
+# so its original Samsung platform signature matches android.uid.system cleanly.
 DELETE_FROM_WORK_DIR "system" "system/app/AppLock"
-_APPLOCK_CERT_PREFIX="aosp"
-$ROM_IS_OFFICIAL && _APPLOCK_CERT_PREFIX="unica"
-EVAL "signapk \"$SRC_DIR/security/${_APPLOCK_CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${_APPLOCK_CERT_PREFIX}_platform.pk8\" \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk\" \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk.signed\""
-EVAL "mv -f \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk.signed\" \"$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk\""
-unset _APPLOCK_CERT_PREFIX
-SET_METADATA "system" "system/priv-app/AppLock" 0 0 755 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/priv-app/AppLock/AppLock.apk" 0 0 644 "u:object_r:system_file:s0"
+DELETE_FROM_WORK_DIR "system" "system/priv-app/AppLock"
+EVAL "mkdir -p \"$WORK_DIR/system/system/priv-app/SAppLock\""
+EVAL "cp -a \"$MODPATH/applock/SAppLock.apk\" \"$WORK_DIR/system/system/priv-app/SAppLock/SAppLock.apk\""
+SET_METADATA "system" "system/priv-app/SAppLock" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/priv-app/SAppLock/SAppLock.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "priv-app/Firewall/Firewall.apk" 0 0 644 "u:object_r:system_file:s0"
 APPLY_PATCH "system" "system/priv-app/Firewall/Firewall.apk" \
     "$MODPATH/firewall/Firewall.apk/0001-Fix-SprDrawable-styleable-fallback-on-Android-17.patch"
@@ -266,17 +308,34 @@ ADD_TO_WORK_DIR "m3qxxx" "system" "app/SamsungCalculator/SamsungCalculator.apk" 
 ADD_TO_WORK_DIR "m3qxxx" "system" "app/SamsungCalendar/SamsungCalendar.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "app/VoiceNote/VoiceNote.apk" 0 0 644 "u:object_r:system_file:s0"
 
+# ClockPackage and VoiceNote use signature-permissions-*.xml (for nonsystem preload apps);
+# install them via /system/preload + vpl_apks_count_list.txt so Samsung PreloadInstaller
+# installs them cleanly on boot instead of being skipped in /system/app.
+for _PRELOAD_APP in ClockPackage VoiceNote; do
+    EVAL "mkdir -p \"$WORK_DIR/system/system/preload/$_PRELOAD_APP\""
+    EVAL "mv \"$WORK_DIR/system/system/app/$_PRELOAD_APP/$_PRELOAD_APP.apk\" \"$WORK_DIR/system/system/preload/$_PRELOAD_APP/$_PRELOAD_APP.apk\""
+    DELETE_FROM_WORK_DIR "system" "system/app/$_PRELOAD_APP"
+    SET_METADATA "system" "system/preload/$_PRELOAD_APP" 0 0 755 "u:object_r:system_file:s0"
+    SET_METADATA "system" "system/preload/$_PRELOAD_APP/$_PRELOAD_APP.apk" 0 0 644 "u:object_r:system_file:s0"
+    if ! grep -q "system/preload/$_PRELOAD_APP/$_PRELOAD_APP.apk" "$WORK_DIR/system/system/etc/vpl_apks_count_list.txt"; then
+        EVAL "echo \"system/preload/$_PRELOAD_APP/$_PRELOAD_APP.apk\" >> \"$WORK_DIR/system/system/etc/vpl_apks_count_list.txt\""
+    fi
+done
+unset _PRELOAD_APP
+
 LOG_STEP_OUT
 
 # Adds OfflineLanguageModel
 LOG_STEP_IN "- Adding OfflineLanguageModel"
 
 ADD_TO_WORK_DIR "m3qxxx" "system" \
-    "system/etc/permissions/privapp_whitelist_com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
+    "etc/permissions/privapp_whitelist_com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" \
-    "system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
+    "etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" \
-    "system/priv-app/OfflineLanguageModel_stub/OfflineLanguageModel_stub.apk" 0 0 644 "u:object_r:system_file:s0"
+    "priv-app/OfflineLanguageModel_stub/OfflineLanguageModel_stub.apk" 0 0 644 "u:object_r:system_file:s0"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_OFFLINE_LANGUAGEMODEL" "TRUE"
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_CONFIG_INTERPRETER" "1"
+SET_PROP "system" "persist.sys.unica.galaxy_store_spoof" "true"
 LOG_STEP_OUT
 
