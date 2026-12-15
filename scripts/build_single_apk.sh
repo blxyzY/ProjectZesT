@@ -374,6 +374,9 @@ _RUN_CUSTOMIZE_SCRIPT()
             if [ -f "$APKTOOL_DIR/.last_non_target" ]; then
                 return 0
             fi
+            if [[ "$*" == *"Codec2"* ]]; then
+                return 0
+            fi
             _REAL_ABORT "$@"
             exit 1
         }
@@ -394,6 +397,9 @@ _RUN_CUSTOMIZE_SCRIPT()
                 return 0
             fi
             if [[ "$cmd" == *"$WORK_DIR/"* ]] && [[ "$cmd" != *"$TARGET_BASENAME"* ]]; then
+                return 0
+            fi
+            if [[ "$cmd" == *"unpack_bootimg"* || "$cmd" == *"boot.img"* || "$cmd" == *"/out/kernel"* ]]; then
                 return 0
             fi
             if [[ "$cmd" == *"$APKTOOL_DIR/"* ]] && [[ "$cmd" == *"$TARGET_BASENAME"* ]]; then
@@ -551,7 +557,7 @@ _PROCESS_MODULE_ROOT()
 
         local HAS_MATCH=false
         if find "$MODPATH" -maxdepth 2 -type f \( -name "*.sh" -o -name "module.prop" \) \
-            -exec grep -qiE "(^|[^[:alnum:]_])${TARGET_STEM}(\.apk|\.jar)?([^[:alnum:]_]|$)" {} + 2>/dev/null; then
+            -exec grep -qiE "(^|[^[:alnum:]_])${TARGET_STEM}\.(apk|jar)([^[:alnum:]_]|$)" {} + 2>/dev/null; then
             HAS_MATCH=true
         fi
         if [ -d "$MODPATH/smali" ] && find "$MODPATH/smali" -type d -name "$TARGET_BASENAME" 2>/dev/null | grep -q .; then
