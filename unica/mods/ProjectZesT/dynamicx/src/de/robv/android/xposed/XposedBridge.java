@@ -1,6 +1,7 @@
 package de.robv.android.xposed;
 
 import android.os.Message;
+import android.view.MotionEvent;
 import android.util.Log;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Member;
@@ -90,6 +91,30 @@ public final class XposedBridge {
                 m.setAccessible(true);
                 return m.invoke(thisObject, args[0]);
             } catch (NoSuchMethodException ignored) {
+            }
+        }
+        if (thisObject != null && args != null && args.length == 1 && args[0] instanceof MotionEvent) {
+            if (method instanceof Method) {
+                try {
+                    Method m = thisObject.getClass().getDeclaredMethod(
+                            "nativeOriginal_" + ((Method) method).getName(), MotionEvent.class);
+                    m.setAccessible(true);
+                    return m.invoke(thisObject, args[0]);
+                } catch (NoSuchMethodException ignored) {
+                }
+            }
+            String[] touchNames = {
+                "nativeOriginal_dispatchTouchEvent",
+                "nativeOriginal_onInterceptTouchEvent",
+                "nativeOriginal_onTouchEvent"
+            };
+            for (String n : touchNames) {
+                try {
+                    Method m = thisObject.getClass().getDeclaredMethod(n, MotionEvent.class);
+                    m.setAccessible(true);
+                    return m.invoke(thisObject, args[0]);
+                } catch (NoSuchMethodException ignored) {
+                }
             }
         }
         if (method instanceof Method) {
