@@ -349,6 +349,19 @@ public final class NativeClockRuntime {
                     restoringFont.remove(view);
                 }
             }
+            float savedScale = settings.getFloat("clockScale", 0f);
+            if (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f) {
+                try {
+                    String cat = String.valueOf(Reflect.call(view, "getCategory"));
+                    if ("LOCK_SCREEN".equals(cat)) {
+                        float curScale = ((Number) Reflect.call(view, "getScale")).floatValue();
+                        if (!Float.isFinite(curScale) || Math.abs(curScale - savedScale) > 0.005f) {
+                            Reflect.call(view, "setScale", savedScale);
+                        }
+                    }
+                } catch (Exception ignored) {
+                }
+            }
             float scale = ((Number) Reflect.call(view, "getScale")).floatValue();
             if (!Float.isFinite(scale) || scale <= 0) scale = 1f;
             ShadowEffects.apply(
