@@ -7,11 +7,11 @@ Subject: [PATCH] Ignore FabricEscrowVault errors in KmxServiceReceiver
  .../kmxservice/common/receiver/KmxServiceReceiver.smali       | 14 ++++++++++++++
  1 file changed, 14 insertions(+)
 
-diff --git a/smali_classes2/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali b/smali_classes2/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali
+diff --git a/smali/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali b/smali/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali
 index 111111111..222222222 100644
---- a/smali_classes2/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali
-+++ b/smali_classes2/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali
-@@ -261,6 +261,7 @@
+--- a/smali/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali
++++ b/smali/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali
+@@ -228,6 +228,7 @@
      if-eqz v1, :cond_0
  
      :cond_1
@@ -19,16 +19,16 @@ index 111111111..222222222 100644
      invoke-static {}, Lcom/samsung/security/fabric/crypto/FabricEscrowVault;->getInstance()Lcom/samsung/security/fabric/crypto/FabricEscrowVault;
  
      move-result-object p0
-@@ -269,6 +270,8 @@
+@@ -236,6 +237,8 @@
  
      move-result p0
  
 +    :try_end_0
-+.catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
++.catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
      if-eqz p0, :cond_2
  
      const-string p0, "persist.escrowvault.sa.signed"
-@@ -277,4 +280,15 @@
+@@ -244,4 +247,15 @@
  
      invoke-static {p0, v0}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
  

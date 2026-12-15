@@ -58,8 +58,12 @@ if [ -f "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" ]; then
         -print -quit)"
     if [ -n "$KMX_RECEIVER" ] && \
             grep -q -F 'FabricEscrowVault;->evIsExistKey()Z' "$KMX_RECEIVER"; then
-        APPLY_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
-            "$MODPATH/KmxService.apk/0002-Ignore-FabricEscrowVault-errors-in-KmxServiceReceiver.patch"
+        KMX_RECEIVER_REL="${KMX_RECEIVER#"$KMX_APKTOOL_DIR"/}"
+        KMX_PATCH_TMP="$(mktemp)"
+        sed "s|smali/com/samsung/android/kmxservice/common/receiver/KmxServiceReceiver.smali|$KMX_RECEIVER_REL|g" \
+            "$MODPATH/KmxService.apk/0002-Ignore-FabricEscrowVault-errors-in-KmxServiceReceiver.patch" > "$KMX_PATCH_TMP"
+        APPLY_PATCH "system" "system/priv-app/KmxService/KmxService.apk" "$KMX_PATCH_TMP"
+        rm -f "$KMX_PATCH_TMP"
     else
         LOG "- Skipping obsolete FabricEscrowVault receiver patch"
     fi
