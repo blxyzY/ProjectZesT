@@ -266,7 +266,7 @@ new file mode 100644
 +
 +    const/4 v2, 0x1
 +
-+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
 +    move-result v0
 +
@@ -294,7 +294,7 @@ new file mode 100644
 +
 +    const-string v1, "unica_dynamic_island"
 +
-+    invoke-static {v1}, Landroid/provider/Settings$Global;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
++    invoke-static {v1}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 +
 +    move-result-object v1
 +
@@ -336,7 +336,7 @@ new file mode 100644
 +
 +    const-string v1, "unica_dynamic_island"
 +
-+    invoke-static {v0, v1, p1}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v0, v1, p1}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +
 +    move-result p1
 +

@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 110
+    .line 196
     iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$1;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -44,31 +44,26 @@
 
 # virtual methods
 .method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-    .registers 6
+    .registers 5
 
-    .line 113
+    .line 199
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$1;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;
 
     invoke-virtual {p1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->getContext()Landroid/content/Context;
 
     move-result-object p1
 
-    .line 114
-    const/4 v0, 0x1
+    .line 200
+    if-eqz p1, :cond_29
 
-    if-eqz p1, :cond_30
+    instance-of v0, p2, Ljava/lang/Boolean;
 
-    instance-of v1, p2, Ljava/lang/Boolean;
+    if-eqz v0, :cond_29
 
-    if-eqz v1, :cond_30
-
-    .line 116
-    :try_start_d
+    .line 201
     invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object v1
-
-    const-string v2, "unica_dynamic_island"
+    move-result-object v0
 
     check-cast p2, Ljava/lang/Boolean;
 
@@ -76,19 +71,12 @@
 
     move-result p2
 
-    if-eqz p2, :cond_1d
+    const-string v1, "unica_dynamic_island"
 
-    move p2, v0
+    invoke-static {v0, v1, p2}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    goto :goto_1e
-
-    :cond_1d
-    const/4 p2, 0x0
-
-    :goto_1e
-    invoke-static {v1, v2, p2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-
-    .line 117
+    .line 203
+    :try_start_1b
     invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p1
@@ -97,22 +85,23 @@
 
     move-result-object p2
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {p1, p2, v1}, Landroid/content/ContentResolver;->notifyChange(Landroid/net/Uri;Landroid/database/ContentObserver;)V
-    :try_end_2d
-    .catchall {:try_start_d .. :try_end_2d} :catchall_2e
+    invoke-virtual {p1, p2, v0}, Landroid/content/ContentResolver;->notifyChange(Landroid/net/Uri;Landroid/database/ContentObserver;)V
+    :try_end_27
+    .catchall {:try_start_1b .. :try_end_27} :catchall_28
 
-    goto :goto_2f
+    .line 205
+    goto :goto_29
 
-    .line 118
-    :catchall_2e
+    .line 204
+    :catchall_28
     move-exception p1
 
-    :goto_2f
-    nop
+    .line 207
+    :cond_29
+    :goto_29
+    const/4 p1, 0x1
 
-    .line 120
-    :cond_30
-    return v0
+    return p1
 .end method
