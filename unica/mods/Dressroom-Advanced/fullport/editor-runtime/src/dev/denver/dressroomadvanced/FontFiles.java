@@ -123,7 +123,13 @@ final class FontFiles {
             }
             if (new Typeface.Builder(temporary).build() == null)
                 throw new IOException("Android could not load this font");
-            String id = java.util.HexFormat.of().formatHex(digest.digest());
+            byte[] hash = digest.digest();
+            StringBuilder hex = new StringBuilder(hash.length * 2);
+            for (byte b : hash) {
+                hex.append(Character.forDigit((b >>> 4) & 0xf, 16));
+                hex.append(Character.forDigit(b & 0xf, 16));
+            }
+            String id = hex.toString();
             File destination = file(context, id);
             if (!destination.isFile() && !temporary.renameTo(destination))
                 throw new IOException("Could not import font");

@@ -55,16 +55,17 @@ public final class FontPickerActivity extends Activity {
                     Bundle imported;
                     try {
                         imported = FontFiles.importFont(getApplicationContext(), selected);
-                    } catch (Exception error) {
+                    } catch (Throwable error) {
                         imported = new Bundle();
                         imported.putString(
                                 "error",
                                 error.getMessage() == null
                                         ? "Could not load this font"
                                         : error.getMessage());
+                    } finally {
+                        active.remove(token);
                     }
                     FontFiles.complete(getApplicationContext(), token, imported);
-                    active.remove(token);
                     runOnUiThread(this::finish);
                 });
     }

@@ -574,7 +574,7 @@ final class NativeClockPanel {
                 slider(
                         "Weight",
                         number(range, "getMinValue").floatValue(),
-                        number(range, "getMaxValue").floatValue(),
+                        Math.max(number(range, "getMaxValue").floatValue(), 900f),
                         ((Number) weight).floatValue(),
                         false,
                         v ->
@@ -602,7 +602,7 @@ final class NativeClockPanel {
                         slider(
                                 axis.label(),
                                 axis.min(),
-                                axis.max(),
+                                axis.tag().equals("wght") ? Math.max(axis.max(), 900f) : axis.max(),
                                 current,
                                 false,
                                 1000,
@@ -884,7 +884,7 @@ final class NativeClockPanel {
                             ? Math.max(
                                     0,
                                     Math.min(
-                                            100,
+                                            200,
                                             Math.round(100f * (h - mins.get(i).height()) / span)))
                             : 0;
         }
@@ -932,7 +932,7 @@ final class NativeClockPanel {
                                         Math.max(
                                                 0,
                                                 Math.min(
-                                                        100,
+                                                        200,
                                                         Math.round(
                                                                 100f
                                                                         * (savedHeights.get(i)
@@ -975,7 +975,7 @@ final class NativeClockPanel {
                     slider(
                             "Segment " + (index + 1),
                             0,
-                            100,
+                            200,
                             progress[index],
                             false,
                             v -> {
@@ -1413,6 +1413,13 @@ final class NativeClockPanel {
         settings.putFloat("dx", number(value, "getShadowDx").floatValue());
         settings.putFloat("dy", number(value, "getShadowDy").floatValue());
         settings.putInt("color", number(value, "getShadowColor").intValue());
+        try {
+            float draftScale = number(draft, "getScale").floatValue();
+            if (Float.isFinite(draftScale) && draftScale >= 0.5f && draftScale <= 2.5f) {
+                settings.putFloat("clockScale", draftScale);
+            }
+        } catch (Exception ignored) {
+        }
         module.stageSettings(context, settings);
         if (renderer instanceof View clock) VariableFonts.configure(module, clock, settings);
     }
@@ -1642,9 +1649,7 @@ final class NativeClockPanel {
                     result -> {
                         NativeClockPanel panel = reference.get();
                         if (panel == null
-                                || !panel.root.isAttachedToWindow()
-                                || session != panel.module.generation()
-                                || generation != panel.editGeneration) return;
+                                || !panel.root.isAttachedToWindow()) return;
                         try {
                             String error = result.getString("error", "");
                             if (!error.isEmpty()) {

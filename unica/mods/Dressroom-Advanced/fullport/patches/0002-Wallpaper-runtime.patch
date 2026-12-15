@@ -2,38 +2,8 @@ AUTHOR BlueOutside, Rezoss
 Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 
 --- /dev/null
-+++ b/smali_classes4/com/android/tools/r8/annotations/LambdaMethod.smali
-@@ -0,0 +1,27 @@
-+.class public interface abstract synthetic annotation Lcom/android/tools/r8/annotations/LambdaMethod;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/lang/annotation/Annotation;
-+
-+
-+# annotations
-+.annotation runtime Ljava/lang/annotation/Retention;
-+    value = .enum Ljava/lang/annotation/RetentionPolicy;->RUNTIME:Ljava/lang/annotation/RetentionPolicy;
-+.end annotation
-+
-+.annotation runtime Ljava/lang/annotation/Target;
-+    value = .enum Ljava/lang/annotation/ElementType;->TYPE:Ljava/lang/annotation/ElementType;
-+.end annotation
-+
-+
-+# virtual methods
-+.method public abstract holder()Ljava/lang/String;
-+.end method
-+
-+.method public abstract method()Ljava/lang/String;
-+.end method
-+
-+.method public abstract proto()Ljava/lang/String;
-+.end method
---- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/DepthMesh.smali
-@@ -0,0 +1,2310 @@
+@@ -0,0 +1,2312 @@
 +.class final Ldev/denver/dressroomadvanced/DepthMesh;
 +.super Ljava/lang/Object;
 +.source "DepthMesh.java"
@@ -397,16 +367,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 +
 +.method static create(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;)Ldev/denver/dressroomadvanced/DepthMesh;
-+    .registers 31
++    .registers 30
 +
 +    .line 59
-+    if-eqz p0, :cond_295
++    if-eqz p0, :cond_292
 +
 +    invoke-virtual/range {p0 .. p0}, Landroid/graphics/Bitmap;->isRecycled()Z
 +
 +    move-result v0
 +
-+    if-nez v0, :cond_295
++    if-nez v0, :cond_292
 +
 +    invoke-virtual/range {p0 .. p0}, Landroid/graphics/Bitmap;->getWidth()I
 +
@@ -414,13 +384,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    const/4 v1, 0x2
 +
-+    if-lt v0, v1, :cond_295
++    if-lt v0, v1, :cond_292
 +
 +    invoke-virtual/range {p0 .. p0}, Landroid/graphics/Bitmap;->getHeight()I
 +
 +    move-result v0
 +
-+    if-lt v0, v1, :cond_295
++    if-lt v0, v1, :cond_292
 +
 +    .line 61
 +    invoke-virtual/range {p0 .. p0}, Landroid/graphics/Bitmap;->getWidth()I
@@ -638,46 +608,52 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    const/4 v7, 0x0
 +
 +    :goto_b1
-+    const/high16 v18, 0x43100000    # 144.0f
++    const/16 v1, 0x90
 +
-+    const/16 v16, 0x90
-+
-+    if-ge v7, v11, :cond_137
++    if-ge v7, v11, :cond_131
 +
 +    .line 85
-+    const/4 v1, 0x0
++    const/4 v3, 0x0
 +
-+    :goto_b8
-+    if-ge v1, v12, :cond_116
++    :goto_b6
++    if-ge v3, v12, :cond_112
 +
 +    .line 86
-+    int-to-float v12, v1
++    int-to-float v12, v3
 +
-+    div-float v12, v12, v18
++    int-to-float v4, v1
 +
-+    int-to-float v3, v7
++    div-float/2addr v12, v4
 +
-+    int-to-float v4, v10
++    int-to-float v4, v7
 +
-+    div-float/2addr v3, v4
++    int-to-float v1, v10
++
++    div-float/2addr v4, v1
 +
 +    .line 87
-+    mul-int/lit16 v4, v7, 0x91
++    mul-int/lit16 v1, v7, 0x91
 +
-+    add-int/2addr v4, v1
++    add-int/2addr v1, v3
 +
-+    invoke-static {v2, v5, v9, v12, v3}, Ldev/denver/dressroomadvanced/DepthMesh;->sample([FIIFF)F
++    invoke-static {v2, v5, v9, v12, v4}, Ldev/denver/dressroomadvanced/DepthMesh;->sample([FIIFF)F
 +
-+    move-result v26
++    move-result v17
 +
-+    aput v26, v14, v4
++    aput v17, v14, v1
 +
 +    .line 88
 +    if-eqz v8, :cond_ec
 +
++    move/from16 p1, v1
++
 +    move/from16 v17, v10
 +
 +    move v10, v11
++
++    const/16 v1, 0x91
++
++    const/16 v16, 0x90
 +
 +    move-object v11, v6
 +
@@ -691,15 +667,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-object v0, v15
 +
-+    move v15, v3
++    move v15, v4
 +
-+    move v3, v13
++    move v4, v13
 +
 +    move/from16 v13, v23
-+
-+    move/from16 v23, v1
-+
-+    const/16 v1, 0x91
 +
 +    invoke-static/range {v11 .. v17}, Ldev/denver/dressroomadvanced/DepthMesh;->maskAt([IIIFFII)F
 +
@@ -713,20 +685,20 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move/from16 v15, v16
 +
-+    aput v14, v0, v4
++    aput v14, v0, p1
 +
-+    goto :goto_100
++    goto :goto_fe
 +
 +    :cond_ec
-+    move v3, v11
++    move v1, v11
 +
 +    move v11, v10
 +
-+    move v10, v3
++    move v10, v1
 +
 +    move-object/from16 v17, v6
 +
-+    move v3, v13
++    move v4, v13
 +
 +    move-object v6, v14
 +
@@ -734,19 +706,29 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move/from16 v13, v23
 +
-+    move/from16 v19, v0
++    const/16 v1, 0x91
 +
-+    move/from16 v23, v1
++    move/from16 v19, v0
 +
 +    move-object v0, v15
 +
-+    move/from16 v15, v16
-+
-+    const/16 v1, 0x91
++    const/16 v15, 0x90
 +
 +    .line 85
-+    :goto_100
-+    add-int/lit8 v4, v23, 0x1
++    :goto_fe
++    add-int/lit8 v3, v3, 0x1
++
++    move v14, v15
++
++    move-object v15, v0
++
++    move/from16 v0, v19
++
++    move/from16 v19, v12
++
++    move v12, v1
++
++    move v1, v14
 +
 +    move v14, v11
 +
@@ -758,28 +740,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move/from16 v23, v13
 +
-+    move/from16 v16, v15
-+
 +    move-object/from16 v6, v17
 +
-+    move-object v15, v0
++    move v13, v4
 +
-+    move v13, v3
-+
-+    move/from16 v0, v19
-+
-+    const/4 v3, 0x1
-+
-+    move/from16 v19, v12
-+
-+    move v12, v1
-+
-+    move v1, v4
-+
-+    goto :goto_b8
++    goto :goto_b6
 +
 +    .line 84
-+    :cond_116
++    :cond_112
 +    move v1, v11
 +
 +    move v11, v10
@@ -790,7 +758,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move v1, v12
 +
-+    move v3, v13
++    move v4, v13
 +
 +    move-object v6, v14
 +
@@ -804,55 +772,53 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    add-int/lit8 v7, v7, 0x1
 +
-+    move v14, v11
++    move v3, v11
 +
 +    move v11, v10
 +
-+    move v10, v14
-+
-+    move-object v14, v6
++    move v10, v3
 +
 +    move-object/from16 v6, v17
 +
 +    move/from16 v0, v19
 +
-+    move v13, v3
++    const/4 v3, 0x1
++
++    move v13, v4
 +
 +    move/from16 v19, v12
-+
-+    const/4 v3, 0x1
 +
 +    move v12, v1
 +
 +    const/4 v1, 0x2
 +
-+    goto/16 :goto_b1
++    goto :goto_b1
 +
 +    .line 90
-+    :cond_137
-+    move v1, v11
++    :cond_131
++    move v4, v11
 +
 +    move v11, v10
 +
-+    move v10, v1
++    move v10, v4
 +
 +    move/from16 v19, v0
 +
-+    move v1, v12
-+
-+    move v3, v13
++    move v4, v13
 +
 +    move-object v6, v14
 +
 +    move-object v0, v15
 +
-+    move/from16 v15, v16
++    move v15, v1
++
++    move v1, v12
 +
 +    const/4 v2, 0x3
 +
-+    const/4 v4, 0x0
++    const/4 v3, 0x0
 +
-+    invoke-static {v6, v4, v1, v10, v2}, Ldev/denver/dressroomadvanced/DepthMesh;->blur([F[FIII)[F
++    invoke-static {v6, v3, v1, v10, v2}, Ldev/denver/dressroomadvanced/DepthMesh;->blur([F[FIII)[F
 +
 +    move-result-object v2
 +
@@ -867,7 +833,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    const/high16 v9, 0x3f800000    # 1.0f
 +
-+    if-eqz v8, :cond_22a
++    if-eqz v8, :cond_223
 +
 +    .line 94
 +    nop
@@ -880,7 +846,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    move-result-object v12
 +
 +    .line 96
-+    new-array v13, v3, [I
++    new-array v13, v4, [I
 +
 +    .line 97
 +    invoke-static {v12, v1, v10, v13}, Ldev/denver/dressroomadvanced/DepthMesh;->labelRegions([FII[I)I
@@ -897,97 +863,97 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 99
 +    const/4 v14, 0x0
 +
-+    :goto_163
-+    if-ge v14, v3, :cond_1a3
++    :goto_15c
++    if-ge v14, v4, :cond_19c
 +
 +    .line 100
 +    aget v16, v13, v14
 +
-+    if-nez v16, :cond_174
++    if-nez v16, :cond_16d
 +
 +    move/from16 v17, v5
 +
 +    move-object/from16 v16, v6
 +
-+    move-object/from16 v28, v8
++    move-object/from16 v27, v8
 +
 +    const/high16 p1, 0x40000000    # 2.0f
 +
-+    const/16 v23, 0x0
++    const/16 v26, 0x0
 +
-+    goto :goto_198
++    goto :goto_191
 +
 +    .line 101
-+    :cond_174
++    :cond_16d
 +    const/high16 p1, 0x40000000    # 2.0f
 +
-+    aget v4, v0, v14
++    aget v3, v0, v14
 +
-+    invoke-static {v4, v5}, Ljava/lang/Math;->max(FF)F
++    invoke-static {v3, v5}, Ljava/lang/Math;->max(FF)F
 +
-+    move-result v4
++    move-result v3
 +
 +    move/from16 v17, v5
 +
 +    move-object/from16 v16, v6
 +
-+    float-to-double v5, v4
++    float-to-double v5, v3
 +
 +    .line 102
-+    aget v4, v13, v14
++    aget v3, v13, v14
 +
-+    aget-wide v26, v8, v4
++    aget-wide v22, v8, v3
 +
 +    aget v15, v16, v14
 +
-+    move-object/from16 v28, v8
++    move-object/from16 v27, v8
 +
-+    const/16 v23, 0x0
++    const/16 v26, 0x0
 +
 +    float-to-double v7, v15
 +
 +    mul-double/2addr v7, v5
 +
-+    add-double v26, v26, v7
++    add-double v22, v22, v7
 +
-+    aput-wide v26, v28, v4
++    aput-wide v22, v27, v3
 +
 +    .line 103
-+    aget v4, v13, v14
++    aget v3, v13, v14
 +
-+    aget-wide v7, v12, v4
++    aget-wide v7, v12, v3
 +
 +    add-double/2addr v7, v5
 +
-+    aput-wide v7, v12, v4
++    aput-wide v7, v12, v3
 +
 +    .line 99
-+    :goto_198
++    :goto_191
 +    add-int/lit8 v14, v14, 0x1
 +
 +    move-object/from16 v6, v16
 +
 +    move/from16 v5, v17
 +
-+    move-object/from16 v8, v28
++    move-object/from16 v8, v27
 +
 +    const/16 v15, 0x90
 +
-+    goto :goto_163
++    goto :goto_15c
 +
 +    .line 105
-+    :cond_1a3
++    :cond_19c
 +    move/from16 v17, v5
 +
-+    move-object/from16 v28, v8
++    move-object/from16 v27, v8
 +
 +    const/high16 p1, 0x40000000    # 2.0f
 +
-+    const/16 v23, 0x0
++    const/16 v26, 0x0
 +
-+    new-array v4, v3, [F
++    new-array v3, v4, [F
 +
-+    new-array v5, v3, [F
++    new-array v5, v4, [F
 +
 +    .line 106
 +    nop
@@ -999,32 +965,32 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    const-wide/16 v24, 0x0
 +
-+    :goto_1b5
-+    if-ge v8, v3, :cond_1d8
++    :goto_1ae
++    if-ge v8, v4, :cond_1d1
 +
 +    .line 108
 +    aget v14, v13, v8
 +
-+    if-nez v14, :cond_1bc
++    if-nez v14, :cond_1b5
 +
-+    goto :goto_1d5
++    goto :goto_1ce
 +
 +    .line 109
-+    :cond_1bc
++    :cond_1b5
 +    aget v14, v13, v8
 +
-+    aget-wide v14, v28, v14
++    aget-wide v14, v27, v14
 +
 +    aget v16, v13, v8
 +
-+    aget-wide v26, v12, v16
++    aget-wide v22, v12, v16
 +
-+    div-double v14, v14, v26
++    div-double v14, v14, v22
 +
 +    double-to-float v14, v14
 +
 +    .line 110
-+    aput v14, v4, v8
++    aput v14, v3, v8
 +
 +    .line 111
 +    aput v9, v5, v8
@@ -1046,16 +1012,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    add-double v24, v24, v14
 +
 +    .line 107
-+    :goto_1d5
++    :goto_1ce
 +    add-int/lit8 v8, v8, 0x1
 +
-+    goto :goto_1b5
++    goto :goto_1ae
 +
 +    .line 117
-+    :cond_1d8
++    :cond_1d1
 +    const/4 v0, 0x2
 +
-+    invoke-static {v4, v5, v1, v10, v0}, Ldev/denver/dressroomadvanced/DepthMesh;->blur([F[FIII)[F
++    invoke-static {v3, v5, v1, v10, v0}, Ldev/denver/dressroomadvanced/DepthMesh;->blur([F[FIII)[F
 +
 +    move-result-object v8
 +
@@ -1067,28 +1033,28 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    move-result-object v0
 +
 +    .line 119
-+    new-array v12, v3, [F
++    new-array v12, v4, [F
 +
 +    .line 120
 +    const/4 v13, 0x0
 +
-+    :goto_1e5
-+    if-ge v13, v3, :cond_21a
++    :goto_1de
++    if-ge v13, v4, :cond_213
 +
 +    .line 121
 +    aget v14, v5, v13
 +
-+    cmpl-float v14, v14, v23
++    cmpl-float v14, v14, v26
 +
-+    if-lez v14, :cond_1f1
++    if-lez v14, :cond_1ea
 +
 +    move v14, v9
 +
-+    move/from16 v15, v23
++    move/from16 v15, v26
 +
-+    goto :goto_1ff
++    goto :goto_1f8
 +
-+    :cond_1f1
++    :cond_1ea
 +    aget v14, v0, v13
 +
 +    mul-float v14, v14, p1
@@ -1097,34 +1063,34 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v14
 +
-+    move/from16 v15, v23
++    move/from16 v15, v26
 +
 +    invoke-static {v15, v14}, Ljava/lang/Math;->max(FF)F
 +
 +    move-result v14
 +
 +    .line 122
-+    :goto_1ff
++    :goto_1f8
 +    aget v16, v5, v13
 +
 +    cmpl-float v16, v16, v15
 +
-+    if-lez v16, :cond_208
++    if-lez v16, :cond_201
 +
-+    aget v15, v4, v13
++    aget v15, v3, v13
 +
-+    goto :goto_20a
++    goto :goto_203
 +
-+    :cond_208
++    :cond_201
 +    aget v15, v8, v13
 +
 +    .line 123
-+    :goto_20a
++    :goto_203
 +    aget v16, v2, v13
 +
-+    aget v20, v2, v13
++    aget v18, v2, v13
 +
-+    sub-float v15, v15, v20
++    sub-float v15, v15, v18
 +
 +    mul-float/2addr v15, v14
 +
@@ -1135,17 +1101,17 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 120
 +    add-int/lit8 v13, v13, 0x1
 +
-+    const/16 v23, 0x0
++    const/16 v26, 0x0
 +
-+    goto :goto_1e5
++    goto :goto_1de
 +
 +    .line 125
-+    :cond_21a
++    :cond_213
 +    const-wide/high16 v2, 0x4010000000000000L    # 4.0
 +
 +    cmpl-double v0, v24, v2
 +
-+    if-lez v0, :cond_226
++    if-lez v0, :cond_21f
 +
 +    div-double v6, v6, v24
 +
@@ -1153,21 +1119,21 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    sub-float v0, v0, v19
 +
-+    goto :goto_227
++    goto :goto_220
 +
-+    :cond_226
++    :cond_21f
 +    const/4 v0, 0x0
 +
 +    .line 126
-+    :goto_227
++    :goto_220
 +    move-object v4, v5
 +
 +    move-object v2, v12
 +
-+    goto :goto_231
++    goto :goto_22a
 +
 +    .line 93
-+    :cond_22a
++    :cond_223
 +    move/from16 v17, v5
 +
 +    const/high16 p1, 0x40000000    # 2.0f
@@ -1179,7 +1145,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    const/4 v0, 0x0
 +
 +    .line 128
-+    :goto_231
++    :goto_22a
 +    new-instance v3, Ldev/denver/dressroomadvanced/DepthMesh;
 +
 +    const/16 v15, 0x90
@@ -1187,7 +1153,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {v3, v15, v11, v0}, Ldev/denver/dressroomadvanced/DepthMesh;-><init>(IIF)V
 +
 +    .line 129
-+    if-eqz v4, :cond_240
++    if-eqz v4, :cond_239
 +
 +    invoke-static {v4, v15, v11}, Ldev/denver/dressroomadvanced/DepthMesh;->subjectTriangles([FII)[S
 +
@@ -1196,22 +1162,26 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    iput-object v0, v3, Ldev/denver/dressroomadvanced/DepthMesh;->subjectIndices:[S
 +
 +    .line 130
-+    :cond_240
++    :cond_239
 +    const/4 v0, 0x0
 +
-+    :goto_241
-+    if-ge v0, v10, :cond_294
++    :goto_23a
++    if-ge v0, v10, :cond_291
 +
 +    .line 131
 +    const/4 v5, 0x0
 +
-+    :goto_244
-+    if-ge v5, v1, :cond_28f
++    :goto_23d
++    if-ge v5, v1, :cond_28a
 +
 +    .line 132
 +    int-to-float v6, v5
 +
-+    div-float v6, v6, v18
++    const/16 v15, 0x90
++
++    int-to-float v7, v15
++
++    div-float/2addr v6, v7
 +
 +    int-to-float v7, v0
 +
@@ -1243,9 +1213,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v6
 +
-+    const/4 v15, 0x0
++    const/4 v7, 0x0
 +
-+    invoke-static {v15, v6}, Ljava/lang/Math;->max(FF)F
++    invoke-static {v7, v6}, Ljava/lang/Math;->max(FF)F
 +
 +    move-result v6
 +
@@ -1261,7 +1231,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    mul-float/2addr v7, v8
 +
 +    .line 138
-+    if-eqz v4, :cond_27e
++    if-eqz v4, :cond_279
 +
 +    mul-int/lit16 v6, v0, 0x91
 +
@@ -1269,22 +1239,22 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    aget v6, v4, v6
 +
-+    const/16 v23, 0x0
++    const/16 v26, 0x0
 +
-+    cmpl-float v6, v6, v23
++    cmpl-float v6, v6, v26
 +
-+    if-lez v6, :cond_280
++    if-lez v6, :cond_27b
 +
 +    move v7, v9
 +
-+    goto :goto_280
++    goto :goto_27b
 +
-+    :cond_27e
-+    const/16 v23, 0x0
++    :cond_279
++    const/16 v26, 0x0
 +
 +    .line 139
-+    :cond_280
-+    :goto_280
++    :cond_27b
++    :goto_27b
 +    iget-object v6, v3, Ldev/denver/dressroomadvanced/DepthMesh;->weights:[F
 +
 +    mul-int/lit16 v8, v0, 0x91
@@ -1302,22 +1272,24 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 131
 +    add-int/lit8 v5, v5, 0x1
 +
-+    goto :goto_244
++    goto :goto_23d
 +
 +    .line 130
-+    :cond_28f
-+    const/16 v23, 0x0
++    :cond_28a
++    const/16 v15, 0x90
++
++    const/16 v26, 0x0
 +
 +    add-int/lit8 v0, v0, 0x1
 +
-+    goto :goto_241
++    goto :goto_23a
 +
 +    .line 141
-+    :cond_294
++    :cond_291
 +    return-object v3
 +
 +    .line 60
-+    :cond_295
++    :cond_292
 +    new-instance v0, Ljava/lang/IllegalArgumentException;
 +
 +    const-string v1, "Invalid live depth map"
@@ -2345,22 +2317,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$0.smali
-@@ -0,0 +1,36 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$0;
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda0.smali
+@@ -0,0 +1,28 @@
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda0;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
 +.implements Landroid/view/Choreographer$FrameCallback;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Ldev/denver/dressroomadvanced/NativeWallpaper;"
-+    method = "lambda$scheduleRedraw$4"
-+    proto = "(J)V"
-+.end annotation
 +
 +
 +# direct methods
@@ -2380,6 +2344,197 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    .line 0
 +    invoke-static {p1, p2}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$scheduleRedraw$4(J)V
++
++    return-void
++.end method
+--- /dev/null
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda1.smali
+@@ -0,0 +1,28 @@
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda1;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# direct methods
++.method public synthetic constructor <init>()V
++    .registers 1
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 1
++
++    .line 0
++    invoke-static {}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$publish$5()V
++
++    return-void
++.end method
+--- /dev/null
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2.smali
+@@ -0,0 +1,54 @@
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# instance fields
++.field public final synthetic f$0:Landroid/content/Context;
++
++.field public final synthetic f$1:I
++
++.field public final synthetic f$2:I
++
++.field public final synthetic f$3:Ljava/lang/String;
++
++
++# direct methods
++.method public synthetic constructor <init>(Landroid/content/Context;IILjava/lang/String;)V
++    .registers 5
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;->f$0:Landroid/content/Context;
++
++    iput p2, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;->f$1:I
++
++    iput p3, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;->f$2:I
++
++    iput-object p4, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;->f$3:Ljava/lang/String;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 5
++
++    .line 0
++    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;->f$0:Landroid/content/Context;
++
++    iget v1, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;->f$1:I
++
++    iget v2, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;->f$2:I
++
++    iget-object v3, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;->f$3:Ljava/lang/String;
++
++    invoke-static {v0, v1, v2, v3}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$requestProfile$3(Landroid/content/Context;IILjava/lang/String;)V
++
++    return-void
++.end method
+--- /dev/null
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda3.smali
+@@ -0,0 +1,36 @@
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda3;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# instance fields
++.field public final synthetic f$0:Landroid/content/Context;
++
++
++# direct methods
++.method public synthetic constructor <init>(Landroid/content/Context;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda3;->f$0:Landroid/content/Context;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda3;->f$0:Landroid/content/Context;
++
++    invoke-static {v0}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$requestProfile$2(Landroid/content/Context;)V
++
++    return-void
++.end method
+--- /dev/null
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda4.smali
+@@ -0,0 +1,30 @@
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda4;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/util/concurrent/ThreadFactory;
++
++
++# direct methods
++.method public synthetic constructor <init>()V
++    .registers 1
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final newThread(Ljava/lang/Runnable;)Ljava/lang/Thread;
++    .registers 2
++
++    .line 0
++    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$static$0(Ljava/lang/Runnable;)Ljava/lang/Thread;
++
++    move-result-object p1
++
++    return-object p1
++.end method
+--- /dev/null
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda5.smali
+@@ -0,0 +1,28 @@
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda5;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# direct methods
++.method public synthetic constructor <init>()V
++    .registers 1
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 1
++
++    .line 0
++    invoke-static {}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$static$1()V
 +
 +    return-void
 +.end method
@@ -2661,237 +2816,6 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$4.smali
-@@ -0,0 +1,36 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$4;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Ldev/denver/dressroomadvanced/NativeWallpaper;"
-+    method = "lambda$publish$5"
-+    proto = "()V"
-+.end annotation
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>()V
-+    .registers 1
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .registers 1
-+
-+    .line 0
-+    invoke-static {}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$publish$5()V
-+
-+    return-void
-+.end method
---- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$5.smali
-@@ -0,0 +1,62 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$5;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Ldev/denver/dressroomadvanced/NativeWallpaper;"
-+    method = "lambda$requestProfile$3"
-+    proto = "(Landroid/content/Context;IILjava/lang/String;)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Landroid/content/Context;
-+
-+.field public final synthetic f$1:I
-+
-+.field public final synthetic f$2:I
-+
-+.field public final synthetic f$3:Ljava/lang/String;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Landroid/content/Context;IILjava/lang/String;)V
-+    .registers 5
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$5;->f$0:Landroid/content/Context;
-+
-+    iput p2, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$5;->f$1:I
-+
-+    iput p3, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$5;->f$2:I
-+
-+    iput-object p4, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$5;->f$3:Ljava/lang/String;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .registers 5
-+
-+    .line 0
-+    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$5;->f$0:Landroid/content/Context;
-+
-+    iget v1, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$5;->f$1:I
-+
-+    iget v2, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$5;->f$2:I
-+
-+    iget-object v3, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$5;->f$3:Ljava/lang/String;
-+
-+    invoke-static {v0, v1, v2, v3}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$requestProfile$3(Landroid/content/Context;IILjava/lang/String;)V
-+
-+    return-void
-+.end method
---- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$6.smali
-@@ -0,0 +1,44 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$6;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Ldev/denver/dressroomadvanced/NativeWallpaper;"
-+    method = "lambda$requestProfile$2"
-+    proto = "(Landroid/content/Context;)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Landroid/content/Context;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Landroid/content/Context;)V
-+    .registers 2
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$6;->f$0:Landroid/content/Context;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .registers 2
-+
-+    .line 0
-+    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeWallpaper$6;->f$0:Landroid/content/Context;
-+
-+    invoke-static {v0}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$requestProfile$2(Landroid/content/Context;)V
-+
-+    return-void
-+.end method
---- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$7.smali
-@@ -0,0 +1,38 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$7;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/util/concurrent/ThreadFactory;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Ldev/denver/dressroomadvanced/NativeWallpaper;"
-+    method = "lambda$static$0"
-+    proto = "(Ljava/lang/Runnable;)Ljava/lang/Thread;"
-+.end annotation
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>()V
-+    .registers 1
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final newThread(Ljava/lang/Runnable;)Ljava/lang/Thread;
-+    .registers 2
-+
-+    .line 0
-+    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$static$0(Ljava/lang/Runnable;)Ljava/lang/Thread;
-+
-+    move-result-object p1
-+
-+    return-object p1
-+.end method
---- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$8.smali
-@@ -0,0 +1,36 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeWallpaper$8;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Ldev/denver/dressroomadvanced/NativeWallpaper;"
-+    method = "lambda$static$1"
-+    proto = "()V"
-+.end annotation
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>()V
-+    .registers 1
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .registers 1
-+
-+    .line 0
-+    invoke-static {}, Ldev/denver/dressroomadvanced/NativeWallpaper;->lambda$static$1()V
-+
-+    return-void
-+.end method
---- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper$Pass.smali
 @@ -0,0 +1,47 @@
 +.class final Ldev/denver/dressroomadvanced/NativeWallpaper$Pass;
@@ -3023,7 +2947,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 --- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/NativeWallpaper.smali
-@@ -0,0 +1,3568 @@
+@@ -0,0 +1,3566 @@
 +.class public final Ldev/denver/dressroomadvanced/NativeWallpaper;
 +.super Ljava/lang/Object;
 +.source "NativeWallpaper.java"
@@ -3274,9 +3198,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    sput-object v0, Ldev/denver/dressroomadvanced/NativeWallpaper;->main:Landroid/os/Handler;
 +
 +    .line 49
-+    new-instance v0, Ldev/denver/dressroomadvanced/NativeWallpaper$7;
++    new-instance v0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda4;
 +
-+    invoke-direct {v0}, Ldev/denver/dressroomadvanced/NativeWallpaper$7;-><init>()V
++    invoke-direct {v0}, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda4;-><init>()V
 +
 +    invoke-static {v0}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor(Ljava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ExecutorService;
 +
@@ -3329,9 +3253,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    sput-object v0, Ldev/denver/dressroomadvanced/NativeWallpaper;->meshPaint:Landroid/graphics/Paint;
 +
 +    .line 73
-+    new-instance v0, Ldev/denver/dressroomadvanced/NativeWallpaper$8;
++    new-instance v0, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda5;
 +
-+    invoke-direct {v0}, Ldev/denver/dressroomadvanced/NativeWallpaper$8;-><init>()V
++    invoke-direct {v0}, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda5;-><init>()V
 +
 +    sput-object v0, Ldev/denver/dressroomadvanced/NativeWallpaper;->settled:Ljava/lang/Runnable;
 +
@@ -4420,9 +4344,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    sget-object p1, Ldev/denver/dressroomadvanced/NativeWallpaper;->main:Landroid/os/Handler;
 +
-+    new-instance p3, Ldev/denver/dressroomadvanced/NativeWallpaper$6;
++    new-instance p3, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda3;
 +
-+    invoke-direct {p3, p0}, Ldev/denver/dressroomadvanced/NativeWallpaper$6;-><init>(Landroid/content/Context;)V
++    invoke-direct {p3, p0}, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda3;-><init>(Landroid/content/Context;)V
 +
 +    invoke-virtual {p1, p3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +
@@ -4451,7 +4375,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 +
 +.method static synthetic lambda$scheduleRedraw$4(J)V
-+    .registers 6
++    .registers 5
 +
 +    .line 456
 +    const/4 p0, 0x0
@@ -4475,7 +4399,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_start_c
 +    sget-object v0, Ldev/denver/dressroomadvanced/NativeWallpaper;->engineDraw:Ljava/lang/reflect/Method;
 +
-+    if-nez v0, :cond_37
++    if-nez v0, :cond_36
 +
 +    .line 461
 +    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -4507,13 +4431,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 464
 +    const-string v1, "b"
 +
-+    const/4 v2, 0x1
++    const-class v2, Landroid/view/SurfaceHolder;
 +
-+    new-array v2, v2, [Ljava/lang/Class;
++    filled-new-array {v2}, [Ljava/lang/Class;
 +
-+    const-class v3, Landroid/view/SurfaceHolder;
-+
-+    aput-object v3, v2, p0
++    move-result-object v2
 +
 +    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
@@ -4522,7 +4444,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    sput-object v0, Ldev/denver/dressroomadvanced/NativeWallpaper;->engineDraw:Ljava/lang/reflect/Method;
 +
 +    .line 466
-+    :cond_37
++    :cond_36
 +    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
 +    sget-object v1, Ldev/denver/dressroomadvanced/NativeWallpaper;->engineReady:Ljava/lang/reflect/Method;
@@ -4537,12 +4459,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v0
 +
-+    if-nez v0, :cond_48
++    if-nez v0, :cond_47
 +
 +    return-void
 +
 +    .line 467
-+    :cond_48
++    :cond_47
 +    sget-object v0, Ldev/denver/dressroomadvanced/NativeWallpaper;->engineHolder:Ljava/lang/reflect/Method;
 +
 +    new-array p0, p0, [Ljava/lang/Object;
@@ -4552,7 +4474,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    move-result-object p0
 +
 +    .line 468
-+    if-eqz p0, :cond_5b
++    if-eqz p0, :cond_5a
 +
 +    sget-object v0, Ldev/denver/dressroomadvanced/NativeWallpaper;->engineDraw:Ljava/lang/reflect/Method;
 +
@@ -4561,16 +4483,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    move-result-object p0
 +
 +    invoke-virtual {v0, p1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-+    :try_end_5b
-+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_c .. :try_end_5b} :catch_5c
-+    .catch Ljava/lang/RuntimeException; {:try_start_c .. :try_end_5b} :catch_5c
++    :try_end_5a
++    .catch Ljava/lang/ReflectiveOperationException; {:try_start_c .. :try_end_5a} :catch_5b
++    .catch Ljava/lang/RuntimeException; {:try_start_c .. :try_end_5a} :catch_5b
 +
 +    .line 472
-+    :cond_5b
-+    goto :goto_6c
++    :cond_5a
++    goto :goto_6b
 +
 +    .line 469
-+    :catch_5c
++    :catch_5b
 +    move-exception p0
 +
 +    .line 470
@@ -4590,7 +4512,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    sput-object p0, Ldev/denver/dressroomadvanced/NativeWallpaper;->liveEngine:Ljava/lang/ref/WeakReference;
 +
 +    .line 473
-+    :goto_6c
++    :goto_6b
 +    return-void
 +.end method
 +
@@ -5187,9 +5109,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_start_31
 +    sget-object p0, Ldev/denver/dressroomadvanced/NativeWallpaper;->main:Landroid/os/Handler;
 +
-+    new-instance v1, Ldev/denver/dressroomadvanced/NativeWallpaper$4;
++    new-instance v1, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda1;
 +
-+    invoke-direct {v1}, Ldev/denver/dressroomadvanced/NativeWallpaper$4;-><init>()V
++    invoke-direct {v1}, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda1;-><init>()V
 +
 +    invoke-virtual {p0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +    :try_end_3b
@@ -5553,9 +5475,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 317
 +    sget-object v1, Ldev/denver/dressroomadvanced/NativeWallpaper;->loader:Ljava/util/concurrent/ExecutorService;
 +
-+    new-instance v2, Ldev/denver/dressroomadvanced/NativeWallpaper$5;
++    new-instance v2, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;
 +
-+    invoke-direct {v2, p0, p1, p2, v0}, Ldev/denver/dressroomadvanced/NativeWallpaper$5;-><init>(Landroid/content/Context;IILjava/lang/String;)V
++    invoke-direct {v2, p0, p1, p2, v0}, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda2;-><init>(Landroid/content/Context;IILjava/lang/String;)V
 +
 +    invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 +
@@ -5595,9 +5517,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    new-instance v1, Ldev/denver/dressroomadvanced/NativeWallpaper$0;
++    new-instance v1, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda0;
 +
-+    invoke-direct {v1}, Ldev/denver/dressroomadvanced/NativeWallpaper$0;-><init>()V
++    invoke-direct {v1}, Ldev/denver/dressroomadvanced/NativeWallpaper$$ExternalSyntheticLambda0;-><init>()V
 +
 +    invoke-virtual {v0, v1}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
 +
@@ -7419,9 +7341,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$0.smali
++++ b/smali_classes4/dev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$$ExternalSyntheticRecord0.smali
 @@ -0,0 +1,76 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$0;
++.class public final synthetic Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$$ExternalSyntheticRecord0;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -7498,9 +7420,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return p0
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$1.smali
++++ b/smali_classes4/dev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$$ExternalSyntheticRecord1.smali
 @@ -0,0 +1,93 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$1;
++.class public final synthetic Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$$ExternalSyntheticRecord1;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -8051,7 +7973,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    iget v10, p0, Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame;->subjectOffsetY:F
 +
-+    invoke-static/range {v0 .. v10}, Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$0;->m(IIIIIFFFFFF)I
++    invoke-static/range {v0 .. v10}, Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$$ExternalSyntheticRecord0;->m(IIIIIFFFFFF)I
 +
 +    move-result v0
 +
@@ -8142,7 +8064,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    const-string v2, "revision;wallpaper;which;width;height;scaleX;scaleY;offsetX;offsetY;subjectOffsetX;subjectOffsetY"
 +
-+    invoke-static {v0, v1, v2}, Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$1;->m([Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0, v1, v2}, Ldev/denver/dressroomadvanced/WallpaperMotionPacket$Frame$$ExternalSyntheticRecord1;->m([Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v0
 +
