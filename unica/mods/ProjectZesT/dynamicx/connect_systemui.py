@@ -72,6 +72,28 @@ def main() -> int:
     app_smali.write_text(txt)
     print(f"  - Hooked {app_smali.relative_to(sysui)}#onCreate")
 
+    # 1b. Hide Samsung status bar Now Bar chip whenever Dynamic Island is enabled
+    oa_smali = find_smali(sysui, "com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController.smali")
+    if oa_smali:
+        oa_txt = oa_smali.read_text()
+        if "zest_nowbar_allow" not in oa_txt:
+            oa_m = re.search(
+                r'(^\.method public final updateParentViewVisibility\(Z\)V\n.*?const/4 v2, 0x0\n)',
+                oa_txt,
+                re.M | re.S,
+            )
+            if oa_m:
+                inject = (
+                    "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_nowbar_allow\n\n"
+                    "    goto :cond_0\n\n"
+                    "    :zest_nowbar_allow\n"
+                )
+                oa_txt = oa_txt[:oa_m.end()] + inject + oa_txt[oa_m.end():]
+                oa_smali.write_text(oa_txt)
+                print(f"  - Hooked {oa_smali.relative_to(sysui)}#updateParentViewVisibility (hide Now Bar when Dynamic Island ON)")
+
     # 2. Void method / constructor hooks
     hooks = [
         (

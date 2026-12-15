@@ -1,8 +1,14 @@
-# ProjectZesT 4GB / 6GB RAM & zRAM VM Optimization
+# ProjectZesT 4GB / 6GB RAM, zRAM & Battery VM Optimization
 on property:sys.boot_completed=1
-    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/swappiness 130
     write /proc/sys/vm/page-cluster 0
-    write /proc/sys/vm/vfs_cache_pressure 100
+    write /proc/sys/vm/vfs_cache_pressure 130
     write /proc/sys/vm/watermark_scale_factor 125
     write /proc/sys/vm/dirty_ratio 15
     write /proc/sys/vm/dirty_background_ratio 5
+    write /proc/sys/vm/dirty_expire_centisecs 3000
+    write /proc/sys/vm/dirty_writeback_centisecs 1500
+    write /proc/sys/vm/stat_interval 15
+    write /proc/sys/vm/min_free_kbytes 16384
+    exec_background -- /system/bin/cmd device_config put activity_manager max_cached_processes 16
+    exec_background -- /system/bin/cmd device_config put activity_manager max_phantom_processes 16
