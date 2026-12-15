@@ -85,6 +85,10 @@
     .line 245
     iget-object p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$3;->val$sb:Landroidx/preference/SeekBarPreference;
 
+    const/4 v0, 0x0
+
+    invoke-virtual {p2, p1, v0}, Landroidx/preference/SeekBarPreference;->setValueInternal(IZ)V
+
     iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$3;->val$suffix:Ljava/lang/String;
 
     new-instance v1, Ljava/lang/StringBuilder;

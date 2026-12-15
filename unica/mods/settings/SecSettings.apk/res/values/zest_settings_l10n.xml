@@ -203,4 +203,6 @@
     <string name="zest_cc_glass_clarity_summary">Adjust transparency and frost intensity of Control Center tiles</string>
     <string name="zest_cc_legacy_motion_title">Classic Motion</string>
     <string name="zest_cc_legacy_motion_summary">Use classic lighter panel transition instead of elastic spring</string>
+    <string name="zest_di_reset_title">Reset to default</string>
+    <string name="zest_di_reset_summary">Restore all Dynamic Island size, position, and plugin settings to default</string>
 </resources>

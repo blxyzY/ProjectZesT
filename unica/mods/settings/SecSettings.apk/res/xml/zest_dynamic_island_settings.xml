@@ -67,4 +67,8 @@
         <SecPreference android:persistent="false" android:title="@string/zest_di_p_sports_title" android:key="plugin_sports_enabled" android:summary="@string/zest_di_p_sports_summary" />
         <SecPreference android:persistent="false" android:title="@string/zest_di_p_custom_title" android:key="plugin_custom_enabled" android:summary="@string/zest_di_p_custom_summary" />
     </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="@string/zest_di_reset_title">
+        <SecPreference android:persistent="false" android:title="@string/zest_di_reset_title" android:key="zest_di_reset_defaults" android:summary="@string/zest_di_reset_summary" />
+    </SecPreferenceCategory>
 </PreferenceScreen>
