@@ -17,55 +17,10 @@ on:
           - full
           - incremental
           - both
-      prev_target_files_tag:
-        description: 'GitHub Release tag containing previous target_files (for incremental). Leave empty to auto-derive "target-files-<device>" per device.'
-        required: false
-        default: ''
-        type: string
-      save_target_files:
-        description: 'Save target_files.zip to rolling tag for future incremental OTA'
-        required: false
-        default: true
-        type: boolean
-      release_tag:
-        description: 'Release tag. Leave empty for an auto-generated per-device tag. If set, the device codename is still appended so multiple devices never collide.'
-        required: false
-        default: ''
-        type: string
-      rom_version:
-        description: 'Display ROM version'
-        required: false
-        default: ''
-        type: string
-      oneui_title:
-        description: 'One UI gradient header title in Updater'
-        required: false
-        default: 'One UI 9'
-        type: string
-      oneui_version:
-        description: 'One UI version shown in Update information'
-        required: false
-        default: '9'
-        type: string
-      android_version:
-        description: 'Android version shown in Update information'
-        required: false
-        default: '17'
-        type: string
       changelog:
         description: 'Changelog items separated by semicolon (;)'
         required: false
         default: ''
-        type: string
-      ota_repo:
-        description: 'Repository'
-        required: false
-        default: 'blxyzY/static_resources'
-        type: string
-      ota_branch:
-        description: 'Branch in ota_repo'
-        required: false
-        default: 'seventeen'
         type: string
 
 jobs:
@@ -274,10 +229,7 @@ jobs:
           PREV_DIR="$RUNNER_TEMP/prev_target_files"
           mkdir -p "$PREV_DIR"
 
-          TAG="${{ inputs.prev_target_files_tag }}"
-          if [ -z "$TAG" ]; then
-            TAG="target-files-${{ matrix.target }}"
-          fi
+          TAG="target-files-${{ matrix.target }}"
           echo "Downloading previous target_files from release tag: $TAG"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             if [ "${{ inputs.ota_mode }}" = "both" ]; then
@@ -388,7 +340,7 @@ jobs:
       - name: Upload OTA zip to Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ProjectZesT-${{ matrix.target }}-${{ inputs.rom_version || env.BUILD_VER }}
+          name: ProjectZesT-${{ matrix.target }}-${{ env.BUILD_VER }}
           path: |
             ${{ env.FULL_ZIP }}
             ${{ env.INC_ZIP }}
@@ -406,12 +358,7 @@ jobs:
 
           SHORT_SHA="${GITHUB_SHA::7}"
           DATE_STR="$(date -u +%Y%m%d)"
-          TAG="${{ inputs.release_tag }}"
-          if [ -z "$TAG" ]; then
-            TAG="ProjectZesT-${{ matrix.target }}-${DATE_STR}-${SHORT_SHA}"
-          else
-            TAG="${TAG}-${{ matrix.target }}"
-          fi
+          TAG="ProjectZesT-${{ matrix.target }}-${DATE_STR}-${SHORT_SHA}"
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
 
           MAX_BYTES=$((1900 * 1024 * 1024))
@@ -472,8 +419,7 @@ jobs:
             echo "INC_URL=$INC_URL" >> "$GITHUB_ENV"
           fi
 
-          DISPLAY_VER="${{ inputs.rom_version }}"
-          [ -z "$DISPLAY_VER" ] && DISPLAY_VER="$BUILD_VER"
+          DISPLAY_VER="$BUILD_VER"
           echo "DISPLAY_VER=$DISPLAY_VER" >> "$GITHUB_ENV"
 
           NOTES="ProjectZesT ${DISPLAY_VER} (${{ matrix.target }}) — OTA mode: ${{ inputs.ota_mode }}\nSHA-256 (${OTA_FILENAME}): \`${OTA_SHA256}\`"
@@ -489,7 +435,6 @@ jobs:
           rm -rf "$STAGE" "${FULL_ZIP:-}" "${INC_ZIP:-}"
 
       - name: Save target_files.zip for future incremental OTAs
-        if: inputs.save_target_files == true
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -523,12 +468,12 @@ jobs:
         shell: bash
         env:
           OTA_TOKEN: ${{ secrets.STATIC_RESOURCES_TOKEN }}
-          OTA_REPO: ${{ inputs.ota_repo }}
-          OTA_BRANCH: ${{ inputs.ota_branch }}
+          OTA_REPO: blxyzY/static_resources
+          OTA_BRANCH: seventeen
           TARGET_DEV: ${{ matrix.target }}
-          ONEUI_TITLE: ${{ inputs.oneui_title }}
-          ONEUI_VER: ${{ inputs.oneui_version }}
-          ANDROID_VER: ${{ inputs.android_version }}
+          ONEUI_TITLE: One UI 9
+          ONEUI_VER: '9'
+          ANDROID_VER: '17'
           CHANGELOG_RAW: ${{ inputs.changelog }}
         run: |
           set -euo pipefail
