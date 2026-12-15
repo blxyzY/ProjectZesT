@@ -75,6 +75,13 @@ final class NativeClockPanel {
     private int initialBlurRadius = 200;
     private float blurVisibility = -1f;
     private float initialBlurVisibility = -1f;
+    private float clockScale = 0f;
+    private float initialClockScale = 0f;
+    private float clockStretchY = 1f;
+    private float initialClockStretchY = 1f;
+    private View stretchHandle;
+    private View stretchHandleTarget;
+    private View.OnLayoutChangeListener stretchLayoutSync;
     private boolean depthEnabled, initialDepthEnabled;
     private boolean depthOwnsManual, initialDepthOwnsManual;
     private boolean experimentalLiveEffect, initialExperimentalLiveEffect;
@@ -306,6 +313,27 @@ final class NativeClockPanel {
                     EditorLiveDepth.setStrength(liveEffectStrength);
                     depthMask = initialDepthMask = saved.getByteArray("depthMask");
                     startSavedLiveEffect(saved);
+                    float savedScale = saved.getFloat("clockScale", 0f);
+                    if (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f) {
+                        clockScale = initialClockScale = savedScale;
+                        if (bool(data, "isEditableScale")) {
+                            try {
+                                float curScale = number(data, "getScale").floatValue();
+                                if (!Float.isFinite(curScale) || Math.abs(curScale - savedScale) > 0.005f) {
+                                    resize(data, savedScale);
+                                }
+                            } catch (Exception ignored) {
+                            }
+                        }
+                    } else {
+                        float cur = number(data, "getScale").floatValue();
+                        clockScale = initialClockScale = (Float.isFinite(cur) && cur >= 0.5f) ? cur : 1f;
+                    }
+                    float savedStretchY = saved.getFloat("clockStretchY", 1f);
+                    clockStretchY = initialClockStretchY =
+                            (Float.isFinite(savedStretchY) && savedStretchY >= 1.0f && savedStretchY <= 2.5f)
+                                    ? savedStretchY
+                                    : 1f;
                     font = Reflect.call(data, "getClockFontData");
                     if (FontAxisSettings.nativeStretch(saved)
                             && saved.getBoolean("manual")
@@ -335,6 +363,9 @@ final class NativeClockPanel {
                     depthOwnsManual = initialDepthOwnsManual = false;
                     depthMask = initialDepthMask = null;
                     manualProgress = null;
+                    float cur = number(data, "getScale").floatValue();
+                    clockScale = initialClockScale = (Float.isFinite(cur) && cur >= 0.5f) ? cur : 1f;
+                    clockStretchY = initialClockStretchY = 1f;
                     module.forceBlurTypes.remove(newType);
                 }
                 if (renderer instanceof View && hasInterface("ClockBlurExtension"))
@@ -378,15 +409,23 @@ final class NativeClockPanel {
             if (weatherJob == null) weatherPreference = null;
             if (followDisplayFont || !fontFile.isEmpty()) suppressImportedStretch(data);
             updateDepthPreview(data);
+            if (renderer instanceof View clockView) {
+                applyEditorClockTransform(clockView, data);
+                attachDragStretchHandle(clockView);
+            }
             Object color = Reflect.call(data, "getClockColorData");
             Object shadow = Reflect.call(color, "getClockShadowStyle");
             section("Size & position");
             boolean editable = bool(data, "isEditableScale");
             float min = number(data, "getMinScale").floatValue();
-            float max = number(data, "getMaxScale").floatValue();
-            float scale = number(data, "getScale").floatValue();
+            float max = Math.max(number(data, "getMaxScale").floatValue(), 2.2f);
+            float scale = (clockScale >= 0.5f && clockScale <= 2.5f) ? clockScale : number(data, "getScale").floatValue();
             if (editable && Float.isFinite(min) && Float.isFinite(max) && max > min) {
-                slider("Clock size", min, max, scale, true, v -> edit("scale", d -> resize(d, v)));
+                slider("Clock size", min, max, scale, true, v -> {
+                    clockScale = v;
+                    edit("scale", d -> resize(d, v));
+                    if (renderer instanceof View clockView) applyEditorClockTransform(clockView, data());
+                });
             }
             if (bool(data, "isEditablePosition")) {
                 int width = context.getResources().getDisplayMetrics().widthPixels;
@@ -677,7 +716,6 @@ final class NativeClockPanel {
                 if (!bool(data, "isWeatherLocationExist"))
                     label("Add a city in Samsung Weather to show weather information.", 12, false);
             }
-            buildStretch(data, font);
             section("Restore");
             TextView reset =
                     action(
@@ -699,6 +737,8 @@ final class NativeClockPanel {
                             forceBlur = initialForceBlur;
                             blurRadius = initialBlurRadius;
                             blurVisibility = initialBlurVisibility;
+                            clockScale = initialClockScale;
+                            clockStretchY = initialClockStretchY;
                             depthEnabled = initialDepthEnabled;
                             depthOwnsManual = initialDepthOwnsManual;
                             depthMask = initialDepthMask;
@@ -839,6 +879,209 @@ final class NativeClockPanel {
                                         blurVisibility);
                         });
         visibility[0].setEnabled(custom);
+    }
+
+    private void applyEditorClockTransform(View clock, Object data) {
+        if (clock == null) return;
+        try {
+            float curScale = 1f;
+            if (data != null) {
+                float ds = number(data, "getScale").floatValue();
+                if (Float.isFinite(ds) && ds > 0.05f) curScale = ds;
+            }
+            float targetScale = (Float.isFinite(clockScale) && clockScale >= 0.5f && clockScale <= 2.5f)
+                    ? clockScale
+                    : curScale;
+            float ratioX = targetScale / curScale;
+            float stretchY = (Float.isFinite(clockStretchY) && clockStretchY >= 1.0f && clockStretchY <= 2.5f)
+                    ? clockStretchY
+                    : 1.0f;
+            float ratioY = ratioX * stretchY;
+            if (clock.getWidth() > 0) clock.setPivotX(clock.getWidth() * 0.5f);
+            clock.setPivotY(0f);
+            clock.setScaleX(ratioX);
+            clock.setScaleY(ratioY);
+            android.view.ViewParent p = clock.getParent();
+            for (int depth = 0; depth < 3 && p instanceof android.view.ViewGroup vg; depth++) {
+                vg.setClipChildren(false);
+                vg.setClipToPadding(false);
+                p = vg.getParent();
+            }
+            positionStretchHandle(clock);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void removeStretchHandle() {
+        if (stretchHandleTarget != null && stretchLayoutSync != null) {
+            stretchHandleTarget.removeOnLayoutChangeListener(stretchLayoutSync);
+        }
+        stretchLayoutSync = null;
+        stretchHandleTarget = null;
+        if (stretchHandle != null) {
+            android.view.ViewParent p = stretchHandle.getParent();
+            if (p instanceof android.view.ViewGroup vg) vg.removeView(stretchHandle);
+            stretchHandle = null;
+        }
+    }
+
+    private void positionStretchHandle(View clock) {
+        if (stretchHandle == null || clock == null || !clock.isAttachedToWindow()) return;
+        android.view.ViewParent parent = stretchHandle.getParent();
+        if (!(parent instanceof View parentView)) return;
+        int[] clockLoc = new int[2];
+        int[] parentLoc = new int[2];
+        clock.getLocationInWindow(clockLoc);
+        parentView.getLocationInWindow(parentLoc);
+        float visualW = clock.getWidth() * Math.max(0.5f, clock.getScaleX());
+        float visualH = clock.getHeight() * Math.max(0.5f, clock.getScaleY());
+        float density = context.getResources().getDisplayMetrics().density;
+        float handleW = 72f * density;
+        float handleH = 32f * density;
+        float x = (clockLoc[0] - parentLoc[0]) + (visualW - handleW) * 0.5f;
+        float y = (clockLoc[1] - parentLoc[1]) + visualH - (handleH * 0.35f);
+        stretchHandle.setX(x);
+        stretchHandle.setY(y);
+        stretchHandle.setVisibility(root.isAttachedToWindow() ? View.VISIBLE : View.GONE);
+    }
+
+    @SuppressWarnings("unchecked")
+    private void attachDragStretchHandle(View clock) {
+        if (clock == null) return;
+        if (stretchHandle != null && stretchHandleTarget == clock && stretchHandle.isAttachedToWindow()) {
+            positionStretchHandle(clock);
+            return;
+        }
+        removeStretchHandle();
+        try {
+            Object owner = binding.activity(controller);
+            if (!(owner instanceof android.app.Activity activity)) return;
+            android.view.ViewGroup host = activity.findViewById(android.R.id.content);
+            if (host == null) return;
+            float density = context.getResources().getDisplayMetrics().density;
+            int touchW = Math.round(72f * density);
+            int touchH = Math.round(32f * density);
+            int pillW = Math.round(44f * density);
+            int pillH = Math.round(5f * density);
+
+            android.widget.FrameLayout container = new android.widget.FrameLayout(context);
+            View pill = new View(context);
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setColor(0xE6FFFFFF);
+            bg.setCornerRadius(pillH * 0.5f);
+            bg.setStroke(Math.max(1, Math.round(density)), 0x44000000);
+            pill.setBackground(bg);
+            pill.setElevation(4f * density);
+            android.widget.FrameLayout.LayoutParams pillLp =
+                    new android.widget.FrameLayout.LayoutParams(pillW, pillH, android.view.Gravity.CENTER);
+            container.addView(pill, pillLp);
+
+            final float[] dragState = new float[4]; // 0: startRawY, 1: startStretchY, 2: startProg, 3: moved
+            final long[] lastTapTime = new long[1];
+            container.setOnTouchListener((v, event) -> {
+                switch (event.getActionMasked()) {
+                    case android.view.MotionEvent.ACTION_DOWN:
+                        dragState[0] = event.getRawY();
+                        dragState[1] = clockStretchY;
+                        dragState[2] = (manualProgress != null && manualProgress.length > 0) ? manualProgress[0] : 0f;
+                        dragState[3] = 0f;
+                        pill.animate().scaleX(1.18f).scaleY(1.25f).setDuration(100).start();
+                        if (v.getParent() != null) v.getParent().requestDisallowInterceptTouchEvent(true);
+                        return true;
+                    case android.view.MotionEvent.ACTION_MOVE: {
+                        float dy = event.getRawY() - dragState[0];
+                        if (Math.abs(dy) > 6f * density) dragState[3] = 1f;
+                        try {
+                            Object d = data();
+                            boolean stretchable = !followDisplayFont
+                                    && fontFile.isEmpty()
+                                    && bool(d, "getStretchable")
+                                    && hasInterface("FontExtension");
+                            if (stretchable) {
+                                Object measured = Reflect.call(renderer, "getStretchMeasureData");
+                                List<Rect> mins = measured == null ? null : (List<Rect>) Reflect.call(measured, "getMinRects");
+                                List<Rect> maxs = measured == null ? null : (List<Rect>) Reflect.call(measured, "getMaxRects");
+                                if (mins != null && maxs != null && !mins.isEmpty() && mins.size() == maxs.size()) {
+                                    float deltaProg = (dy / (200f * density)) * 200f;
+                                    float rawProg = dragState[2] + deltaProg;
+                                    int clampedProg = Math.max(0, Math.min(200, Math.round(rawProg)));
+                                    int[] prog = new int[mins.size()];
+                                    java.util.Arrays.fill(prog, clampedProg);
+                                    applyStretch(mins, maxs, prog);
+                                    if (rawProg > 200f) {
+                                        float extra = (rawProg - 200f) / 160f;
+                                        clockStretchY = Math.max(1.0f, Math.min(1.8f, 1.0f + extra));
+                                    } else {
+                                        clockStretchY = 1.0f;
+                                    }
+                                    applyEditorClockTransform(clock, d);
+                                    return true;
+                                }
+                            }
+                            float nextStretch = dragState[1] + (dy / (180f * density));
+                            clockStretchY = Math.max(1.0f, Math.min(2.4f, nextStretch));
+                            applyEditorClockTransform(clock, d);
+                        } catch (Exception ignored) {
+                        }
+                        return true;
+                    }
+                    case android.view.MotionEvent.ACTION_UP:
+                    case android.view.MotionEvent.ACTION_CANCEL:
+                        pill.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
+                        if (dragState[3] == 0f && event.getActionMasked() == android.view.MotionEvent.ACTION_UP) {
+                            long now = android.os.SystemClock.uptimeMillis();
+                            if (now - lastTapTime[0] < 320L) {
+                                lastTapTime[0] = 0L;
+                                try {
+                                    clockStretchY = 1.0f;
+                                    manualProgress = null;
+                                    module.stretchLocks.clear();
+                                    module.setManualRenderer(renderer, false);
+                                    Object d = data();
+                                    applyEditorClockTransform(clock, d);
+                                    stage(d);
+                                } catch (Exception ignored) {
+                                }
+                                return true;
+                            }
+                            lastTapTime[0] = now;
+                        } else {
+                            try {
+                                stage(data());
+                                positionStretchHandle(clock);
+                            } catch (Exception ignored) {
+                            }
+                        }
+                        return true;
+                    default:
+                        return false;
+                }
+            });
+
+            android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(touchW, touchH);
+            host.addView(container, lp);
+            stretchHandle = container;
+            stretchHandleTarget = clock;
+            stretchLayoutSync = (v, l, t, r, b, ol, ot, or, ob) -> {
+                try {
+                    applyEditorClockTransform(clock, data());
+                } catch (Exception ignored) {
+                }
+            };
+            clock.addOnLayoutChangeListener(stretchLayoutSync);
+            root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View v) {
+                    positionStretchHandle(clock);
+                }
+                @Override
+                public void onViewDetachedFromWindow(View v) {
+                    removeStretchHandle();
+                }
+            });
+            clock.post(() -> positionStretchHandle(clock));
+        } catch (Exception ignored) {
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -1415,9 +1658,16 @@ final class NativeClockPanel {
         settings.putInt("color", number(value, "getShadowColor").intValue());
         try {
             float draftScale = number(draft, "getScale").floatValue();
-            if (Float.isFinite(draftScale) && draftScale >= 0.5f && draftScale <= 2.5f) {
-                settings.putFloat("clockScale", draftScale);
+            float saveScale = (Float.isFinite(clockScale) && clockScale >= 0.5f && clockScale <= 2.5f)
+                    ? clockScale
+                    : draftScale;
+            if (Float.isFinite(saveScale) && saveScale >= 0.5f && saveScale <= 2.5f) {
+                settings.putFloat("clockScale", saveScale);
             }
+            float saveStretchY = (Float.isFinite(clockStretchY) && clockStretchY >= 1.0f && clockStretchY <= 2.5f)
+                    ? clockStretchY
+                    : 1.0f;
+            settings.putFloat("clockStretchY", saveStretchY);
         } catch (Exception ignored) {
         }
         module.stageSettings(context, settings);

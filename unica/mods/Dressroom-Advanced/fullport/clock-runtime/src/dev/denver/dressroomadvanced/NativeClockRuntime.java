@@ -30,6 +30,9 @@ public final class NativeClockRuntime {
     private final Set<View> mediaRestorePending = Collections.newSetFromMap(new WeakHashMap<>());
     private final java.util.Map<View, Integer> settingsRetries = new WeakHashMap<>();
     private final java.util.Map<View, Integer> fontRetries = new WeakHashMap<>();
+    private final java.util.Map<View, float[]> clockTransforms =
+            Collections.synchronizedMap(new WeakHashMap<>());
+    private final Set<View> transformListeners = Collections.newSetFromMap(new WeakHashMap<>());
     private final Handler main = new Handler(Looper.getMainLooper());
     private static final java.util.concurrent.atomic.AtomicBoolean observing =
             new java.util.concurrent.atomic.AtomicBoolean();
@@ -350,17 +353,31 @@ public final class NativeClockRuntime {
                 }
             }
             float savedScale = settings.getFloat("clockScale", 0f);
-            if (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f) {
-                try {
-                    String cat = String.valueOf(Reflect.call(view, "getCategory"));
-                    if ("LOCK_SCREEN".equals(cat)) {
-                        float curScale = ((Number) Reflect.call(view, "getScale")).floatValue();
-                        if (!Float.isFinite(curScale) || Math.abs(curScale - savedScale) > 0.005f) {
-                            Reflect.call(view, "setScale", savedScale);
-                        }
+            float savedStretchY = settings.getFloat("clockStretchY", 1f);
+            if (!Float.isFinite(savedStretchY) || savedStretchY < 1.0f || savedStretchY > 2.5f) {
+                savedStretchY = 1.0f;
+            }
+            try {
+                String cat = String.valueOf(Reflect.call(view, "getCategory"));
+                if ("LOCK_SCREEN".equals(cat)) {
+                    float curScale = ((Number) Reflect.call(view, "getScale")).floatValue();
+                    if (!Float.isFinite(curScale) || curScale <= 0.05f) curScale = 1f;
+                    float ratioX = (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f)
+                            ? (savedScale / curScale)
+                            : 1.0f;
+                    float ratioY = ratioX * savedStretchY;
+                    clockTransforms.put(view, new float[] { ratioX, ratioY });
+                    applyClockTransform(view, ratioX, ratioY);
+                    if (transformListeners.add(view)) {
+                        view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                            float[] tf = clockTransforms.get(v);
+                            if (tf != null) applyClockTransform(v, tf[0], tf[1]);
+                            applyLockscreenLiquidClock(v);
+                        });
                     }
-                } catch (Exception ignored) {
+                    applyLockscreenLiquidClock(view);
                 }
+            } catch (Exception ignored) {
             }
             float scale = ((Number) Reflect.call(view, "getScale")).floatValue();
             if (!Float.isFinite(scale) || scale <= 0) scale = 1f;
@@ -403,6 +420,56 @@ public final class NativeClockRuntime {
                             if (clock != null && clock.isAttachedToWindow()) apply(clock);
                         },
                         250L << attempt);
+            }
+        }
+    }
+
+    private static void applyLockscreenLiquidClock(View root) {
+        if (root == null) return;
+        try {
+            applyLiquidGlassRecursive(root);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void applyLiquidGlassRecursive(View node) {
+        if (node instanceof android.widget.TextView tv) {
+            float ts = tv.getTextSize();
+            float density = tv.getResources().getDisplayMetrics().density;
+            if (ts >= 28f * density && tv.getHeight() > 0) {
+                int baseColor = tv.getCurrentTextColor();
+                int r = android.graphics.Color.red(baseColor);
+                int g = android.graphics.Color.green(baseColor);
+                int b = android.graphics.Color.blue(baseColor);
+                int cTop = android.graphics.Color.argb(232, Math.min(255, r + 24), Math.min(255, g + 24), Math.min(255, b + 24));
+                int cMid = android.graphics.Color.argb(148, Math.max(0, r - 18), Math.max(0, g - 10), Math.min(255, b + 16));
+                int cBot = android.graphics.Color.argb(210, r, g, b);
+                tv.getPaint().setShader(new android.graphics.LinearGradient(
+                        0f, 0f, 0f, tv.getHeight(),
+                        new int[] { cTop, cMid, cBot },
+                        new float[] { 0f, 0.52f, 1f },
+                        android.graphics.Shader.TileMode.CLAMP));
+                tv.setShadowLayer(5f * density, 0f, 1.5f * density, 0x4D000000);
+            }
+        } else if (node instanceof android.view.ViewGroup vg) {
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                applyLiquidGlassRecursive(vg.getChildAt(i));
+            }
+        }
+    }
+
+    private static void applyClockTransform(View view, float ratioX, float ratioY) {
+        if (view == null) return;
+        if (view.getWidth() > 0) view.setPivotX(view.getWidth() * 0.5f);
+        view.setPivotY(0f);
+        if (Math.abs(view.getScaleX() - ratioX) > 0.002f) view.setScaleX(ratioX);
+        if (Math.abs(view.getScaleY() - ratioY) > 0.002f) view.setScaleY(ratioY);
+        if (ratioX > 1.01f || ratioY > 1.01f) {
+            android.view.ViewParent p = view.getParent();
+            for (int depth = 0; depth < 3 && p instanceof android.view.ViewGroup vg; depth++) {
+                vg.setClipChildren(false);
+                vg.setClipToPadding(false);
+                p = vg.getParent();
             }
         }
     }
