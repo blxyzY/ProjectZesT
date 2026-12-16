@@ -14,10 +14,8 @@ on post-fs-data
     chmod 0644 /data/misc/bootanim/rezoss.zip
     restorecon_recursive /data/misc/bootanim
 
-on property:persist.sys.zest.custom_bootanim=1 && property:init.svc.bootanim=running
-    stop bootanim
-    start rezoss_bootanim
-
+# Let zest_bootanimation.sh handle switching with automatic fallback to stock bootanim
+# if rezoss_bootanim exits early (prevents black-screen missing bootanimation).
 on load_persist_props_action
     exec_background -- /system/bin/sh /system/etc/unica/zest_bootanimation.sh --apply
 
