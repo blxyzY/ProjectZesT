@@ -1,0 +1,117 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@unica>
+Date: Wed, 16 Dec 2026 12:10:00 +0700
+Subject: [PATCH] Guard null SIOP threshold slots in SDHMS z4.n()
+
+---
+ smali/j5/z4.smali | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+--- a/smali/j5/z4.smali
++++ b/smali/j5/z4.smali
+@@ -826,8 +826,12 @@
+ 
+     iget-object v2, p0, Lj5/z4;->k:[Lj5/a5;
+ 
++    if-eqz v2, :cond_6
++
+     aget-object v1, v2, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->b(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -849,6 +853,8 @@
+ 
+     aget-object v1, v2, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->b(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -875,6 +881,8 @@
+ 
+     aget-object v1, v2, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->b(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -894,10 +902,14 @@
+ 
+     iget-object v3, p0, Lj5/z4;->k:[Lj5/a5;
+ 
++    if-eqz v3, :cond_6
++
+     if-nez v2, :cond_4
+ 
+     aget-object v1, v3, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->b(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -919,6 +931,8 @@
+ 
+     aget-object v1, v2, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->b(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -945,6 +959,8 @@
+ 
+     aget-object v1, v2, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->b(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -962,6 +978,8 @@
+     :cond_4
+     aget-object v1, v3, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->b(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -983,6 +1001,8 @@
+ 
+     aget-object v1, v2, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->b(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -1000,10 +1020,14 @@
+     :cond_5
+     iget-object v1, p0, Lj5/z4;->k:[Lj5/a5;
+ 
++    if-eqz v1, :cond_6
++
+     iget v2, p0, Lj5/z4;->v:I
+ 
+     aget-object v1, v1, v2
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->c(Ljava/util/Vector;)Z
+ 
+     move-result v1
+@@ -1021,6 +1045,8 @@
+ 
+     aget-object v1, v2, v1
+ 
++    if-eqz v1, :cond_6
++
+     invoke-virtual {v1, v0}, Lj5/a5;->c(Ljava/util/Vector;)Z
+ 
+     move-result v1
