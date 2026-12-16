@@ -153,8 +153,12 @@ public class XSharedPreferences {
         } else {
             String curAuto = String.valueOf(map.get("auto_expand_plugins"));
             if (!curAuto.contains("notification_plugin")) {
-                map.put("auto_expand_plugins", curAuto.isEmpty() ? "notification_plugin" : curAuto + ",notification_plugin");
+                curAuto = curAuto.isEmpty() ? "notification_plugin" : curAuto + ",notification_plugin";
             }
+            if (!curAuto.contains("call_plugin")) {
+                curAuto = curAuto.isEmpty() ? "call_plugin" : curAuto + ",call_plugin";
+            }
+            map.put("auto_expand_plugins", curAuto);
         }
         if (!map.containsKey("auto_expand_duration_sec")) {
             map.put("auto_expand_duration_sec", Integer.valueOf(4));
@@ -170,9 +174,10 @@ public class XSharedPreferences {
                 map.put("lock_auth_mode", detected);
             }
         }
-        // On lock screen, show ONLY Fingerprint/Face ID island (disable non-auth plugins while locked)
+        // On lock screen, show ONLY Fingerprint/Face ID island + incoming/ongoing calls
         if (locked) {
             for (String key : NON_LOCK_PLUGINS) {
+                if ("plugin_call_enabled".equals(key)) continue;
                 map.put(key, Boolean.FALSE);
             }
         }
