@@ -116,6 +116,30 @@ final class NowBarStackLayers {
 
     private void rebuild(ViewGroup root) {
         try {
+            // Suppress Samsung Screen Record in Now Bar when Dynamic Island is enabled
+            try {
+                if (android.provider.Settings.Secure.getInt(
+                        root.getContext().getContentResolver(), "unica_dynamic_island", 1) != 0) {
+                    List<?> curItems = (List<?>) items.get(root);
+                    if (curItems != null && !curItems.isEmpty()) {
+                        for (int i = curItems.size() - 1; i >= 0; i--) {
+                            Object it = curItems.get(i);
+                            if (it == null) continue;
+                            String pkg = String.valueOf(Reflect.call(it, "getNowBarPackage"));
+                            String key = String.valueOf(Reflect.call(it, "getNowBarKey"));
+                            if ((pkg != null && (pkg.contains("smartcapture") || pkg.contains("screenrecord")))
+                                    || (key != null && (key.contains("smartcapture") || key.contains("screenrecord")))) {
+                                curItems.remove(i);
+                                if (i < root.getChildCount()) {
+                                    View child = root.getChildAt(i);
+                                    if (child != null) child.setVisibility(View.GONE);
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
             // Track native stacks even at the default value, so Apply can enable layers
             // immediately through the existing Extras observer.
             if (!tails.containsKey(root)) tails.put(root, new WeakReference<>(null));

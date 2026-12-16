@@ -357,12 +357,20 @@ public final class NativeClockRuntime {
                 if ("LOCK_SCREEN".equals(cat)) {
                     if (view.getScaleX() != 1f) view.setScaleX(1f);
                     if (view.getScaleY() != 1f) view.setScaleY(1f);
-                    if (transformListeners.add(view)) {
-                        view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-                            applyLockscreenLiquidClock(v);
-                        });
+                    boolean wantLiquid = settings.getBoolean("liquidGlassClock", true);
+                    if (wantLiquid) {
+                        if (transformListeners.add(view)) {
+                            view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                                Bundle curP = profiles.get(v);
+                                if (curP == null || curP.getBoolean("liquidGlassClock", true)) {
+                                    applyLockscreenLiquidClock(v);
+                                }
+                            });
+                        }
+                        applyLockscreenLiquidClock(view);
+                    } else {
+                        clearLockscreenLiquidClock(view);
                     }
-                    applyLockscreenLiquidClock(view);
                 }
             } catch (Exception ignored) {
             }
@@ -429,15 +437,26 @@ public final class NativeClockRuntime {
             + "    float spec = pow(max(dot(n, light), 0.0), 10.0);\n"
             + "    float fresnel = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.2);\n"
             + "    float vGrad = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n"
-            + "    float3 base = mix(float3(c.rgb) * 1.05 + float3(0.10, 0.14, 0.20), float3(c.rgb) * 0.92 + float3(0.06, 0.10, 0.18), vGrad);\n"
-            + "    float3 glassCol = base + float3(0.32, 0.36, 0.42) * fresnel + float3(0.55) * spec * edge;\n"
+            + "    float3 base = mix(float3(c.rgb) * 1.12 + float3(0.18, 0.22, 0.28), float3(c.rgb) * 0.88 + float3(0.08, 0.13, 0.22), vGrad);\n"
+            + "    float3 glassCol = base + float3(0.42, 0.46, 0.52) * fresnel + float3(0.72) * spec * edge;\n"
             + "    glassCol = clamp(glassCol, 0.0, 1.0);\n"
-            + "    float glassAlpha = c.a * clamp(0.46 + 0.48 * edge + 0.25 * fresnel, 0.0, 0.96);\n"
+            + "    float glassAlpha = c.a * clamp(0.28 + 0.64 * edge + 0.28 * fresnel, 0.0, 0.96);\n"
             + "    return half4(half3(glassCol * glassAlpha), half(glassAlpha));\n"
             + "}\n";
 
     private static final java.util.Map<View, int[]> sLiquidClockDims =
             Collections.synchronizedMap(new WeakHashMap<>());
+
+    private static void clearLockscreenLiquidClock(View root) {
+        if (root == null) return;
+        sLiquidClockDims.remove(root);
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                root.setRenderEffect(null);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
 
     private static void applyLockscreenLiquidClock(View root) {
         if (root == null) return;

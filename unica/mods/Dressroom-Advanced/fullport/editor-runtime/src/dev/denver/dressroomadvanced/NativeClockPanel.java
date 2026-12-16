@@ -102,6 +102,7 @@ final class NativeClockPanel {
     private String initialFontFile = "", initialFontFileName = "";
     private boolean nativeFontStretchable;
     private boolean followDisplayFont, initialFollowDisplayFont;
+    private boolean liquidGlassClock = true, initialLiquidGlassClock = true;
     private String expectedScene = "";
     private String expectedFontPath = "";
     private Object weatherJob;
@@ -372,6 +373,7 @@ final class NativeClockPanel {
                             blurRadius,
                             blurVisibility);
                 followDisplayFont = initialFollowDisplayFont = saved != null && saved.getBoolean("followDisplayFont");
+                liquidGlassClock = initialLiquidGlassClock = saved == null || saved.getBoolean("liquidGlassClock", true);
                 fontFile = saved == null ? "" : saved.getString("fontFile", "");
                 fontFileName = saved == null ? "" : saved.getString("fontFileName", "");
                 initialFontFile = fontFile;
@@ -610,6 +612,8 @@ final class NativeClockPanel {
                 }
             }
             section("Typography");
+            toggle("Liquid glass clock", liquidGlassClock, true,
+                    enabled -> { liquidGlassClock = enabled; stage(data()); });
             toggle("Use Display font", followDisplayFont, true,
                     enabled -> { followDisplayFont = enabled; changeFontFile("", ""); });
             label("Uses the font selected in Settings > Display > Font, including UN1CA fonts.", 12, false);
@@ -1615,6 +1619,7 @@ final class NativeClockPanel {
         } catch (Exception ignored) {
         }
         settings.putBoolean("followDisplayFont", followDisplayFont);
+        settings.putBoolean("liquidGlassClock", liquidGlassClock);
         if (followDisplayFont) settings.putString("fontSourceIdentity", DisplayFontResolver.currentDisplay(context).identity);
         settings.putString("fontFile", fontFile);
         settings.putString("fontFileName", fontFileName);
