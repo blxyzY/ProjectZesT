@@ -67,20 +67,30 @@ public final class DynamicXCloseHook {
             float pillW = right - left;
             float pillH = bottom - top;
 
-            // 1. Steer player.finalEndRect and inputData.getEndRect() directly to the Dynamic Island pill
-            setRectField(player, "finalEndRect", left, top, right, bottom);
+            // Target a crisp small playing-card rect centered right on the Dynamic Island pill
+            // so PlayerImpl's native spring glides the closing app smoothly with ZERO jitter/glitches!
+            float cardW = Math.min(pillW * 0.85f, 84f * density);
+            float cardH = Math.max(pillH * 1.4f, 64f * density);
+            float cx = (left + right) * 0.5f;
+            float cy = (top + bottom) * 0.5f;
+            float tLeft = cx - cardW * 0.5f;
+            float tTop = Math.max(2f * density, cy - cardH * 0.35f);
+            float tRight = tLeft + cardW;
+            float tBottom = tTop + cardH;
+
+            // 1. Steer player.finalEndRect and inputData.getEndRect() directly to the Dynamic Island
+            setRectField(player, "finalEndRect", tLeft, tTop, tRight, tBottom);
             Method getEndRect = findMethod(inputData.getClass(), "getEndRect");
             if (getEndRect != null) {
                 Object er = getEndRect.invoke(inputData);
                 if (er instanceof RectF r) {
-                    r.set(left, top, right, bottom);
+                    r.set(tLeft, tTop, tRight, tBottom);
                 } else if (er instanceof Rect r) {
-                    r.set(Math.round(left), Math.round(top), Math.round(right), Math.round(bottom));
+                    r.set(Math.round(tLeft), Math.round(tTop), Math.round(tRight), Math.round(tBottom));
                 }
             }
 
-            // 2. Pull the live animated frame smoothly UP into the Dynamic Island pill so it never
-            //    shrinks toward the home icon or vanishes before entering the island!
+            // 2. Smoothly shape alpha & cornerRadius without fighting PlayerImpl's native spring physics
             Object outputData = getField(player, "outputData");
             if (outputData != null && screenH > 0) {
                 Method getCurRect = findMethod(outputData.getClass(), "getCurrentRectF");
@@ -88,28 +98,9 @@ public final class DynamicXCloseHook {
                     Object curObj = getCurRect.invoke(outputData);
                     if (curObj instanceof RectF cur && !cur.isEmpty()) {
                         float progress = 1f - Math.max(0f, Math.min(1f, cur.height() / (float) screenH));
-                        // Fast ease-out pull (pow 0.5) so the card visibly flies ALL THE WAY into the
-                        // Dynamic Island pill before the close animation ends!
-                        float pull = (float) Math.pow(Math.max(0f, Math.min(1f, progress)), 0.50);
-                        float targetL = cur.left + (left - cur.left) * pull;
-                        float targetT = cur.top + (top - cur.top) * pull;
-                        float targetR = cur.right + (right - cur.right) * pull;
-                        float targetB = cur.bottom + (bottom - cur.bottom) * pull;
-                        if (targetR - targetL < pillW) {
-                            float cx = (targetL + targetR) * 0.5f;
-                            targetL = cx - pillW * 0.5f;
-                            targetR = cx + pillW * 0.5f;
-                        }
-                        if (targetB - targetT < pillH) {
-                            float cy = (targetT + targetB) * 0.5f;
-                            targetT = cy - pillH * 0.5f;
-                            targetB = cy + pillH * 0.5f;
-                        }
-                        cur.set(targetL, targetT, targetR, targetB);
-                        setRectField(updateInfo, "currentRectF", targetL, targetT, targetR, targetB);
 
-                        // Trigger Dynamic Island thick bounce ("tebal") right as the app enters the pill
-                        if (progress >= 0.78f) {
+                        // Trigger Dynamic Island thick bounce ("membal tebal") right as the card enters
+                        if (progress >= 0.72f) {
                             long now = android.os.SystemClock.uptimeMillis();
                             if (now - sLastBounceMs > 500L) {
                                 sLastBounceMs = now;
@@ -120,24 +111,24 @@ public final class DynamicXCloseHook {
                             }
                         }
 
-                        // Keep card 100% opaque until it is fully inside the island (>=96%)
+                        // Keep card visible until it enters the island (>= 90%), then fade smoothly
                         Object alphaObj = getField(updateInfo, "alpha");
                         if (alphaObj instanceof Float) {
                             float targetAlpha;
-                            if (progress < 0.96f) {
+                            if (progress < 0.90f) {
                                 targetAlpha = 1f;
                             } else {
-                                float t = (progress - 0.96f) / 0.04f;
+                                float t = (progress - 0.90f) / 0.10f;
                                 targetAlpha = Math.max(0f, Math.min(1f, 1f - t));
                             }
                             setField(updateInfo, "alpha", Float.valueOf(targetAlpha));
                         }
 
-                        // Morph corner radius cleanly into pill shape as it enters the island
+                        // Smoothly round corners into a sleek playing card / pill shape
                         Object cornerObj = getField(updateInfo, "cornerRadius");
                         if (cornerObj instanceof Float f) {
                             float pillRadius = pillH * 0.5f;
-                            float blended = f + (pillRadius - f) * Math.min(1f, progress * 1.1f);
+                            float blended = f + (pillRadius - f) * Math.min(1f, progress * 1.05f);
                             if (blended > f) {
                                 setField(updateInfo, "cornerRadius", Float.valueOf(blended));
                             }

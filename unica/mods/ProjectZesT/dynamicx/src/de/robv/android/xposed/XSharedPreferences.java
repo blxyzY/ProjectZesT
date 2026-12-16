@@ -60,7 +60,6 @@ public class XSharedPreferences {
         m.put("notification_duration_sec", Integer.valueOf(4));
         m.put("auto_expand_plugins", "notification_plugin,call_plugin,battery_plugin,bluetooth_plugin,dnd_plugin,hotspot_plugin");
         m.put("auto_expand_duration_sec", Integer.valueOf(4));
-        m.put("plugin_priority_overrides", "notification_plugin=100;call_plugin=95");
 
         // Lock Screen defaults (from user reference)
         m.put("plugin_lock_screen_enabled", Boolean.TRUE);
@@ -82,7 +81,7 @@ public class XSharedPreferences {
         m.put("bubble_ios_behavior", Boolean.TRUE);
         m.put("smart_ios_behavior", Boolean.FALSE);
         m.put("iphone_18_behavior", Boolean.FALSE);
-        m.put("triple_island_enabled", Boolean.TRUE);
+        m.put("triple_island_enabled", Boolean.FALSE);
 
         // Interaction defaults (auto-expand notifications directly, tap to open app)
         m.put("expand_mode", "one_tap");
