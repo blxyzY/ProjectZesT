@@ -349,6 +349,15 @@ public final class NativeDynamicXBridge {
                     Settings.Secure.getUriFor(XSharedPreferences.SECURE_KEY), false, obs);
             app.getContentResolver().registerContentObserver(
                     Settings.Secure.getUriFor("unica_dynamic_island"), false, obs);
+            app.getContentResolver().registerContentObserver(
+                    Settings.Secure.getUriFor("unica_dynamicx_bounce"),
+                    false,
+                    new ContentObserver(MAIN) {
+                        @Override
+                        public void onChange(boolean selfChange) {
+                            triggerIslandBounce();
+                        }
+                    });
             syncHeadsUpSuppression();
 
             // Refresh plugin visibility immediately when locking/unlocking keyguard
@@ -683,6 +692,40 @@ public final class NativeDynamicXBridge {
     private static volatile float sSwipeDownY = 0f;
     private static volatile int sSwipeState = 0; // 0=none, 1=down(expand), 2=up(dismiss)
 
+    public static void triggerIslandBounce() {
+        WeakReference<View> ref = sIslandHostRef;
+        final View host = ref != null ? ref.get() : null;
+        if (host == null) return;
+        MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    host.animate().cancel();
+                    if (host.getWidth() > 0) host.setPivotX(host.getWidth() * 0.5f);
+                    host.setPivotY(0f);
+                    host.animate()
+                            .scaleX(1.15f)
+                            .scaleY(1.28f)
+                            .setDuration(130L)
+                            .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
+                            .withEndAction(new Runnable() {
+                                @Override
+                                public void run() {
+                                    host.animate()
+                                            .scaleX(1f)
+                                            .scaleY(1f)
+                                            .setDuration(220L)
+                                            .setInterpolator(new android.view.animation.OvershootInterpolator(2.2f))
+                                            .start();
+                                }
+                            })
+                            .start();
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+    }
+
     public static boolean interceptIslandSwipe(View host, android.view.MotionEvent ev) {
         if (host == null || ev == null || sInSyntheticDispatch) return false;
         float d = host.getResources().getDisplayMetrics().density;
@@ -697,65 +740,54 @@ public final class NativeDynamicXBridge {
                 if (sSwipeState != 0) return true;
                 float dx = ev.getRawX() - sSwipeDownX;
                 float dy = ev.getRawY() - sSwipeDownY;
-                float thresh = 18f * d;
-                if (Math.abs(dy) > thresh && Math.abs(dy) > Math.abs(dx) * 1.15f) {
+                float downThresh = 18f * d;
+                float upThresh = 12f * d;
+                if (dy > downThresh && Math.abs(dy) > Math.abs(dx) * 1.15f) {
                     long now = SystemClock.uptimeMillis();
-                    if (dy > 0f) {
-                        // Swipe DOWN: expand notification/island to show full details & actions
-                        sSwipeState = 1;
-                        sInSyntheticDispatch = true;
-                        try {
-                            android.view.MotionEvent cancel = android.view.MotionEvent.obtain(ev);
-                            cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
-                            host.dispatchTouchEvent(cancel);
-                            cancel.recycle();
+                    sSwipeState = 1;
+                    sInSyntheticDispatch = true;
+                    try {
+                        android.view.MotionEvent cancel = android.view.MotionEvent.obtain(ev);
+                        cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
+                        host.dispatchTouchEvent(cancel);
+                        cancel.recycle();
 
-                            float tx = host.getWidth() * 0.5f;
-                            float ty = Math.min(ev.getY(), host.getHeight() * 0.5f);
-                            android.view.MotionEvent down = android.view.MotionEvent.obtain(
-                                    now, now, android.view.MotionEvent.ACTION_DOWN, tx, ty, 0);
-                            android.view.MotionEvent up = android.view.MotionEvent.obtain(
-                                    now, now + 25L, android.view.MotionEvent.ACTION_UP, tx, ty, 0);
-                            host.dispatchTouchEvent(down);
-                            host.dispatchTouchEvent(up);
-                            down.recycle();
-                            up.recycle();
-                        } catch (Throwable ignored) {
-                        } finally {
-                            sInSyntheticDispatch = false;
-                        }
-                        return true;
-                    } else {
-                        // Swipe UP: cancel tap (NEVER open app) and dismiss/collapse popup
-                        sSwipeState = 2;
-                        sInSyntheticDispatch = true;
-                        try {
-                            android.view.MotionEvent cancel = android.view.MotionEvent.obtain(ev);
-                            cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
-                            host.dispatchTouchEvent(cancel);
-                            cancel.recycle();
-                        } catch (Throwable ignored) {
-                        } finally {
-                            sInSyntheticDispatch = false;
-                        }
-                        try {
-                            host.animate().translationY(-28f * d).alpha(0f).setDuration(140L)
-                                    .withEndAction(new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            host.setTranslationY(0f);
-                                            host.setAlpha(1f);
-                                            host.invalidate();
-                                        }
-                                    }).start();
-                        } catch (Throwable ignored) {
-                        }
-                        return true;
+                        float tx = host.getWidth() * 0.5f;
+                        float ty = Math.min(ev.getY(), host.getHeight() * 0.5f);
+                        android.view.MotionEvent down = android.view.MotionEvent.obtain(
+                                now, now, android.view.MotionEvent.ACTION_DOWN, tx, ty, 0);
+                        android.view.MotionEvent up = android.view.MotionEvent.obtain(
+                                now, now + 25L, android.view.MotionEvent.ACTION_UP, tx, ty, 0);
+                        host.dispatchTouchEvent(down);
+                        host.dispatchTouchEvent(up);
+                        down.recycle();
+                        up.recycle();
+                    } catch (Throwable ignored) {
+                    } finally {
+                        sInSyntheticDispatch = false;
                     }
+                    return true;
+                } else if (dy < -upThresh && Math.abs(dy) > Math.abs(dx) * 1.05f) {
+                    sSwipeState = 2;
+                    cancelAndDismissSwipeUp(host, ev, d);
+                    return true;
                 }
                 return false;
             }
-            case android.view.MotionEvent.ACTION_UP:
+            case android.view.MotionEvent.ACTION_UP: {
+                float dy = ev.getRawY() - sSwipeDownY;
+                float dx = ev.getRawX() - sSwipeDownX;
+                if (sSwipeState != 0) {
+                    sSwipeState = 0;
+                    return true;
+                }
+                // Catch fast upward flicks that finish before ACTION_MOVE crossed threshold
+                if (dy < -10f * d && Math.abs(dy) > Math.abs(dx)) {
+                    cancelAndDismissSwipeUp(host, ev, d);
+                    return true;
+                }
+                return false;
+            }
             case android.view.MotionEvent.ACTION_CANCEL:
                 if (sSwipeState != 0) {
                     sSwipeState = 0;
@@ -764,6 +796,31 @@ public final class NativeDynamicXBridge {
                 return false;
             default:
                 return false;
+        }
+    }
+
+    private static void cancelAndDismissSwipeUp(final View host, android.view.MotionEvent ev, float d) {
+        sInSyntheticDispatch = true;
+        try {
+            android.view.MotionEvent cancel = android.view.MotionEvent.obtain(ev);
+            cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
+            host.dispatchTouchEvent(cancel);
+            cancel.recycle();
+        } catch (Throwable ignored) {
+        } finally {
+            sInSyntheticDispatch = false;
+        }
+        try {
+            host.animate().translationY(-28f * d).alpha(0f).setDuration(140L)
+                    .withEndAction(new Runnable() {
+                        @Override
+                        public void run() {
+                            host.setTranslationY(0f);
+                            host.setAlpha(1f);
+                            host.invalidate();
+                        }
+                    }).start();
+        } catch (Throwable ignored) {
         }
     }
 

@@ -16,6 +16,7 @@ import java.lang.reflect.Method;
  */
 public final class DynamicXCloseHook {
     private static volatile long sLastCheckMs = 0L;
+    private static volatile long sLastBounceMs = 0L;
     private static volatile boolean sMasterEnabled = true;
     private static volatile String[] sActivePkgs = new String[0];
     private static volatile float[] sIslandRect = null;
@@ -87,13 +88,13 @@ public final class DynamicXCloseHook {
                     Object curObj = getCurRect.invoke(outputData);
                     if (curObj instanceof RectF cur && !cur.isEmpty()) {
                         float progress = 1f - Math.max(0f, Math.min(1f, cur.height() / (float) screenH));
-                        // Smooth cubic pull toward the island pill center & size
-                        float pull = progress * progress * (3f - 2f * progress);
+                        // Fast ease-out pull (pow 0.5) so the card visibly flies ALL THE WAY into the
+                        // Dynamic Island pill before the close animation ends!
+                        float pull = (float) Math.pow(Math.max(0f, Math.min(1f, progress)), 0.50);
                         float targetL = cur.left + (left - cur.left) * pull;
                         float targetT = cur.top + (top - cur.top) * pull;
                         float targetR = cur.right + (right - cur.right) * pull;
                         float targetB = cur.bottom + (bottom - cur.bottom) * pull;
-                        // Keep minimum size >= pill size until fully inside the island
                         if (targetR - targetL < pillW) {
                             float cx = (targetL + targetR) * 0.5f;
                             targetL = cx - pillW * 0.5f;
@@ -107,14 +108,26 @@ public final class DynamicXCloseHook {
                         cur.set(targetL, targetT, targetR, targetB);
                         setRectField(updateInfo, "currentRectF", targetL, targetT, targetR, targetB);
 
-                        // Keep card 100% opaque until it physically reaches the island (>90%)
+                        // Trigger Dynamic Island thick bounce ("tebal") right as the app enters the pill
+                        if (progress >= 0.78f) {
+                            long now = android.os.SystemClock.uptimeMillis();
+                            if (now - sLastBounceMs > 500L) {
+                                sLastBounceMs = now;
+                                try {
+                                    Settings.Secure.putLong(ctx.getContentResolver(), "unica_dynamicx_bounce", now);
+                                } catch (Throwable ignored) {
+                                }
+                            }
+                        }
+
+                        // Keep card 100% opaque until it is fully inside the island (>=96%)
                         Object alphaObj = getField(updateInfo, "alpha");
                         if (alphaObj instanceof Float) {
                             float targetAlpha;
-                            if (progress < 0.90f) {
+                            if (progress < 0.96f) {
                                 targetAlpha = 1f;
                             } else {
-                                float t = (progress - 0.90f) / 0.10f;
+                                float t = (progress - 0.96f) / 0.04f;
                                 targetAlpha = Math.max(0f, Math.min(1f, 1f - t));
                             }
                             setField(updateInfo, "alpha", Float.valueOf(targetAlpha));

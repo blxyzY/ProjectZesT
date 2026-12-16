@@ -60,6 +60,7 @@ public class XSharedPreferences {
         m.put("notification_duration_sec", Integer.valueOf(4));
         m.put("auto_expand_plugins", "notification_plugin,call_plugin,battery_plugin,bluetooth_plugin,dnd_plugin,hotspot_plugin");
         m.put("auto_expand_duration_sec", Integer.valueOf(4));
+        m.put("plugin_priority_overrides", "notification_plugin=100;call_plugin=95");
 
         // Lock Screen defaults (from user reference)
         m.put("plugin_lock_screen_enabled", Boolean.TRUE);
@@ -81,7 +82,7 @@ public class XSharedPreferences {
         m.put("bubble_ios_behavior", Boolean.TRUE);
         m.put("smart_ios_behavior", Boolean.FALSE);
         m.put("iphone_18_behavior", Boolean.FALSE);
-        m.put("triple_island_enabled", Boolean.FALSE);
+        m.put("triple_island_enabled", Boolean.TRUE);
 
         // Interaction defaults (auto-expand notifications directly, tap to open app)
         m.put("expand_mode", "one_tap");
@@ -129,38 +130,15 @@ public class XSharedPreferences {
             } catch (Throwable ignored) {
             }
         }
-        // Propagate global compact width/height to per-plugin compact size keys so resizing
-        // in Settings persists across media/notification/plugin updates without snapping back
+        // Only propagate global compact width to media_compact_width so Battery, Silent/DND,
+        // Bluetooth, Hotspot, and Notifications keep their natural wide stretched pill widths!
         Object cw = map.get("island_compact_width");
-        if (cw instanceof Integer) {
-            String[] cwKeys = {
-                "media_compact_width",
-                "notification_compact_width",
-                "battery_compact_width",
-                "screen_record_compact_width",
-                "hotspot_compact_width",
-                "dnd_compact_width",
-                "bluetooth_compact_width",
-                "download_compact_width",
-                "transit_compact_width",
-            };
-            for (String k : cwKeys) {
-                if (!map.containsKey(k)) {
-                    map.put(k, cw);
-                }
-            }
+        if (cw instanceof Integer && !map.containsKey("media_compact_width")) {
+            map.put("media_compact_width", cw);
         }
         Object ch = map.get("island_compact_height");
-        if (ch instanceof Integer) {
-            String[] chKeys = {
-                "media_compact_height",
-                "battery_compact_height",
-            };
-            for (String k : chKeys) {
-                if (!map.containsKey(k)) {
-                    map.put(k, ch);
-                }
-            }
+        if (ch instanceof Integer && !map.containsKey("media_compact_height")) {
+            map.put("media_compact_height", ch);
         }
         // Apply internal camera-cutout vertical offset (-60) while Settings shows 0 dp
         Object rawY = map.get("island_y");

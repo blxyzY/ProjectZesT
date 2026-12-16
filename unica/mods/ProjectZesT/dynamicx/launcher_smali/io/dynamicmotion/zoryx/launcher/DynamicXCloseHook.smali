@@ -8,6 +8,8 @@
 
 .field private static volatile sIslandRect:[F
 
+.field private static volatile sLastBounceMs:J
+
 .field private static volatile sLastCheckMs:J
 
 .field private static volatile sMasterEnabled:Z
@@ -23,18 +25,21 @@
     sput-wide v0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sLastCheckMs:J
 
     .line 19
+    sput-wide v0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sLastBounceMs:J
+
+    .line 20
     const/4 v0, 0x1
 
     sput-boolean v0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sMasterEnabled:Z
 
-    .line 20
+    .line 21
     const/4 v0, 0x0
 
     new-array v0, v0, [Ljava/lang/String;
 
     sput-object v0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sActivePkgs:[Ljava/lang/String;
 
-    .line 21
+    .line 22
     const/4 v0, 0x0
 
     sput-object v0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sIslandRect:[F
@@ -45,7 +50,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 23
+    .line 24
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -64,10 +69,10 @@
         }
     .end annotation
 
-    .line 260
+    .line 273
     nop
 
-    .line 261
+    .line 274
     :goto_1
     const/4 v0, 0x0
 
@@ -77,7 +82,7 @@
 
     if-eq p0, v1, :cond_1c
 
-    .line 263
+    .line 276
     const/4 v1, 0x0
 
     :try_start_9
@@ -87,7 +92,7 @@
 
     move-result-object v1
 
-    .line 264
+    .line 277
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Method;->setAccessible(Z)V
@@ -95,29 +100,29 @@
     .catch Ljava/lang/NoSuchMethodException; {:try_start_9 .. :try_end_13} :catch_16
     .catchall {:try_start_9 .. :try_end_13} :catchall_14
 
-    .line 265
+    .line 278
     return-object v1
 
-    .line 268
+    .line 281
     :catchall_14
     move-exception p0
 
-    .line 269
+    .line 282
     return-object v0
 
-    .line 266
+    .line 279
     :catch_16
     move-exception v0
 
-    .line 267
+    .line 280
     invoke-virtual {p0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 270
+    .line 283
     goto :goto_1
 
-    .line 272
+    .line 285
     :cond_1c
     return-object v0
 .end method
@@ -125,12 +130,12 @@
 .method private static getBoolField(Ljava/lang/Object;Ljava/lang/String;Z)Z
     .registers 3
 
-    .line 255
+    .line 268
     invoke-static {p0, p1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 256
+    .line 269
     instance-of p1, p0, Ljava/lang/Boolean;
 
     if-eqz p1, :cond_e
@@ -148,7 +153,7 @@
 .method private static getContext(Ljava/lang/Object;)Landroid/content/Context;
     .registers 5
 
-    .line 195
+    .line 208
     const/4 v0, 0x0
 
     :try_start_1
@@ -162,17 +167,17 @@
 
     move-result-object v1
 
-    .line 196
+    .line 209
     if-eqz v1, :cond_24
 
-    .line 197
+    .line 210
     new-array v2, v0, [Ljava/lang/Object;
 
     invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 198
+    .line 211
     instance-of v1, p0, Landroid/view/View;
 
     if-eqz v1, :cond_24
@@ -185,7 +190,7 @@
 
     if-eqz v1, :cond_24
 
-    .line 199
+    .line 212
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p0
@@ -194,15 +199,15 @@
 
     return-object p0
 
-    .line 203
+    .line 216
     :cond_24
     goto :goto_26
 
-    .line 202
+    .line 215
     :catchall_25
     move-exception p0
 
-    .line 205
+    .line 218
     :goto_26
     const/4 p0, 0x0
 
@@ -213,7 +218,7 @@
 
     move-result-object v1
 
-    .line 206
+    .line 219
     const-string v2, "currentApplication"
 
     new-array v3, v0, [Ljava/lang/Class;
@@ -228,7 +233,7 @@
 
     move-result-object v0
 
-    .line 207
+    .line 220
     instance-of v1, v0, Landroid/content/Context;
 
     if-eqz v1, :cond_42
@@ -239,15 +244,15 @@
 
     return-object v0
 
-    .line 209
+    .line 222
     :cond_42
     goto :goto_44
 
-    .line 208
+    .line 221
     :catchall_43
     move-exception v0
 
-    .line 210
+    .line 223
     :goto_44
     return-object p0
 .end method
@@ -255,12 +260,12 @@
 .method private static getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
     .registers 6
 
-    .line 223
+    .line 236
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 224
+    .line 237
     :goto_4
     const/4 v1, 0x0
 
@@ -270,18 +275,18 @@
 
     if-eq v0, v2, :cond_20
 
-    .line 226
+    .line 239
     :try_start_b
     invoke-virtual {v0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v2
 
-    .line 227
+    .line 240
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 228
+    .line 241
     invoke-virtual {v2, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -291,26 +296,26 @@
 
     return-object p0
 
-    .line 231
+    .line 244
     :catchall_18
     move-exception p0
 
-    .line 232
+    .line 245
     return-object v1
 
-    .line 229
+    .line 242
     :catch_1a
     move-exception v1
 
-    .line 230
+    .line 243
     invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 233
+    .line 246
     goto :goto_4
 
-    .line 235
+    .line 248
     :cond_20
     return-object v1
 .end method
@@ -318,12 +323,12 @@
 .method private static matchesActivePackage(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)Z
     .registers 9
 
-    .line 171
+    .line 184
     invoke-static {p1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->safeToString(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 172
+    .line 185
     const-string v1, "targets"
 
     invoke-static {p1, v1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -334,7 +339,7 @@
 
     move-result-object p1
 
-    .line 173
+    .line 186
     const-string v1, "targetView"
 
     invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -345,7 +350,7 @@
 
     move-result-object p0
 
-    .line 174
+    .line 187
     array-length v1, p2
 
     const/4 v2, 0x0
@@ -357,7 +362,7 @@
 
     aget-object v4, p2, v3
 
-    .line 175
+    .line 188
     if-eqz v4, :cond_3c
 
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
@@ -368,7 +373,7 @@
 
     goto :goto_3c
 
-    .line 176
+    .line 189
     :cond_28
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -388,159 +393,137 @@
 
     if-eqz v4, :cond_3c
 
-    .line 177
+    .line 190
     :cond_3a
     const/4 p0, 0x1
 
     return p0
 
-    .line 174
+    .line 187
     :cond_3c
     :goto_3c
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1b
 
-    .line 180
+    .line 193
     :cond_3f
     return v2
 .end method
 
 .method public static onMakeUpdateInfo(Ljava/lang/Object;Ljava/lang/Object;)V
-    .registers 19
+    .registers 20
 
-    .line 26
+    .line 27
     move-object/from16 v0, p0
 
-    const-string v6, "cornerRadius"
+    const-string v7, "cornerRadius"
 
-    const-string v7, "alpha"
+    const-string v8, "alpha"
 
-    if-eqz v0, :cond_1f2
+    if-eqz v0, :cond_229
 
     if-nez p1, :cond_c
 
-    goto/16 :goto_1f2
+    goto/16 :goto_229
 
-    .line 28
+    .line 29
     :cond_c
     :try_start_c
     invoke-static {v0}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getContext(Ljava/lang/Object;)Landroid/content/Context;
 
-    move-result-object v1
-
-    .line 29
-    if-nez v1, :cond_13
-
-    return-void
-
-    .line 30
-    :cond_13
-    invoke-static {v1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->refreshStateIfNeeded(Landroid/content/Context;)V
-
-    .line 31
-    sget-boolean v2, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sMasterEnabled:Z
-
-    if-eqz v2, :cond_1ef
-
-    sget-object v2, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sActivePkgs:[Ljava/lang/String;
-
-    array-length v2, v2
-
-    if-nez v2, :cond_21
-
-    goto/16 :goto_1ef
-
-    .line 33
-    :cond_21
-    const-string v2, "isMultiTargets"
-
-    const/4 v8, 0x0
-
-    invoke-static {v0, v2, v8}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getBoolField(Ljava/lang/Object;Ljava/lang/String;Z)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2b
-
-    return-void
-
-    .line 35
-    :cond_2b
-    const-string v2, "inputData"
-
-    invoke-static {v0, v2}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
     move-result-object v9
 
-    .line 36
-    if-nez v9, :cond_34
+    .line 30
+    if-nez v9, :cond_13
 
     return-void
 
+    .line 31
+    :cond_13
+    invoke-static {v9}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->refreshStateIfNeeded(Landroid/content/Context;)V
+
+    .line 32
+    sget-boolean v1, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sMasterEnabled:Z
+
+    if-eqz v1, :cond_226
+
+    sget-object v1, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sActivePkgs:[Ljava/lang/String;
+
+    array-length v1, v1
+
+    if-nez v1, :cond_21
+
+    goto/16 :goto_226
+
+    .line 34
+    :cond_21
+    const-string v1, "isMultiTargets"
+
+    const/4 v6, 0x0
+
+    invoke-static {v0, v1, v6}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getBoolField(Ljava/lang/Object;Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2b
+
+    return-void
+
+    .line 36
+    :cond_2b
+    const-string v1, "inputData"
+
+    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v10
+
     .line 37
-    :cond_34
-    const-string v2, "isForward"
-
-    const/4 v3, 0x1
-
-    invoke-static {v9, v2, v3}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getBoolField(Ljava/lang/Object;Ljava/lang/String;Z)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_3e
+    if-nez v10, :cond_34
 
     return-void
 
     .line 38
+    :cond_34
+    const-string v1, "isForward"
+
+    const/4 v2, 0x1
+
+    invoke-static {v10, v1, v2}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getBoolField(Ljava/lang/Object;Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3e
+
+    return-void
+
+    .line 39
     :cond_3e
-    const-string v2, "isRecents"
+    const-string v1, "isRecents"
 
-    invoke-static {v9, v2, v8}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getBoolField(Ljava/lang/Object;Ljava/lang/String;Z)Z
+    invoke-static {v10, v1, v6}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getBoolField(Ljava/lang/Object;Ljava/lang/String;Z)Z
 
-    move-result v2
+    move-result v1
 
-    if-eqz v2, :cond_47
+    if-eqz v1, :cond_47
 
     return-void
 
-    .line 40
+    .line 41
     :cond_47
-    sget-object v2, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sActivePkgs:[Ljava/lang/String;
+    sget-object v1, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sActivePkgs:[Ljava/lang/String;
 
-    invoke-static {v0, v9, v2}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->matchesActivePackage(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)Z
+    invoke-static {v0, v10, v1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->matchesActivePackage(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)Z
 
-    move-result v2
+    move-result v1
 
-    if-nez v2, :cond_50
+    if-nez v1, :cond_50
 
     return-void
-
-    .line 42
-    :cond_50
-    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v2
-
-    iget v2, v2, Landroid/util/DisplayMetrics;->density:F
 
     .line 43
-    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v4
-
-    iget v4, v4, Landroid/util/DisplayMetrics;->widthPixels:I
-
-    .line 44
-    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    :cond_50
+    invoke-virtual {v9}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
 
@@ -548,257 +531,287 @@
 
     move-result-object v1
 
-    iget v1, v1, Landroid/util/DisplayMetrics;->heightPixels:I
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+
+    .line 44
+    invoke-virtual {v9}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v3
+
+    iget v3, v3, Landroid/util/DisplayMetrics;->widthPixels:I
 
     .line 45
+    invoke-virtual {v9}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v4
+
+    iget v4, v4, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    .line 46
     const-string v5, "screenSize"
 
-    invoke-static {v9, v5}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    invoke-static {v10, v5}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v5
 
-    .line 46
-    instance-of v10, v5, Landroid/graphics/Point;
+    .line 47
+    instance-of v11, v5, Landroid/graphics/Point;
 
-    if-eqz v10, :cond_88
+    if-eqz v11, :cond_88
 
     check-cast v5, Landroid/graphics/Point;
 
-    iget v10, v5, Landroid/graphics/Point;->x:I
+    iget v11, v5, Landroid/graphics/Point;->x:I
 
-    if-lez v10, :cond_88
+    if-lez v11, :cond_88
 
-    iget v10, v5, Landroid/graphics/Point;->y:I
+    iget v11, v5, Landroid/graphics/Point;->y:I
 
-    if-lez v10, :cond_88
-
-    .line 47
-    iget v4, v5, Landroid/graphics/Point;->x:I
+    if-lez v11, :cond_88
 
     .line 48
-    iget v1, v5, Landroid/graphics/Point;->y:I
+    iget v3, v5, Landroid/graphics/Point;->x:I
 
-    move v10, v1
+    .line 49
+    iget v4, v5, Landroid/graphics/Point;->y:I
+
+    move v11, v4
 
     goto :goto_89
 
-    .line 52
+    .line 53
     :cond_88
-    move v10, v1
+    move v11, v4
 
     :goto_89
-    sget-object v1, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sIslandRect:[F
+    sget-object v4, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sIslandRect:[F
 
-    .line 53
-    const/high16 v11, 0x3f000000    # 0.5f
+    .line 54
+    const/high16 v12, 0x3f000000    # 0.5f
 
-    if-eqz v1, :cond_af
+    if-eqz v4, :cond_b2
 
-    array-length v5, v1
+    array-length v5, v4
 
-    const/4 v12, 0x4
+    const/4 v13, 0x4
 
-    if-ne v5, v12, :cond_af
+    if-ne v5, v13, :cond_b2
 
     const/4 v5, 0x2
 
-    aget v12, v1, v5
+    aget v13, v4, v5
 
-    aget v13, v1, v8
-
-    cmpl-float v12, v12, v13
-
-    if-lez v12, :cond_af
-
-    const/4 v12, 0x3
-
-    aget v13, v1, v12
-
-    aget v14, v1, v3
+    aget v14, v4, v6
 
     cmpl-float v13, v13, v14
 
-    if-lez v13, :cond_af
+    if-lez v13, :cond_b2
 
-    .line 54
-    aget v2, v1, v8
+    const/4 v13, 0x3
+
+    aget v14, v4, v13
+
+    aget v15, v4, v2
+
+    cmpl-float v14, v14, v15
+
+    if-lez v14, :cond_b2
 
     .line 55
-    aget v3, v1, v3
+    aget v1, v4, v6
 
     .line 56
-    aget v4, v1, v5
+    aget v2, v4, v2
 
     .line 57
-    aget v1, v1, v12
+    aget v3, v4, v5
 
-    move v5, v1
+    .line 58
+    aget v4, v4, v13
 
-    goto :goto_c1
+    move v5, v4
 
-    .line 59
-    :cond_af
-    const/high16 v1, 0x42fc0000    # 126.0f
-
-    mul-float/2addr v1, v2
-
-    .line 60
-    const/high16 v3, 0x42100000    # 36.0f
-
-    mul-float/2addr v3, v2
-
-    .line 61
-    const/high16 v5, 0x41200000    # 10.0f
-
-    mul-float/2addr v2, v5
-
-    .line 62
-    int-to-float v4, v4
-
-    sub-float/2addr v4, v1
-
-    mul-float/2addr v4, v11
-
-    .line 63
-    add-float/2addr v1, v4
-
-    .line 64
-    add-float/2addr v3, v2
-
-    move v5, v3
+    move v4, v3
 
     move v3, v2
 
-    move v2, v4
+    move v2, v1
 
-    move v4, v1
+    goto :goto_c4
 
-    .line 66
-    :goto_c1
-    sub-float v12, v4, v2
+    .line 60
+    :cond_b2
+    const/high16 v2, 0x42fc0000    # 126.0f
+
+    mul-float/2addr v2, v1
+
+    .line 61
+    const/high16 v4, 0x42100000    # 36.0f
+
+    mul-float/2addr v4, v1
+
+    .line 62
+    const/high16 v5, 0x41200000    # 10.0f
+
+    mul-float/2addr v1, v5
+
+    .line 63
+    int-to-float v3, v3
+
+    sub-float/2addr v3, v2
+
+    mul-float/2addr v3, v12
+
+    .line 64
+    add-float/2addr v2, v3
+
+    .line 65
+    add-float/2addr v4, v1
+
+    move v5, v4
+
+    move v4, v2
+
+    move v2, v3
+
+    move v3, v1
 
     .line 67
-    sub-float v13, v5, v3
+    :goto_c4
+    sub-float v13, v4, v2
 
-    .line 70
+    .line 68
+    sub-float v14, v5, v3
+
+    .line 71
     const-string v1, "finalEndRect"
 
     invoke-static/range {v0 .. v5}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->setRectField(Ljava/lang/Object;Ljava/lang/String;FFFF)V
 
-    .line 71
-    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v1
-
-    const-string v14, "getEndRect"
-
-    invoke-static {v1, v14}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->findMethod(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Method;
-
-    move-result-object v1
-
     .line 72
-    if-eqz v1, :cond_107
+    invoke-virtual {v10}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v15, "getEndRect"
+
+    invoke-static {v1, v15}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->findMethod(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Method;
+
+    move-result-object v1
 
     .line 73
-    new-array v14, v8, [Ljava/lang/Object;
+    if-eqz v1, :cond_10a
 
-    invoke-virtual {v1, v9, v14}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    .line 74
+    new-array v15, v6, [Ljava/lang/Object;
+
+    invoke-virtual {v1, v10, v15}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 74
-    instance-of v9, v1, Landroid/graphics/RectF;
+    .line 75
+    instance-of v10, v1, Landroid/graphics/RectF;
 
-    if-eqz v9, :cond_e8
+    if-eqz v10, :cond_eb
 
     check-cast v1, Landroid/graphics/RectF;
 
-    .line 75
+    .line 76
     invoke-virtual {v1, v2, v3, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
 
-    move/from16 v16, v11
+    move/from16 v16, v12
 
-    goto :goto_109
+    goto :goto_10c
 
-    .line 76
-    :cond_e8
-    instance-of v9, v1, Landroid/graphics/Rect;
+    .line 77
+    :cond_eb
+    instance-of v10, v1, Landroid/graphics/Rect;
 
-    if-eqz v9, :cond_104
+    if-eqz v10, :cond_107
 
     check-cast v1, Landroid/graphics/Rect;
 
-    .line 77
+    .line 78
     invoke-static {v2}, Ljava/lang/Math;->round(F)I
 
-    move-result v9
+    move-result v10
 
     invoke-static {v3}, Ljava/lang/Math;->round(F)I
 
-    move-result v14
+    move-result v15
+
+    move/from16 v16, v12
 
     invoke-static {v4}, Ljava/lang/Math;->round(F)I
 
-    move-result v15
-
-    move/from16 v16, v11
+    move-result v12
 
     invoke-static {v5}, Ljava/lang/Math;->round(F)I
 
-    move-result v11
+    move-result v6
 
-    invoke-virtual {v1, v9, v14, v15, v11}, Landroid/graphics/Rect;->set(IIII)V
+    invoke-virtual {v1, v10, v15, v12, v6}, Landroid/graphics/Rect;->set(IIII)V
 
-    goto :goto_109
+    goto :goto_10c
 
-    .line 76
-    :cond_104
-    move/from16 v16, v11
-
-    goto :goto_109
-
-    .line 72
+    .line 77
     :cond_107
-    move/from16 v16, v11
+    move/from16 v16, v12
 
-    .line 83
-    :goto_109
+    goto :goto_10c
+
+    .line 73
+    :cond_10a
+    move/from16 v16, v12
+
+    .line 84
+    :goto_10c
     const-string v1, "outputData"
 
     invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 84
-    if-eqz v0, :cond_1ee
-
-    if-lez v10, :cond_1ee
-
     .line 85
+    if-eqz v0, :cond_225
+
+    if-lez v11, :cond_225
+
+    .line 86
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
 
-    const-string v9, "getCurrentRectF"
+    const-string v6, "getCurrentRectF"
 
-    invoke-static {v1, v9}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->findMethod(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Method;
+    invoke-static {v1, v6}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->findMethod(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
-    .line 86
-    if-eqz v1, :cond_1ee
-
     .line 87
-    new-array v8, v8, [Ljava/lang/Object;
+    if-eqz v1, :cond_225
 
-    invoke-virtual {v1, v0, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    .line 88
+    const/4 v6, 0x0
+
+    new-array v6, v6, [Ljava/lang/Object;
+
+    invoke-virtual {v1, v0, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 88
+    .line 89
     instance-of v1, v0, Landroid/graphics/RectF;
 
-    if-eqz v1, :cond_1ee
+    if-eqz v1, :cond_225
 
     check-cast v0, Landroid/graphics/RectF;
 
@@ -806,296 +819,366 @@
 
     move-result v1
 
-    if-nez v1, :cond_1ee
+    if-nez v1, :cond_225
 
-    .line 89
+    .line 90
     invoke-virtual {v0}, Landroid/graphics/RectF;->height()F
 
     move-result v1
 
-    int-to-float v8, v10
+    int-to-float v6, v11
 
-    div-float/2addr v1, v8
+    div-float/2addr v1, v6
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    invoke-static {v8, v1}, Ljava/lang/Math;->min(FF)F
-
-    move-result v1
-
-    const/4 v9, 0x0
-
-    invoke-static {v9, v1}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v10, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result v1
 
-    sub-float v10, v8, v1
+    const/4 v11, 0x0
 
-    .line 91
-    mul-float v1, v10, v10
+    invoke-static {v11, v1}, Ljava/lang/Math;->max(FF)F
 
-    const/high16 v11, 0x40000000    # 2.0f
+    move-result v1
 
-    mul-float/2addr v11, v10
-
-    const/high16 v14, 0x40400000    # 3.0f
-
-    sub-float/2addr v14, v11
-
-    mul-float/2addr v1, v14
-
-    .line 92
-    iget v11, v0, Landroid/graphics/RectF;->left:F
-
-    iget v14, v0, Landroid/graphics/RectF;->left:F
-
-    sub-float/2addr v2, v14
-
-    mul-float/2addr v2, v1
-
-    add-float/2addr v11, v2
+    sub-float v12, v10, v1
 
     .line 93
-    iget v2, v0, Landroid/graphics/RectF;->top:F
+    invoke-static {v10, v12}, Ljava/lang/Math;->min(FF)F
 
-    iget v14, v0, Landroid/graphics/RectF;->top:F
+    move-result v1
 
-    sub-float/2addr v3, v14
+    invoke-static {v11, v1}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    move v15, v12
+
+    float-to-double v11, v1
+
+    move v6, v2
+
+    const-wide/high16 v1, 0x3fe0000000000000L    # 0.5
+
+    invoke-static {v11, v12, v1, v2}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v1
+
+    double-to-float v1, v1
+
+    .line 94
+    iget v2, v0, Landroid/graphics/RectF;->left:F
+
+    iget v11, v0, Landroid/graphics/RectF;->left:F
+
+    sub-float/2addr v6, v11
+
+    mul-float/2addr v6, v1
+
+    add-float/2addr v2, v6
+
+    .line 95
+    iget v6, v0, Landroid/graphics/RectF;->top:F
+
+    iget v11, v0, Landroid/graphics/RectF;->top:F
+
+    sub-float/2addr v3, v11
 
     mul-float/2addr v3, v1
 
-    add-float/2addr v2, v3
+    add-float/2addr v6, v3
 
-    .line 94
+    .line 96
     iget v3, v0, Landroid/graphics/RectF;->right:F
 
-    iget v14, v0, Landroid/graphics/RectF;->right:F
+    iget v11, v0, Landroid/graphics/RectF;->right:F
 
-    sub-float/2addr v4, v14
+    sub-float/2addr v4, v11
 
     mul-float/2addr v4, v1
 
     add-float/2addr v3, v4
 
-    .line 95
+    .line 97
     iget v4, v0, Landroid/graphics/RectF;->bottom:F
 
-    iget v14, v0, Landroid/graphics/RectF;->bottom:F
+    iget v11, v0, Landroid/graphics/RectF;->bottom:F
 
-    sub-float/2addr v5, v14
+    sub-float/2addr v5, v11
 
     mul-float/2addr v5, v1
 
     add-float/2addr v4, v5
 
-    .line 97
-    sub-float v1, v3, v11
-
-    cmpg-float v1, v1, v12
-
-    if-gez v1, :cond_179
-
     .line 98
-    add-float/2addr v11, v3
-
-    mul-float v11, v11, v16
-
-    .line 99
-    mul-float v12, v12, v16
-
-    sub-float v1, v11, v12
-
-    .line 100
-    add-float v3, v11, v12
-
-    move v11, v1
-
-    .line 102
-    :cond_179
-    sub-float v1, v4, v2
+    sub-float v1, v3, v2
 
     cmpg-float v1, v1, v13
 
-    if-gez v1, :cond_18a
+    if-gez v1, :cond_188
 
-    .line 103
-    add-float/2addr v2, v4
+    .line 99
+    add-float/2addr v2, v3
 
     mul-float v2, v2, v16
 
-    .line 104
-    mul-float v1, v13, v16
+    .line 100
+    mul-float v13, v13, v16
 
-    sub-float v4, v2, v1
+    sub-float v1, v2, v13
 
-    .line 105
-    add-float/2addr v1, v2
+    .line 101
+    add-float v3, v2, v13
 
-    move v5, v1
+    move v5, v3
 
-    move v2, v4
+    move v3, v1
 
-    goto :goto_18b
+    goto :goto_18a
 
-    .line 102
-    :cond_18a
-    move v5, v4
-
-    .line 107
-    :goto_18b
-    invoke-virtual {v0, v11, v2, v3, v5}, Landroid/graphics/RectF;->set(FFFF)V
-
-    .line 108
-    const-string v1, "currentRectF"
-
-    move-object/from16 v0, p1
-
-    move v4, v3
+    .line 98
+    :cond_188
+    move v5, v3
 
     move v3, v2
 
-    move v2, v11
+    .line 103
+    :goto_18a
+    sub-float v1, v4, v6
 
-    invoke-static/range {v0 .. v5}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->setRectField(Ljava/lang/Object;Ljava/lang/String;FFFF)V
+    cmpg-float v1, v1, v14
 
-    .line 111
-    invoke-static {v0, v7}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    if-gez v1, :cond_19c
 
-    move-result-object v1
+    .line 104
+    add-float/2addr v6, v4
+
+    mul-float v6, v6, v16
+
+    .line 105
+    mul-float v12, v14, v16
+
+    sub-float v1, v6, v12
+
+    .line 106
+    add-float v4, v6, v12
+
+    move v6, v4
+
+    move v4, v1
+
+    goto :goto_1a1
+
+    .line 103
+    :cond_19c
+    move/from16 v17, v6
+
+    move v6, v4
+
+    move/from16 v4, v17
+
+    .line 108
+    :goto_1a1
+    invoke-virtual {v0, v3, v4, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 109
+    const-string v2, "currentRectF"
+
+    move-object/from16 v1, p1
+
+    invoke-static/range {v1 .. v6}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->setRectField(Ljava/lang/Object;Ljava/lang/String;FFFF)V
 
     .line 112
-    instance-of v1, v1, Ljava/lang/Float;
+    const v0, 0x3f47ae14    # 0.78f
 
-    if-eqz v1, :cond_1c0
+    cmpl-float v0, v15, v0
+
+    if-ltz v0, :cond_1cd
+
+    .line 113
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v2
 
     .line 114
-    const v1, 0x3f666666    # 0.9f
+    sget-wide v4, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sLastBounceMs:J
 
-    cmpg-float v2, v10, v1
+    sub-long v4, v2, v4
 
-    if-gez v2, :cond_1a9
+    const-wide/16 v11, 0x1f4
+
+    cmp-long v0, v4, v11
+
+    if-lez v0, :cond_1cd
 
     .line 115
-    move v1, v8
-
-    goto :goto_1b9
+    sput-wide v2, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sLastBounceMs:J
+    :try_end_1c2
+    .catchall {:try_start_c .. :try_end_1c2} :catchall_227
 
     .line 117
-    :cond_1a9
-    sub-float v1, v10, v1
+    :try_start_1c2
+    invoke-virtual {v9}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
-    const v2, 0x3dcccccd    # 0.1f
+    move-result-object v0
 
-    div-float/2addr v1, v2
+    const-string v4, "unica_dynamicx_bounce"
+
+    invoke-static {v0, v4, v2, v3}, Landroid/provider/Settings$Secure;->putLong(Landroid/content/ContentResolver;Ljava/lang/String;J)Z
+    :try_end_1cb
+    .catchall {:try_start_1c2 .. :try_end_1cb} :catchall_1cc
+
+    .line 119
+    goto :goto_1cd
 
     .line 118
-    sub-float v1, v8, v1
-
-    invoke-static {v8, v1}, Ljava/lang/Math;->min(FF)F
-
-    move-result v1
-
-    invoke-static {v9, v1}, Ljava/lang/Math;->max(FF)F
-
-    move-result v1
-
-    .line 120
-    :goto_1b9
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
-
-    move-result-object v1
-
-    invoke-static {v0, v7, v1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    :catchall_1cc
+    move-exception v0
 
     .line 124
-    :cond_1c0
-    invoke-static {v0, v6}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    :cond_1cd
+    :goto_1cd
+    :try_start_1cd
+    invoke-static {v1, v8}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v0
 
     .line 125
-    instance-of v2, v1, Ljava/lang/Float;
+    instance-of v0, v0, Ljava/lang/Float;
 
-    if-eqz v2, :cond_1ee
-
-    check-cast v1, Ljava/lang/Float;
-
-    .line 126
-    mul-float v13, v13, v16
+    if-eqz v0, :cond_1f6
 
     .line 127
-    invoke-virtual {v1}, Ljava/lang/Float;->floatValue()F
+    const v0, 0x3f75c28f    # 0.96f
+
+    cmpg-float v2, v15, v0
+
+    if-gez v2, :cond_1de
+
+    .line 128
+    move v0, v10
+
+    goto :goto_1ef
+
+    .line 130
+    :cond_1de
+    sub-float v12, v15, v0
+
+    const v0, 0x3d23d70a    # 0.04f
+
+    div-float/2addr v12, v0
+
+    .line 131
+    sub-float v0, v10, v12
+
+    invoke-static {v10, v0}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    const/4 v2, 0x0
+
+    invoke-static {v2, v0}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    .line 133
+    :goto_1ef
+    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v0
+
+    invoke-static {v1, v8, v0}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    .line 137
+    :cond_1f6
+    invoke-static {v1, v7}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 138
+    instance-of v2, v0, Ljava/lang/Float;
+
+    if-eqz v2, :cond_225
+
+    check-cast v0, Ljava/lang/Float;
+
+    .line 139
+    mul-float v14, v14, v16
+
+    .line 140
+    invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result v2
 
-    invoke-virtual {v1}, Ljava/lang/Float;->floatValue()F
+    invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result v3
 
-    sub-float/2addr v13, v3
+    sub-float/2addr v14, v3
 
     const v3, 0x3f8ccccd    # 1.1f
 
-    mul-float/2addr v10, v3
+    mul-float v12, v15, v3
 
-    invoke-static {v8, v10}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v10, v12}, Ljava/lang/Math;->min(FF)F
 
     move-result v3
 
-    mul-float/2addr v13, v3
+    mul-float/2addr v14, v3
 
-    add-float/2addr v2, v13
+    add-float/2addr v2, v14
 
-    .line 128
-    invoke-virtual {v1}, Ljava/lang/Float;->floatValue()F
+    .line 141
+    invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
-    move-result v1
+    move-result v0
 
-    cmpl-float v1, v2, v1
+    cmpl-float v0, v2, v0
 
-    if-lez v1, :cond_1ee
+    if-lez v0, :cond_225
 
-    .line 129
+    .line 142
     invoke-static {v2}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-static {v0, v6, v1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-    :try_end_1ee
-    .catchall {:try_start_c .. :try_end_1ee} :catchall_1f0
+    invoke-static {v1, v7, v0}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    :try_end_225
+    .catchall {:try_start_1cd .. :try_end_225} :catchall_227
 
-    .line 136
-    :cond_1ee
-    goto :goto_1f1
+    .line 149
+    :cond_225
+    goto :goto_228
 
-    .line 31
-    :cond_1ef
-    :goto_1ef
+    .line 32
+    :cond_226
+    :goto_226
     return-void
 
-    .line 135
-    :catchall_1f0
+    .line 148
+    :catchall_227
     move-exception v0
 
-    .line 137
-    :goto_1f1
+    .line 150
+    :goto_228
     return-void
 
-    .line 26
-    :cond_1f2
-    :goto_1f2
+    .line 27
+    :cond_229
+    :goto_229
     return-void
 .end method
 
 .method private static refreshStateIfNeeded(Landroid/content/Context;)V
     .registers 9
 
-    .line 140
+    .line 153
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 141
+    .line 154
     sget-wide v2, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sLastCheckMs:J
 
     sub-long v2, v0, v2
@@ -1108,14 +1191,14 @@
 
     return-void
 
-    .line 142
+    .line 155
     :cond_f
     sput-wide v0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sLastCheckMs:J
 
-    .line 144
+    .line 157
     nop
 
-    .line 145
+    .line 158
     :try_start_12
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -1123,7 +1206,7 @@
 
     const-string v1, "unica_dynamic_island"
 
-    .line 144
+    .line 157
     const/4 v2, 0x1
 
     invoke-static {v0, v1, v2}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
@@ -1144,24 +1227,24 @@
     :goto_23
     sput-boolean v0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sMasterEnabled:Z
 
-    .line 146
+    .line 159
     nop
 
-    .line 147
+    .line 160
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
 
     const-string v3, "unica_dynamicx_exit_pkg"
 
-    .line 146
+    .line 159
     invoke-static {v0, v3}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
     :try_end_30
     .catchall {:try_start_12 .. :try_end_30} :catchall_87
 
-    .line 148
+    .line 161
     const-string v3, ","
 
     if-eqz v0, :cond_41
@@ -1173,7 +1256,7 @@
 
     if-nez v4, :cond_41
 
-    .line 149
+    .line 162
     invoke-virtual {v0, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
@@ -1182,29 +1265,29 @@
 
     goto :goto_45
 
-    .line 151
+    .line 164
     :cond_41
     new-array v0, v1, [Ljava/lang/String;
 
     sput-object v0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->sActivePkgs:[Ljava/lang/String;
 
-    .line 153
+    .line 166
     :goto_45
     nop
 
-    .line 154
+    .line 167
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
 
     const-string v0, "unica_dynamicx_island_rect"
 
-    .line 153
+    .line 166
     invoke-static {p0, v0}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 155
+    .line 168
     if-eqz p0, :cond_86
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
@@ -1213,29 +1296,29 @@
 
     if-nez v0, :cond_86
 
-    .line 156
+    .line 169
     invoke-virtual {p0, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 157
+    .line 170
     array-length v0, p0
 
     const/4 v3, 0x4
 
     if-ne v0, v3, :cond_86
 
-    .line 158
+    .line 171
     aget-object v0, p0, v1
 
-    .line 159
+    .line 172
     invoke-static {v0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result v0
 
     aget-object v4, p0, v2
 
-    .line 160
+    .line 173
     invoke-static {v4}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result v4
@@ -1244,7 +1327,7 @@
 
     aget-object v6, p0, v5
 
-    .line 161
+    .line 174
     invoke-static {v6}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result v6
@@ -1253,7 +1336,7 @@
 
     aget-object p0, p0, v7
 
-    .line 162
+    .line 175
     invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result p0
@@ -1272,15 +1355,15 @@
     :try_end_86
     .catchall {:try_start_34 .. :try_end_86} :catchall_87
 
-    .line 167
+    .line 180
     :cond_86
     goto :goto_88
 
-    .line 166
+    .line 179
     :catchall_87
     move-exception p0
 
-    .line 168
+    .line 181
     :goto_88
     return-void
 .end method
@@ -1288,14 +1371,14 @@
 .method private static safeToString(Ljava/lang/Object;)Ljava/lang/String;
     .registers 2
 
-    .line 184
+    .line 197
     const-string v0, ""
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 186
+    .line 199
     :cond_5
     :try_start_5
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -1304,7 +1387,7 @@
     :try_end_9
     .catchall {:try_start_5 .. :try_end_9} :catchall_d
 
-    .line 187
+    .line 200
     if-eqz p0, :cond_c
 
     move-object v0, p0
@@ -1312,23 +1395,23 @@
     :cond_c
     return-object v0
 
-    .line 188
+    .line 201
     :catchall_d
     move-exception p0
 
-    .line 189
+    .line 202
     return-object v0
 .end method
 
 .method private static setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
     .registers 6
 
-    .line 239
+    .line 252
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 240
+    .line 253
     :goto_4
     if-eqz v0, :cond_1e
 
@@ -1336,46 +1419,46 @@
 
     if-eq v0, v1, :cond_1e
 
-    .line 242
+    .line 255
     :try_start_a
     invoke-virtual {v0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v1
 
-    .line 243
+    .line 256
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 244
+    .line 257
     invoke-virtual {v1, p0, p2}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
     :try_end_15
     .catch Ljava/lang/NoSuchFieldException; {:try_start_a .. :try_end_15} :catch_18
     .catchall {:try_start_a .. :try_end_15} :catchall_16
 
-    .line 245
+    .line 258
     return-void
 
-    .line 248
+    .line 261
     :catchall_16
     move-exception p0
 
-    .line 249
+    .line 262
     return-void
 
-    .line 246
+    .line 259
     :catch_18
     move-exception v1
 
-    .line 247
+    .line 260
     invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 250
+    .line 263
     goto :goto_4
 
-    .line 252
+    .line 265
     :cond_1e
     return-void
 .end method
@@ -1383,24 +1466,24 @@
 .method private static setRectField(Ljava/lang/Object;Ljava/lang/String;FFFF)V
     .registers 6
 
-    .line 214
+    .line 227
     invoke-static {p0, p1}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 215
+    .line 228
     instance-of p1, p0, Landroid/graphics/RectF;
 
     if-eqz p1, :cond_e
 
     check-cast p0, Landroid/graphics/RectF;
 
-    .line 216
+    .line 229
     invoke-virtual {p0, p2, p3, p4, p5}, Landroid/graphics/RectF;->set(FFFF)V
 
     goto :goto_27
 
-    .line 217
+    .line 230
     :cond_e
     instance-of p1, p0, Landroid/graphics/Rect;
 
@@ -1408,7 +1491,7 @@
 
     check-cast p0, Landroid/graphics/Rect;
 
-    .line 218
+    .line 231
     invoke-static {p2}, Ljava/lang/Math;->round(F)I
 
     move-result p1
@@ -1427,7 +1510,7 @@
 
     invoke-virtual {p0, p1, p2, p3, p4}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 220
+    .line 233
     :cond_27
     :goto_27
     return-void
