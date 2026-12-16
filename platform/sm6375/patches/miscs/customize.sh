@@ -4,53 +4,6 @@ sed -i "/# Removed by /d" "$WORK_DIR/product/etc/build.prop" \
     && sed -i "s/?=/=/g" "$WORK_DIR/product/etc/build.prop" \
     && sed -i "$(sed -n "/provisioning.hostname/=" "$WORK_DIR/product/etc/build.prop" | sed "2p;d")d" "$WORK_DIR/product/etc/build.prop"
 
-LOG_STEP_IN "- Enabling ZRAM Configuration"
-SET_PROP "vendor" "ro.config.zram.enabled" "true"
-SET_PROP "vendor" "ro.zram.mark_idle_delay_mins" "60"
-SET_PROP "vendor" "ro.zram.first_wb_delay_mins" "1440"
-LOG_STEP_OUT
-
-LOG_STEP_IN "- Enabling RAM Plus Floating Feature"
-# Find floating_feature.xml anywhere in the ROM and patch it
-find "$WORK_DIR" -name "floating_feature.xml" -type f | while read xml; do
-    LOG "  - Patching: $xml"
-    sed -i 's/SEC_FLOATING_FEATURE_COMMON_SUPPORT_RAM_PLUS>FALSE/SEC_FLOATING_FEATURE_COMMON_SUPPORT_RAM_PLUS>TRUE/g' "$xml"
-    sed -i 's/SEC_FLOATING_FEATURE_COMMON_SUPPORT_RAM_PLUS>false/SEC_FLOATING_FEATURE_COMMON_SUPPORT_RAM_PLUS>TRUE/g' "$xml"
-done
-LOG_STEP_OUT
-
-LOG_STEP_IN "- wifi+security Prop"
-SET_PROP "vendor" "wlan.wfd.hdcp" "disabled"
-SET_PROP "vendor" "wifi.interface" "wlan0"
-SET_PROP "vendor" "ro.security.vaultkeeper.native" "0"
-SET_PROP "vendor" "ro.security.vaultkeeper.feature" "0"
-LOG_STEP_OUT
-
-# Android 17 ueventd only reads /system/etc/ueventd.rc, which imports
-# /vendor/etc/ueventd.rc and /odm/etc/ueventd.rc. The legacy /vendor/ueventd.rc
-# of the Android 11 vendor is no longer parsed, so /dev/qseecom, /dev/ion,
-# adsprpc etc. stay root-only and the TEE HALs (keymaster, gatekeeper) abort.
-if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
-    LOG "- Moving legacy vendor ueventd configuration to vendor/etc"
-    mkdir -p "$WORK_DIR/vendor/etc"
-    cp -a "$WORK_DIR/vendor/ueventd.rc" "$WORK_DIR/vendor/etc/ueventd.rc" || return 1
-    SET_METADATA "vendor" "etc/ueventd.rc" 0 0 644 "u:object_r:vendor_configs_file:s0" || return 1
-    DELETE_FROM_WORK_DIR "vendor" "ueventd.rc" || return 1
-elif [ ! -f "$WORK_DIR/vendor/etc/ueventd.rc" ]; then
-    ABORT "Target vendor has no ueventd.rc to migrate"
-    return 1
-fi
-
-# The Android 11 vendor ueventd.rc has no /dev/ion rule and the One UI 9
-# platform ueventd.rc does not set it either, so it stays root-only. QSEECom and
-# fastrpc still allocate from it.
-UEV_NEW="$WORK_DIR/vendor/etc/ueventd.rc"
-if [ -f "$UEV_NEW" ] && ! grep -q "^/dev/ion[[:space:]]" "$UEV_NEW"; then
-    LOG "- Adding /dev/ion to /vendor/etc/ueventd.rc"
-    printf '\n/dev/ion                  0664   system     system\n' >> "$UEV_NEW"
-fi
-unset UEV_PART UEV_OLD UEV_NEW
-
 # Android 17 dropped ION from the platform policy: /dev/ion is no longer in
 # plat_file_contexts (it falls back to the generic "device" label) and every
 # "allow ... ion_device" rule is gone. The Android 11 vendor still allocates
@@ -221,21 +174,5 @@ if [ -f "$CGROUP_TASK_PROFILES" ] && \
     ' "$CGROUP_TASK_PROFILES" > "$CGROUP_TASK_PROFILES_TMP" && \
         mv "$CGROUP_TASK_PROFILES_TMP" "$CGROUP_TASK_PROFILES" || return 1
 fi
-
-# Keep target vendor libchrome.so.
-# Import source copy only when missing.
-
-CGROUP_SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
-CGROUP_SOURCE_DIR="$FW_DIR/$CGROUP_SOURCE_FIRMWARE_PATH"
-
-if [ ! -f "$WORK_DIR/vendor/lib64/libchrome.so" ] && \
-        [ -f "$CGROUP_SOURCE_DIR/vendor/lib64/libchrome.so" ]; then
-    ADD_TO_WORK_DIR "$CGROUP_SOURCE_DIR" "vendor" "lib64/libchrome.so" || return 1
-fi
-
-LOG "  - Applied minimal cgroup compatibility tweaks"
-
-LOG_STEP_OUT
-
 
 unset PLAT_SE ION_R ION_RW ION_DOM ION_APP ION_CIL

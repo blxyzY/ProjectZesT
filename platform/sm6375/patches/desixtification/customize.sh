@@ -1,4 +1,4 @@
-# 32-bit runtime compatibility for the SM6225 (Galaxy A23) vendor.
+# 32-bit runtime compatibility for the SM6375(Galaxy A23) vendor.
 #
 # The Android 17 source is 64-bit-only, but the vendor still runs audio,
 # codec2, omx, widevine and cas as 32-bit processes. Without
@@ -10,9 +10,9 @@
 # 64-bit runtime is kept untouched; only the ARM32 payload is added to it.
 #
 # Structure follows the exynos990 desixtification module:
-#   - SM6225_RUNTIME32_MODE=merged (default): merge lib/ and the ARM32 linker
+#   - SM6375_RUNTIME32_MODE=merged (default): merge lib/ and the ARM32 linker
 #     into the source com.android.runtime APEX (and i18n, if the donor has it).
-#   - SM6225_RUNTIME32_MODE=standalone: leave every APEX untouched and install
+#   - SM6375_RUNTIME32_MODE=standalone: leave every APEX untouched and install
 #     the linker and bionic directly into /system (A/B diagnostic variant).
 #
 # The zzz_ prefix keeps this module late in the platform order.
@@ -22,12 +22,12 @@ if [ "$SOURCE_PLATFORM_SDK_VERSION" -lt 36 ]; then
     return 0
 fi
 
-SM6225_RUNTIME32_MODE="${SM6225_RUNTIME32_MODE:-merged}"
-case "$SM6225_RUNTIME32_MODE" in
+SM6375_RUNTIME32_MODE="${SM6375_RUNTIME32_MODE:-merged}"
+case "$SM6375_RUNTIME32_MODE" in
     merged|standalone)
         ;;
     *)
-        LOGE "Invalid SM6225_RUNTIME32_MODE: $SM6225_RUNTIME32_MODE"
+        LOGE "Invalid SM6375_RUNTIME32_MODE: $SM6375_RUNTIME32_MODE"
         return 1
         ;;
 esac
@@ -243,7 +243,7 @@ fi
 if [ -f "$WORK_DIR/system/system/bin/bootstrap/linker" ]; then
     LOG "\033[0;33m! 32-bit runtime already present, skipping\033[0m"
 else
-    if [ "$SM6225_RUNTIME32_MODE" = "merged" ]; then
+    if [ "$SM6375_RUNTIME32_MODE" = "merged" ]; then
         if ! sudo -n -v &> /dev/null && ! sudo -v; then
             ABORT "Root permissions are required to merge the runtime APEX"
         fi
@@ -310,7 +310,7 @@ else
         SET_METADATA "system" "system/bin/bootstrap/linker_asan" 0 0 755 "u:object_r:system_linker_exec:s0"
     fi
 
-    if [ "$SM6225_RUNTIME32_MODE" = "merged" ]; then
+    if [ "$SM6375_RUNTIME32_MODE" = "merged" ]; then
         for DESIX_LINK in linker linker_asan; do
             ln -sfn /apex/com.android.runtime/bin/linker "$WORK_DIR/system/system/bin/$DESIX_LINK"
             SET_METADATA "system" "system/bin/$DESIX_LINK" 0 2000 755 "u:object_r:system_file:s0"
@@ -329,11 +329,17 @@ else
     LOG_STEP_OUT
 fi
 
-LOG_STEP_IN "- Selecting the 64-bit-only system zygote with 32_64 vendor/odm ABI"
+LOG_STEP_IN "- Selecting the 64-bit-only zygote"
+SET_PROP "vendor" "ro.vendor.product.cpu.abilist" "arm64-v8a"
+SET_PROP "vendor" "ro.vendor.product.cpu.abilist32" ""
+SET_PROP "vendor" "ro.vendor.product.cpu.abilist64" "arm64-v8a"
+SET_PROP "odm" "ro.odm.product.cpu.abilist" "arm64-v8a"
+SET_PROP "odm" "ro.odm.product.cpu.abilist32" ""
+SET_PROP "odm" "ro.odm.product.cpu.abilist64" "arm64-v8a"
 SET_PROP "vendor" "ro.zygote" "zygote64"
 SET_PROP "vendor" "dalvik.vm.dex2oat64.enabled" "true"
 SET_PROP "system" "persist.sys.disable_rescue" "true"
 LOG_STEP_OUT
 
-unset ICHTHYS32 RUNTIME_APEX REL DESIX_LINK SUBDIR SM6225_RUNTIME32_MODE
+unset ICHTHYS32 RUNTIME_APEX REL DESIX_LINK SUBDIR SM6375_RUNTIME32_MODE
 unset -f GEN_PAYLOAD_METADATA ADD_PAYLOAD_ENTRY MERGE_RUNTIME32_APEX INSTALL_RUNTIME32_STANDALONE
