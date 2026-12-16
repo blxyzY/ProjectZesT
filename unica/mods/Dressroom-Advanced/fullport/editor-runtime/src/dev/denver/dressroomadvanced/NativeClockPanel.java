@@ -322,8 +322,23 @@ final class NativeClockPanel {
                             && bool(data, "getStretchable")
                             && hasInterface("FontExtension")) {
                         Object stretch = Reflect.call(font, "getClockStretchData");
-                        @SuppressWarnings("unchecked")
-                        List<Float> heights = (List<Float>) Reflect.call(stretch, "getFontHeight");
+                        float[] savedHeights = saved.getFloatArray("manualHeights");
+                        List<Float> heights = null;
+                        if (savedHeights != null && savedHeights.length > 0) {
+                            heights = new java.util.ArrayList<>(savedHeights.length);
+                            for (float hVal : savedHeights) heights.add(hVal);
+                            try {
+                                Reflect.call(stretch, "setFontHeight", heights);
+                                if (renderer instanceof View clock) {
+                                    ClockBinding.of(clock).render(clock, font);
+                                }
+                            } catch (Exception ignored) {
+                            }
+                        } else {
+                            @SuppressWarnings("unchecked")
+                            List<Float> curHeights = (List<Float>) Reflect.call(stretch, "getFontHeight");
+                            heights = curHeights;
+                        }
                         if (heights != null && !heights.isEmpty()) {
                             module.setManualRenderer(renderer, true);
                             module.stretchLocks.put(stretch, heights);
@@ -394,7 +409,7 @@ final class NativeClockPanel {
             if (renderer instanceof View clockView) {
                 clockView.setScaleX(1f);
                 clockView.setScaleY(1f);
-                attachDragStretchHandle(clockView);
+                removeStretchHandle();
             }
             Object color = Reflect.call(data, "getClockColorData");
             Object shadow = Reflect.call(color, "getClockShadowStyle");
@@ -410,6 +425,35 @@ final class NativeClockPanel {
                     clockScale = clamped;
                     edit("scale", d -> resize(d, clamped));
                 });
+            }
+            if (!followDisplayFont && fontFile.isEmpty() && bool(data, "getStretchable") && hasInterface("FontExtension") && renderer != null) {
+                try {
+                    Object measured = Reflect.call(renderer, "getStretchMeasureData");
+                    @SuppressWarnings("unchecked")
+                    List<Rect> mins = measured == null ? null : (List<Rect>) Reflect.call(measured, "getMinRects");
+                    @SuppressWarnings("unchecked")
+                    List<Rect> maxs = measured == null ? null : (List<Rect>) Reflect.call(measured, "getMaxRects");
+                    if (mins != null && maxs != null && !mins.isEmpty() && mins.size() == maxs.size()) {
+                        float curStretch = (manualProgress != null && manualProgress.length > 0)
+                                ? Math.max(0f, Math.min(100f, manualProgress[0]))
+                                : 0f;
+                        slider("Stretch clock", 0f, 100f, curStretch, false, v -> {
+                            int pct = Math.max(0, Math.min(100, Math.round(v)));
+                            if (pct <= 0) {
+                                manualProgress = null;
+                                module.stretchLocks.clear();
+                                module.setManualRenderer(renderer, false);
+                                stage(data());
+                            } else {
+                                int[] prog = new int[mins.size()];
+                                java.util.Arrays.fill(prog, pct);
+                                manualProgress = prog;
+                                applyStretch(mins, maxs, prog);
+                            }
+                        });
+                    }
+                } catch (Exception ignored) {
+                }
             }
             if (bool(data, "isEditablePosition")) {
                 int width = context.getResources().getDisplayMetrics().widthPixels;

@@ -480,16 +480,20 @@ public final class NativeClockRuntime {
     private void track(View view) {
         if(!unlockObserved) {
             android.content.Context app=view.getContext().getApplicationContext();if(app==null)app=view.getContext();
+            android.content.IntentFilter unlockFilter = new android.content.IntentFilter();
+            unlockFilter.addAction(android.content.Intent.ACTION_USER_UNLOCKED);
+            unlockFilter.addAction(android.content.Intent.ACTION_USER_PRESENT);
+            unlockFilter.addAction(android.content.Intent.ACTION_BOOT_COMPLETED);
             app.registerReceiver(new android.content.BroadcastReceiver(){
                 @Override public void onReceive(android.content.Context context,android.content.Intent intent) {
-                    if(!android.content.Intent.ACTION_USER_UNLOCKED.equals(intent.getAction()))return;
+                    if(intent==null)return;
                     main.post(()->{
                         RuntimeClockData.invalidate();NativeWidgets.profileChanged();RuntimeExtras.userUnlocked();
                         clocks.removeIf(reference->reference.get()==null);
                         for(WeakReference<View> reference:clocks){View clock=reference.get();if(clock!=null&&clock.isAttachedToWindow()){apply(clock);applyBlur(clock);DateEffects.apply(clock);}}
                     });
                 }
-            },new android.content.IntentFilter(android.content.Intent.ACTION_USER_UNLOCKED),android.content.Context.RECEIVER_NOT_EXPORTED);
+            },unlockFilter,android.content.Context.RECEIVER_EXPORTED);
             unlockObserved=true;
         }
 
