@@ -240,7 +240,7 @@
 
     .line 154
     :cond_8a
-    invoke-virtual {v1, v2}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+    invoke-static {v1, v2}, Lio/mesalabs/unica/settings/exclusive/BootAnimRepacker;->repackToStoredZip(Ljava/io/File;Ljava/io/File;)Z
 
     move-result v4
 
