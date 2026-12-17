@@ -355,18 +355,27 @@ public final class NativeClockRuntime {
             try {
                 String cat = String.valueOf(Reflect.call(view, "getCategory"));
                 if ("LOCK_SCREEN".equals(cat)) {
-                    if (view.getScaleX() != 1f) view.setScaleX(1f);
-                    if (view.getScaleY() != 1f) view.setScaleY(1f);
-                    boolean wantLiquid = settings.getBoolean("liquidGlassClock", true);
-                    if (wantLiquid) {
-                        if (transformListeners.add(view)) {
-                            view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-                                Bundle curP = profiles.get(v);
-                                if (curP == null || curP.getBoolean("liquidGlassClock", true)) {
-                                    applyLockscreenLiquidClock(v);
-                                }
-                            });
+                    // Restore saved Clock size if Samsung reset it after apply/reboot
+                    float savedScale = settings.getFloat("clockScale", Float.NaN);
+                    if (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f) {
+                        try {
+                            float curScale = ((Number) Reflect.call(view, "getScale")).floatValue();
+                            if (!Float.isFinite(curScale) || Math.abs(curScale - savedScale) > 0.01f) {
+                                Reflect.call(view, "setScale", savedScale);
+                            }
+                        } catch (Exception ignored) {
                         }
+                    }
+                    boolean wantLiquid = settings.getBoolean("liquidGlassClock", true);
+                    if (transformListeners.add(view)) {
+                        view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                            Bundle curP = profiles.get(v);
+                            if (curP == null || curP.getBoolean("liquidGlassClock", true)) {
+                                applyLockscreenLiquidClock(v);
+                            }
+                        });
+                    }
+                    if (wantLiquid) {
                         applyLockscreenLiquidClock(view);
                     } else {
                         clearLockscreenLiquidClock(view);
