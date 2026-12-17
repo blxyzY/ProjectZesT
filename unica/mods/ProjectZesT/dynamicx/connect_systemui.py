@@ -85,8 +85,8 @@ def main() -> int:
             if oa_m:
                 inject = (
                     "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z\n\n"
-                    "    move-result v0\n\n"
-                    "    if-eqz v0, :zest_nowbar_allow\n\n"
+                    "    move-result v3\n\n"
+                    "    if-eqz v3, :zest_nowbar_allow\n\n"
                     "    goto :cond_0\n\n"
                     "    :zest_nowbar_allow\n"
                 )
@@ -112,6 +112,28 @@ def main() -> int:
                 oa_smali.write_text(oa_txt)
                 print(f"  - Hooked {oa_smali.relative_to(sysui)}#sendChipInfoForAppExitAnimation (suppress Now Bar exit target)")
 
+    # 1c2. Suppress Samsung ChipAnimationController#animateChipShow when Dynamic Island is ON
+    chip_anim = find_smali(sysui, "com/android/systemui/statusbar/phone/ongoingactivity/ChipAnimationController.smali")
+    if chip_anim:
+        ca_txt = chip_anim.read_text()
+        if "zest_chip_anim_allow" not in ca_txt:
+            ca_m = re.search(
+                r'(^\.method public final animateChipShow\(Landroid/view/View;Z\)V\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                ca_txt,
+                re.M,
+            )
+            if ca_m:
+                inject_ca = (
+                    "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_chip_anim_allow\n\n"
+                    "    return-void\n\n"
+                    "    :zest_chip_anim_allow\n"
+                )
+                ca_txt = ca_txt[:ca_m.end()] + inject_ca + ca_txt[ca_m.end():]
+                chip_anim.write_text(ca_txt)
+                print(f"  - Hooked {chip_anim.relative_to(sysui)}#animateChipShow (block Samsung Now Bar chip animation)")
+
     # 1d. Suppress Samsung stock Heads-Up floating notification popup when Dynamic Island is ON
     hu_smali = find_smali(sysui, "com/android/systemui/statusbar/notification/headsup/HeadsUpManagerImpl.smali")
     if hu_smali:
@@ -134,65 +156,135 @@ def main() -> int:
                 hu_smali.write_text(hu_txt)
                 print(f"  - Hooked {hu_smali.relative_to(sysui)}#showNotification (suppress stock Samsung heads-up when Dynamic Island ON)")
 
-    # 1e. Hide Samsung Screen Record chip in Now Bar / status bar when Dynamic Island is ON
-    for sr_rel in (
-        "com/android/systemui/statusbar/chips/screenrecord/ui/viewmodel/ScreenRecordChipViewModel.smali",
-        "com/android/systemui/statusbar/chips/ui/viewmodel/OngoingActivityChipsViewModel.smali",
-        "com/android/systemui/statusbar/phone/ongoingactivity/OngoingChipAdapter.smali",
-    ):
-        sr_smali = find_smali(sysui, sr_rel)
-        if sr_smali:
-            sr_txt = sr_smali.read_text()
-            if "zest_sr_allow" not in sr_txt:
-                sr_m = re.search(
-                    r'(^\.method public (?:final )?getItemCount\(\)I\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
-                    sr_txt,
-                    re.M,
+    # 1e. Hide Samsung Screen Record in OngoingActivityDataHelper (both Status Bar Now Bar & Lockscreen Now Bar)
+    oadh_smali = find_smali(sysui, "com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper.smali")
+    if oadh_smali:
+        oadh_txt = oadh_smali.read_text()
+        changed_oadh = False
+        if "zest_oa_hide_allow" not in oadh_txt:
+            sh_m = re.search(
+                r'(^\.method public static shouldHide\(Lcom/android/systemui/statusbar/NotificationLockscreenUserManager;Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;\)Z\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                oadh_txt,
+                re.M,
+            )
+            if sh_m:
+                inject_sh = (
+                    "\n    iget-object v0, p1, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;->mPackageName:Ljava/lang/String;\n\n"
+                    "    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideOngoingPackage(Ljava/lang/String;)Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_oa_hide_allow\n\n"
+                    "    const/4 v0, 0x1\n\n"
+                    "    return v0\n\n"
+                    "    :zest_oa_hide_allow\n"
                 )
-                if sr_m:
-                    inject_sr = (
-                        "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z\n\n"
-                        "    move-result v0\n\n"
-                        "    if-eqz v0, :zest_sr_allow\n\n"
-                        "    const/4 v0, 0x0\n\n"
-                        "    return v0\n\n"
-                        "    :zest_sr_allow\n"
-                    )
-                    sr_txt = sr_txt[:sr_m.end()] + inject_sr + sr_txt[sr_m.end():]
-                    sr_smali.write_text(sr_txt)
-                    print(f"  - Hooked {sr_smali.relative_to(sysui)}#getItemCount (hide Now Bar ongoing chips including screen record)")
+                oadh_txt = oadh_txt[:sh_m.end()] + inject_sh + oadh_txt[sh_m.end():]
+                changed_oadh = True
+                print(f"  - Hooked {oadh_smali.relative_to(sysui)}#shouldHide (hide Screen Record from OngoingActivity/NowBar)")
+        if "zest_nb_item_allow" not in oadh_txt:
+            nb_m = re.search(
+                r'(^\.method public static notifyUpdateItemNowbarObservers\(Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;\)V\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                oadh_txt,
+                re.M,
+            )
+            if nb_m:
+                inject_nb = (
+                    "\n    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideNowBarItem(Ljava/lang/Object;)Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_nb_item_allow\n\n"
+                    "    return-void\n\n"
+                    "    :zest_nb_item_allow\n"
+                )
+                oadh_txt = oadh_txt[:nb_m.end()] + inject_nb + oadh_txt[nb_m.end():]
+                changed_oadh = True
+                print(f"  - Hooked {oadh_smali.relative_to(sysui)}#notifyUpdateItemNowbarObservers (suppress Screen Record NowBarItem)")
+        if "zest_conv_oa_allow" not in oadh_txt:
+            cv_m = re.search(
+                r'(^\.method public static convertOngoingActivityData\(Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;\)Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                oadh_txt,
+                re.M,
+            )
+            if cv_m:
+                inject_cv = (
+                    "\n    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;->mPackageName:Ljava/lang/String;\n\n"
+                    "    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideOngoingPackage(Ljava/lang/String;)Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_conv_oa_allow\n\n"
+                    "    const/4 v0, 0x0\n\n"
+                    "    return-object v0\n\n"
+                    "    :zest_conv_oa_allow\n"
+                )
+                oadh_txt = oadh_txt[:cv_m.end()] + inject_cv + oadh_txt[cv_m.end():]
+                changed_oadh = True
+                print(f"  - Hooked {oadh_smali.relative_to(sysui)}#convertOngoingActivityData (drop Screen Record NowBarItem)")
+        if changed_oadh:
+            oadh_smali.write_text(oadh_txt)
 
-    # 1f. Suppress Screen Record in Samsung FaceWidget / NowBar ongoing notification feed
-    for nb_rel in (
-        "com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper.smali",
-        "com/android/systemui/facewidget/plugin/FaceWidgetNotificationControllerWrapper.smali",
-    ):
-        nb_smali = find_smali(sysui, nb_rel)
-        if nb_smali:
-            nb_txt = nb_smali.read_text()
-            if "zest_rec_nb_allow" not in nb_txt and "updateNowBarItem" in nb_txt:
-                nb_m = re.search(
-                    r'(^\.method public (?:final )?updateNowBarItem\([^\n]*\)V\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
-                    nb_txt,
-                    re.M,
+    # 1f. Hide Samsung Screen Record red status bar icon (com.samsung.android.app.smartcapture/0x536)
+    sbv_smali = find_smali(sysui, "com/android/systemui/statusbar/StatusBarIconView.smali")
+    if sbv_smali:
+        sbv_txt = sbv_smali.read_text()
+        changed_sbv = False
+        if "zest_sbv_draw_allow" not in sbv_txt:
+            dr_m = re.search(
+                r'(^\.method public final onDraw\(Landroid/graphics/Canvas;\)V\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                sbv_txt,
+                re.M,
+            )
+            if dr_m:
+                inject_dr = (
+                    "\n    iget-object v0, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;\n\n"
+                    "    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarSlot(Ljava/lang/String;)Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_sbv_draw_allow\n\n"
+                    "    return-void\n\n"
+                    "    :zest_sbv_draw_allow\n"
                 )
-                if nb_m:
-                    inject_nb = (
-                        "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z\n\n"
-                        "    move-result v0\n\n"
-                        "    if-eqz v0, :zest_rec_nb_allow\n\n"
-                        "    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;\n\n"
-                        "    move-result-object v0\n\n"
-                        "    const-string v1, \"smartcapture\"\n\n"
-                        "    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z\n\n"
-                        "    move-result v0\n\n"
-                        "    if-eqz v0, :zest_rec_nb_allow\n\n"
-                        "    return-void\n\n"
-                        "    :zest_rec_nb_allow\n"
-                    )
-                    nb_txt = nb_txt[:nb_m.end()] + inject_nb + nb_txt[nb_m.end():]
-                    nb_smali.write_text(nb_txt)
-                    print(f"  - Hooked {nb_smali.relative_to(sysui)}#updateNowBarItem (hide Screen Record in Now Bar)")
+                sbv_txt = sbv_txt[:dr_m.end()] + inject_dr + sbv_txt[dr_m.end():]
+                changed_sbv = True
+                print(f"  - Hooked {sbv_smali.relative_to(sysui)}#onDraw (hide Screen Record status bar icon)")
+        if "zest_sbv_vis_allow" not in sbv_txt:
+            vis_m = re.search(
+                r'(^\.method public final isIconVisible\(\)Z\n\s*)(\.registers 1|\.locals 0)(\n)',
+                sbv_txt,
+                re.M,
+            )
+            if vis_m:
+                new_reg = ".registers 2" if "registers" in vis_m.group(2) else ".locals 1"
+                inject_vis = (
+                    "\n    iget-object v0, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;\n\n"
+                    "    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarSlot(Ljava/lang/String;)Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_sbv_vis_allow\n\n"
+                    "    const/4 v0, 0x0\n\n"
+                    "    return v0\n\n"
+                    "    :zest_sbv_vis_allow\n"
+                )
+                sbv_txt = sbv_txt[:vis_m.start(2)] + new_reg + vis_m.group(3) + inject_vis + sbv_txt[vis_m.end():]
+                changed_sbv = True
+                print(f"  - Hooked {sbv_smali.relative_to(sysui)}#isIconVisible (hide Screen Record status bar icon slot)")
+        if changed_sbv:
+            sbv_smali.write_text(sbv_txt)
+
+    sbic_smali = find_smali(sysui, "com/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl.smali")
+    if sbic_smali:
+        sbic_txt = sbic_smali.read_text()
+        if "zest_sbic_vis_allow" not in sbic_txt:
+            ic_m = re.search(
+                r'(^\.method public final setIconVisibility\(Ljava/lang/String;Z\)V\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                sbic_txt,
+                re.M,
+            )
+            if ic_m:
+                inject_ic = (
+                    "\n    invoke-static {p1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarSlot(Ljava/lang/String;)Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_sbic_vis_allow\n\n"
+                    "    const/4 p2, 0x0\n\n"
+                    "    :zest_sbic_vis_allow\n"
+                )
+                sbic_txt = sbic_txt[:ic_m.end()] + inject_ic + sbic_txt[ic_m.end():]
+                sbic_smali.write_text(sbic_txt)
+                print(f"  - Hooked {sbic_smali.relative_to(sysui)}#setIconVisibility (suppress Screen Record slot visibility)")
 
     # 2. Void method / constructor hooks
     hooks = [
@@ -212,6 +304,12 @@ def main() -> int:
             "com/android/systemui/statusbar/NotificationListener.smali",
             "onNotificationPosted(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;)V",
             "com.android.systemui.statusbar.NotificationListener#onNotificationPosted",
+            2,
+        ),
+        (
+            "com/android/systemui/statusbar/NotificationListener.smali",
+            "onNotificationRemoved(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;)V",
+            "com.android.systemui.statusbar.NotificationListener#onNotificationRemoved",
             2,
         ),
         (

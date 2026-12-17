@@ -39,7 +39,7 @@ public class XSharedPreferences {
 
     private static Map<String, Object> buildDefaults() {
         Map<String, Object> m = new HashMap<>();
-        // Plugins enabled by default (notifications, media, etc. inside Dynamic Island)
+        // Plugins enabled by default (notifications, media, flashlight, etc. inside Dynamic Island)
         for (String key : NON_LOCK_PLUGINS) {
             m.put(key, Boolean.TRUE);
         }
@@ -144,25 +144,10 @@ public class XSharedPreferences {
         int userY = (rawY instanceof Number) ? ((Number) rawY).intValue() : 0;
         map.put("island_y", Integer.valueOf(userY - 60));
 
-        // Force notifications into Dynamic Island mode with auto-expand and snappy 4s timeout
+        // Keep notifications inside Dynamic Island without overriding DynamicX's internal
+        // bubble/auto-expand state machine (forcing bubble_direct_expand + 7 auto_expand_plugins
+        // conflicts with Flashlight, Clock, and other active islands when notifications arrive).
         map.put("notification_display_mode", "island");
-        map.put("bubble_direct_expand", Boolean.TRUE);
-        map.put("notification_dock_auto_expand", Boolean.TRUE);
-        if (!map.containsKey("auto_expand_plugins")) {
-            map.put("auto_expand_plugins", "notification_plugin,call_plugin,battery_plugin,bluetooth_plugin,dnd_plugin,hotspot_plugin");
-        } else {
-            String curAuto = String.valueOf(map.get("auto_expand_plugins"));
-            if (!curAuto.contains("notification_plugin")) {
-                curAuto = curAuto.isEmpty() ? "notification_plugin" : curAuto + ",notification_plugin";
-            }
-            if (!curAuto.contains("call_plugin")) {
-                curAuto = curAuto.isEmpty() ? "call_plugin" : curAuto + ",call_plugin";
-            }
-            map.put("auto_expand_plugins", curAuto);
-        }
-        if (!map.containsKey("auto_expand_duration_sec")) {
-            map.put("auto_expand_duration_sec", Integer.valueOf(4));
-        }
         if (!map.containsKey("notification_duration_sec")) {
             map.put("notification_duration_sec", Integer.valueOf(4));
         }
@@ -174,8 +159,17 @@ public class XSharedPreferences {
                 map.put("lock_auth_mode", detected);
             }
         }
-        // On lock screen, show ONLY Fingerprint/Face ID island + incoming/ongoing calls
-        if (locked) {
+        // When Dynamic Island master switch is OFF, disable ALL plugins (including ringer/silent/DND/lock)
+        if (!NativeDynamicXBridge.isMasterEnabled()) {
+            for (String key : NON_LOCK_PLUGINS) {
+                map.put(key, Boolean.FALSE);
+            }
+            map.put("plugin_lock_screen_enabled", Boolean.FALSE);
+            map.put("plugin_ringer_enabled", Boolean.FALSE);
+            map.put("plugin_silent_enabled", Boolean.FALSE);
+            map.put("plugin_volume_enabled", Boolean.FALSE);
+        } else if (locked) {
+            // On lock screen, show ONLY Fingerprint/Face ID island + incoming/ongoing calls
             for (String key : NON_LOCK_PLUGINS) {
                 if ("plugin_call_enabled".equals(key)) continue;
                 map.put(key, Boolean.FALSE);
