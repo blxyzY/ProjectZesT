@@ -79,6 +79,8 @@ final class NativeClockPanel {
     private float initialClockScale = 0f;
     private float clockStretchY = 1f;
     private float initialClockStretchY = 1f;
+    private List<Float> activeManualHeights;
+    private List<Float> initialManualHeights;
     private View stretchHandle;
     private View stretchHandleTarget;
     private View.OnLayoutChangeListener stretchLayoutSync;
@@ -315,7 +317,21 @@ final class NativeClockPanel {
                     depthMask = initialDepthMask = saved.getByteArray("depthMask");
                     startSavedLiveEffect(saved);
                     float cur = number(data, "getScale").floatValue();
-                    clockScale = initialClockScale = (Float.isFinite(cur) && cur >= 0.5f) ? cur : 1f;
+                    float savedScale = saved.getFloat("clockScale", Float.NaN);
+                    if (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f) {
+                        clockScale = initialClockScale = savedScale;
+                        if (Float.isFinite(cur) && Math.abs(cur - savedScale) > 0.01f) {
+                            try {
+                                Object restored = copy(data);
+                                resize(restored, savedScale);
+                                Reflect.call(repo, "setData", restored, true);
+                                data = data();
+                            } catch (Exception ignored) {
+                            }
+                        }
+                    } else {
+                        clockScale = initialClockScale = (Float.isFinite(cur) && cur >= 0.5f) ? cur : 1f;
+                    }
                     clockStretchY = initialClockStretchY = 1f;
                     font = Reflect.call(data, "getClockFontData");
                     if (FontAxisSettings.nativeStretch(saved)
@@ -331,7 +347,12 @@ final class NativeClockPanel {
                             try {
                                 Reflect.call(stretch, "setFontHeight", heights);
                                 if (renderer instanceof View clock) {
-                                    ClockBinding.of(clock).render(clock, font);
+                                    Object pluginFont = ClockBinding.of(clock).font(clock);
+                                    if (pluginFont != null) {
+                                        Object restored = SavedStretch.font(pluginFont, heights);
+                                        if (restored != pluginFont) Reflect.call(clock, "setFontType", restored);
+                                        ClockBinding.of(clock).render(clock, restored);
+                                    }
                                 }
                             } catch (Exception ignored) {
                             }
@@ -341,11 +362,26 @@ final class NativeClockPanel {
                             heights = curHeights;
                         }
                         if (heights != null && !heights.isEmpty()) {
+                            if (!depthOwnsManual) {
+                                activeManualHeights = new java.util.ArrayList<>(heights);
+                                initialManualHeights = new java.util.ArrayList<>(heights);
+                            } else {
+                                activeManualHeights = null;
+                                initialManualHeights = null;
+                            }
                             module.setManualRenderer(renderer, true);
                             module.stretchLocks.put(stretch, heights);
+                        } else {
+                            activeManualHeights = null;
+                            initialManualHeights = null;
                         }
+                    } else {
+                        activeManualHeights = null;
+                        initialManualHeights = null;
                     }
                 } else {
+                    activeManualHeights = null;
+                    initialManualHeights = null;
                     initialShadowEnabled = false;
                     initialManual = false;
                     experimentalLiveEffect = initialExperimentalLiveEffect = false;
@@ -373,7 +409,14 @@ final class NativeClockPanel {
                             blurRadius,
                             blurVisibility);
                 followDisplayFont = initialFollowDisplayFont = saved != null && saved.getBoolean("followDisplayFont");
-                liquidGlassClock = initialLiquidGlassClock = saved == null || saved.getBoolean("liquidGlassClock", true);
+                boolean globalLiquid = NativeClockRuntime.readGlobalLiquidGlass(context);
+                liquidGlassClock = initialLiquidGlassClock =
+                        saved != null && saved.containsKey("liquidGlassClock")
+                                ? saved.getBoolean("liquidGlassClock", globalLiquid)
+                                : globalLiquid;
+                if (renderer instanceof View clock) {
+                    NativeClockRuntime.previewLiquidClock(clock, liquidGlassClock);
+                }
                 fontFile = saved == null ? "" : saved.getString("fontFile", "");
                 fontFileName = saved == null ? "" : saved.getString("fontFileName", "");
                 initialFontFile = fontFile;
@@ -408,18 +451,12 @@ final class NativeClockPanel {
             if (weatherJob == null) weatherPreference = null;
             if (followDisplayFont || !fontFile.isEmpty()) suppressImportedStretch(data);
             updateDepthPreview(data);
-            if (renderer instanceof View clockView) {
-                clockView.setScaleX(1f);
-                clockView.setScaleY(1f);
-                removeStretchHandle();
-            }
             Object color = Reflect.call(data, "getClockColorData");
             Object shadow = Reflect.call(color, "getClockShadowStyle");
             section("Size & position");
             boolean editable = bool(data, "isEditableScale");
             float min = number(data, "getMinScale").floatValue();
-            float nativeMax = number(data, "getMaxScale").floatValue();
-            float max = Math.min(Math.max(nativeMax, min + 0.1f), 1.45f);
+            float max = number(data, "getMaxScale").floatValue();
             float scale = Math.max(min, Math.min(max, number(data, "getScale").floatValue()));
             if (editable && Float.isFinite(min) && Float.isFinite(max) && max > min) {
                 slider("Clock size", min, max, scale, true, v -> {
@@ -427,35 +464,6 @@ final class NativeClockPanel {
                     clockScale = clamped;
                     edit("scale", d -> resize(d, clamped));
                 });
-            }
-            if (!followDisplayFont && fontFile.isEmpty() && bool(data, "getStretchable") && hasInterface("FontExtension") && renderer != null) {
-                try {
-                    Object measured = Reflect.call(renderer, "getStretchMeasureData");
-                    @SuppressWarnings("unchecked")
-                    List<Rect> mins = measured == null ? null : (List<Rect>) Reflect.call(measured, "getMinRects");
-                    @SuppressWarnings("unchecked")
-                    List<Rect> maxs = measured == null ? null : (List<Rect>) Reflect.call(measured, "getMaxRects");
-                    if (mins != null && maxs != null && !mins.isEmpty() && mins.size() == maxs.size()) {
-                        float curStretch = (manualProgress != null && manualProgress.length > 0)
-                                ? Math.max(0f, Math.min(100f, manualProgress[0]))
-                                : 0f;
-                        slider("Stretch clock", 0f, 100f, curStretch, false, v -> {
-                            int pct = Math.max(0, Math.min(100, Math.round(v)));
-                            if (pct <= 0) {
-                                manualProgress = null;
-                                module.stretchLocks.clear();
-                                module.setManualRenderer(renderer, false);
-                                stage(data());
-                            } else {
-                                int[] prog = new int[mins.size()];
-                                java.util.Arrays.fill(prog, pct);
-                                manualProgress = prog;
-                                applyStretch(mins, maxs, prog);
-                            }
-                        });
-                    }
-                } catch (Exception ignored) {
-                }
             }
             if (bool(data, "isEditablePosition")) {
                 int width = context.getResources().getDisplayMetrics().widthPixels;
@@ -612,8 +620,15 @@ final class NativeClockPanel {
                 }
             }
             section("Typography");
-            toggle("Liquid glass clock", liquidGlassClock, true,
-                    enabled -> { liquidGlassClock = enabled; stage(data()); });
+            toggle("Liquid glass clock", liquidGlassClock, true, enabled -> {
+                liquidGlassClock = enabled;
+                NativeClockRuntime.sLiquidGlassClockEnabled = enabled;
+                if (renderer instanceof View clock) {
+                    NativeClockRuntime.previewLiquidClock(clock, enabled);
+                }
+                edit("liquidGlass", d -> {});
+                stage(data());
+            });
             toggle("Use Display font", followDisplayFont, true,
                     enabled -> { followDisplayFont = enabled; changeFontFile("", ""); });
             label("Uses the font selected in Settings > Display > Font, including UN1CA fonts.", 12, false);
@@ -645,7 +660,7 @@ final class NativeClockPanel {
                 slider(
                         "Weight",
                         number(range, "getMinValue").floatValue(),
-                        Math.max(number(range, "getMaxValue").floatValue(), 900f),
+                        number(range, "getMaxValue").floatValue(),
                         ((Number) weight).floatValue(),
                         false,
                         v ->
@@ -673,7 +688,7 @@ final class NativeClockPanel {
                         slider(
                                 axis.label(),
                                 axis.min(),
-                                axis.tag().equals("wght") ? Math.max(axis.max(), 900f) : axis.max(),
+                                axis.max(),
                                 current,
                                 false,
                                 1000,
@@ -698,6 +713,7 @@ final class NativeClockPanel {
                                                         Reflect.call(d, "getClockFontData"),
                                                         "setRoundedCorners",
                                                         Math.round(v))));
+            buildStretch(data, font);
             section("Date & weather");
             toggle(
                     "Show date",
@@ -780,6 +796,11 @@ final class NativeClockPanel {
                             livePlateRef = initialLivePlateRef;
                             depthSource = new android.os.Bundle(initialDepthSource);
                             followDisplayFont = initialFollowDisplayFont;
+                            liquidGlassClock = initialLiquidGlassClock;
+                            NativeClockRuntime.sLiquidGlassClockEnabled = liquidGlassClock;
+                            if (renderer instanceof View clock) {
+                                NativeClockRuntime.previewLiquidClock(clock, liquidGlassClock);
+                            }
                             fontFile = initialFontFile;
                             fontFileName = initialFontFileName;
                             updateDepthPreview(data());
@@ -1190,46 +1211,48 @@ final class NativeClockPanel {
             }
         }
         if (depthEnabled && module.stretchLocks.get(stretch) == null) holdStretchForDepth();
-        boolean locked = module.stretchLocks.get(stretch) != null;
-        List<View> controls = new ArrayList<>();
+        boolean stretched = false;
+        if (!depthOwnsManual && (activeManualHeights != null || module.stretchLocks.get(stretch) != null)) {
+            int maxProg = 0;
+            for (int pVal : progress) {
+                if (pVal > maxProg) maxProg = pVal;
+            }
+            stretched = maxProg >= 25;
+        }
         toggle(
-                "Manual stretch",
-                locked,
-                !depthEnabled,
+                "Stretch clock",
+                stretched,
+                true,
                 enabled -> {
                     if (!enabled) {
-                        manualProgress = null;
-                        module.stretchLocks.clear();
-                        module.setManualRenderer(renderer, false);
-                        edit(
-                                "stretch",
-                                d -> {
-                                    Object item =
-                                            Reflect.call(
-                                                    Reflect.call(d, "getClockFontData"),
-                                                    "getClockStretchData");
-                                    Reflect.call(item, "setFontHeight", (Object) null);
-                                    Reflect.call(item, "setFontHeightRects", (Object) null);
-                                });
-                    } else applyStretch(mins, maxs, progress);
-                    for (View control : controls) control.setEnabled(enabled);
+                        if (depthEnabled) {
+                            depthOwnsManual = true;
+                            int[] zero = new int[mins.size()];
+                            applyStretch(mins, maxs, zero);
+                        } else {
+                            depthOwnsManual = false;
+                            manualProgress = null;
+                            activeManualHeights = null;
+                            module.stretchLocks.clear();
+                            module.setManualRenderer(renderer, false);
+                            edit(
+                                    "stretch",
+                                    d -> {
+                                        Object item =
+                                                Reflect.call(
+                                                        Reflect.call(d, "getClockFontData"),
+                                                        "getClockStretchData");
+                                        Reflect.call(item, "setFontHeight", (Object) null);
+                                        Reflect.call(item, "setFontHeightRects", (Object) null);
+                                    });
+                        }
+                    } else {
+                        depthOwnsManual = false;
+                        int[] full = new int[mins.size()];
+                        java.util.Arrays.fill(full, 100);
+                        applyStretch(mins, maxs, full);
+                    }
                 });
-        for (int index = 0; index < progress.length; index++) {
-            final int segment = index;
-            View control =
-                    slider(
-                            "Segment " + (index + 1),
-                            0,
-                            200,
-                            progress[index],
-                            false,
-                            v -> {
-                                progress[segment] = Math.round(v);
-                                applyStretch(mins, maxs, progress);
-                            });
-            control.setEnabled(locked);
-            controls.add(control);
-        }
     }
 
     @SuppressWarnings("unchecked")
@@ -1341,13 +1364,11 @@ final class NativeClockPanel {
         List<Rect> targets = new ArrayList<>();
         for (int i = 0; i < mins.size(); i++) {
             Rect r = new Rect(mins.get(i));
-            r.bottom =
-                    r.top
-                            + Math.round(
-                                    r.height()
-                                            + (maxs.get(i).height() - r.height())
-                                                    * progress[i]
-                                                    / 100f);
+            int delta = maxs.get(i).height() - r.height();
+            if (delta <= 0 && progress[i] > 0) {
+                delta = Math.round(r.height() * 0.65f);
+            }
+            r.bottom = r.top + Math.round(r.height() + delta * progress[i] / 100f);
             targets.add(r);
         }
         edit(
@@ -1356,11 +1377,7 @@ final class NativeClockPanel {
                     Object item =
                             Reflect.call(
                                     Reflect.call(draft, "getClockFontData"), "getClockStretchData");
-                    Object manager =
-                            Reflect.call(
-                                    Reflect.field(controller, binding.legacy ? "j" : "g"),
-                                    binding.legacy ? "i" : "d");
-                    Object calculator = Reflect.call(manager, "getClockPositionCalculator");
+                    Object calculator = binding.calculator(controller);
                     if (calculator == null)
                         throw new IllegalStateException(
                                 "No stretch calculator is available for this clock.");
@@ -1380,6 +1397,7 @@ final class NativeClockPanel {
                         throw new IllegalArgumentException(
                                 "This clock rejected that stretch amount.");
                     }
+                    activeManualHeights = depthOwnsManual ? null : new ArrayList<>(heights);
                     module.setManualRenderer(renderer, true);
                     module.stretchLocks.remove(item);
                     Reflect.call(item, "setFontHeight", new ArrayList<>(heights));
@@ -1408,6 +1426,7 @@ final class NativeClockPanel {
             View retired = (View) renderer;
             EditorClockRefresh.cancel(retired);
             BlurEffects.clearPreview(retired);
+            NativeClockRuntime.clearLockscreenLiquidClock(retired);
             DepthEffects.apply(retired, false, null);
             ShadowEffects.apply(retired, false, 0, 0, 0, 0);
         }
@@ -1517,6 +1536,16 @@ final class NativeClockPanel {
                 throw new IllegalStateException("Clock changed. Select Advanced again.");
             }
             Object draft = copy(source);
+            if (activeManualHeights != null && !activeManualHeights.isEmpty() && !edits.containsKey("stretch")) {
+                try {
+                    Object item = Reflect.call(Reflect.call(draft, "getClockFontData"), "getClockStretchData");
+                    Reflect.call(item, "setFontHeight", new ArrayList<>(activeManualHeights));
+                    Reflect.call(draft, "setSupportStretch", true);
+                    module.stretchLocks.put(item, new ArrayList<>(activeManualHeights));
+                    module.setManualRenderer(renderer, true);
+                } catch (Exception ignored) {
+                }
+            }
             NativeEdits.changing(controller, true);
             for (Edit edit : edits.values()) edit.apply(draft);
             stage(draft);
@@ -1535,6 +1564,24 @@ final class NativeClockPanel {
             }
             if (customShadow || edits.keySet().stream().anyMatch(k -> k.startsWith("shadow")))
                 applyShadow(draft);
+            if (renderer instanceof View clock && edits.containsKey("stretch")) {
+                try {
+                    Object stretchObj = Reflect.call(Reflect.call(draft, "getClockFontData"), "getClockStretchData");
+                    @SuppressWarnings("unchecked")
+                    List<Float> hList = (List<Float>) Reflect.call(stretchObj, "getFontHeight");
+                    Object pluginFont = ClockBinding.of(clock).font(clock);
+                    if (hList != null && !hList.isEmpty() && pluginFont != null) {
+                        Object restored = SavedStretch.font(pluginFont, hList);
+                        if (restored != pluginFont) Reflect.call(clock, "setFontType", restored);
+                        ClockBinding.of(clock).render(clock, restored);
+                    }
+                    Reflect.call(clock, "refresh");
+                } catch (Exception ignored) {
+                }
+            }
+            if (renderer instanceof View clock && (edits.containsKey("liquidGlass") || edits.containsKey("stretch"))) {
+                NativeClockRuntime.previewLiquidClock(clock, liquidGlassClock);
+            }
             if (renderer != null
                     && hasInterface("ClockBlurExtension")
                     && (module.forceBlurTypes.contains(expectedType)
@@ -1630,6 +1677,10 @@ final class NativeClockPanel {
         Object stretch =
                 Reflect.call(Reflect.call(draft, "getClockFontData"), "getClockStretchData");
         List<Float> lockedHeights = module.stretchLocks.get(stretch);
+        if (lockedHeights == null && activeManualHeights != null && !activeManualHeights.isEmpty()) {
+            lockedHeights = activeManualHeights;
+            module.stretchLocks.put(stretch, new ArrayList<>(activeManualHeights));
+        }
         settings.putBoolean("manual", lockedHeights != null);
         if (lockedHeights != null) {
             float[] heights = new float[lockedHeights.size()];
@@ -1661,10 +1712,9 @@ final class NativeClockPanel {
         settings.putInt("color", number(value, "getShadowColor").intValue());
         try {
             float draftScale = number(draft, "getScale").floatValue();
-            if (Float.isFinite(draftScale) && draftScale >= 0.5f && draftScale <= 1.5f) {
+            if (Float.isFinite(draftScale) && draftScale >= 0.5f && draftScale <= 2.5f) {
                 settings.putFloat("clockScale", draftScale);
             }
-            settings.putFloat("clockStretchY", 1.0f);
         } catch (Exception ignored) {
         }
         module.stageSettings(context, settings);

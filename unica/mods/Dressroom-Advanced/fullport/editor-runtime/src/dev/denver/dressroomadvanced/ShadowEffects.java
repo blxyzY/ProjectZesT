@@ -15,6 +15,8 @@ final class ShadowEffects {
             Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<View, RenderEffect> nativeEffects =
             Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<View, RenderEffect> liquidEffects =
+            Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<View, ShadowEffectCache> compositions =
             Collections.synchronizedMap(new WeakHashMap<>());
     private static final ThreadLocal<Boolean> applying = ThreadLocal.withInitial(() -> false);
@@ -22,13 +24,34 @@ final class ShadowEffects {
 
     private ShadowEffects() {}
 
-    static RenderEffect nativeEffect(View view, RenderEffect effect) {
-        if (applying.get()) return effect;
-        if (effect == null) nativeEffects.remove(view); else nativeEffects.put(view,effect);
-        Shadow shadow = shadows.get(view);
-        return shadow == null ? effect : compose(view,shadow,effect);
+    private static RenderEffect baseEffect(View view) {
+        RenderEffect liquid = liquidEffects.get(view);
+        return liquid != null ? liquid : nativeEffects.get(view);
     }
 
+    static RenderEffect nativeEffect(View view, RenderEffect effect) {
+        if (applying.get()) return effect;
+        if (effect == null) nativeEffects.remove(view); else nativeEffects.put(view, effect);
+        Shadow shadow = shadows.get(view);
+        RenderEffect base = baseEffect(view);
+        return shadow == null ? base : compose(view, shadow, base);
+    }
+
+    static void setLiquidEffect(View view, RenderEffect effect) {
+        if (view == null || android.os.Build.VERSION.SDK_INT < 31) return;
+        if (effect == null) liquidEffects.remove(view);
+        else liquidEffects.put(view, effect);
+        Shadow shadow = shadows.get(view);
+        RenderEffect base = baseEffect(view);
+        boolean previous = applying.get();
+        applying.set(true);
+        try {
+            view.setRenderEffect(shadow == null ? base : compose(view, shadow, base));
+        } finally {
+            applying.set(previous);
+        }
+        view.invalidate();
+    }
 
     static void apply(View view, boolean enabled, float radius, float dx, float dy, int color) {
         if (android.os.Build.VERSION.SDK_INT < 31) return;
@@ -40,13 +63,14 @@ final class ShadowEffects {
             shadows.remove(view);
             compositions.remove(view);
         } else shadows.put(view, shadow);
+        RenderEffect base = baseEffect(view);
         boolean previous = applying.get();
         applying.set(true);
         try {
             view.setRenderEffect(
                     shadow == null
-                            ? nativeEffects.get(view)
-                            : compose(view, shadow, nativeEffects.get(view)));
+                            ? base
+                            : compose(view, shadow, base));
         } finally {
             applying.set(previous);
         }

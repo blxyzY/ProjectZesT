@@ -36,6 +36,20 @@ public final class NativeClockRuntime {
     private final Handler main = new Handler(Looper.getMainLooper());
     private static final java.util.concurrent.atomic.AtomicBoolean observing =
             new java.util.concurrent.atomic.AtomicBoolean();
+    public static volatile boolean sLiquidGlassClockEnabled = true;
+
+    static boolean readGlobalLiquidGlass(android.content.Context context) {
+        if (context == null) return sLiquidGlassClockEnabled;
+        try {
+            Bundle res = context.getContentResolver().call(
+                    SettingsProvider.URI, "readGlobalLiquidGlass", null, null);
+            if (res != null && res.containsKey("liquidGlassClock")) {
+                sLiquidGlassClockEnabled = res.getBoolean("liquidGlassClock", true);
+            }
+        } catch (Throwable ignored) {
+        }
+        return sLiquidGlassClockEnabled;
+    }
 
     NativeClockRuntime(DressroomModule module) {
         this.module = module;
@@ -307,6 +321,8 @@ public final class NativeClockRuntime {
             if (settings == null) {
                 profiles.remove(view);
                 if (effects.remove(view)) ShadowEffects.apply(view, false, 0, 0, 0, 0);
+                boolean globalLiquid = readGlobalLiquidGlass(view.getContext());
+                if (!globalLiquid) clearLockscreenLiquidClock(view);
                 DepthEffects.apply(view, false, null);
                 DepthEffects.applyDigits(view, false, null);
                 int attempt = settingsRetries.getOrDefault(view, 0);
@@ -352,24 +368,36 @@ public final class NativeClockRuntime {
                     restoringFont.remove(view);
                 }
             }
+            boolean wantLiquid = settings.getBoolean("liquidGlassClock", readGlobalLiquidGlass(view.getContext()));
+            sLiquidGlassClockEnabled = wantLiquid;
+            boolean isLockScreen = false;
             try {
                 String cat = String.valueOf(Reflect.call(view, "getCategory"));
-                if ("LOCK_SCREEN".equals(cat)) {
-                    if (view.getScaleX() != 1f) view.setScaleX(1f);
-                    if (view.getScaleY() != 1f) view.setScaleY(1f);
-                    boolean wantLiquid = settings.getBoolean("liquidGlassClock", true);
-                    if (wantLiquid) {
-                        if (transformListeners.add(view)) {
-                            view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-                                Bundle curP = profiles.get(v);
-                                if (curP == null || curP.getBoolean("liquidGlassClock", true)) {
-                                    applyLockscreenLiquidClock(v);
-                                }
-                            });
+                isLockScreen = "LOCK_SCREEN".equals(cat);
+                if (isLockScreen) {
+                    // Restore saved Clock size if Samsung reset it after apply/reboot
+                    float savedScale = settings.getFloat("clockScale", Float.NaN);
+                    if (Float.isFinite(savedScale) && savedScale >= 0.5f && savedScale <= 2.5f) {
+                        try {
+                            float curScale = ((Number) Reflect.call(view, "getScale")).floatValue();
+                            if (!Float.isFinite(curScale) || Math.abs(curScale - savedScale) > 0.01f) {
+                                Reflect.call(view, "setScale", savedScale);
+                            }
+                        } catch (Exception ignored) {
                         }
-                        applyLockscreenLiquidClock(view);
-                    } else {
-                        clearLockscreenLiquidClock(view);
+                    }
+                    if (transformListeners.add(view)) {
+                        view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                            Bundle curP = profiles.get(v);
+                            boolean want = curP != null
+                                    ? curP.getBoolean("liquidGlassClock", sLiquidGlassClockEnabled)
+                                    : sLiquidGlassClockEnabled;
+                            if (want) {
+                                applyLockscreenLiquidClock(v);
+                            } else {
+                                clearLockscreenLiquidClock(v);
+                            }
+                        });
                     }
                 }
             } catch (Exception ignored) {
@@ -383,6 +411,11 @@ public final class NativeClockRuntime {
                     settings.getFloat("dx") / scale,
                     settings.getFloat("dy") / scale,
                     settings.getInt("color"));
+            if (isLockScreen && wantLiquid) {
+                applyLockscreenLiquidClock(view);
+            } else {
+                clearLockscreenLiquidClock(view);
+            }
             if (DepthBinding.provider(view)) {
                 DepthEffects.apply(
                         view,
@@ -447,18 +480,33 @@ public final class NativeClockRuntime {
     private static final java.util.Map<View, int[]> sLiquidClockDims =
             Collections.synchronizedMap(new WeakHashMap<>());
 
-    private static void clearLockscreenLiquidClock(View root) {
+    static void clearLockscreenLiquidClock(View root) {
         if (root == null) return;
         sLiquidClockDims.remove(root);
         try {
             if (android.os.Build.VERSION.SDK_INT >= 31) {
-                root.setRenderEffect(null);
+                ShadowEffects.setLiquidEffect(root, null);
             }
         } catch (Throwable ignored) {
         }
     }
 
-    private static void applyLockscreenLiquidClock(View root) {
+    static void previewLiquidClock(View root, boolean enabled) {
+        if (root == null) return;
+        if (!enabled) {
+            clearLockscreenLiquidClock(root);
+            return;
+        }
+        if (root.getWidth() > 0 && root.getHeight() > 0) {
+            applyLockscreenLiquidClock(root);
+        } else {
+            root.post(() -> {
+                if (root.isAttachedToWindow()) applyLockscreenLiquidClock(root);
+            });
+        }
+    }
+
+    static void applyLockscreenLiquidClock(View root) {
         if (root == null) return;
         try {
             if (android.os.Build.VERSION.SDK_INT >= 33 && root.getWidth() > 0 && root.getHeight() > 0) {
@@ -473,7 +521,7 @@ public final class NativeClockRuntime {
                 shader.setFloatUniform("resolution", (float) w, (float) h);
                 android.graphics.RenderEffect effect =
                         android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "content");
-                root.setRenderEffect(effect);
+                ShadowEffects.setLiquidEffect(root, effect);
                 sLiquidClockDims.put(root, new int[] { w, h });
             }
         } catch (Throwable ignored) {

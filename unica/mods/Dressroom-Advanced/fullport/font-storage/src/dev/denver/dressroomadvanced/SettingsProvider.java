@@ -49,6 +49,12 @@ public final class SettingsProvider extends ContentProvider {
         throw new SecurityException("Unsupported settings caller");
     }
     @Override public Bundle call(String method, String argument, Bundle extras) {
+        if ("readGlobalLiquidGlass".equals(method)) {
+            checkCaller(false);
+            Bundle res = new Bundle();
+            res.putBoolean("liquidGlassClock", store.readGlobalLiquidGlass());
+            return res;
+        }
         if ("readWallpaperDepth".equals(method)) {
             checkCaller(false);
             return store.readWallpaperDepth(extras);

@@ -83,22 +83,30 @@ final class NativeProfileStore {
         }
         return key;
     }
+    synchronized boolean readGlobalLiquidGlass() {
+        migrateFromCeIfNeeded(file.getBaseFile());
+        return load().optBoolean("liquidGlassClock", true);
+    }
     synchronized Bundle read(String scope, Bundle identity) {
         try {
             migrateFromCeIfNeeded(file.getBaseFile());
-            JSONObject profile = load().getJSONObject("profiles").optJSONObject(identity(scope, identity));
+            JSONObject db = load();
+            JSONObject profile = db.getJSONObject("profiles").optJSONObject(identity(scope, identity));
             boolean inherited = false;
             if (profile == null && "clock".equals(scope)) {
                 profile = inheritedClock(identity);
                 inherited = profile != null;
             }
-            if (profile == null && "widgets".equals(scope)) profile=load().getJSONObject("profiles").optJSONObject("widget-depth:"+identity.getInt("wallpaperId")+":"+identity.getInt("layoutScreen",0));
+            if (profile == null && "widgets".equals(scope)) profile=db.getJSONObject("profiles").optJSONObject("widget-depth:"+identity.getInt("wallpaperId")+":"+identity.getInt("layoutScreen",0));
             if (profile == null && "widgets".equals(scope)) {
                 profile = inheritedWidgets(identity);
                 inherited = profile != null;
             }
             if (profile == null) return new Bundle();
             Bundle result = decode(profile);
+            if ("clock".equals(scope) && !result.containsKey("liquidGlassClock")) {
+                result.putBoolean("liquidGlassClock", db.optBoolean("liquidGlassClock", true));
+            }
             if ("clock".equals(scope) && identity != null) {
                 String fontPath = identity.getString("fontPath", "");
                 String imported = result.getString("fontFile", "");
@@ -272,6 +280,9 @@ final class NativeProfileStore {
                 }
             }
             database.getJSONObject("profiles").put(key, encode(saved));
+            if ("clock".equals(scope) && saved.containsKey("liquidGlassClock")) {
+                database.put("liquidGlassClock", saved.getBoolean("liquidGlassClock", true));
+            }
             if ("clock".equals(scope)) {
                 String depthKey = "wallpaper-depth:" + saved.getInt("wallpaperId") + ":"
                         + saved.getInt("layoutScreen", 0) + ":" + saved.getInt("layoutOrientation", 0);
