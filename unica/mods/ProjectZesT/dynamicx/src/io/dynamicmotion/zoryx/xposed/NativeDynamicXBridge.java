@@ -107,6 +107,58 @@ public final class NativeDynamicXBridge {
         return isMasterEnabled() && isPluginEnabled("plugin_screen_record_enabled");
     }
 
+    public static boolean shouldHideOngoingPackage(String pkg) {
+        if (pkg == null || !shouldSuppressNowBarRecord()) return false;
+        String lower = pkg.toLowerCase(java.util.Locale.ROOT);
+        return lower.contains("smartcapture") || lower.contains("screenrecord");
+    }
+
+    public static boolean shouldHideStatusBarSlot(String slot) {
+        if (slot == null || !shouldSuppressNowBarRecord()) return false;
+        String lower = slot.toLowerCase(java.util.Locale.ROOT);
+        return lower.startsWith("com.samsung.android.app.smartcapture")
+                || lower.contains("smartcapture")
+                || lower.equals("screen_record")
+                || lower.contains("screenrecord");
+    }
+
+    public static boolean shouldHideStatusBarIcon(String slot, StatusBarNotification sbn) {
+        if (!shouldSuppressNowBarRecord()) return false;
+        if (shouldHideStatusBarSlot(slot)) return true;
+        if (sbn != null) {
+            try {
+                if (shouldHideOngoingPackage(sbn.getPackageName())) {
+                    Notification n = sbn.getNotification();
+                    if (n != null && ((n.flags & (Notification.FLAG_ONGOING_EVENT
+                            | Notification.FLAG_FOREGROUND_SERVICE)) != 0
+                            || "CHANNEL_ID_RECORDING_SCREEN".equals(n.getChannelId()))) {
+                        return true;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return false;
+    }
+
+    public static boolean shouldHideNowBarItem(Object item) {
+        if (item == null || !shouldSuppressNowBarRecord()) return false;
+        try {
+            java.lang.reflect.Method mPkg = item.getClass().getMethod("getPackageName");
+            Object pkg = mPkg.invoke(item);
+            if (pkg instanceof String && shouldHideOngoingPackage((String) pkg)) return true;
+        } catch (Throwable ignored) {
+        }
+        try {
+            java.lang.reflect.Method mKey = item.getClass().getMethod("getNowBarKey");
+            Object key = mKey.invoke(item);
+            if (key instanceof String && shouldHideOngoingPackage((String) key)) return true;
+        } catch (Throwable ignored) {
+        }
+        String s = String.valueOf(item).toLowerCase(java.util.Locale.ROOT);
+        return s.contains("smartcapture") || s.contains("screenrecord");
+    }
+
     public static boolean isKeyguardLocked() {
         Context ctx = sApp;
         if (ctx == null) return false;
@@ -178,10 +230,14 @@ public final class NativeDynamicXBridge {
     private static volatile String sLastIslandRect = null;
 
     private static void syncActiveExitPackage() {
+        syncActiveExitPackage(false);
+    }
+
+    private static void syncActiveExitPackage(boolean force) {
         Context ctx = sApp;
         if (ctx == null) return;
         long now = SystemClock.uptimeMillis();
-        if (now - sLastExitPkgSyncMs < 800L) return;
+        if (!force && now - sLastExitPkgSyncMs < 150L) return;
         sLastExitPkgSyncMs = now;
         try {
             StringBuilder pkgs = new StringBuilder();
@@ -197,7 +253,8 @@ public final class NativeDynamicXBridge {
                         int state = st != null ? st.getState() : 0;
                         if (state == android.media.session.PlaybackState.STATE_PLAYING
                                 || state == android.media.session.PlaybackState.STATE_BUFFERING
-                                || state == android.media.session.PlaybackState.STATE_CONNECTING) {
+                                || state == android.media.session.PlaybackState.STATE_CONNECTING
+                                || state == android.media.session.PlaybackState.STATE_PAUSED) {
                             String pkg = ctrl.getPackageName();
                             if (pkg != null && !pkg.isEmpty() && pkgs.indexOf(pkg) < 0) {
                                 if (pkgs.length() > 0) pkgs.append(',');
@@ -224,7 +281,7 @@ public final class NativeDynamicXBridge {
                 }
             } catch (Throwable ignored) {
             }
-            // Also include ongoing activity apps (Voice Recorder, Screen Record, Timer, Navigation, etc.)
+            // Also include ongoing activity apps (Clock, Voice Recorder, Screen Record, Downloads, Navigation, etc.)
             for (String opkg : sOngoingActivePkgs) {
                 if (opkg != null && !opkg.isEmpty() && pkgs.indexOf(opkg) < 0) {
                     if (pkgs.length() > 0) pkgs.append(',');
@@ -272,6 +329,23 @@ public final class NativeDynamicXBridge {
     public static boolean shouldSuppressDraw(View host) {
         if (host != null) {
             sIslandHostRef = new WeakReference<>(host);
+        }
+        boolean masterOn = isMasterEnabled();
+        if (!masterOn) {
+            if (host != null) {
+                try {
+                    if (host.getAlpha() != 0f) host.setAlpha(0f);
+                    if (host.getVisibility() != View.GONE) host.setVisibility(View.GONE);
+                } catch (Throwable ignored) {
+                }
+            }
+            return true;
+        }
+        if (host != null && host.getVisibility() == View.GONE) {
+            try {
+                host.setVisibility(View.VISIBLE);
+            } catch (Throwable ignored) {
+            }
         }
         syncActiveExitPackage();
         if (!isMasterEnabled()) return true;
@@ -360,6 +434,15 @@ public final class NativeDynamicXBridge {
                     });
             syncHeadsUpSuppression();
 
+            // Instant bounce broadcast from TouchWizHome on 1st app-close (no WRITE_SECURE_SETTINGS needed!)
+            IntentFilter bounceFilter = new IntentFilter("com.zest.DYNAMICX_ISLAND_BOUNCE");
+            app.registerReceiver(new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    triggerIslandBounce();
+                }
+            }, bounceFilter, Context.RECEIVER_EXPORTED);
+
             // Refresh plugin visibility immediately when locking/unlocking keyguard
             IntentFilter kgFilter = new IntentFilter();
             kgFilter.addAction(Intent.ACTION_USER_PRESENT);
@@ -416,11 +499,11 @@ public final class NativeDynamicXBridge {
             if ((n.flags & (Notification.FLAG_ONGOING_EVENT
                     | Notification.FLAG_FOREGROUND_SERVICE)) != 0) {
                 String pkg = sbn.getPackageName();
-                if (pkg != null && (pkg.contains("voicenote") || pkg.contains("clock")
-                        || pkg.contains("smartcapture") || pkg.contains("screenrecord")
-                        || pkg.contains("maps") || pkg.contains("recorder")
-                        || pkg.contains("music") || pkg.contains("spotify"))) {
+                if (pkg != null && !pkg.isEmpty()
+                        && !"android".equals(pkg)
+                        && !"com.android.systemui".equals(pkg)) {
                     sOngoingActivePkgs.add(pkg);
+                    syncActiveExitPackage(true);
                 }
                 return;
             }
@@ -456,11 +539,17 @@ public final class NativeDynamicXBridge {
     }
 
     public static void onAfter0(String key, Object thisObj) {
+        if (key != null && key.endsWith("#onTaskStackChanged")) {
+            syncActiveExitPackage(true);
+        }
         XposedBridge.dispatchBefore(key, thisObj);
         XposedBridge.dispatchAfterVoid(key, thisObj);
     }
 
     public static void onAfter1(String key, Object thisObj, Object a0) {
+        if (key != null && key.endsWith("#onTaskMovedToFront")) {
+            syncActiveExitPackage(true);
+        }
         XposedBridge.dispatchBefore(key, thisObj, a0);
         XposedBridge.dispatchAfterVoid(key, thisObj, a0);
     }
@@ -468,6 +557,16 @@ public final class NativeDynamicXBridge {
     public static void onAfter2(String key, Object thisObj, Object a0, Object a1) {
         if (key != null && key.endsWith("#onNotificationPosted")) {
             maybeTriggerNotificationIndicator(a0);
+            syncActiveExitPackage(true);
+        } else if (key != null && key.endsWith("#onNotificationRemoved") && a0 instanceof StatusBarNotification) {
+            try {
+                String pkg = ((StatusBarNotification) a0).getPackageName();
+                if (pkg != null) {
+                    sOngoingActivePkgs.remove(pkg);
+                    syncActiveExitPackage(true);
+                }
+            } catch (Throwable ignored) {
+            }
         }
         XposedBridge.dispatchBefore(key, thisObj, a0, a1);
         XposedBridge.dispatchAfterVoid(key, thisObj, a0, a1);
@@ -477,7 +576,10 @@ public final class NativeDynamicXBridge {
         if (key != null && key.endsWith("#onNotificationRemoved") && a0 instanceof StatusBarNotification) {
             try {
                 String pkg = ((StatusBarNotification) a0).getPackageName();
-                if (pkg != null) sOngoingActivePkgs.remove(pkg);
+                if (pkg != null) {
+                    sOngoingActivePkgs.remove(pkg);
+                    syncActiveExitPackage(true);
+                }
             } catch (Throwable ignored) {
             }
         }
@@ -692,7 +794,12 @@ public final class NativeDynamicXBridge {
     private static volatile float sSwipeDownY = 0f;
     private static volatile int sSwipeState = 0; // 0=none, 1=down(expand), 2=up(dismiss)
 
+    private static volatile long sLastBounceExecMs = 0L;
+
     public static void triggerIslandBounce() {
+        long now = SystemClock.uptimeMillis();
+        if (now - sLastBounceExecMs < 220L) return;
+        sLastBounceExecMs = now;
         WeakReference<View> ref = sIslandHostRef;
         final View host = ref != null ? ref.get() : null;
         if (host == null) return;
@@ -700,22 +807,25 @@ public final class NativeDynamicXBridge {
             @Override
             public void run() {
                 try {
+                    float d = host.getResources().getDisplayMetrics().density;
                     host.animate().cancel();
                     if (host.getWidth() > 0) host.setPivotX(host.getWidth() * 0.5f);
                     host.setPivotY(0f);
                     host.animate()
-                            .scaleX(1.15f)
-                            .scaleY(1.28f)
-                            .setDuration(130L)
-                            .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
+                            .scaleX(1.18f)
+                            .scaleY(1.32f)
+                            .translationY(3.5f * d)
+                            .setDuration(125L)
+                            .setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f))
                             .withEndAction(new Runnable() {
                                 @Override
                                 public void run() {
                                     host.animate()
                                             .scaleX(1f)
                                             .scaleY(1f)
-                                            .setDuration(220L)
-                                            .setInterpolator(new android.view.animation.OvershootInterpolator(2.2f))
+                                            .translationY(0f)
+                                            .setDuration(260L)
+                                            .setInterpolator(new android.view.animation.OvershootInterpolator(2.6f))
                                             .start();
                                 }
                             })
@@ -727,76 +837,9 @@ public final class NativeDynamicXBridge {
     }
 
     public static boolean interceptIslandSwipe(View host, android.view.MotionEvent ev) {
-        if (host == null || ev == null || sInSyntheticDispatch) return false;
-        float d = host.getResources().getDisplayMetrics().density;
-        int action = ev.getActionMasked();
-        switch (action) {
-            case android.view.MotionEvent.ACTION_DOWN:
-                sSwipeDownX = ev.getRawX();
-                sSwipeDownY = ev.getRawY();
-                sSwipeState = 0;
-                return false;
-            case android.view.MotionEvent.ACTION_MOVE: {
-                if (sSwipeState != 0) return true;
-                float dx = ev.getRawX() - sSwipeDownX;
-                float dy = ev.getRawY() - sSwipeDownY;
-                float downThresh = 18f * d;
-                float upThresh = 12f * d;
-                if (dy > downThresh && Math.abs(dy) > Math.abs(dx) * 1.15f) {
-                    long now = SystemClock.uptimeMillis();
-                    sSwipeState = 1;
-                    sInSyntheticDispatch = true;
-                    try {
-                        android.view.MotionEvent cancel = android.view.MotionEvent.obtain(ev);
-                        cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
-                        host.dispatchTouchEvent(cancel);
-                        cancel.recycle();
-
-                        float tx = host.getWidth() * 0.5f;
-                        float ty = Math.min(ev.getY(), host.getHeight() * 0.5f);
-                        android.view.MotionEvent down = android.view.MotionEvent.obtain(
-                                now, now, android.view.MotionEvent.ACTION_DOWN, tx, ty, 0);
-                        android.view.MotionEvent up = android.view.MotionEvent.obtain(
-                                now, now + 25L, android.view.MotionEvent.ACTION_UP, tx, ty, 0);
-                        host.dispatchTouchEvent(down);
-                        host.dispatchTouchEvent(up);
-                        down.recycle();
-                        up.recycle();
-                    } catch (Throwable ignored) {
-                    } finally {
-                        sInSyntheticDispatch = false;
-                    }
-                    return true;
-                } else if (dy < -upThresh && Math.abs(dy) > Math.abs(dx) * 1.05f) {
-                    sSwipeState = 2;
-                    cancelAndDismissSwipeUp(host, ev, d);
-                    return true;
-                }
-                return false;
-            }
-            case android.view.MotionEvent.ACTION_UP: {
-                float dy = ev.getRawY() - sSwipeDownY;
-                float dx = ev.getRawX() - sSwipeDownX;
-                if (sSwipeState != 0) {
-                    sSwipeState = 0;
-                    return true;
-                }
-                // Catch fast upward flicks that finish before ACTION_MOVE crossed threshold
-                if (dy < -10f * d && Math.abs(dy) > Math.abs(dx)) {
-                    cancelAndDismissSwipeUp(host, ev, d);
-                    return true;
-                }
-                return false;
-            }
-            case android.view.MotionEvent.ACTION_CANCEL:
-                if (sSwipeState != 0) {
-                    sSwipeState = 0;
-                    return true;
-                }
-                return false;
-            default:
-                return false;
-        }
+        // Do NOT intercept vertical drags on the island host — intercepting ACTION_MOVE here
+        // breaks Flashlight brightness drag, Clock controls, and DynamicX's native gesture physics.
+        return false;
     }
 
     private static void cancelAndDismissSwipeUp(final View host, android.view.MotionEvent ev, float d) {
