@@ -1,6 +1,7 @@
 package io.dynamicmotion.zoryx.launcher;
 
 import android.content.Context;
+import android.graphics.Matrix;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -21,37 +22,102 @@ public final class DynamicXCloseHook {
     private static volatile String[] sActivePkgs = new String[0];
     private static volatile float[] sIslandRect = null;
 
+    private static final class ActiveFrame {
+        final Object updateInfo;
+        final float targetCx, targetCy, targetW, targetH;
+        final float progress;
+        final int screenW, screenH;
+        ActiveFrame(Object ui, float cx, float cy, float w, float h, float p, int sw, int sh) {
+            this.updateInfo = ui;
+            this.targetCx = cx;
+            this.targetCy = cy;
+            this.targetW = w;
+            this.targetH = h;
+            this.progress = p;
+            this.screenW = sw;
+            this.screenH = sh;
+        }
+    }
+
+    private static final ThreadLocal<ActiveFrame> sActiveFrame = new ThreadLocal<>();
+
+    public static Matrix onAsMatrix(Object updateInfo, Matrix src) {
+        if (updateInfo == null || src == null) return src;
+        try {
+            ActiveFrame af = sActiveFrame.get();
+            if (af == null || af.updateInfo != updateInfo) return src;
+            sActiveFrame.remove();
+            if (af.screenW <= 0 || af.screenH <= 0) return src;
+
+            // Ease progress smoothly so the closing window flies cleanly INTO the Dynamic Island pill
+            float p = Math.max(0f, Math.min(1f, af.progress));
+            float ease = p * p * (3f - 2f * p);
+            float[] vals = new float[9];
+            src.getValues(vals);
+            float curSx = vals[Matrix.MSCALE_X];
+            float curSy = vals[Matrix.MSCALE_Y];
+            float curTx = vals[Matrix.MTRANS_X];
+            float curTy = vals[Matrix.MTRANS_Y];
+
+            float targetSx = af.targetW / (float) af.screenW;
+            float targetSy = af.targetH / (float) af.screenH;
+            float targetTx = af.targetCx - af.targetW * 0.5f;
+            float targetTy = af.targetCy - af.targetH * 0.5f;
+
+            // Blend progressively harder as progress approaches 1.0 so final landing is dead-center inside pill
+            float blend = Math.max(0f, Math.min(1f, ease * 1.18f));
+            float newSx = curSx + (targetSx - curSx) * blend;
+            float newSy = curSy + (targetSy - curSy) * blend;
+            float newTx = curTx + (targetTx - curTx) * blend;
+            float newTy = curTy + (targetTy - curTy) * blend;
+
+            Matrix out = new Matrix(src);
+            out.setScale(newSx, newSy);
+            out.postTranslate(newTx, newTy);
+            return out;
+        } catch (Throwable ignored) {
+            return src;
+        }
+    }
+
     private DynamicXCloseHook() {}
 
     public static void onMakeUpdateInfo(Object player, Object updateInfo) {
         if (player == null || updateInfo == null) return;
         try {
+            // Use verified One UI 9 PlayerImpl fields: context, isForward, isMultiTargets,
+            // screenSize (int[2]), finalRemoteTargets, originalView, finalEndRect, outputData.
             Context ctx = getContext(player);
             if (ctx == null) return;
             refreshStateIfNeeded(ctx);
             if (!sMasterEnabled || sActivePkgs.length == 0) return;
 
             if (getBoolField(player, "isMultiTargets", false)) return;
+            if (getBoolField(player, "isForward", true)) return;
 
             Object inputData = getField(player, "inputData");
-            if (inputData == null) return;
-            if (getBoolField(inputData, "isForward", true)) return;
-            if (getBoolField(inputData, "isRecents", false)) return;
+            if (inputData != null && getBoolField(inputData, "isForward", false)) return;
 
             if (!matchesActivePackage(player, inputData, sActivePkgs)) return;
 
             float density = ctx.getResources().getDisplayMetrics().density;
             int screenW = ctx.getResources().getDisplayMetrics().widthPixels;
             int screenH = ctx.getResources().getDisplayMetrics().heightPixels;
-            Object sz = getField(inputData, "screenSize");
-            if (sz instanceof Point p && p.x > 0 && p.y > 0) {
+            Object sz = getField(player, "screenSize");
+            if (sz instanceof int[] arr && arr.length >= 2 && arr[0] > 0 && arr[1] > 0) {
+                screenW = arr[0];
+                screenH = arr[1];
+            } else if (sz instanceof Point p && p.x > 0 && p.y > 0) {
                 screenW = p.x;
                 screenH = p.y;
             }
 
             float left, top, right, bottom;
             float[] rect = sIslandRect;
-            if (rect != null && rect.length == 4 && rect[2] > rect[0] && rect[3] > rect[1]) {
+            if (rect != null && rect.length == 4
+                    && rect[2] > rect[0] && rect[3] > rect[1]
+                    && rect[0] >= 0f && rect[2] <= screenW
+                    && rect[3] < screenH * 0.25f) {
                 left = rect[0];
                 top = rect[1];
                 right = rect[2];
@@ -67,14 +133,14 @@ public final class DynamicXCloseHook {
             float pillW = right - left;
             float pillH = bottom - top;
 
-            // Target a crisp small playing-card rect centered right on the Dynamic Island pill
-            // so PlayerImpl's native spring glides the closing app smoothly with ZERO jitter/glitches!
-            float cardW = Math.min(pillW * 0.85f, 84f * density);
-            float cardH = Math.max(pillH * 1.4f, 64f * density);
+            // Target a compact rect DEAD-CENTER inside the Dynamic Island pill so the closing app
+            // shrinks all the way INTO the island instead of stopping large below it.
+            float cardW = Math.min(pillW * 0.48f, 52f * density);
+            float cardH = Math.min(pillH * 0.78f, 26f * density);
             float cx = (left + right) * 0.5f;
             float cy = (top + bottom) * 0.5f;
             float tLeft = cx - cardW * 0.5f;
-            float tTop = Math.max(2f * density, cy - cardH * 0.35f);
+            float tTop = Math.max(2f * density, cy - cardH * 0.5f);
             float tRight = tLeft + cardW;
             float tBottom = tTop + cardH;
 
@@ -98,6 +164,7 @@ public final class DynamicXCloseHook {
                     Object curObj = getCurRect.invoke(outputData);
                     if (curObj instanceof RectF cur && !cur.isEmpty()) {
                         float progress = 1f - Math.max(0f, Math.min(1f, cur.height() / (float) screenH));
+                        sActiveFrame.set(new ActiveFrame(updateInfo, cx, cy, cardW, cardH, progress, screenW, screenH));
 
                         // Trigger Dynamic Island thick bounce ("membal tebal") right as the card enters
                         if (progress >= 0.72f) {
@@ -172,16 +239,68 @@ public final class DynamicXCloseHook {
     }
 
     private static boolean matchesActivePackage(Object player, Object inputData, String[] activePkgs) {
-        String dump1 = safeToString(inputData);
-        String dump2 = safeToString(getField(inputData, "targets"));
-        String dump3 = safeToString(getField(player, "targetView"));
+        if (activePkgs == null || activePkgs.length == 0) return false;
+        StringBuilder sb = new StringBuilder(512);
+        // One UI 9 PlayerImpl stores the closing app's RemoteAnimationTarget(s) in finalRemoteTargets!
+        Object remoteTargets = getField(player, "finalRemoteTargets");
+        if (remoteTargets != null) {
+            sb.append(safeToString(remoteTargets)).append(' ');
+            appendTargetsInfo(sb, invokeNoArg(remoteTargets, "getApps"));
+            appendTargetsInfo(sb, invokeNoArg(remoteTargets, "getUnfilteredApps"));
+            appendTargetsInfo(sb, getField(remoteTargets, "apps"));
+            appendTargetsInfo(sb, getField(remoteTargets, "unfilteredApps"));
+        }
+        sb.append(safeToString(getField(player, "originalView"))).append(' ');
+        sb.append(safeToString(getField(player, "id"))).append(' ');
+        if (inputData != null) {
+            sb.append(safeToString(inputData)).append(' ');
+        }
+        String combined = sb.toString();
         for (String pkg : activePkgs) {
             if (pkg == null || pkg.isEmpty()) continue;
-            if (dump1.contains(pkg) || dump2.contains(pkg) || dump3.contains(pkg)) {
+            if (combined.contains(pkg)) {
                 return true;
             }
         }
         return false;
+    }
+
+    private static Object invokeNoArg(Object obj, String methodName) {
+        if (obj == null) return null;
+        try {
+            Method m = findMethod(obj.getClass(), methodName);
+            if (m != null) return m.invoke(obj);
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static void appendTargetsInfo(StringBuilder sb, Object targetsObj) {
+        if (targetsObj == null) return;
+        try {
+            if (targetsObj instanceof Object[] arr) {
+                for (Object t : arr) appendSingleTarget(sb, t);
+            } else if (targetsObj instanceof Iterable<?> it) {
+                for (Object t : it) appendSingleTarget(sb, t);
+            } else {
+                appendSingleTarget(sb, targetsObj);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void appendSingleTarget(StringBuilder sb, Object target) {
+        if (target == null) return;
+        sb.append(safeToString(target)).append(' ');
+        Object taskInfo = getField(target, "taskInfo");
+        if (taskInfo != null) {
+            sb.append(safeToString(getField(taskInfo, "topActivity"))).append(' ');
+            sb.append(safeToString(getField(taskInfo, "baseActivity"))).append(' ');
+            sb.append(safeToString(getField(taskInfo, "realActivity"))).append(' ');
+            sb.append(safeToString(getField(taskInfo, "baseIntent"))).append(' ');
+        }
+        Object component = getField(target, "componentName");
+        if (component != null) sb.append(safeToString(component)).append(' ');
     }
 
     private static String safeToString(Object o) {
@@ -195,6 +314,8 @@ public final class DynamicXCloseHook {
     }
 
     private static Context getContext(Object player) {
+        Object direct = getField(player, "context");
+        if (direct instanceof Context c) return c;
         try {
             Method m = findMethod(player.getClass(), "getContainerView");
             if (m != null) {
