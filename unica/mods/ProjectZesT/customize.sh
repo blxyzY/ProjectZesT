@@ -343,13 +343,14 @@ LOG "- Adding mountless AOSP .zip bootanimation support"
 ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
     "system/bin/bootanimation_zip" 0 2000 755 "u:object_r:bootanim_exec:s0"
 ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
-    "system/lib64/libbootanimation_rezoss_custom.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
-    "system/lib64/libbootanimation.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
     "system/etc/init/zest_bootanimation.rc" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
     "system/etc/unica/zest_bootanimation.sh" 0 2000 755 "u:object_r:system_file:s0"
+
+_BOOTANIM_FC="$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
+if [ -f "$_BOOTANIM_FC" ] && ! grep -q -F "/system/bin/bootanimation_zip" "$_BOOTANIM_FC"; then
+    printf '/system/bin/bootanimation_zip u:object_r:bootanim_exec:s0\n' >> "$_BOOTANIM_FC"
+fi
 
 _BOOTANIM_CIL="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
 for _RULE in \
