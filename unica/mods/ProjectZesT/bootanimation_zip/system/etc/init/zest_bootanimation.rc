@@ -14,10 +14,16 @@ on post-fs-data
     chmod 0644 /data/misc/bootanim/rezoss.zip
     restorecon_recursive /data/misc/bootanim
 
-# Let zest_bootanimation.sh handle switching with automatic fallback to stock bootanim
-# if rezoss_bootanim exits early (prevents black-screen missing bootanimation).
-on load_persist_props_action
-    exec_background -- /system/bin/sh /system/etc/unica/zest_bootanimation.sh --apply
+# Switch from stock Samsung bootanim to native bootanimation_zip right after post-fs-data
+# finishes so /data/misc/bootanim/rezoss.zip and SELinux labels are guaranteed ready.
+on property:persist.sys.zest.custom_bootanim=1 && property:vold.post_fs_data_done=1
+    stop bootanim
+    start rezoss_bootanim
+
+# Safety fallback: if rezoss_bootanim fails or stops before boot completes,
+# immediately restart stock Samsung bootanim so bootanimation is never blank.
+on property:init.svc.rezoss_bootanim=stopped && property:service.bootanim.exit=0
+    start bootanim
 
 on property:sys.boot_completed=1
     stop rezoss_bootanim
