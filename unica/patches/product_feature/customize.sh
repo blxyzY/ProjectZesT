@@ -402,6 +402,7 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
         elif [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$TARGET_FINGERPRINT_CONFIG_SENSOR")" == "side" ]] && \
                 ([[ "$(GET_FINGERPRINT_SENSOR_TYPE "$SOURCE_FINGERPRINT_CONFIG_SENSOR")" == "ultrasonic" ]] || \
                  [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$SOURCE_FINGERPRINT_CONFIG_SENSOR")" == "optical" ]]); then
+            SOURCE_FP_TYPE="$(GET_FINGERPRINT_SENSOR_TYPE "$SOURCE_FINGERPRINT_CONFIG_SENSOR")"
             SOURCE_FINGERPRINT_CONFIG_SENSOR="google_touch_side,navi=1"
 
             SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BIOAUTH_CONFIG_FINGERPRINT_FEATURES" "capacitive_powerkey_phone"
@@ -410,8 +411,75 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
             APPLY_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
                 "$MODPATH/fingerprint/side_fp/BiometricSetting.apk/0001-Add-FEATURE_FINGERPRINT_JDM_HAL-support.patch"
 
-            APPLY_PATCH "system" "system/framework/framework.jar" \
-                "$MODPATH/fingerprint/side_fp/framework.jar/0001-Add-side-fingerprint-sensor-support.patch"
+            if [[ "$SOURCE_FP_TYPE" == "ultrasonic" ]]; then
+                APPLY_PATCH "system" "system/framework/framework.jar" \
+                    "$MODPATH/fingerprint/side_fp/framework.jar/0001-Add-side-fingerprint-sensor-support-ultrasonic.patch"
+            else
+                APPLY_PATCH "system" "system/framework/framework.jar" \
+                    "$MODPATH/fingerprint/side_fp/framework.jar/0001-Add-side-fingerprint-sensor-support.patch"
+            fi
+            unset SOURCE_FP_TYPE
+
+            # Android 17 removed LockPatternUtils.getLockoutAttemptDeadline(I)J and
+            # setLockoutAttemptDeadline(II)J in favor of Duration-based getLockoutEndTime(I).
+            # Legacy b4qxxx BiometricSetting.apk calls both in AuthCredentialView (e.g. Play Protect
+            # pause/disable prompt), causing NoSuchMethodError without these bridges.
+            LPU_SMALI="$(find "$APKTOOL_DIR/system/framework/framework.jar" -maxdepth 5 \
+                -path '*/com/android/internal/widget/LockPatternUtils.smali' -print -quit)"
+            if [[ -n "$LPU_SMALI" ]] && ! grep -q -F 'getLockoutAttemptDeadline(I)J' "$LPU_SMALI"; then
+                LOG "- Adding Android 17 LockPatternUtils lockout deadline compat bridges for BiometricSetting"
+                cat >> "$LPU_SMALI" <<'EOF'
+
+.method public greylist-max-o getLockoutAttemptDeadline(I)J
+    .locals 2
+
+    invoke-virtual {p0, p1}, Lcom/android/internal/widget/LockPatternUtils;->getLockoutEndTime(I)Ljava/time/Duration;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    const-wide/16 v0, 0x0
+
+    return-wide v0
+
+    :cond_0
+    invoke-virtual {v0}, Ljava/time/Duration;->toMillis()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public greylist-max-o setLockoutAttemptDeadline(II)J
+    .locals 2
+
+    int-to-long v0, p2
+
+    invoke-static {v0, v1}, Ljava/time/Duration;->ofMillis(J)Ljava/time/Duration;
+
+    move-result-object v0
+
+    invoke-virtual {p0, p1, v0}, Lcom/android/internal/widget/LockPatternUtils;->setLockoutAttemptDeadline(ILjava/time/Duration;)Ljava/time/Duration;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    const-wide/16 v0, 0x0
+
+    return-wide v0
+
+    :cond_0
+    invoke-virtual {v0}, Ljava/time/Duration;->toMillis()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+EOF
+            fi
+            unset LPU_SMALI
 
             # One UI 9.0 / Android 17 evaluates side vs in-display sensor flags at runtime
             # across services.jar, SecSettings.apk, and SystemUI.apk.
@@ -863,8 +931,21 @@ if [[ "$SOURCE_RIL_FEATURES" != "$TARGET_RIL_FEATURES" ]]; then
             "$SOURCE_RIL_FEATURES" \
             "${TARGET_RIL_FEATURES//none/}"
     else
-        # TODO handle this condition
-        LOG_MISSING_PATCHES "SOURCE_RIL_FEATURES" "TARGET_RIL_FEATURES"
+        SMALI_PATCH "system" "system/framework/framework.jar" \
+            "smali_classes6/com/android/internal/telephony/TelephonyFeatures.smali" "replace" \
+            "hasRilFeature(Ljava/lang/String;)Z" \
+            "" \
+            "${TARGET_RIL_FEATURES//none/}"
+        SMALI_PATCH "system" "system/framework/telephony-common.jar" \
+            "smali/com/android/internal/telephony/TelephonyLogger.smali" "replace" \
+            "dump(Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V" \
+            " Feature=SecProductFeatures: (), PackageManager: (" \
+            " Feature=SecProductFeatures: (${TARGET_RIL_FEATURES//none/}), PackageManager: ("
+        SMALI_PATCH "system" "system/priv-app/TeleService/TeleService.apk" \
+            "smali/com/samsung/telephony/model/feature/SamsungFeatureSatellite.smali" "replace" \
+            "SUPPORT_CALL_IN_SATELLITE_MODE(I)Z" \
+            "" \
+            "${TARGET_RIL_FEATURES//none/}"
     fi
 fi
 
