@@ -2,13 +2,53 @@ name: Build
 
 on:
   workflow_dispatch:
+    inputs:
+      base:
+        description: 'Source base firmware (a36 = SM-A366B/qssi, s24 = SM-S9210/qssi_64, both = keduanya)'
+        required: true
+        default: 's24'
+        type: choice
+        options:
+          - s24
+          - a36
+          - both
+      target:
+        description: 'Target device'
+        required: true
+        default: 'a23'
+        type: choice
+        options:
+          - a23
+          - a23xq
+          - both
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target }}-${{ inputs.base }}
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      targets: ${{ steps.set-matrix.outputs.targets }}
+      bases: ${{ steps.set-matrix.outputs.bases }}
+    steps:
+      - name: Compute build matrix
+        id: set-matrix
+        run: |
+          if [ "${{ inputs.target }}" = "both" ]; then
+            echo 'targets=["a23","a23xq"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "targets=[\"${{ inputs.target }}\"]" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "${{ inputs.base }}" = "both" ]; then
+            echo 'bases=["a36","s24"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "bases=[\"${{ inputs.base }}\"]" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: prepare
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -16,13 +56,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [a23]
+        target: ${{ fromJson(needs.prepare.outputs.targets) }}
+        base: ${{ fromJson(needs.prepare.outputs.bases) }}
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
         with:
           submodules: 'recursive'
+
+      - name: Configure source base (${{ matrix.base }})
+        run: |
+          if [ "${{ matrix.base }}" = "s24" ]; then
+            SSI="qssi_64"
+          else
+            SSI="qssi"
+          fi
+          sed -i "s/^TARGET_OS_SINGLE_SYSTEM_IMAGE=.*/TARGET_OS_SINGLE_SYSTEM_IMAGE=\"${SSI}\"/" "target/${{ matrix.target }}/config.sh"
+          echo "Configured target/${{ matrix.target }}/config.sh -> TARGET_OS_SINGLE_SYSTEM_IMAGE=${SSI} (base=${{ matrix.base }})"
+          grep "^TARGET_OS_SINGLE_SYSTEM_IMAGE=" "target/${{ matrix.target }}/config.sh"
 
       - name: Free disk space (1/3)
         run: |
@@ -153,6 +205,7 @@ jobs:
         env:
           PIXELDRAIN_API_KEY: ${{ secrets.PD_API }}
           TARGET: ${{ matrix.target }}
+          BASE: ${{ matrix.base }}
         run: |
           set -eo pipefail
           if [ -z "$PIXELDRAIN_API_KEY" ]; then
@@ -170,8 +223,9 @@ jobs:
 
           for file in "${FILES[@]}"; do
             FILE_NAME=$(basename "$file")
-            echo "Uploading $FILE_NAME to Pixeldrain..."
-            RESPONSE=$(curl -sS --fail -T "$file" -u ":$PIXELDRAIN_API_KEY" https://pixeldrain.com/api/file/)
+            UPLOAD_NAME="${FILE_NAME%.zip}_${BASE}.zip"
+            echo "Uploading $UPLOAD_NAME (base=$BASE) to Pixeldrain..."
+            RESPONSE=$(curl -sS --fail -T "$file" -u ":$PIXELDRAIN_API_KEY" "https://pixeldrain.com/api/file/${UPLOAD_NAME}")
             FILE_ID=$(echo "$RESPONSE" | jq -r '.id')
             if [ -z "$FILE_ID" ] || [ "$FILE_ID" = "null" ]; then
               echo "::error::Pixeldrain upload failed: $RESPONSE"
@@ -179,5 +233,5 @@ jobs:
             fi
             PIXEL_URL="https://pixeldrain.com/u/$FILE_ID"
             echo "Pixeldrain URL: $PIXEL_URL"
-            echo "- [$FILE_NAME]($PIXEL_URL)" >> "$GITHUB_STEP_SUMMARY"
+            echo "- [${TARGET} | base ${BASE}] [$UPLOAD_NAME]($PIXEL_URL)" >> "$GITHUB_STEP_SUMMARY"
           done
