@@ -200,6 +200,9 @@ final class VariableFonts {
             int type = ((Number) Reflect.call(font, "getFontType")).intValue();
             Object rawPath = Reflect.call(font, "getFontPath");
             String path = rawPath instanceof String ? (String) rawPath : "";
+            // Preserve Samsung's native clock font and thickness when the user has not
+            // customized any variable font axes or imported a custom font.
+            if (imported.isEmpty() && (values == null || values.isEmpty())) return null;
             if(imported.isEmpty()) {DisplayFontResolver.Source selected=DisplayFontResolver.resolve(context,path);
                 if(selected!=null && !selected.capabilities().isEmpty()) return selected.typeface(context,values);}
 

@@ -36,7 +36,7 @@ public final class NativeClockRuntime {
     private final Handler main = new Handler(Looper.getMainLooper());
     private static final java.util.concurrent.atomic.AtomicBoolean observing =
             new java.util.concurrent.atomic.AtomicBoolean();
-    public static volatile boolean sLiquidGlassClockEnabled = true;
+    public static volatile boolean sLiquidGlassClockEnabled = false;
 
     static boolean readGlobalLiquidGlass(android.content.Context context) {
         if (context == null) return sLiquidGlassClockEnabled;
@@ -44,7 +44,7 @@ public final class NativeClockRuntime {
             Bundle res = context.getContentResolver().call(
                     SettingsProvider.URI, "readGlobalLiquidGlass", null, null);
             if (res != null && res.containsKey("liquidGlassClock")) {
-                sLiquidGlassClockEnabled = res.getBoolean("liquidGlassClock", true);
+                sLiquidGlassClockEnabled = res.getBoolean("liquidGlassClock", false);
             }
         } catch (Throwable ignored) {
         }
@@ -105,17 +105,8 @@ public final class NativeClockRuntime {
     }
 
     private static List<Float> savedHeights(Bundle settings, Object font) {
-        if (!nativeStretchFont(font)) return null;
-        try {
-            int id = ((Number) Reflect.call(font, "getFontType")).intValue();
-            if (settings == null) return null;
-            Object path = Reflect.call(font, "getFontPath");
-            String selectedPath = path instanceof String ? (String) path : "";
-            if (!StretchRestorePolicy.eligible(true, id, settings.getInt("font", -1),
-                    selectedPath, settings.getString("fontPath", ""),
-                    !FontAxisSettings.nativeStretch(settings))) return null;
-            return RuntimeClockData.manualHeights(settings);
-        } catch (Exception | LinkageError unavailable) { return null; }
+        // Stretch clock removed; preserve Samsung's native clock font & weight.
+        return null;
     }
 
     public static Object lockFont(android.content.Context context,Object original) {
@@ -326,7 +317,7 @@ public final class NativeClockRuntime {
                 DepthEffects.apply(view, false, null);
                 DepthEffects.applyDigits(view, false, null);
                 int attempt = settingsRetries.getOrDefault(view, 0);
-                if (attempt < 4 && view.isAttachedToWindow()) {
+                if (attempt < 8 && view.isAttachedToWindow()) {
                     settingsRetries.put(view, attempt + 1);
                     WeakReference<View> reference = new WeakReference<>(view);
                     main.postDelayed(
@@ -334,7 +325,7 @@ public final class NativeClockRuntime {
                                 View clock = reference.get();
                                 if (clock != null && clock.isAttachedToWindow()) apply(clock);
                             },
-                            250L << attempt);
+                            Math.min(4000L, 250L << Math.min(attempt, 4)));
                 }
                 return;
             }
@@ -439,7 +430,7 @@ public final class NativeClockRuntime {
         } catch (Exception e) {
             module.report("Runtime settings apply deferred", e);
             int attempt = settingsRetries.getOrDefault(view, 0);
-            if (!providerReady && attempt < 4 && view.isAttachedToWindow()) {
+            if (!providerReady && attempt < 8 && view.isAttachedToWindow()) {
                 settingsRetries.put(view, attempt + 1);
                 WeakReference<View> reference = new WeakReference<>(view);
                 main.postDelayed(
@@ -447,7 +438,7 @@ public final class NativeClockRuntime {
                             View clock = reference.get();
                             if (clock != null && clock.isAttachedToWindow()) apply(clock);
                         },
-                        250L << attempt);
+                        Math.min(4000L, 250L << Math.min(attempt, 4)));
             }
         }
     }

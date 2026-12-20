@@ -67,11 +67,20 @@ find_snpe_lib() {
 LIB_SNPE=$(find_snpe_lib "$QAIRT/lib/aarch64-android/libSNPE.so" "libSNPE.so")
 LIB_STUB=$(find_snpe_lib "$QAIRT/lib/aarch64-android/libSnpeHtpV73Stub.so" "libSnpeHtpV73Stub.so")
 LIB_SKEL=$(find_snpe_lib "$QAIRT/lib/hexagon-v73/unsigned/libSnpeHtpV73Skel.so" "libSnpeHtpV73Skel.so")
-RUNTIME=("$LIB_SNPE" "$LIB_STUB" "$LIB_SKEL")
+LIB_STUB75=$(find_snpe_lib "$QAIRT/lib/aarch64-android/libSnpeHtpV75Stub.so" "libSnpeHtpV75Stub.so")
+LIB_SKEL75=$(find_snpe_lib "$QAIRT/lib/hexagon-v75/unsigned/libSnpeHtpV75Skel.so" "libSnpeHtpV75Skel.so")
+LIB_CPU=$(find_snpe_lib "$QAIRT/lib/aarch64-android/libSnpeCpu.so" "libSnpeCpu.so")
+LIB_GPU=$(find_snpe_lib "$QAIRT/lib/aarch64-android/libSnpeGpu.so" "libSnpeGpu.so")
 
-# Always require the DLC model and SNPE runtime libs (from QAIRT SDK or firmware $FW_DIR)
-for f in "$DLC" "${RUNTIME[@]}"; do
+# Require the DLC model and libSNPE.so (always available from QAIRT SDK or firmware $FW_DIR).
+# HTP V73/V75 stubs/skels and CPU/GPU split libs are included whenever present (CPU fallback works on all SoCs).
+for f in "$DLC" "$LIB_SNPE"; do
     [[ -n "$f" && -f "$f" ]] || { echo "Depth engine input missing: ${f:-<empty>}" >&2; exit 3; }
+done
+
+RUNTIME=("$LIB_SNPE")
+for opt in "$LIB_STUB" "$LIB_SKEL" "$LIB_STUB75" "$LIB_SKEL75" "$LIB_CPU" "$LIB_GPU"; do
+    [[ -n "$opt" && -f "$opt" ]] && RUNTIME+=("$opt")
 done
 
 PREBUILT_APK="$ROOT/prebuilt/DressroomDepth.apk"

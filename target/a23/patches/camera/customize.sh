@@ -56,6 +56,7 @@ done
 echo "Add stock camera libs"
 BLOBS_LIST="
 /system/system/etc/public.libraries-camera.samsung.txt
+/system/system/lib64/libEventDetector.camera.samsung.so
 /system/system/lib64/libImageCropper.camera.samsung.so
 /system/system/lib64/libMyFilter.camera.samsung.so
 /system/system/lib64/libPortraitDistortionCorrection.arcsoft.so
@@ -73,6 +74,7 @@ done
 
 if ! grep -q "libhigh_dynamic_range.arcsoft" "$WORK_DIR/configs/file_context-system"; then
 {
+    echo "/system/lib64/libEventDetector\.camera\.samsung\.so u:object_r:system_file:s0"
     echo "/system/lib64/libImageCropper.camera.samsung.so u:object_r:system_file:s0"
     echo "/system/lib64/libMyFilter.camera.samsung.so u:object_r:system_file:s0"
     echo "/system/lib64/libPortraitDistortionCorrection.arcsoft.so u:object_r:system_file:s0"
@@ -86,6 +88,7 @@ fi
 
 if ! grep -q "libhigh_dynamic_range.arcsoft" "$WORK_DIR/configs/fs_config-system"; then
 {
+    echo "system/lib64/libEventDetector.camera.samsung.so 0 0 644 capabilities=0x0"
     echo "system/lib64/libImageCropper.camera.samsung.so 0 0 644 capabilities=0x0"
     echo "system/lib64/libMyFilter.camera.samsung.so 0 0 644 capabilities=0x0"
     echo "system/lib64/libPortraitDistortionCorrection.arcsoft.so 0 0 644 capabilities=0x0"

@@ -85,7 +85,7 @@ final class NativeProfileStore {
     }
     synchronized boolean readGlobalLiquidGlass() {
         migrateFromCeIfNeeded(file.getBaseFile());
-        return load().optBoolean("liquidGlassClock", true);
+        return load().optBoolean("liquidGlassClock", false);
     }
     synchronized Bundle read(String scope, Bundle identity) {
         try {
@@ -105,17 +105,18 @@ final class NativeProfileStore {
             if (profile == null) return new Bundle();
             Bundle result = decode(profile);
             if ("clock".equals(scope) && !result.containsKey("liquidGlassClock")) {
-                result.putBoolean("liquidGlassClock", db.optBoolean("liquidGlassClock", true));
+                result.putBoolean("liquidGlassClock", db.optBoolean("liquidGlassClock", false));
             }
             if ("clock".equals(scope) && identity != null) {
                 String fontPath = identity.getString("fontPath", "");
                 String imported = result.getString("fontFile", "");
-                String axisKey = result.getBoolean("followDisplayFont") ? "display:"+result.getString("fontSourceIdentity", "") : imported.isEmpty() ? fontPath : "file:" + imported;
+                String nativeKey = !fontPath.isEmpty() ? fontPath : ("type:" + identity.getInt("font", -1));
+                String axisKey = result.getBoolean("followDisplayFont") ? "display:"+result.getString("fontSourceIdentity", "") : imported.isEmpty() ? nativeKey : "file:" + imported;
                 Bundle profiles = result.getBundle("fontAxisProfiles");
                 result.remove("fontAxes");
                 Bundle widths = result.getBundle("fontWidths");
                 result.remove("fontWidth");
-                if (widths != null && widths.containsKey(fontPath)) result.putFloat("fontWidth", ((Number)widths.get(fontPath)).floatValue());
+                if (widths != null && widths.containsKey(nativeKey)) result.putFloat("fontWidth", ((Number)widths.get(nativeKey)).floatValue());
                 if (profiles != null && profiles.containsKey(axisKey)) result.putBundle("fontAxes", profiles.getBundle(axisKey));
                 if (!fontPath.isEmpty()) result.putString("fontPath", fontPath);
             }
@@ -264,15 +265,16 @@ final class NativeProfileStore {
                 Bundle axes = previous == null ? null : decode(previous).getBundle("fontAxisProfiles");
                 axes = axes == null ? new Bundle() : new Bundle(axes);
                 String imported = saved.getString("fontFile", "");
-                String axisKey = saved.getBoolean("followDisplayFont") ? "display:"+saved.getString("fontSourceIdentity", "") : imported.isEmpty() ? saved.getString("fontPath", "") : "file:" + imported;
+                String fontPath = saved.getString("fontPath", "");
+                String nativeKey = !fontPath.isEmpty() ? fontPath : ("type:" + saved.getInt("font", -1));
+                String axisKey = saved.getBoolean("followDisplayFont") ? "display:"+saved.getString("fontSourceIdentity", "") : imported.isEmpty() ? nativeKey : "file:" + imported;
                 if (!axisKey.isEmpty() && saved.containsKey("fontAxes")) axes.putBundle(axisKey, saved.getBundle("fontAxes"));
                 saved.putBundle("fontAxisProfiles", axes);
                 Bundle widths = previous == null ? null : decode(previous).getBundle("fontWidths");
                 widths = widths == null ? new Bundle() : new Bundle(widths);
-                String fontPath = saved.getString("fontPath", "");
                 Object width = saved.get("fontWidth");
-                if (!fontPath.isEmpty() && width instanceof Number && Float.isFinite(((Number)width).floatValue()))
-                    widths.putFloat(fontPath, ((Number)width).floatValue());
+                if (!nativeKey.isEmpty() && width instanceof Number && Float.isFinite(((Number)width).floatValue()))
+                    widths.putFloat(nativeKey, ((Number)width).floatValue());
                 saved.putBundle("fontWidths", widths);
                 if (!imported.isEmpty() || saved.getBoolean("followDisplayFont") || (saved.containsKey("fontNativeStretch") && !saved.getBoolean("fontNativeStretch"))) {
                     saved.putBoolean("manual", false); saved.putBoolean("depthOwnsManual", false);
@@ -281,7 +283,7 @@ final class NativeProfileStore {
             }
             database.getJSONObject("profiles").put(key, encode(saved));
             if ("clock".equals(scope) && saved.containsKey("liquidGlassClock")) {
-                database.put("liquidGlassClock", saved.getBoolean("liquidGlassClock", true));
+                database.put("liquidGlassClock", saved.getBoolean("liquidGlassClock", false));
             }
             if ("clock".equals(scope)) {
                 String depthKey = "wallpaper-depth:" + saved.getInt("wallpaperId") + ":"

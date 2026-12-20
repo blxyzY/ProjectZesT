@@ -104,7 +104,7 @@ final class NativeClockPanel {
     private String initialFontFile = "", initialFontFileName = "";
     private boolean nativeFontStretchable;
     private boolean followDisplayFont, initialFollowDisplayFont;
-    private boolean liquidGlassClock = true, initialLiquidGlassClock = true;
+    private boolean liquidGlassClock = false, initialLiquidGlassClock = false;
     private String expectedScene = "";
     private String expectedFontPath = "";
     private Object weatherJob;
@@ -1109,6 +1109,12 @@ final class NativeClockPanel {
 
     @SuppressWarnings("unchecked")
     private void buildStretch(Object data, Object font) throws Exception {
+        // Stretch clock UI removed per user request.
+        return;
+    }
+
+    @SuppressWarnings("unchecked")
+    private void buildStretchUnused(Object data, Object font) throws Exception {
         section("Dynamic stretch");
         if (followDisplayFont || !fontFile.isEmpty()) {
             label("Samsung dynamic stretching is available only for Samsung stretchable clock fonts.", 12, false);

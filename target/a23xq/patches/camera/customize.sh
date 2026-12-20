@@ -57,6 +57,7 @@ done
 echo "Add stock camera libs"
 BLOBS_LIST="
 /system/system/etc/public.libraries-camera.samsung.txt
+/system/system/lib64/libEventDetector.camera.samsung.so
 /system/system/lib64/libImageCropper.camera.samsung.so
 /system/system/lib64/libMyFilter.camera.samsung.so
 /system/system/lib64/libPortraitDistortionCorrection.arcsoft.so
@@ -72,12 +73,14 @@ do
 done
 if ! grep -q "libtensorflowLite\.myfilter" "$WORK_DIR/configs/file_context-system"; then
     {
+        echo "/system/lib64/libEventDetector\.camera\.samsung\.so u:object_r:system_file:s0"
         echo "/system/lib64/libtensorflowLite\.myfilter\.camera\.samsung.so u:object_r:system_file:s0"
         echo "/system/lib64/libtensorflowlite_inference_api\.myfilter\.camera\.samsung\.so u:object_r:system_file:s0"
     } >> "$WORK_DIR/configs/file_context-system"
 fi
 if ! grep -q "libtensorflowLite.myfilter" "$WORK_DIR/configs/fs_config-system"; then
     {
+        echo "system/lib64/libEventDetector.camera.samsung.so 0 0 644 capabilities=0x0"
         echo "system/lib64/libtensorflowLite.myfilter.camera.samsung.so 0 0 644 capabilities=0x0"
         echo "system/lib64/libtensorflowlite_inference_api.myfilter.camera.samsung.so 0 0 644 capabilities=0x0"
     } >> "$WORK_DIR/configs/fs_config-system"
