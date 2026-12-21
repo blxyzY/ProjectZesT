@@ -363780,7 +363780,7 @@ diff --git a/smali_classes5/dev/flexy/controlcenter/SettingsProvider.smali b/sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes5/dev/flexy/controlcenter/SettingsProvider.smali
-@@ -0,0 +1,503 @@
+@@ -0,0 +1,486 @@
 +.class public final Ldev/flexy/controlcenter/SettingsProvider;
 +.super Landroid/content/ContentProvider;
 +.source "SettingsProvider.java"
@@ -363878,6 +363878,16 @@ new file mode 100644
 +
 +
 +# virtual methods
++.method public call(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
++    .locals 1
++
++    invoke-static {p0, p1, p2, p3}, Ldev/flexy/controlcenter/Owegv;->call(Landroid/content/ContentProvider;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
++
++    move-result-object v0
++
++    return-object v0
++.end method
++
 +.method public delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
 +    .locals 1
 +
@@ -364103,10 +364113,6 @@ new file mode 100644
 +
 +    .line 84
 +    :goto_0
-+    invoke-static {v7, v1}, Ldev/flexy/controlcenter/SettingsProvider;->packMotion(Landroid/content/SharedPreferences;I)I
-+
-+    move-result v1
-+
 +    const-string v8, "glass_refract"
 +
 +    const/4 v9, 0x0
@@ -364178,6 +364184,14 @@ new file mode 100644
 +
 +    const/4 v2, 0x4
 +
++    invoke-virtual {p0}, Ldev/flexy/controlcenter/SettingsProvider;->getContext()Landroid/content/Context;
++
++    move-result-object v6
++
++    invoke-static {v6, v1}, Ldev/flexy/controlcenter/GlassLook;->packWith(Landroid/content/Context;I)I
++
++    move-result v1
++
 +    .line 90
 +    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 +
@@ -364236,53 +364250,22 @@ new file mode 100644
 +
 +    move-result-object v0
 +
++    invoke-static {v0, p2}, Ldev/flexy/controlcenter/GlassLook;->update(Landroid/content/Context;Landroid/content/ContentValues;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    const/4 v1, 0x1
++
++    return v1
++
++    :cond_0
 +    invoke-static {v0, p1, p2}, Ldev/flexy/controlcenter/NcIcons;->update(Landroid/content/Context;Landroid/net/Uri;Landroid/content/ContentValues;)I
 +
 +    move-result v0
 +
 +    return v0
-+.end method
-+
-+.method private static packMotion(Landroid/content/SharedPreferences;I)I
-+    .locals 3
-+
-+    const/4 v0, 0x0
-+
-+    const/4 v1, 0x1
-+
-+    if-eqz p1, :cond_0
-+
-+    move p1, v1
-+
-+    goto :goto_0
-+
-+    :cond_0
-+    move p1, v0
-+
-+    :goto_0
-+    const-string v2, "ios_restart"
-+
-+    invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-+
-+    move-result v2
-+
-+    if-nez v2, :cond_1
-+
-+    or-int/lit8 p1, p1, 0x2
-+
-+    :cond_1
-+    const-string v2, "live_blur"
-+
-+    invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-+
-+    move-result v2
-+
-+    if-nez v2, :cond_2
-+
-+    or-int/lit8 p1, p1, 0x4
-+
-+    :cond_2
-+    return p1
 +.end method
 diff --git a/smali_classes5/dev/flexy/controlcenter/ShotGate$$Lambda$1.smali b/smali_classes5/dev/flexy/controlcenter/ShotGate$$Lambda$1.smali
 new file mode 100644

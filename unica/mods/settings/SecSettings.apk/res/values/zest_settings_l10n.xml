@@ -178,6 +178,10 @@
     <string name="zest_set_175">Reset all iOS Volume Bar settings to default values</string>
     <string name="zest_cc_enable_title">Enable Control Center</string>
     <string name="zest_cc_enable_summary">Use native iOS-style Control Center panel</string>
+    <string name="zest_nc_enable_title">Enable iOS Notification Center</string>
+    <string name="zest_nc_enable_summary">Use iOS Notification Center independently from Control Center</string>
+    <string name="zest_ln_enable_title">Enable iOS Lock Screen Notifications</string>
+    <string name="zest_ln_enable_summary">Show iOS stacked notifications on the lock screen</string>
     <string name="zest_cc_cat_liquid">Liquid Glass &amp; Blur</string>
     <string name="zest_cc_liquid_title">Liquid Glass Effect</string>
     <string name="zest_cc_liquid_summary">Enable glass refraction &amp; rim highlights (disable for lightweight flat glass)</string>

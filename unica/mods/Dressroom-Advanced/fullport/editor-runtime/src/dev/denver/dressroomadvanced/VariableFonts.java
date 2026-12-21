@@ -201,8 +201,19 @@ final class VariableFonts {
             Object rawPath = Reflect.call(font, "getFontPath");
             String path = rawPath instanceof String ? (String) rawPath : "";
             // Preserve Samsung's native clock font and thickness when the user has not
-            // customized any variable font axes or imported a custom font.
-            if (imported.isEmpty() && (values == null || values.isEmpty())) return null;
+            // customized any non-weight variable font axes or imported a custom font.
+            if (imported.isEmpty()) {
+                boolean hasCustomNonWeightAxis = false;
+                if (values != null && !values.isEmpty()) {
+                    for (String k : values.keySet()) {
+                        if (!"wght".equals(k)) {
+                            hasCustomNonWeightAxis = true;
+                            break;
+                        }
+                    }
+                }
+                if (!hasCustomNonWeightAxis) return null;
+            }
             if(imported.isEmpty()) {DisplayFontResolver.Source selected=DisplayFontResolver.resolve(context,path);
                 if(selected!=null && !selected.capabilities().isEmpty()) return selected.typeface(context,values);}
 
@@ -221,11 +232,13 @@ final class VariableFonts {
             for (FontAxes.Axis axis :
                     source.axes == null ? List.<FontAxes.Axis>of() : source.axes.values) {
                 float value =
-                        values != null && values.containsKey(axis.tag())
-                                ? values.getFloat(axis.tag())
-                                : axis.tag().equals("wght") && weight != null
-                                        ? weight
-                                        : axis.defaultValue();
+                        imported.isEmpty() && axis.tag().equals("wght") && weight != null
+                                ? weight
+                                : values != null && values.containsKey(axis.tag())
+                                        ? values.getFloat(axis.tag())
+                                        : axis.tag().equals("wght") && weight != null
+                                                ? weight
+                                                : axis.defaultValue();
                 if (!Float.isFinite(value)) value = axis.defaultValue();
                 value = axis.clamp(value);
                 variations.add(new FontVariationAxis(axis.tag(), value));

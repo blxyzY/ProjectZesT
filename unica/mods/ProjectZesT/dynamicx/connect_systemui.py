@@ -290,6 +290,81 @@ def main() -> int:
                 sr_chip.write_text(sr_txt)
                 print(f"  - Hooked {sr_chip.relative_to(sysui)}#invokeSuspend (suppress AOSP ScreenRecord status bar chip)")
 
+    # 1g2. Suppress Android 17 MediaProjection (ShareToApp) status bar chip for SmartCapture/ScreenRecord
+    mp_chip = find_smali(
+        sysui,
+        "com/android/systemui/statusbar/chips/mediaprojection/domain/interactor/MediaProjectionChipInteractor$special$$inlined$map$1$2.smali",
+    )
+    if mp_chip:
+        mp_txt = mp_chip.read_text()
+        if "zest_mp_chip_allow" not in mp_txt:
+            mp_target = (
+                "    invoke-virtual {p1}, Lcom/android/systemui/mediaprojection/data/model/MediaProjectionState$Projecting;->getHostPackage()Ljava/lang/String;\n\n"
+                "    move-result-object v7"
+            )
+            if mp_target in mp_txt:
+                mp_inject = (
+                    mp_target
+                    + "\n\n    invoke-static {v7}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideOngoingPackage(Ljava/lang/String;)Z\n\n"
+                    "    move-result v8\n\n"
+                    "    if-eqz v8, :zest_mp_chip_allow\n\n"
+                    "    sget-object p1, Lcom/android/systemui/statusbar/chips/mediaprojection/domain/model/ProjectionChipModel$NotProjecting;->INSTANCE:Lcom/android/systemui/statusbar/chips/mediaprojection/domain/model/ProjectionChipModel$NotProjecting;\n\n"
+                    "    goto/16 :goto_6\n\n"
+                    "    :zest_mp_chip_allow"
+                )
+                mp_txt = mp_txt.replace(mp_target, mp_inject, 1)
+                mp_chip.write_text(mp_txt)
+                print(f"  - Hooked {mp_chip.relative_to(sysui)}#emit (suppress SmartCapture MediaProjection status bar chip)")
+
+    # 1g3. Suppress Samsung One UI 9 red Screen Record oval pill in SamsungOngoingCastViewModel
+    sc_bundle = find_smali(
+        sysui,
+        "com/android/systemui/statusbar/phone/ongoingcast/SamsungOngoingCastViewModel$SamsungCastChipBundle.smali",
+    )
+    if sc_bundle:
+        sc_txt = sc_bundle.read_text()
+        if "zest_cast_sr_allow" not in sc_txt:
+            sc_m = re.search(
+                r'(^\.method public final isActiveScreenRecord\(\)Z\n(?:\s*\.locals \d+\n|\s*\.registers \d+\n))',
+                sc_txt,
+                re.M,
+            )
+            if sc_m:
+                sc_inject = (
+                    "\n    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :zest_cast_sr_allow\n\n"
+                    "    const/4 v0, 0x0\n\n"
+                    "    return v0\n\n"
+                    "    :zest_cast_sr_allow\n"
+                )
+                sc_txt = sc_txt[:sc_m.end()] + sc_inject + sc_txt[sc_m.end():]
+                sc_bundle.write_text(sc_txt)
+                print(f"  - Hooked {sc_bundle.relative_to(sysui)}#isActiveScreenRecord (suppress Samsung red record pill)")
+
+    # 1g4. Suppress Android 17 Promoted Notification status bar chip for SmartCapture/ScreenRecord
+    nc_chip = find_smali(
+        sysui,
+        "com/android/systemui/statusbar/chips/notification/domain/interactor/SingleNotificationChipInteractor$notificationChip$1.smali",
+    )
+    if nc_chip:
+        nc_txt = nc_chip.read_text()
+        if "zest_notif_chip_allow" not in nc_txt:
+            nc_target = "invoke-static/range {p1 .. p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V"
+            if nc_target in nc_txt:
+                nc_inject = (
+                    nc_target
+                    + "\n\n    iget-object v3, v1, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;->packageName:Ljava/lang/String;\n\n"
+                    "    invoke-static {v3}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideOngoingPackage(Ljava/lang/String;)Z\n\n"
+                    "    move-result v3\n\n"
+                    "    if-eqz v3, :zest_notif_chip_allow\n\n"
+                    "    return-object v4\n\n"
+                    "    :zest_notif_chip_allow"
+                )
+                nc_txt = nc_txt.replace(nc_target, nc_inject, 1)
+                nc_chip.write_text(nc_txt)
+                print(f"  - Hooked {nc_chip.relative_to(sysui)}#invokeSuspend (suppress SmartCapture notification status bar chip)")
+
     sbic_smali = find_smali(sysui, "com/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl.smali")
     if sbic_smali:
         sbic_txt = sbic_smali.read_text()
@@ -374,6 +449,12 @@ def main() -> int:
             0,
         ),
         (
+            "com/android/systemui/shade/ShadeExpansionStateManager.smali",
+            "updateStateInternal(I)V",
+            "__SHADE_STATE__",
+            -4,
+        ),
+        (
             "com/android/systemui/statusbar/StatusBarStateControllerImpl.smali",
             "<init>(",
             "com.android.systemui.statusbar.StatusBarStateControllerImpl#<init>",
@@ -435,6 +516,10 @@ def main() -> int:
             if n == -3:
                 return (
                     '    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onFingerprintAuthenticated()V\n\n'
+                )
+            if n == -4:
+                return (
+                    '    invoke-static {p1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onShadeState(I)V\n\n'
                 )
             if n == 0:
                 return (

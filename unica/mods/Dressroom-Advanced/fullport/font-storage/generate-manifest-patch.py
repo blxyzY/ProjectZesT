@@ -22,8 +22,10 @@ if text.count("</application>") != 1:
     raise SystemExit("Expected one application closing tag")
 provider = ('    <provider android:name="dev.denver.dressroomadvanced.SettingsProvider" '
             'android:authorities="' + authority + '" android:directBootAware="true" '
+            'android:process=":search" '
             'android:exported="true" android:grantUriPermissions="false" />\n'
             '    <activity android:name="dev.denver.dressroomadvanced.FontPickerActivity" '
+            'android:process=":search" '
             'android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />\n')
 new = text.replace("</application>", provider + "</application>")
 ET.fromstring(new)

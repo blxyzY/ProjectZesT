@@ -13,12 +13,18 @@ fi
 ARC_LIST="$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt"
 [ -f "$ARC_LIST" ] || touch "$ARC_LIST"
 
-for f in libobjectcapture.arcsoft.so libobjectcapture_jni.arcsoft.so; do
-    if [ -f "$WORK_DIR/system/system/lib64/$f" ]; then
-        DELETE_FROM_WORK_DIR "system" "system/lib64/$f"
+for ARC_LIB in libobjectcapture.arcsoft.so libobjectcapture_jni.arcsoft.so; do
+    if [ -f "$WORK_DIR/system/system/lib64/$ARC_LIB" ]; then
+        DELETE_FROM_WORK_DIR "system" "system/lib64/$ARC_LIB"
     fi
-    sed -i "/^${f//./\\.}$/d" "$ARC_LIST"
-    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib64/$f" 0 0 644 "u:object_r:system_lib_file:s0"
-    echo "$f" >> "$ARC_LIST"
+    sed -i "/^${ARC_LIB//./\\.}$/d" "$ARC_LIST"
+    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib64/$ARC_LIB" 0 0 644 "u:object_r:system_lib_file:s0"
+    echo "$ARC_LIB" >> "$ARC_LIST"
 done
-unset ARC_LIST f
+sed -i '/^$/d' "$ARC_LIST"
+
+for ARC_LIB in libobjectcapture.arcsoft.so libobjectcapture_jni.arcsoft.so; do
+    grep -qxF "$ARC_LIB" "$ARC_LIST" || \
+        ABORT "arcsoft_objectcapture: failed to register $ARC_LIB in public.libraries-arcsoft.txt"
+done
+unset ARC_LIST ARC_LIB

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/zest_bootsound_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestSystemModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecPreference android:persistent="false" android:selectable="false" android:title="@string/zest_bootsound_status_title" android:key="zest_bootsound_status" android:summary="@string/zest_bootsound_status_stock" />
+    <SecPreferenceCategory android:title="@string/zest_bootanim_cat_actions">
+        <SecPreference android:persistent="false" android:title="@string/zest_bootsound_pick_title" android:key="zest_bootsound_pick" android:summary="@string/zest_bootsound_pick_summary" />
+        <SecPreference android:persistent="false" android:title="@string/zest_bootsound_preview_title" android:key="zest_bootsound_preview" android:summary="@string/zest_bootsound_preview_summary" />
+        <SecPreference android:persistent="false" android:title="@string/zest_bootsound_reset_title" android:key="zest_bootsound_reset" android:summary="@string/zest_bootsound_reset_summary" />
+    </SecPreferenceCategory>
+</PreferenceScreen>

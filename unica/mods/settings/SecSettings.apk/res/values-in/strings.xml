@@ -378,4 +378,10 @@
     <string name="zest_bootanim_pick_summary">Pilih file bootanimation.zip AOSP yang valid dari penyimpanan</string>
     <string name="zest_bootanim_reset_title">Kembalikan ke Animasi Boot Bawaan</string>
     <string name="zest_bootanim_reset_summary">Hapus zip kustom dan kembalikan animasi bawaan Samsung</string>
+    <string name="unica_ioneui_open_close_title">Buka &amp; Tutup Aplikasi</string>
+    <string name="unica_ioneui_open_close_summary">Animasi 3D Genie, droplet corners, blur latar &amp; zoom wallpaper ala iOS 26</string>
+    <string name="unica_ioneui_unlock_screen_title">Unlock Screen</string>
+    <string name="unica_ioneui_unlock_screen_summary">Animasi 3D radial fly-in ikon home screen &amp; zoom saat buka kunci</string>
+    <string name="zest_perf_touch_title">Touch Responsive (Sentuhan Cepat)</string>
+    <string name="zest_perf_touch_summary">Tingkatkan sensitivitas layar sentuh, mode sentuh game, dan latensi input rendah</string>
 </resources>

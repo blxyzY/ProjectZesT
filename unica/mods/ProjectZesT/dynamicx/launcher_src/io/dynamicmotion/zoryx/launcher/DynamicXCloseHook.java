@@ -13,37 +13,47 @@ import android.view.View;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.WeakHashMap;
+import org.json.JSONObject;
 
 /**
  * Native, iOneUi-compatible launcher hook for TouchWizHome_2017 (One UI 9).
- * Floats closing live-activity apps (Music, Clock, Recorder, Screen Record, Downloads, Call,
- * Navigation) smoothly along an airy curved path ALL THE WAY into the Dynamic Island pill,
- * morphing cleanly into a rounded card/pill and triggering the elastic island bounce on Close #1.
+ * Supports 3 distinct close-to-island animations with synchronized Metaball liquid fusion:
+ *   - Style 0 ("fluid"):  iOS Fluid Absorb (fast ballistic upward arc into Dynamic Island + metaball)
+ *   - Style 1 ("float"):  Airy Float Glide (weightless curved drift + soft liquid ripple)
+ *   - Style 2 ("vortex"): Snappy Vortex Suction (high-speed magnetic pull + punchy elastic suction)
  */
 public final class DynamicXCloseHook {
     private static final String ACTION_ISLAND_BOUNCE = "com.zest.DYNAMICX_ISLAND_BOUNCE";
-    private static final float FLOAT_DURATION_MS = 340f;
+    private static final int STYLE_FLUID = 0;
+    private static final int STYLE_FLOAT = 1;
+    private static final int STYLE_VORTEX = 2;
+    private static final long STATE_STALE_MS = 260L;
 
     private static volatile long sLastCheckMs = 0L;
     private static volatile boolean sMasterEnabled = true;
+    private static volatile int sCloseStyle = STYLE_FLUID;
     private static volatile String[] sActivePkgs = new String[0];
     private static volatile float[] sIslandRect = null;
 
     private static final class AnimState {
         final boolean matched;
+        final int style;
         final long startMs;
         final float startCx, startCy;
         final float startScale;
         final float startCorner;
         final int cropL, cropT, cropR, cropB;
         final float startSpringProg;
+        long lastFrameMs;
         boolean bounceSent;
 
-        AnimState(boolean matched, long startMs, float startCx, float startCy,
+        AnimState(boolean matched, int style, long startMs, float startCx, float startCy,
                 float startScale, float startCorner,
                 int cropL, int cropT, int cropR, int cropB, float startSpringProg) {
             this.matched = matched;
+            this.style = style;
             this.startMs = startMs;
+            this.lastFrameMs = startMs;
             this.startCx = startCx;
             this.startCy = startCy;
             this.startScale = startScale;
@@ -58,13 +68,15 @@ public final class DynamicXCloseHook {
 
     private static final class ActiveFrame {
         final Object updateInfo;
-        final float scale;
+        final float scaleX;
+        final float scaleY;
         final float tx;
         final float ty;
 
-        ActiveFrame(Object ui, float scale, float tx, float ty) {
+        ActiveFrame(Object ui, float scaleX, float scaleY, float tx, float ty) {
             this.updateInfo = ui;
-            this.scale = scale;
+            this.scaleX = scaleX;
+            this.scaleY = scaleY;
             this.tx = tx;
             this.ty = ty;
         }
@@ -75,13 +87,50 @@ public final class DynamicXCloseHook {
 
     private DynamicXCloseHook() {}
 
+    /**
+     * Returns true when this PlayerImpl is closing an app with an active Dynamic Island session
+     * so iOneUi's 3D Genie renderer yields immediately and does not draw a giant black capsule.
+     */
+    public static boolean isClosingToIsland(Object player) {
+        if (player == null) return false;
+        try {
+            if (getBoolField(player, "isMultiTargets", false)) return false;
+            if (getBoolField(player, "isForward", true)) return false;
+            Object inputData = getField(player, "inputData");
+            if (inputData != null && getBoolField(inputData, "isForward", false)) return false;
+
+            long now = SystemClock.uptimeMillis();
+            AnimState existing;
+            synchronized (sAnimStates) {
+                existing = sAnimStates.get(player);
+                if (existing != null && (now - existing.lastFrameMs) > STATE_STALE_MS) {
+                    sAnimStates.remove(player);
+                    existing = null;
+                }
+            }
+            if (existing != null) {
+                return existing.matched;
+            }
+            Context ctx = getContext(player);
+            if (ctx == null) return false;
+            if (now - sLastCheckMs > 120L) {
+                refreshState(ctx);
+            }
+            return sMasterEnabled
+                    && sActivePkgs.length > 0
+                    && matchesActivePackage(player, inputData, sActivePkgs);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static Matrix onAsMatrix(Object updateInfo, Matrix src) {
         if (updateInfo == null || src == null) return src;
         try {
             ActiveFrame af = sActiveFrame.get();
             if (af == null || af.updateInfo != updateInfo) return src;
             Matrix out = new Matrix();
-            out.setScale(af.scale, af.scale);
+            out.setScale(af.scaleX, af.scaleY);
             out.postTranslate(af.tx, af.ty);
             return out;
         } catch (Throwable ignored) {
@@ -95,15 +144,20 @@ public final class DynamicXCloseHook {
             Context ctx = getContext(player);
             if (ctx == null) return;
 
-            if (getBoolField(player, "isMultiTargets", false)) return;
-            if (getBoolField(player, "isForward", true)) return;
+            if (getBoolField(player, "isMultiTargets", false)) { sActiveFrame.remove(); return; }
+            if (getBoolField(player, "isForward", true)) { sActiveFrame.remove(); return; }
 
             Object inputData = getField(player, "inputData");
-            if (inputData != null && getBoolField(inputData, "isForward", false)) return;
+            if (inputData != null && getBoolField(inputData, "isForward", false)) { sActiveFrame.remove(); return; }
 
+            long nowMs = SystemClock.uptimeMillis();
             AnimState state;
             synchronized (sAnimStates) {
                 state = sAnimStates.get(player);
+                if (state != null && (nowMs - state.lastFrameMs) > STATE_STALE_MS) {
+                    sAnimStates.remove(player);
+                    state = null;
+                }
             }
 
             float density = ctx.getResources().getDisplayMetrics().density;
@@ -125,8 +179,9 @@ public final class DynamicXCloseHook {
                         && sActivePkgs.length > 0
                         && matchesActivePackage(player, inputData, sActivePkgs);
                 if (!matched) {
+                    sActiveFrame.remove();
                     synchronized (sAnimStates) {
-                        sAnimStates.put(player, new AnimState(false, 0L, 0f, 0f, 1f, 0f, 0, 0, screenW, screenH, 0f));
+                        sAnimStates.put(player, new AnimState(false, STYLE_FLUID, nowMs, 0f, 0f, 1f, 0f, 0, 0, screenW, screenH, 0f));
                     }
                     return;
                 }
@@ -160,6 +215,7 @@ public final class DynamicXCloseHook {
                 float startSpringProg = computeSpringProgress(player, screenH);
                 state = new AnimState(
                         true,
+                        sCloseStyle,
                         SystemClock.uptimeMillis(),
                         startCx,
                         startCy,
@@ -193,7 +249,12 @@ public final class DynamicXCloseHook {
                 }
             }
 
-            if (!state.matched) return;
+            if (!state.matched) {
+                state.lastFrameMs = nowMs;
+                sActiveFrame.remove();
+                return;
+            }
+            state.lastFrameMs = nowMs;
 
             float[] pill = resolveIslandPill(screenW, screenH, density);
             float pillW = pill[2] - pill[0];
@@ -201,38 +262,104 @@ public final class DynamicXCloseHook {
             float islandCx = (pill[0] + pill[2]) * 0.5f;
             float islandCy = (pill[1] + pill[3]) * 0.5f;
 
-            // Smooth normalized timeline 0.0 -> 1.0 starting right from user release position (ZERO snap!)
+            float durationMs;
+            float bounceThreshold;
+            float fadeStart;
+            switch (state.style) {
+                case STYLE_FLOAT:
+                    durationMs = 390f;
+                    bounceThreshold = 0.60f;
+                    fadeStart = 0.84f;
+                    break;
+                case STYLE_VORTEX:
+                    durationMs = 250f;
+                    bounceThreshold = 0.52f;
+                    fadeStart = 0.80f;
+                    break;
+                case STYLE_FLUID:
+                default:
+                    durationMs = 320f;
+                    bounceThreshold = 0.56f;
+                    fadeStart = 0.82f;
+                    break;
+            }
+
             float elapsed = (float) Math.max(0L, SystemClock.uptimeMillis() - state.startMs);
-            float tTime = clamp(elapsed / FLOAT_DURATION_MS, 0f, 1f);
-            float curSpring = computeSpringProgress(player, screenH);
-            float relSpring = clamp((curSpring - state.startSpringProg)
-                    / Math.max(0.18f, 1f - state.startSpringProg), 0f, 1f);
-            float t = clamp(tTime * 0.78f + relSpring * 0.22f, tTime * 0.85f, 1f);
+            float t = clamp(elapsed / durationMs, 0f, 1f);
 
-            // Airy floating curved path ("seolah-olah melayang") from release center -> Dynamic Island
             float inv = 1f - t;
-            float easeX = 1f - inv * inv * inv; // cubicOut horizontal glide
-            float easeY = t < 0.5f
-                    ? (2f * t * t)
-                    : (1f - 2f * inv * inv); // smooth S-curve vertical float
-            float floatArc = (float) Math.sin(t * Math.PI);
-            // Gentle horizontal drift if starting near center so it visibly floats rather than stiffly shrinking
-            float dxFromCenter = islandCx - state.startCx;
-            float gentleSway = Math.abs(dxFromCenter) < 30f * density ? (14f * density * floatArc) : 0f;
-            float curCx = lerp(state.startCx, islandCx, easeX) + gentleSway;
-            float curCy = lerp(state.startCy, islandCy, easeY) - (26f * density * floatArc);
+            float arc = (float) Math.sin(t * Math.PI);
+            float curCx;
+            float curCy;
+            float scaleX;
+            float scaleY;
+            float cardCropBlend;
+            float pillCropBlend;
 
-            // Smooth uniform scale (zero aspect squish!) + centered card-to-pill crop morph
             float startCropW = Math.max(1f, (float) (state.cropR - state.cropL));
             float startCropH = Math.max(1f, (float) (state.cropB - state.cropT));
-            float endScale = clamp((pillW * 0.78f) / startCropW, 0.05f, 0.45f);
-            float easeScale = 1f - inv * inv; // smooth quadratic scale-down
-            float curScale = lerp(state.startScale, endScale, easeScale);
+            // Target 1: floating mini card size in mid-air; Target 2: final absorption inside island pill
+            float floatCardScale = clamp((74f * density) / startCropW, 0.16f, 0.30f);
+            float endScale = clamp((pillW * 0.50f) / startCropW, 0.06f, 0.18f);
 
-            float pillAspect = Math.max(0.28f, (pillH / Math.max(1f, pillW)) * 1.18f);
-            float targetCropH = Math.min(startCropH, startCropW * pillAspect);
-            float cropMorph = smoothstep(0.10f, 0.88f, t);
-            float curCropH = lerp(startCropH, targetCropH, cropMorph);
+            if (state.style == STYLE_FLOAT) {
+                // Style 1 ("float"): Airy Float Card — quickly forms an ~84dp floating square card,
+                // hovers upward in a wide buoyant arc with gentle drift, then softly melts into the island!
+                float cardScaleT = smoothstep(0.0f, 0.40f, t);
+                float absorbT = smoothstep(0.56f, 1.0f, t);
+                float midScale = lerp(state.startScale, floatCardScale * 1.14f, cardScaleT);
+                float baseScale = lerp(midScale, endScale, absorbT);
+                float easeX = smoothstep(0.0f, 0.96f, t);
+                float easeY = 1f - inv * inv;
+                float gentleDriftX = (float) Math.sin(t * Math.PI * 1.5) * 26f * density * inv;
+                curCx = lerp(state.startCx, islandCx, easeX) + gentleDriftX;
+                curCy = lerp(state.startCy, islandCy, easeY) - 48f * density * arc;
+                scaleX = baseScale;
+                scaleY = baseScale;
+                cardCropBlend = smoothstep(0.04f, 0.36f, t);
+                pillCropBlend = smoothstep(0.76f, 0.98f, t);
+            } else if (state.style == STYLE_VORTEX) {
+                // Style 2 ("vortex"): Snappy Vortex Suction — fast compact floating card (~58dp)
+                // pulled along a crisp swirling S-curve directly into the island!
+                float cardScaleT = 1f - inv * inv * inv;
+                float absorbT = smoothstep(0.50f, 1.0f, t);
+                float midScale = lerp(state.startScale, floatCardScale * 0.78f, cardScaleT);
+                float baseScale = lerp(midScale, endScale * 0.82f, absorbT);
+                float easePos = 1f - (float) Math.pow(inv, 2.8);
+                float swirlX = (float) Math.sin(t * Math.PI * 2.0) * 44f * density * (1f - t * 0.65f);
+                curCx = lerp(state.startCx, islandCx, easePos) + swirlX;
+                curCy = lerp(state.startCy, islandCy, easePos) - 18f * density * arc;
+                float aero = (float) Math.sin(clamp((t - 0.56f) / 0.38f, 0f, 1f) * Math.PI);
+                scaleX = baseScale * (1f - 0.10f * aero);
+                scaleY = baseScale * (1f + 0.12f * aero);
+                cardCropBlend = smoothstep(0.03f, 0.28f, t);
+                pillCropBlend = smoothstep(0.68f, 0.95f, t);
+            } else {
+                // Style 0 ("fluid"): iOS Fluid Absorb — shrinks cleanly into a floating ~74dp rounded card,
+                // glides smoothly along a soft upward curve, and pulls organically into the island pill!
+                float cardScaleT = smoothstep(0.0f, 0.44f, t);
+                float absorbT = smoothstep(0.56f, 1.0f, t);
+                float midScale = lerp(state.startScale, floatCardScale, cardScaleT);
+                float baseScale = lerp(midScale, endScale, absorbT);
+                float easeX = 1f - inv * inv * inv;
+                float easeY = 1f - (inv * inv * inv);
+                curCx = lerp(state.startCx, islandCx, easeX);
+                curCy = lerp(state.startCy, islandCy, easeY) - 24f * density * arc;
+                float aero = (float) Math.sin(clamp((t - 0.64f) / 0.32f, 0f, 1f) * Math.PI);
+                scaleX = baseScale * (1f - 0.05f * aero);
+                scaleY = baseScale * (1f + 0.06f * aero);
+                cardCropBlend = smoothstep(0.05f, 0.38f, t);
+                pillCropBlend = smoothstep(0.72f, 0.96f, t);
+            }
+
+            // Suppress One UI's floating icon/background ContainerView so ONLY the floating mini-card glides into the island
+            suppressContainerOverlay(player);
+
+            // Morph window cleanly into a 1:1 rounded floating mini-card, then smoothly taper into pill shape on entry
+            float cardCropH = Math.min(startCropH, startCropW * 1.02f);
+            float pillAspect = Math.max(0.32f, (pillH / Math.max(1f, pillW)) * 1.10f);
+            float pillCropH = Math.min(cardCropH, startCropW * pillAspect);
+            float curCropH = lerp(lerp(startCropH, cardCropH, cardCropBlend), pillCropH, pillCropBlend);
             float cropMidY = (state.cropT + state.cropB) * 0.5f;
             int newCropL = state.cropL;
             int newCropR = state.cropR;
@@ -250,44 +377,63 @@ public final class DynamicXCloseHook {
 
             float cropCenterX = (newCropL + newCropR) * 0.5f;
             float cropCenterY = (newCropT + newCropB) * 0.5f;
-            float tx = curCx - cropCenterX * curScale;
-            float ty = curCy - cropCenterY * curScale;
+            float tx = curCx - cropCenterX * scaleX;
+            float ty = curCy - cropCenterY * scaleY;
 
             PointF ptObj = getPointFField(updateInfo, "point");
             if (ptObj != null) {
                 ptObj.set(tx, ty);
             }
-            setField(updateInfo, "scale", Float.valueOf(curScale));
-            sActiveFrame.set(new ActiveFrame(updateInfo, curScale, tx, ty));
+            setField(updateInfo, "scale", Float.valueOf(scaleX));
+            sActiveFrame.set(new ActiveFrame(updateInfo, scaleX, scaleY, tx, ty));
 
-            // Smoothly morph corners into a sleek pill shape (clamped to half shortest side)
             float maxRadius = Math.min(startCropW, curCropH) * 0.48f;
-            float targetRadius = Math.min(maxRadius, (pillH * 0.52f) / Math.max(curScale, 0.08f));
-            float newCorner = lerp(state.startCorner, targetRadius, smoothstep(0.05f, 0.85f, t));
+            float cardRadius = Math.min(maxRadius, (22f * density) / Math.max(scaleX, 0.12f));
+            float pillRadius = Math.min(maxRadius, (pillH * 0.54f) / Math.max(scaleX, 0.08f));
+            float newCorner = lerp(lerp(state.startCorner, cardRadius, cardCropBlend), pillRadius, pillCropBlend);
             setField(updateInfo, "cornerRadius", Float.valueOf(newCorner));
 
-            // Stay fully visible while floating into the island, then smoothly absorb inside (>= 82%)
-            float targetAlpha;
-            if (t < 0.82f) {
-                targetAlpha = 1f;
-            } else {
-                targetAlpha = clamp(1f - (t - 0.82f) / 0.18f, 0f, 1f);
-            }
+            float targetAlpha = (t < fadeStart)
+                    ? 1f
+                    : clamp(1f - (t - fadeStart) / Math.max(0.05f, 1f - fadeStart), 0f, 1f);
             setField(updateInfo, "alpha", Float.valueOf(targetAlpha));
 
-            // Fire elastic bounce ONCE on Close #1 right as the floating card enters the island!
-            if (!state.bounceSent && t >= 0.62f) {
+            if (!state.bounceSent && t >= bounceThreshold) {
                 state.bounceSent = true;
-                fireIslandBounce(ctx);
+                float normX = screenW > 0 ? clamp(state.startCx / (float) screenW, 0.1f, 0.9f) : 0.5f;
+                fireIslandBounce(ctx, state.style, normX);
             }
         } catch (Throwable ignored) {
         }
     }
 
-    private static void fireIslandBounce(Context ctx) {
+    private static void suppressContainerOverlay(Object player) {
+        try {
+            Object outputData = getField(player, "outputData");
+            if (outputData != null) {
+                Float zero = Float.valueOf(0f);
+                setField(outputData, "fgAlpha", zero);
+                setField(outputData, "bgAlpha", zero);
+                setField(outputData, "containerAlpha", zero);
+            }
+            Object cv = invokeNoArg(player, "getContainerView");
+            if (cv instanceof View v) {
+                v.setAlpha(0f);
+            }
+            Object cwv = getField(player, "containerWidgetView");
+            if (cwv instanceof View v) {
+                v.setAlpha(0f);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void fireIslandBounce(Context ctx, int style, float normX) {
         try {
             Intent bounce = new Intent(ACTION_ISLAND_BOUNCE);
             bounce.setPackage("com.android.systemui");
+            bounce.putExtra("style", style);
+            bounce.putExtra("normX", normX);
             ctx.sendBroadcast(bounce);
         } catch (Throwable ignored) {
         }
@@ -353,6 +499,19 @@ public final class DynamicXCloseHook {
         try {
             sMasterEnabled = Settings.Secure.getInt(
                     ctx.getContentResolver(), "unica_dynamic_island", 1) != 0;
+            String rawPrefs = Settings.Secure.getString(
+                    ctx.getContentResolver(), "unica_dynamicx_prefs");
+            if (rawPrefs != null && !rawPrefs.isEmpty()) {
+                JSONObject obj = new JSONObject(rawPrefs);
+                String st = obj.optString("close_anim_style", "fluid");
+                if ("float".equals(st)) {
+                    sCloseStyle = STYLE_FLOAT;
+                } else if ("vortex".equals(st)) {
+                    sCloseStyle = STYLE_VORTEX;
+                } else {
+                    sCloseStyle = STYLE_FLUID;
+                }
+            }
             String pkg = Settings.Secure.getString(
                     ctx.getContentResolver(), "unica_dynamicx_exit_pkg");
             if (pkg != null && !pkg.isEmpty()) {

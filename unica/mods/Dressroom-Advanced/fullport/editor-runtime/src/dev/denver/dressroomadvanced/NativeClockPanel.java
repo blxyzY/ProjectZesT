@@ -99,6 +99,7 @@ final class NativeClockPanel {
     private int[] manualProgress;
     private android.os.Bundle fontValues = new android.os.Bundle();
     private android.os.Bundle initialFontValues = new android.os.Bundle();
+    private boolean fontAxesEdited;
     private VariableFonts.Axes fontAxes;
     private String fontFile = "", fontFileName = "";
     private String initialFontFile = "", initialFontFileName = "";
@@ -426,17 +427,18 @@ final class NativeClockPanel {
                                 ? VariableFonts.axes(context, newFontPath, newFont)
                                 : VariableFonts.importedAxes(context, fontFile);
                 fontValues = followDisplayFont ? VariableFonts.displayValues(context, saved) : FontAxisSettings.values(saved);
+                fontAxesEdited = fontValues != null && !fontValues.isEmpty();
                 if (fontAxes != null) {
                     Object nativeWeight = Reflect.call(font, "getFontWeight");
                     for (FontAxes.Axis axis : fontAxes.values) {
                         float value =
-                                fontValues.containsKey(axis.tag())
-                                        ? fontValues.getFloat(axis.tag())
-                                        : axis.tag().equals("wght")
-                                                        && nativeWeight instanceof Number n
-                                                        && n.floatValue() > 0
-                                                        && fontFile.isEmpty() && !followDisplayFont
-                                                ? n.floatValue()
+                                axis.tag().equals("wght")
+                                                && nativeWeight instanceof Number n
+                                                && n.floatValue() > 0
+                                                && fontFile.isEmpty() && !followDisplayFont
+                                        ? n.floatValue()
+                                        : fontValues.containsKey(axis.tag())
+                                                ? fontValues.getFloat(axis.tag())
                                                 : axis.defaultValue();
                         fontValues.putFloat(axis.tag(), axis.clamp(value));
                     }
@@ -1677,7 +1679,7 @@ final class NativeClockPanel {
         settings.putString("fontFile", fontFile);
         settings.putString("fontFileName", fontFileName);
         settings.putBoolean("fontNativeStretch", nativeFontStretchable);
-        if (fontAxes != null || !fontFile.isEmpty() || followDisplayFont)
+        if (fontAxesEdited || !fontFile.isEmpty() || followDisplayFont)
             settings.putBundle("fontAxes", FontAxisSettings.clean(fontValues));
         settings.putBoolean("enabled", customShadow);
         Object stretch =
@@ -2055,6 +2057,7 @@ final class NativeClockPanel {
     }
 
     private void previewFontAxis(FontAxes.Axis axis, float value) throws Exception {
+        fontAxesEdited = true;
         fontValues.putFloat(axis.tag(), axis.clamp(value));
         if (axis.tag().equals("wght") && fontFile.isEmpty() && !followDisplayFont)
             edit(

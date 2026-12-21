@@ -243,6 +243,33 @@ fi
 SET_PROP "system" "persist.sys.unica.vulkan" "false"
 SET_PROP "system" "debug.hwui.renderer" "skiagl"
 
+# Fix Battery Health & Manufacturing Date ("Tidak diketahui") on devices without EU Battery IC
+BATT_HEALTH_CTRL="$(find "$SECSETTINGS_APK" -type f \
+    -path '*/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryHealthPreferenceController.smali' \
+    -printf '%P\n' -quit)"
+if [ -n "$BATT_HEALTH_CTRL" ]; then
+    LOG "- Patching \"$BATT_HEALTH_CTRL\" for Battery Health fallback"
+    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "$BATT_HEALTH_CTRL" "replace" \
+        'parseHealthValue([JI)Ljava/lang/String;' \
+        'return-object p0' \
+        '    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZesTBatteryInfoHelper;->resolveBatteryHealth(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n\n    return-object p0' \
+        > /dev/null
+fi
+BATT_MFD_CTRL="$(find "$SECSETTINGS_APK" -type f \
+    -path '*/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryManufactureDatePreferenceController.smali' \
+    -printf '%P\n' -quit)"
+if [ -n "$BATT_MFD_CTRL" ]; then
+    LOG "- Patching \"$BATT_MFD_CTRL\" for Battery Manufacturing Date fallback"
+    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "$BATT_MFD_CTRL" "replace" \
+        'getManufactureDate(Ljava/lang/String;)Ljava/lang/String;' \
+        'return-object p0' \
+        '    invoke-static {p0}, Lio/mesalabs/unica/settings/exclusive/ZesTBatteryInfoHelper;->resolveManufactureDate(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n\n    return-object p0' \
+        > /dev/null
+fi
+unset BATT_HEALTH_CTRL BATT_MFD_CTRL
+
 unset PATCH_INST CONTENT SECSETTINGS_APK SOFTWARE_UPDATE_UTILS
 unset ONEUI_VERSION_CONTROLLER MODEL_NAME_GETTER SEARCH_INDEXABLE_RESOURCES SEARCH_FEATURE_PROVIDER
 unset TOP_LEVEL_KEYS_COLLECTOR

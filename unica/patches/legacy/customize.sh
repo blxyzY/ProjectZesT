@@ -175,9 +175,11 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     EXTRACT_KERNEL_IMAGE
     if grep -q "SDFAT" "$TMP_DIR/out/kernel" && \
         ! grep -q "bogus directory:" "$TMP_DIR/out/kernel"; then
-        PATCHED=true
-        # ",time_offset=%d" -> "NUL"
-        HEX_PATCH "$WORK_DIR/system/system/bin/vold" "2c74696d655f6f66667365743d2564" "000000000000000000000000000000"
+        if xxd -p -c 0 "$WORK_DIR/system/system/bin/vold" | grep -q "2c74696d655f6f66667365743d2564"; then
+            PATCHED=true
+            # ",time_offset=%d" -> "NUL"
+            HEX_PATCH "$WORK_DIR/system/system/bin/vold" "2c74696d655f6f66667365743d2564" "000000000000000000000000000000"
+        fi
     fi
 fi
 

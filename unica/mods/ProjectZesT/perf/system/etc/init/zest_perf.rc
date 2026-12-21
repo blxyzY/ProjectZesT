@@ -1,0 +1,17 @@
+on property:sys.boot_completed=1
+    exec - root root -- /system/bin/sh /system/etc/unica/zest_perf.sh apply_all
+
+on property:persist.sys.zest.stable_ping=*
+    exec - root root -- /system/bin/sh /system/etc/unica/zest_perf.sh ping
+
+on property:persist.sys.zest.cooling_mode=*
+    exec - root root -- /system/bin/sh /system/etc/unica/zest_perf.sh cooling
+
+on property:persist.sys.zest.disable_thermal=*
+    exec - root root -- /system/bin/sh /system/etc/unica/zest_perf.sh thermal
+
+on property:persist.sys.zest.touch_responsive=*
+    exec - root root -- /system/bin/sh /system/etc/unica/zest_perf.sh touch
+
+on property:sys.zest.drop_caches=1
+    exec - root root -- /system/bin/sh /system/etc/unica/zest_perf.sh drop_caches

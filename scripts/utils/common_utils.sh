@@ -105,6 +105,7 @@ _GET_PROP_LOCATION()
 
     local PROP="$1"
     local MATCHES=()
+    local f
     while IFS= read -r f; do
         if grep -q "^$PROP=" "$f" 2> /dev/null; then
             MATCHES+=("$f")
@@ -318,6 +319,7 @@ ADD_TO_WORK_DIR()
         [[ "$PARTITION" == "system" ]] && FILES="${FILES//system\/system\//system/}"
         $TARGET_OS_BUILD_SYSTEM_EXT_PARTITION || FILES="${FILES//system_ext\//system/system_ext/}"
 
+        local f
         while IFS= read -r f; do
             IS_VALID_PARTITION_NAME "$f" && continue
 
@@ -460,8 +462,9 @@ DELETE_FROM_WORK_DIR()
     fi
 
     if [[ "$FILE" == *".so" ]]; then
-        while IFS= read -r f; do
-            sed -i "/$(basename "$FILE")/d" "$f"
+        local PUBLIC_LIB_FILE
+        while IFS= read -r PUBLIC_LIB_FILE; do
+            sed -i "/$(basename "$FILE")/d" "$PUBLIC_LIB_FILE"
         done < <(grep -l "$(basename "$FILE")" "$WORK_DIR/system/system/etc/public.libraries"*.txt)
     fi
 
@@ -708,6 +711,7 @@ SET_PROP()
         local FILES
         FILES="$(_GET_PROP_LOCATION "$PARTITION" "$PROP")"
 
+        local f
         while IFS= read -r f; do
             if [[ "$VALUE" == "-d" ]] || [[ "$VALUE" == "--delete" ]]; then
                 LOG "- Deleting \"$PROP\" prop in ${f//$WORK_DIR/}"

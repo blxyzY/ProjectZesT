@@ -25,6 +25,8 @@
 
 .field final cropT:I
 
+.field lastFrameMs:J
+
 .field final matched:Z
 
 .field final startCorner:F
@@ -39,47 +41,55 @@
 
 .field final startSpringProg:F
 
+.field final style:I
+
 
 # direct methods
-.method constructor <init>(ZJFFFFIIIIF)V
-    .registers 13
-
-    .line 44
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 45
-    iput-boolean p1, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->matched:Z
-
-    .line 46
-    iput-wide p2, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startMs:J
-
-    .line 47
-    iput p4, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startCx:F
-
-    .line 48
-    iput p5, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startCy:F
-
-    .line 49
-    iput p6, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startScale:F
-
-    .line 50
-    iput p7, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startCorner:F
-
-    .line 51
-    iput p8, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->cropL:I
+.method constructor <init>(ZIJFFFFIIIIF)V
+    .registers 14
 
     .line 52
-    iput p9, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->cropT:I
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 53
-    iput p10, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->cropR:I
+    iput-boolean p1, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->matched:Z
 
     .line 54
-    iput p11, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->cropB:I
+    iput p2, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->style:I
 
     .line 55
-    iput p12, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startSpringProg:F
+    iput-wide p3, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startMs:J
 
     .line 56
+    iput-wide p3, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->lastFrameMs:J
+
+    .line 57
+    iput p5, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startCx:F
+
+    .line 58
+    iput p6, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startCy:F
+
+    .line 59
+    iput p7, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startScale:F
+
+    .line 60
+    iput p8, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startCorner:F
+
+    .line 61
+    iput p9, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->cropL:I
+
+    .line 62
+    iput p10, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->cropT:I
+
+    .line 63
+    iput p11, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->cropR:I
+
+    .line 64
+    iput p12, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->cropB:I
+
+    .line 65
+    iput p13, p0, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook$AnimState;->startSpringProg:F
+
+    .line 66
     return-void
 .end method

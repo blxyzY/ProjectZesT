@@ -191,6 +191,14 @@
 
     invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindGlobalToggle(Ljava/lang/String;Z)V
 
+    const-string v0, "unica_notif_center"
+
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindGlobalToggle(Ljava/lang/String;Z)V
+
+    const-string v0, "unica_lockscreen_notif"
+
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindGlobalToggle(Ljava/lang/String;Z)V
+
     .line 102
     const-string v0, "ios_motion"
 

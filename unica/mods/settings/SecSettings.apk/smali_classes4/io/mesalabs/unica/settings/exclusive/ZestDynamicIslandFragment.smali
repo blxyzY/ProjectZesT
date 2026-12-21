@@ -498,17 +498,17 @@
     .line 127
     const-string v0, "smart_ios_behavior"
 
-    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
 
     .line 128
     const-string v0, "iphone_18_behavior"
 
-    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
 
     .line 129
     const-string v0, "triple_island_enabled"
 
-    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
 
     .line 132
     const/4 v7, 0x0
@@ -690,6 +690,10 @@
     invoke-direct/range {v9 .. v14}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindSeek(Ljava/lang/String;IIILjava/lang/String;)V
 
     .line 151
+    const-string v0, "liquid_island_enabled"
+
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
+
     const-string v0, "blur_enabled"
 
     invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
@@ -704,6 +708,30 @@
     const/16 v12, 0x64
 
     invoke-direct/range {v9 .. v14}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindSeek(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const-string v0, "Snappy Vortex Suction"
+
+    const-string v3, "iOS Fluid Absorb (Metaball)"
+
+    const-string v4, "Airy Float Glide"
+
+    filled-new-array {v3, v4, v0}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v3, "vortex"
+
+    const-string v5, "fluid"
+
+    const-string v6, "float"
+
+    filled-new-array {v5, v6, v3}, [Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v7, "close_anim_style"
+
+    invoke-direct {p0, v7, v5, v0, v3}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindList(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)V
 
     .line 155
     const-string v0, "Swipe Down"
@@ -733,7 +761,7 @@
     .line 158
     const-string v0, "bubble_direct_expand"
 
-    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
 
     .line 159
     const-string v0, "Tap"
@@ -764,7 +792,7 @@
     .line 163
     const-string v0, "suppress_when_app_open"
 
-    invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
 
     .line 164
     const-string v0, "hide_during_system_panels"

@@ -110,23 +110,11 @@ public final class NativeClockRuntime {
     }
 
     public static Object lockFont(android.content.Context context,Object original) {
-        if(context==null||original==null)return original;
-        try {
-            ClassLoader loader=original.getClass().getClassLoader();
-            Object settings=Class.forName("com.samsung.android.app.aodservice.common.provider.settingdata.LockClockSettingData",false,loader).getConstructor(android.content.Context.class).newInstance(context);
-            int id=((Number)Reflect.call(Reflect.field(settings,"q"),"c")).intValue();
-            if(id<0)return original;
-            String path=(String)Reflect.call(Reflect.field(settings,"r"),"c");if(path==null)path="";
-            Integer weight=(Integer)Reflect.call(Reflect.field(settings,"s"),"c");
-            Integer width=(Integer)Reflect.call(Reflect.field(settings,"t"),"c");
-            java.util.List<?> heights=null;
-            int stretch=((Number)Reflect.call(Reflect.field(settings,"v"),"c")).intValue();
-            if(stretch!=0&&nativeStretchFont(original,id)) {
-                String stored=(String)Reflect.call(Reflect.field(settings,"u"),"c");
-                if(stored!=null) heights=(java.util.List<?>)Class.forName("aod.qn1",false,loader).getDeclaredMethod("Y",String.class).invoke(null,stored);
-            }
-            return original.getClass().getConstructor(int.class,String.class,Integer.class,Integer.class,java.util.List.class).newInstance(id,path,weight,width,heights);
-        }catch(Exception ignored){return original;}
+        // One UI 9 DressRoom saves clock font (including Monotype/FlipFont APKs and
+        // Tipis/Tebal weight) to LockProfileV3, not legacy LockClockSettingData.
+        // Reading legacy LockClockSettingData returned defaults (0, "", -1, -1) and
+        // wiped LockProfileV3's saved fontPath and fontWeight immediately on apply.
+        return original;
     }
     public static Object font(View clock,Object requested) {
         try {
@@ -449,22 +437,27 @@ public final class NativeClockRuntime {
             + "half4 main(float2 p) {\n"
             + "    half4 c = content.eval(p);\n"
             + "    if (c.a <= 0.005) return half4(0.0);\n"
-            + "    float stepPx = clamp(min(resolution.x, resolution.y) * 0.012, 1.5, 4.5);\n"
+            + "    float stepPx = clamp(min(resolution.x, resolution.y) * 0.018, 2.2, 5.8);\n"
             + "    float aL = content.eval(p + float2(-stepPx, 0.0)).a;\n"
             + "    float aR = content.eval(p + float2(stepPx, 0.0)).a;\n"
             + "    float aU = content.eval(p + float2(0.0, -stepPx)).a;\n"
             + "    float aD = content.eval(p + float2(0.0, stepPx)).a;\n"
-            + "    float2 g = float2(aR - aL, aD - aU);\n"
-            + "    float edge = clamp(length(g) * 1.45, 0.0, 1.0);\n"
-            + "    float3 n = normalize(float3(-g * 2.8, 1.0));\n"
-            + "    float3 light = normalize(float3(-0.42, -0.70, 0.58));\n"
-            + "    float spec = pow(max(dot(n, light), 0.0), 10.0);\n"
-            + "    float fresnel = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.2);\n"
+            + "    float aUL = content.eval(p + float2(-stepPx, -stepPx) * 0.72).a;\n"
+            + "    float aDR = content.eval(p + float2(stepPx, stepPx) * 0.72).a;\n"
+            + "    float2 g = float2((aR - aL) + 0.5 * (aDR - aUL), (aD - aU) + 0.5 * (aDR - aUL));\n"
+            + "    float edge = clamp(length(g) * 1.15, 0.0, 1.0);\n"
+            + "    float3 n = normalize(float3(-g * 3.2, 1.0));\n"
+            + "    float3 lightTL = normalize(float3(-0.48, -0.74, 0.47));\n"
+            + "    float3 lightBR = normalize(float3(0.42, 0.65, 0.63));\n"
+            + "    float specTL = pow(max(dot(n, lightTL), 0.0), 7.5);\n"
+            + "    float specBR = pow(max(dot(n, lightBR), 0.0), 6.0);\n"
+            + "    float fresnel = pow(1.0 - clamp(n.z, 0.0, 1.0), 1.85);\n"
             + "    float vGrad = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n"
-            + "    float3 base = mix(float3(c.rgb) * 1.12 + float3(0.18, 0.22, 0.28), float3(c.rgb) * 0.88 + float3(0.08, 0.13, 0.22), vGrad);\n"
-            + "    float3 glassCol = base + float3(0.42, 0.46, 0.52) * fresnel + float3(0.72) * spec * edge;\n"
+            + "    float sheenBand = smoothstep(0.62, 0.0, vGrad) * 0.22 + smoothstep(0.68, 1.0, vGrad) * 0.14;\n"
+            + "    float3 baseTint = mix(float3(0.92, 0.96, 1.0), float3(0.74, 0.86, 0.98), vGrad);\n"
+            + "    float3 glassCol = baseTint * (0.68 + sheenBand) + float3(0.55, 0.62, 0.70) * fresnel + float3(0.95, 0.98, 1.0) * specTL * (0.35 + 0.65 * edge) + float3(0.45, 0.62, 0.82) * specBR * edge;\n"
             + "    glassCol = clamp(glassCol, 0.0, 1.0);\n"
-            + "    float glassAlpha = c.a * clamp(0.28 + 0.64 * edge + 0.28 * fresnel, 0.0, 0.96);\n"
+            + "    float glassAlpha = c.a * clamp(0.16 + 0.14 * sheenBand + 0.58 * edge + 0.28 * fresnel + 0.22 * specTL, 0.0, 0.94);\n"
             + "    return half4(half3(glassCol * glassAlpha), half(glassAlpha));\n"
             + "}\n";
 

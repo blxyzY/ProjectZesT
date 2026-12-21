@@ -1,0 +1,12 @@
+on post-fs-data
+    mkdir /data/misc/bootanim 0755 system graphics
+    mkdir /data/misc/bootanim/sysapps 0775 system system
+    mkdir /data/misc/bootanim/sysapps/app 0775 system system
+    mkdir /data/misc/bootanim/sysapps/priv-app 0775 system system
+    chown system system /data/misc/bootanim/sysapps
+    chown system system /data/misc/bootanim/sysapps/app
+    chown system system /data/misc/bootanim/sysapps/priv-app
+    chmod 0775 /data/misc/bootanim/sysapps
+    chmod 0775 /data/misc/bootanim/sysapps/app
+    chmod 0775 /data/misc/bootanim/sysapps/priv-app
+    exec - root root -- /system/bin/sh /system/etc/unica/zest_sysapps.sh

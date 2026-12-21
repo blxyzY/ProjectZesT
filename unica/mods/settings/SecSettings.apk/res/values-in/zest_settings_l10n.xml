@@ -178,6 +178,10 @@
     <string name="zest_set_175">Atur ulang semua pengaturan Bar Volume iOS ke nilai bawaan</string>
     <string name="zest_cc_enable_title">Aktifkan Control Center</string>
     <string name="zest_cc_enable_summary">Gunakan panel Control Center gaya iOS bawaan</string>
+    <string name="zest_nc_enable_title">Aktifkan Pusat Notifikasi iOS</string>
+    <string name="zest_nc_enable_summary">Gunakan Pusat Notifikasi iOS secara terpisah dari Control Center</string>
+    <string name="zest_ln_enable_title">Aktifkan Notifikasi Layar Kunci iOS</string>
+    <string name="zest_ln_enable_summary">Tampilkan tumpukan notifikasi bergaya iOS di layar kunci</string>
     <string name="zest_cc_cat_liquid">Liquid Glass &amp; Blur</string>
     <string name="zest_cc_liquid_title">Efek Liquid Glass</string>
     <string name="zest_cc_liquid_summary">Aktifkan refraksi kaca &amp; kilau tepi (matikan untuk kaca datar lebih ringan &amp; hemat baterai)</string>

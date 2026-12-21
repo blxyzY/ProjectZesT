@@ -19,14 +19,14 @@ if ! grep -q '(allow init system_file (file (mounton)))' "$WORK_DIR/system/syste
 fi
 
 # ==============================================================================
-# iOS Control Center 3.24 (native SystemUI renderer)
+# iOS Control Center 3.85 (native SystemUI renderer)
 # ==============================================================================
 DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk" || return 1
 if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev/flexy/controlcenter/NativeBridge.smali" > /dev/null; then
     ABORT "Control Center is already in the decoded target. Rebuild from a clean target."
     return 1
 fi
-LOG "- Installing Control Center 3.24 native SystemUI renderer"
+LOG "- Installing Control Center 3.85 native SystemUI renderer"
 EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes6\""
 EVAL "tar -xJf \"$MODPATH/controlcenter/controlcenter-renderer-smali.tar.xz\" -C \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes6\""
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
@@ -305,32 +305,38 @@ SET_PROP "system" "dalvik.vm.heapgrowthlimit" "256m"
 SET_PROP "system" "dalvik.vm.heaptargetutilization" "0.75"
 SET_PROP "system" "persist.device_config.runtime_native_boot.iorap_readahead_enable" "false"
 
-# Tune LMKD for responsive reclaim on 4GB / 6GB RAM
+# Tune LMKD for responsive reclaim on 4GB / 6GB RAM without killing Play Store / installers
 SET_PROP "system" "ro.lmk.use_psi" "true"
 SET_PROP "system" "ro.lmk.kill_heaviest_task" "true"
-SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "50"
-SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "250"
+SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "70"
+SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "400"
 SET_PROP "system" "ro.lmk.swap_free_low_percentage" "20"
 
-# Limit excessive background services & cached processes
-SET_PROP "system" "ro.sys.fw.bg_apps_limit" "16"
-SET_PROP "system" "persist.sys.fw.bservice_enable" "true"
-SET_PROP "system" "persist.sys.fw.bservice_limit" "4"
-SET_PROP "system" "persist.sys.fw.bservice_age" "5000"
+# Keep enough background/empty slots so Play Store (com.android.vending) & PackageInstaller
+# are never killed right when a download finishes and commits an install session.
+SET_PROP "system" "ro.sys.fw.bg_apps_limit" "24"
+SET_PROP "system" "persist.sys.fw.bservice_enable" "false"
+SET_PROP "system" "persist.sys.fw.bservice_limit" "12"
+SET_PROP "system" "persist.sys.fw.bservice_age" "30000"
 SET_PROP "system" "ro.config.fha_enable" "true"
-SET_PROP "system" "ro.config.dha_cached_max" "6"
-SET_PROP "system" "ro.config.dha_empty_max" "10"
+SET_PROP "system" "ro.config.dha_cached_max" "12"
+SET_PROP "system" "ro.config.dha_empty_max" "18"
+
+# Disable Incremental FS (incfs) streaming installs: Android 14 kernel + Android 17 framework
+# incfs mismatch causes Play Store installs to fail at 100% and force redownload.
+SET_PROP "system" "ro.incremental.enable" "0"
+SET_PROP "vendor" "ro.incremental.enable" "0"
 
 # Tune Samsung SLMK / DHA & Chimera for 4GB (1st tier) and 6GB (2nd tier)
-SET_PROP "vendor" "ro.slmk.dha_cached_min" "2"
-SET_PROP "vendor" "ro.slmk.dha_cached_max" "6"
-SET_PROP "vendor" "ro.slmk.dha_empty_min" "3"
-SET_PROP "vendor" "ro.slmk.dha_empty_max" "8"
-SET_PROP "vendor" "ro.slmk.2nd.dha_cached_max" "8"
-SET_PROP "vendor" "ro.slmk.2nd.dha_empty_max" "10"
-SET_PROP "vendor" "ro.slmk.3rd.dha_cached_max" "10"
+SET_PROP "vendor" "ro.slmk.dha_cached_min" "4"
+SET_PROP "vendor" "ro.slmk.dha_cached_max" "10"
+SET_PROP "vendor" "ro.slmk.dha_empty_min" "6"
+SET_PROP "vendor" "ro.slmk.dha_empty_max" "16"
+SET_PROP "vendor" "ro.slmk.2nd.dha_cached_max" "14"
+SET_PROP "vendor" "ro.slmk.2nd.dha_empty_max" "18"
+SET_PROP "vendor" "ro.slmk.3rd.dha_cached_max" "16"
 SET_PROP "vendor" "ro.slmk.max_snapshot_num" "1"
-SET_PROP "vendor" "ro.slmk.chimera.protect_activitytime_ms" "120000"
+SET_PROP "vendor" "ro.slmk.chimera.protect_activitytime_ms" "180000"
 SET_PROP "vendor" "ro.slmk.swap_free_low_percentage" "20"
 SET_PROP "vendor" "ro.slmk.2nd.swap_free_low_percentage" "20"
 SET_PROP "vendor" "ro.zram.mark_idle_delay_mins" "15"
@@ -361,6 +367,9 @@ for _RULE in \
     '(allow bootanim bootanim_data_file (dir (ioctl read getattr lock open watch watch_reads search)))' \
     '(allow bootanim bootanim_data_file (file (ioctl read getattr lock map open watch watch_reads)))' \
     '(allow bootanim system_file (file (entrypoint execute execute_no_trans read open getattr map)))' \
+    '(allow audioserver bootanim_data_file (dir (ioctl read getattr lock open watch watch_reads search)))' \
+    '(allow audioserver bootanim_data_file (file (ioctl read getattr lock map open watch watch_reads)))' \
+    '(allow init system_file (dir (mounton)))' \
     '(allow system_app bootanim_data_file (dir (ioctl read write create getattr setattr lock rename open watch watch_reads add_name remove_name search rmdir)))' \
     '(allow system_app bootanim_data_file (file (ioctl read write create getattr setattr lock map open watch watch_reads rename unlink)))'; do
     if [ -f "$_BOOTANIM_CIL" ] && ! grep -q -F "$_RULE" "$_BOOTANIM_CIL"; then
@@ -368,6 +377,64 @@ for _RULE in \
     fi
 done
 unset _BOOTANIM_CIL _RULE
+
+# ==============================================================================
+#  Optional Hide Privacy Indicator Dot (SystemUI)
+# ==============================================================================
+LOG "- Patching SystemUI for optional hide privacy indicator dot"
+EVAL "python3 \"$MODPATH/systemui/patch_privacy_dot.py\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk\"" || return 1
+
+# ==============================================================================
+#  PLS TFT LCD Full AOD + Live Touch Support (Galaxy A23 / a23xq)
+# ==============================================================================
+if [[ "$TARGET_CODENAME" == "a23" || "$TARGET_CODENAME" == "a23xq" ]]; then
+    LOG "- Patching services.jar for LCD Full AOD and live touch support"
+    DECODE_APK "system" "system/framework/services.jar" || return 1
+    EVAL "python3 \"$MODPATH/systemui/patch_lcd_aod.py\" \"$APKTOOL_DIR/system/framework/services.jar\"" || return 1
+fi
+
+# ==============================================================================
+#  Mountless Custom Boot Sound Support
+# ==============================================================================
+LOG "- Adding mountless custom boot sound support"
+ADD_TO_WORK_DIR "$MODPATH/bootsound" "system" \
+    "system/etc/init/zest_bootsound.rc" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/bootsound" "system" \
+    "system/etc/unica/zest_bootsound.sh" 0 2000 755 "u:object_r:system_file:s0"
+
+# ==============================================================================
+#  Mountless System App Installer (OverlayFS + tmpfs fallback, no module/repack)
+# ==============================================================================
+LOG "- Adding mountless system app installer support"
+ADD_TO_WORK_DIR "$MODPATH/sysapps" "system" \
+    "system/etc/init/zest_sysapps.rc" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/sysapps" "system" \
+    "system/etc/unica/zest_sysapps.sh" 0 2000 755 "u:object_r:system_file:s0"
+SET_PROP "system" "ro.control_privapp_permissions" "log"
+
+# ==============================================================================
+#  Performance & Thermal Monitor (RAM, CPU/GPU Temp, Stable Ping, Cooling, Thermal)
+# ==============================================================================
+LOG "- Adding ZesT Performance, Stable Ping, Touch Responsive, Cooling & Thermal scripts"
+ADD_TO_WORK_DIR "$MODPATH/perf" "system" \
+    "system/etc/init/zest_perf.rc" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/perf" "system" \
+    "system/etc/unica/zest_perf.sh" 0 2000 755 "u:object_r:system_file:s0"
+
+# Allow Game Booster / GOS / SDHMS (priv_app & system_app) to read thermal & battery sysfs sensors cleanly
+_PERF_CIL="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+for _RULE in \
+    '(allow priv_app sysfs_thermal (dir (getattr open read search)))' \
+    '(allow priv_app sysfs_thermal (file (getattr open read)))' \
+    '(allow system_app sysfs_thermal (dir (getattr open read search)))' \
+    '(allow system_app sysfs_thermal (file (getattr open read)))' \
+    '(allow priv_app sysfs_batteryinfo (dir (getattr open read search)))' \
+    '(allow priv_app sysfs_batteryinfo (file (getattr open read)))'; do
+    if [ -f "$_PERF_CIL" ] && ! grep -q -F "$_RULE" "$_PERF_CIL"; then
+        printf '%s\n' "$_RULE" >> "$_PERF_CIL"
+    fi
+done
+unset _PERF_CIL _RULE
 
 
 

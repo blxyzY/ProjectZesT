@@ -1,0 +1,222 @@
+.class final Ldev/flexy/controlcenter/TileMenu$Sp;
+.super Ljava/lang/Object;
+.source "TileMenu.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Ldev/flexy/controlcenter/TileMenu;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = "Sp"
+.end annotation
+
+
+# instance fields
+.field target:F
+
+.field v:F
+
+.field vel:F
+
+
+# direct methods
+.method constructor <init>(F)V
+    .locals 0
+
+    .line 223
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 224
+    iput p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->v:F
+
+    .line 225
+    iput p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->target:F
+
+    .line 226
+    return-void
+.end method
+
+
+# virtual methods
+.method snap(F)V
+    .locals 0
+
+    .line 229
+    iput p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->v:F
+
+    .line 230
+    iput p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->target:F
+
+    .line 231
+    const/4 p1, 0x0
+
+    iput p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->vel:F
+
+    .line 232
+    return-void
+.end method
+
+.method step(FFF)Z
+    .locals 9
+
+    .line 235
+    iget v0, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->v:F
+
+    iget v1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->target:F
+
+    cmpl-float v0, v0, v1
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    if-nez v0, :cond_0
+
+    iget v0, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->vel:F
+
+    cmpl-float v0, v0, v1
+
+    if-nez v0, :cond_0
+
+    .line 236
+    return v2
+
+    .line 238
+    :cond_0
+    const-wide v3, 0x401921fb54442d18L    # 6.283185307179586
+
+    float-to-double v5, p2
+
+    div-double/2addr v3, v5
+
+    double-to-float p2, v3
+
+    .line 239
+    mul-float v0, p2, p2
+
+    .line 240
+    const/high16 v3, 0x40000000    # 2.0f
+
+    mul-float/2addr p3, v3
+
+    mul-float/2addr p3, p2
+
+    .line 241
+    const/high16 p2, 0x43f00000    # 480.0f
+
+    mul-float/2addr p2, p1
+
+    float-to-double v3, p2
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v3
+
+    double-to-int p2, v3
+
+    const/4 v3, 0x1
+
+    invoke-static {v3, p2}, Ljava/lang/Math;->max(II)I
+
+    move-result p2
+
+    .line 242
+    int-to-float v4, p2
+
+    div-float/2addr p1, v4
+
+    .line 243
+    move v4, v2
+
+    :goto_0
+    if-ge v4, p2, :cond_1
+
+    .line 244
+    iget v5, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->vel:F
+
+    neg-float v6, v0
+
+    iget v7, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->v:F
+
+    iget v8, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->target:F
+
+    sub-float/2addr v7, v8
+
+    mul-float/2addr v6, v7
+
+    iget v7, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->vel:F
+
+    mul-float/2addr v7, p3
+
+    sub-float/2addr v6, v7
+
+    mul-float/2addr v6, p1
+
+    add-float/2addr v5, v6
+
+    iput v5, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->vel:F
+
+    .line 245
+    iget v5, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->v:F
+
+    iget v6, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->vel:F
+
+    mul-float/2addr v6, p1
+
+    add-float/2addr v5, v6
+
+    iput v5, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->v:F
+
+    .line 243
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_0
+
+    .line 247
+    :cond_1
+    iget p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->v:F
+
+    iget p2, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->target:F
+
+    sub-float/2addr p1, p2
+
+    invoke-static {p1}, Ljava/lang/Math;->abs(F)F
+
+    move-result p1
+
+    const p2, 0x3a83126f    # 0.001f
+
+    cmpg-float p1, p1, p2
+
+    if-gez p1, :cond_2
+
+    iget p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->vel:F
+
+    invoke-static {p1}, Ljava/lang/Math;->abs(F)F
+
+    move-result p1
+
+    const p2, 0x3c23d70a    # 0.01f
+
+    cmpg-float p1, p1, p2
+
+    if-gez p1, :cond_2
+
+    .line 248
+    iget p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->target:F
+
+    iput p1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->v:F
+
+    .line 249
+    iput v1, p0, Ldev/flexy/controlcenter/TileMenu$Sp;->vel:F
+
+    .line 250
+    return v2
+
+    .line 252
+    :cond_2
+    return v3
+.end method

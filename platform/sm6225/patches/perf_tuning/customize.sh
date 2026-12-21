@@ -31,24 +31,31 @@ SET_PROP "system" "dalvik.vm.dex2oat-threads" "6"
 SET_PROP "system" "persist.traced.enable" "0"
 SET_PROP "product" "traced.relay_producer_port" --delete
 
-# HWUI SkiaGL cache sizing for 1080x2408 FHD+ / Adreno 610
-SET_PROP "system" "ro.hwui.texture_cache_size" "96"
-SET_PROP "system" "ro.hwui.layer_cache_size" "64"
-SET_PROP "system" "ro.hwui.r_buffer_cache_size" "12"
-SET_PROP "system" "ro.hwui.path_cache_size" "40"
+# HWUI SkiaGL cache sizing for 1080x2408 FHD+ / Adreno 610 (balanced for 4-6GB RAM)
+SET_PROP "system" "ro.hwui.texture_cache_size" "72"
+SET_PROP "system" "ro.hwui.layer_cache_size" "48"
+SET_PROP "system" "ro.hwui.r_buffer_cache_size" "8"
+SET_PROP "system" "ro.hwui.path_cache_size" "24"
 SET_PROP "system" "ro.hwui.gradient_cache_size" "2"
-SET_PROP "system" "ro.hwui.drop_shadow_cache_size" "8"
+SET_PROP "system" "ro.hwui.drop_shadow_cache_size" "6"
 SET_PROP "system" "ro.hwui.text_small_cache_width" "2048"
 SET_PROP "system" "ro.hwui.text_small_cache_height" "1024"
 SET_PROP "system" "ro.hwui.text_large_cache_width" "2048"
 SET_PROP "system" "ro.hwui.text_large_cache_height" "2048"
 
-# SurfaceFlinger smooth 90Hz frame pacing & triple-buffered preview/transitions (Adreno 610)
-SET_PROP "system" "debug.sf.latch_unsignaled" "1"
-SET_PROP "system" "debug.sf.auto_latch_unsignaled" "true"
+# SurfaceFlinger smooth 90Hz frame pacing & artifact-free portrait/landscape rotation (Adreno 610)
+# Avoid unsignaled latching which causes half-rendered side lines during orientation transitions
+SET_PROP "system" "debug.sf.latch_unsignaled" "0"
+SET_PROP "system" "debug.sf.auto_latch_unsignaled" "false"
 SET_PROP "system" "debug.sf.enable_gl_backpressure" "1"
 SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
 SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "false"
+SET_PROP "system" "ro.surface_flinger.enable_frame_rate_override" "true"
+
+# Touch responsiveness tuning (lower latency input dispatch)
+SET_PROP "system" "persist.vendor.qti.inputopts.enable" "true"
+SET_PROP "system" "ro.input.resampling" "0"
+SET_PROP "system" "touch.pressure.scale" "0.001"
 
 # Install boot-completed kernel VM / I/O / schedutil init rc
 cp -f "$MODPATH/init.sm6225.perf.rc" "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"

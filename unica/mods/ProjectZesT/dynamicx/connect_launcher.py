@@ -32,37 +32,34 @@ def main() -> int:
     matches = sorted(home_dir.glob("smali*/com/honeyspace/transition/anim/floating/PlayerImpl.smali"))
     if not matches:
         print("Warning: PlayerImpl.smali not found in TouchWizHome_2017.apk")
-        return 0
-    player = matches[0]
-    txt = player.read_text()
-    if "DynamicXCloseHook;->onMakeUpdateInfo" in txt:
-        print(f"  - Already hooked {player.relative_to(home_dir)}#makeUpdateInfo")
-        return 0
-
-    m = re.search(
-        r'(\.method private final makeUpdateInfo\(Lcom/honeyspace/transition/utils/SurfaceTransaction;\)Lcom/honeyspace/transition/anim/floating/utils/UpdateInfo;\n)(.*?)(\.end method)',
-        txt,
-        re.S,
-    )
-    if not m:
-        print("Warning: makeUpdateInfo method not found in PlayerImpl.smali")
-        return 0
-
-    body = m.group(2)
-    # Inject right before return-object v3 and return-object v4 (p0 is in v6 when .registers 8)
-    new_body = body.replace(
-        "    return-object v3",
-        "    invoke-static {v6, v3}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->onMakeUpdateInfo(Ljava/lang/Object;Ljava/lang/Object;)V\n\n    return-object v3",
-    ).replace(
-        "    return-object v4",
-        "    invoke-static {v6, v4}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->onMakeUpdateInfo(Ljava/lang/Object;Ljava/lang/Object;)V\n\n    return-object v4",
-    )
-    if new_body == body:
-        print("Warning: Could not match return-object in PlayerImpl#makeUpdateInfo")
-        return 0
-
-    player.write_text(txt[:m.start()] + m.group(1) + new_body + m.group(3) + txt[m.end():])
-    print(f"  - Hooked {player.relative_to(home_dir)}#makeUpdateInfo (DynamicX close-to-island)")
+    else:
+        player = matches[0]
+        txt = player.read_text()
+        if "DynamicXCloseHook;->onMakeUpdateInfo" in txt:
+            print(f"  - Already hooked {player.relative_to(home_dir)}#makeUpdateInfo")
+        else:
+            m = re.search(
+                r'(\.method private final makeUpdateInfo\(Lcom/honeyspace/transition/utils/SurfaceTransaction;\)Lcom/honeyspace/transition/anim/floating/utils/UpdateInfo;\n)(.*?)(\.end method)',
+                txt,
+                re.S,
+            )
+            if not m:
+                print("Warning: makeUpdateInfo method not found in PlayerImpl.smali")
+            else:
+                body = m.group(2)
+                # Inject right before return-object v3 and return-object v4 (p0 is in v6 when .registers 8)
+                new_body = body.replace(
+                    "    return-object v3",
+                    "    invoke-static {v6, v3}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->onMakeUpdateInfo(Ljava/lang/Object;Ljava/lang/Object;)V\n\n    return-object v3",
+                ).replace(
+                    "    return-object v4",
+                    "    invoke-static {v6, v4}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->onMakeUpdateInfo(Ljava/lang/Object;Ljava/lang/Object;)V\n\n    return-object v4",
+                )
+                if new_body == body:
+                    print("Warning: Could not match return-object in PlayerImpl#makeUpdateInfo")
+                else:
+                    player.write_text(txt[:m.start()] + m.group(1) + new_body + m.group(3) + txt[m.end():])
+                    print(f"  - Hooked {player.relative_to(home_dir)}#makeUpdateInfo (DynamicX close-to-island)")
 
     # 3. Hook UpdateInfo#asMatrix right before returning Matrix so the surface matrix physically
     # shrinks & glides ALL THE WAY INTO the Dynamic Island pill (matching DynamicX native hook).
@@ -87,6 +84,50 @@ def main() -> int:
                 if ubody_new != ubody:
                     ui_file.write_text(ui_txt[:um.start()] + um.group(1) + ubody_new + um.group(3) + ui_txt[um.end():])
                     print(f"  - Hooked {ui_file.relative_to(home_dir)}#asMatrix (DynamicX close matrix transform)")
+
+    # 4. Add minimal DynamicXCloseHook.isClosingToIsland yield guards to iOneUi Genie / NoTargetClose hooks
+    # so stock iOneUi animations stay 100% untouched for normal closes while yielding cleanly when closing into Dynamic Island.
+    genie_matches = sorted(home_dir.glob("smali*/io/orvex/oneui/xposed/hooks/OneUiGenieTransitionHooks.smali"))
+    if genie_matches:
+        gf = genie_matches[0]
+        gtxt = gf.read_text()
+        if "DynamicXCloseHook;->isClosingToIsland" not in gtxt:
+            gm = re.search(
+                r'(\.method private static onBeforePlayerApply\(Ljava/lang/Object;F\)V\n.*?\n    move-object/from16 v0, p0\n\n    if-eqz v0, :(cond_\w+)\n)(\n    \.line \d+\n    invoke-static \{\}, Lio/orvex/oneui/settings/ModulePrefs;->isModuleEnabled\(\)Z)',
+                gtxt,
+                re.S,
+            )
+            if gm:
+                guard = (
+                    "\n    invoke-static {v0}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->isClosingToIsland(Ljava/lang/Object;)Z\n"
+                    "\n    move-result v1\n"
+                    "\n    if-eqz v1, :cond_dx_genie_ok\n"
+                    f"\n    goto/16 :{gm.group(2)}\n"
+                    "\n    :cond_dx_genie_ok"
+                )
+                gf.write_text(gtxt[:gm.start()] + gm.group(1) + guard + gm.group(3) + gtxt[gm.end():])
+                print(f"  - Added DynamicX yield guard to {gf.relative_to(home_dir)}#onBeforePlayerApply")
+
+    nt_matches = sorted(home_dir.glob("smali*/io/orvex/oneui/xposed/hooks/NoTargetCloseHooks.smali"))
+    if nt_matches:
+        nf = nt_matches[0]
+        ntxt = nf.read_text()
+        if "DynamicXCloseHook;->isClosingToIsland" not in ntxt:
+            nm = re.search(
+                r'(    iget-object v0, p0, Lio/orvex/oneui/xposed/shim/XC_MethodHook\$MethodHookParam;->thisObject:Ljava/lang/Object;\n\n    if-nez v0, :cond_0\n\n    goto/16 :(goto_\w+)\n\n    \.line \d+\n    :cond_0\n)(\s*sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;)',
+                ntxt,
+                re.S,
+            )
+            if nm:
+                guard = (
+                    "    invoke-static {v0}, Lio/dynamicmotion/zoryx/launcher/DynamicXCloseHook;->isClosingToIsland(Ljava/lang/Object;)Z\n"
+                    "\n    move-result v1\n"
+                    "\n    if-eqz v1, :cond_dx_nt_ok\n"
+                    f"\n    goto/16 :{nm.group(2)}\n"
+                    "\n    :cond_dx_nt_ok\n"
+                )
+                nf.write_text(ntxt[:nm.start()] + nm.group(1) + guard + nm.group(3) + ntxt[nm.end():])
+                print(f"  - Added DynamicX yield guard to {nf.relative_to(home_dir)}")
     return 0
 
 

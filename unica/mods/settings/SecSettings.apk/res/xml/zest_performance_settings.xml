@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/zest_perf_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestSystemModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecPreferenceCategory android:title="@string/zest_perf_cat_monitor">
+        <SecPreference android:persistent="false" android:title="@string/zest_perf_ram_title" android:key="zest_perf_ram_monitor" android:summary="@string/zest_perf_loading" />
+        <SecPreference android:persistent="false" android:selectable="false" android:title="@string/zest_perf_temp_title" android:key="zest_perf_temp_monitor" android:summary="@string/zest_perf_loading" />
+    </SecPreferenceCategory>
+    <SecPreferenceCategory android:title="@string/zest_perf_cat_tuning">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_perf_ping_title" android:key="zest_perf_stable_ping" android:summary="@string/zest_perf_ping_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_perf_touch_title" android:key="zest_perf_touch_responsive" android:summary="@string/zest_perf_touch_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_perf_cooling_title" android:key="zest_perf_cooling_mode" android:summary="@string/zest_perf_cooling_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_perf_thermal_title" android:key="zest_perf_disable_thermal" android:summary="@string/zest_perf_thermal_summary" android:defaultValue="false" />
+    </SecPreferenceCategory>
+</PreferenceScreen>

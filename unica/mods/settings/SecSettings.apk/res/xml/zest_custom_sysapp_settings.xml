@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/zest_custom_sysapp_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestSystemModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecPreferenceCategory android:title="@string/zest_custom_sysapp_cat_add">
+        <SecPreference android:persistent="false" android:title="@string/zest_custom_sysapp_add_app_title" android:key="zest_custom_sysapp_add_app" android:summary="@string/zest_custom_sysapp_add_app_summary" />
+        <SecPreference android:persistent="false" android:title="@string/zest_custom_sysapp_add_priv_title" android:key="zest_custom_sysapp_add_priv" android:summary="@string/zest_custom_sysapp_add_priv_summary" />
+    </SecPreferenceCategory>
+    <SecPreferenceCategory android:title="@string/zest_custom_sysapp_cat_installed" android:key="zest_custom_sysapp_list" />
+</PreferenceScreen>
