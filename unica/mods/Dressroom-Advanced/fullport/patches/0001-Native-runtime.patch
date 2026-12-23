@@ -11453,7 +11453,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/DepthAuto;->deadline:Ljava/lang/Runnable;
 +
-+    const-wide/32 v1, 0xea60
++    const-wide/16 v1, 0x1f40
 +
 +    invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
@@ -109655,7 +109655,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method constructor <init>()V
 +    .registers 1
 +
-+    .line 91
++    .line 97
 +    invoke-direct {p0}, Ljava/lang/ClassValue;-><init>()V
 +
 +    return-void
@@ -109674,7 +109674,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 91
++    .line 97
 +    invoke-virtual {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime$1;->computeValue(Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
 +    move-result-object p1
@@ -109693,7 +109693,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 93
++    .line 99
 +    :try_start_0
 +    const-string v0, "aod.rl2"
 +
@@ -109725,7 +109725,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p1
 +
-+    .line 94
++    .line 100
 +    :catch_19
 +    move-exception p1
 +
@@ -109739,61 +109739,8 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 --- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$10.smali
-@@ -0,0 +1,50 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$10;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Ldev/denver/dressroomadvanced/NativeClockRuntime;"
-+    method = "lambda$apply$8"
-+    proto = "(Ljava/lang/ref/WeakReference;)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
-+
-+.field public final synthetic f$1:Ljava/lang/ref/WeakReference;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
-+    .registers 3
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
-+
-+    iput-object p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;->f$1:Ljava/lang/ref/WeakReference;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .registers 3
-+
-+    .line 0
-+    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
-+
-+    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;->f$1:Ljava/lang/ref/WeakReference;
-+
-+    invoke-static {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$N-wSfkQipQfeGTqCAzf1PmEePqM(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
-+
-+    return-void
-+.end method
---- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$11.smali
 @@ -0,0 +1,46 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$11;
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$10;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -109804,7 +109751,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Ldev/denver/dressroomadvanced/NativeClockRuntime;"
-+    method = "lambda$apply$9"
++    method = "lambda$apply$8"
 +    proto = "(Landroid/view/View;IIIIIIII)V"
 +.end annotation
 +
@@ -109820,7 +109767,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
++    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    return-void
 +.end method
@@ -109831,18 +109778,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .registers 11
 +
 +    .line 0
-+    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
++    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    move-object p0, v0
 +
-+    invoke-static/range {p0 .. p9}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$RD4IG_yfe5jL9I05QZJgz3guI14(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
++    invoke-static/range {p0 .. p9}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$mgxZjlL5Jhh0vBRiPmSSJeHbdME(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
 +
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$12.smali
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$11.smali
 @@ -0,0 +1,50 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$12;
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$11;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -109853,7 +109800,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Ldev/denver/dressroomadvanced/NativeClockRuntime;"
-+    method = "lambda$apply$10"
++    method = "lambda$apply$9"
 +    proto = "(Ljava/lang/ref/WeakReference;)V"
 +.end annotation
 +
@@ -109871,9 +109818,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$12;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
++    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
-+    iput-object p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$12;->f$1:Ljava/lang/ref/WeakReference;
++    iput-object p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;->f$1:Ljava/lang/ref/WeakReference;
 +
 +    return-void
 +.end method
@@ -109884,18 +109831,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .registers 3
 +
 +    .line 0
-+    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$12;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
++    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
-+    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$12;->f$1:Ljava/lang/ref/WeakReference;
++    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;->f$1:Ljava/lang/ref/WeakReference;
 +
-+    invoke-static {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$bzy7skGh9XGPPa5Lw1F_3rqadPc(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
++    invoke-static {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$fPyzZ-iyK2fzFFVWITvyoopDc04(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
 +
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$13.smali
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$12.smali
 @@ -0,0 +1,40 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$13;
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$12;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -109906,7 +109853,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Ldev/denver/dressroomadvanced/NativeClockRuntime;"
-+    method = "lambda$track$12"
++    method = "lambda$track$11"
 +    proto = "(Ljava/lang/ref/WeakReference;)Z"
 +.end annotation
 +
@@ -109929,16 +109876,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 0
 +    check-cast p1, Ljava/lang/ref/WeakReference;
 +
-+    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$track$12(Ljava/lang/ref/WeakReference;)Z
++    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$track$11(Ljava/lang/ref/WeakReference;)Z
 +
 +    move-result p1
 +
 +    return p1
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$14.smali
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$13.smali
 @@ -0,0 +1,46 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$14;
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$13;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -109949,7 +109896,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Ldev/denver/dressroomadvanced/NativeClockRuntime;"
-+    method = "lambda$track$13"
++    method = "lambda$track$12"
 +    proto = "(Landroid/view/View;IIIIIIII)V"
 +.end annotation
 +
@@ -109965,7 +109912,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
++    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$13;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    return-void
 +.end method
@@ -109976,18 +109923,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .registers 11
 +
 +    .line 0
-+    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
++    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$13;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    move-object p0, v0
 +
-+    invoke-static/range {p0 .. p9}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$t3hqBsA-9xT29oGVhPooO5eSWzo(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
++    invoke-static/range {p0 .. p9}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$iHAvEDHUZ0h3gUoWKf8wH-UyRh8(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
 +
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$15.smali
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$14.smali
 @@ -0,0 +1,50 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$15;
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$14;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -110016,9 +109963,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$15;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
++    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
-+    iput-object p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$15;->f$1:Ljava/lang/ref/WeakReference;
++    iput-object p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;->f$1:Ljava/lang/ref/WeakReference;
 +
 +    return-void
 +.end method
@@ -110029,18 +109976,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .registers 3
 +
 +    .line 0
-+    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$15;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
++    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;->f$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
-+    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$15;->f$1:Ljava/lang/ref/WeakReference;
++    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;->f$1:Ljava/lang/ref/WeakReference;
 +
 +    invoke-static {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->$r8$lambda$LNTm496eH90HGJIQ5Nn7dgCYIn8(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
 +
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$16.smali
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$15.smali
 @@ -0,0 +1,40 @@
-+.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$16;
++.class public final synthetic Ldev/denver/dressroomadvanced/NativeClockRuntime$15;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -110213,7 +110160,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 533
++    .line 593
 +    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$2;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
@@ -110224,7 +110171,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method static synthetic lambda$onReceive$0(Ljava/lang/ref/WeakReference;)Z
 +    .registers 1
 +
-+    .line 538
++    .line 598
 +    invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 +
 +    move-result-object p0
@@ -110245,14 +110192,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private synthetic lambda$onReceive$1()V
 +    .registers 4
 +
-+    .line 537
++    .line 597
 +    invoke-static {}, Ldev/denver/dressroomadvanced/RuntimeClockData;->invalidate()V
 +
 +    invoke-static {}, Ldev/denver/dressroomadvanced/NativeWidgets;->profileChanged()V
 +
 +    invoke-static {}, Ldev/denver/dressroomadvanced/RuntimeExtras;->userUnlocked()V
 +
-+    .line 538
++    .line 598
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$2;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-static {v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->-$$Nest$fgetclocks(Ldev/denver/dressroomadvanced/NativeClockRuntime;)Ljava/util/List;
@@ -110265,7 +110212,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-interface {v0, v1}, Ljava/util/List;->removeIf(Ljava/util/function/Predicate;)Z
 +
-+    .line 539
++    .line 599
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$2;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-static {v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->-$$Nest$fgetclocks(Ldev/denver/dressroomadvanced/NativeClockRuntime;)Ljava/util/List;
@@ -110316,7 +110263,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_21
 +
-+    .line 540
++    .line 600
 +    :cond_49
 +    return-void
 +.end method
@@ -110326,12 +110273,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
 +    .registers 3
 +
-+    .line 535
++    .line 595
 +    if-nez p2, :cond_3
 +
 +    return-void
 +
-+    .line 536
++    .line 596
 +    :cond_3
 +    iget-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$2;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
@@ -110345,7 +110292,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 541
++    .line 601
 +    return-void
 +.end method
 --- /dev/null
@@ -110393,7 +110340,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 --- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$3.smali
-@@ -0,0 +1,145 @@
+@@ -0,0 +1,150 @@
 +.class Ldev/denver/dressroomadvanced/NativeClockRuntime$3;
 +.super Landroid/database/ContentObserver;
 +.source "NativeClockRuntime.java"
@@ -110428,7 +110375,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 575
++    .line 635
 +    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$3;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
@@ -110439,7 +110386,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method static synthetic lambda$onChange$0(Ljava/lang/ref/WeakReference;)Z
 +    .registers 1
 +
-+    .line 579
++    .line 640
 +    invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 +
 +    move-result-object p0
@@ -110462,10 +110409,15 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public onChange(Z)V
 +    .registers 4
 +
-+    .line 578
++    .line 638
++    const-wide/16 v0, 0x0
++
++    invoke-static {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->-$$Nest$sfputsLiquidReadAtMs(J)V
++
++    .line 639
 +    invoke-static {}, Ldev/denver/dressroomadvanced/RuntimeClockData;->invalidate()V
 +
-+    .line 579
++    .line 640
 +    iget-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$3;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->-$$Nest$fgetclocks(Ldev/denver/dressroomadvanced/NativeClockRuntime;)Ljava/util/List;
@@ -110478,7 +110430,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-interface {p1, v0}, Ljava/util/List;->removeIf(Ljava/util/function/Predicate;)Z
 +
-+    .line 580
++    .line 641
 +    iget-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$3;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->-$$Nest$fgetclocks(Ldev/denver/dressroomadvanced/NativeClockRuntime;)Ljava/util/List;
@@ -110489,12 +110441,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p1
 +
-+    :goto_1b
++    :goto_20
 +    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_43
++    if-eqz v0, :cond_48
 +
 +    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 +
@@ -110502,41 +110454,41 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast v0, Ljava/lang/ref/WeakReference;
 +
-+    .line 581
++    .line 642
 +    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 +
 +    move-result-object v0
 +
 +    check-cast v0, Landroid/view/View;
 +
-+    .line 582
-+    if-eqz v0, :cond_42
++    .line 643
++    if-eqz v0, :cond_47
 +
 +    invoke-virtual {v0}, Landroid/view/View;->isAttachedToWindow()Z
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_42
++    if-eqz v1, :cond_47
 +
-+    .line 583
++    .line 644
 +    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$3;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-static {v1, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->-$$Nest$mapply(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;)V
 +
-+    .line 584
++    .line 645
 +    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$3;->this$0:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-static {v1, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->-$$Nest$mapplyBlur(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;)V
 +
-+    .line 585
++    .line 646
 +    invoke-static {v0}, Ldev/denver/dressroomadvanced/DateEffects;->apply(Landroid/view/View;)V
 +
-+    .line 587
-+    :cond_42
-+    goto :goto_1b
++    .line 648
++    :cond_47
++    goto :goto_20
 +
-+    .line 588
-+    :cond_43
++    .line 649
++    :cond_48
 +    return-void
 +.end method
 --- /dev/null
@@ -110653,7 +110605,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Ldev/denver/dressroomadvanced/NativeClockRuntime;"
-+    method = "lambda$previewLiquidClock$11"
++    method = "lambda$previewLiquidClock$10"
 +    proto = "(Landroid/view/View;)V"
 +.end annotation
 +
@@ -110682,7 +110634,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 0
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$6;->f$0:Landroid/view/View;
 +
-+    invoke-static {v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$previewLiquidClock$11(Landroid/view/View;)V
++    invoke-static {v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$previewLiquidClock$10(Landroid/view/View;)V
 +
 +    return-void
 +.end method
@@ -110846,31 +110798,88 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 --- /dev/null
++++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid.smali
+@@ -0,0 +1,43 @@
++.class final Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;
++.super Ljava/lang/Object;
++.source "NativeClockRuntime.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Ldev/denver/dressroomadvanced/NativeClockRuntime;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x1a
++    name = "CachedLiquid"
++.end annotation
++
++
++# instance fields
++.field final effect:Landroid/graphics/RenderEffect;
++
++.field final h:I
++
++.field final w:I
++
++
++# direct methods
++.method constructor <init>(IILandroid/graphics/RenderEffect;)V
++    .registers 4
++
++    .line 457
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 458
++    iput p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;->w:I
++
++    .line 459
++    iput p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;->h:I
++
++    .line 460
++    iput-object p3, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;->effect:Landroid/graphics/RenderEffect;
++
++    .line 461
++    return-void
++.end method
+--- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime.smali
-@@ -0,0 +1,4117 @@
+@@ -0,0 +1,4328 @@
 +.class public final Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +.super Ljava/lang/Object;
 +.source "NativeClockRuntime.java"
 +
 +
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;
++    }
++.end annotation
++
++
 +# static fields
 +.field private static final INSTANCE:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
-+.field private static final LIQUID_GLASS_CLOCK_AGSL:Ljava/lang/String; = "uniform shader content;\nuniform float2 resolution;\nhalf4 main(float2 p) {\n    half4 c = content.eval(p);\n    if (c.a <= 0.005) return half4(0.0);\n    float stepPx = clamp(min(resolution.x, resolution.y) * 0.018, 2.2, 5.8);\n    float aL = content.eval(p + float2(-stepPx, 0.0)).a;\n    float aR = content.eval(p + float2(stepPx, 0.0)).a;\n    float aU = content.eval(p + float2(0.0, -stepPx)).a;\n    float aD = content.eval(p + float2(0.0, stepPx)).a;\n    float aUL = content.eval(p + float2(-stepPx, -stepPx) * 0.72).a;\n    float aDR = content.eval(p + float2(stepPx, stepPx) * 0.72).a;\n    float2 g = float2((aR - aL) + 0.5 * (aDR - aUL), (aD - aU) + 0.5 * (aDR - aUL));\n    float edge = clamp(length(g) * 1.15, 0.0, 1.0);\n    float3 n = normalize(float3(-g * 3.2, 1.0));\n    float3 lightTL = normalize(float3(-0.48, -0.74, 0.47));\n    float3 lightBR = normalize(float3(0.42, 0.65, 0.63));\n    float specTL = pow(max(dot(n, lightTL), 0.0), 7.5);\n    float specBR = pow(max(dot(n, lightBR), 0.0), 6.0);\n    float fresnel = pow(1.0 - clamp(n.z, 0.0, 1.0), 1.85);\n    float vGrad = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n    float sheenBand = smoothstep(0.62, 0.0, vGrad) * 0.22 + smoothstep(0.68, 1.0, vGrad) * 0.14;\n    float3 baseTint = mix(float3(0.92, 0.96, 1.0), float3(0.74, 0.86, 0.98), vGrad);\n    float3 glassCol = baseTint * (0.68 + sheenBand) + float3(0.55, 0.62, 0.70) * fresnel + float3(0.95, 0.98, 1.0) * specTL * (0.35 + 0.65 * edge) + float3(0.45, 0.62, 0.82) * specBR * edge;\n    glassCol = clamp(glassCol, 0.0, 1.0);\n    float glassAlpha = c.a * clamp(0.16 + 0.14 * sheenBand + 0.58 * edge + 0.28 * fresnel + 0.22 * specTL, 0.0, 0.94);\n    return half4(half3(glassCol * glassAlpha), half(glassAlpha));\n}\n"
++.field private static final LIQUID_GLASS_CLOCK_AGSL:Ljava/lang/String; = "uniform shader content;\nuniform float2 resolution;\nhalf4 main(float2 p) {\n    half4 c = content.eval(p);\n    if (c.a <= 0.005) return half4(0.0);\n    float r1 = clamp(min(resolution.x, resolution.y) * 0.014, 2.0, 4.5);\n    float r2 = r1 * 2.2;\n    float in1 = (content.eval(p + float2(-r1, 0.0)).a + content.eval(p + float2(r1, 0.0)).a\n               + content.eval(p + float2(0.0, -r1)).a + content.eval(p + float2(0.0, r1)).a) * 0.25;\n    float in2 = (content.eval(p + float2(-r2, -r2)).a + content.eval(p + float2(r2, -r2)).a\n               + content.eval(p + float2(-r2, r2)).a + content.eval(p + float2(r2, r2)).a) * 0.25;\n    float innerFrost = clamp(1.0 - (in1 * 0.55 + in2 * 0.45), 0.0, 1.0);\n    float v = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n    float botGlow = smoothstep(0.60, 1.0, v);\n    float topSheen = smoothstep(0.32, 0.0, v) * 0.14;\n    float3 bodyCol = mix(float3(0.76, 0.79, 0.83), float3(0.86, 0.92, 0.99), botGlow);\n    float3 frostCol = clamp(bodyCol + float3(topSheen + innerFrost * 0.16 + botGlow * 0.10), 0.0, 1.0);\n    float a = c.a * clamp(0.62 + 0.18 * innerFrost + 0.14 * botGlow, 0.0, 0.90);\n    return half4(half3(frostCol * a), half(a));\n}\n"
 +
 +.field private static final observing:Ljava/util/concurrent/atomic/AtomicBoolean;
 +
-+.field private static final sLiquidClockDims:Ljava/util/Map;
++.field private static final sLiquidClockCache:Ljava/util/Map;
 +    .annotation system Ldalvik/annotation/Signature;
 +        value = {
 +            "Ljava/util/Map<",
 +            "Landroid/view/View;",
-+            "[I>;"
++            "Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;",
++            ">;"
 +        }
 +    .end annotation
 +.end field
 +
 +.field public static volatile sLiquidGlassClockEnabled:Z
++
++.field private static volatile sLiquidReadAtMs:J
 +
 +.field private static final stretchPredicates:Ljava/lang/ClassValue;
 +    .annotation system Ldalvik/annotation/Signature;
@@ -111030,22 +111039,6 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 +
-+.method public static synthetic $r8$lambda$N-wSfkQipQfeGTqCAzf1PmEePqM(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
-+    .registers 2
-+
-+    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$apply$8(Ljava/lang/ref/WeakReference;)V
-+
-+    return-void
-+.end method
-+
-+.method public static synthetic $r8$lambda$RD4IG_yfe5jL9I05QZJgz3guI14(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
-+    .registers 10
-+
-+    invoke-direct/range {p0 .. p9}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$apply$9(Landroid/view/View;IIIIIIII)V
-+
-+    return-void
-+.end method
-+
 +.method public static synthetic $r8$lambda$V1dEME0h3kb3YZBnr8gAd-L2ynE(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;)V
 +    .registers 2
 +
@@ -111054,10 +111047,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 +
-+.method public static synthetic $r8$lambda$bzy7skGh9XGPPa5Lw1F_3rqadPc(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
++.method public static synthetic $r8$lambda$fPyzZ-iyK2fzFFVWITvyoopDc04(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
 +    .registers 2
 +
-+    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$apply$10(Ljava/lang/ref/WeakReference;)V
++    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$apply$9(Ljava/lang/ref/WeakReference;)V
++
++    return-void
++.end method
++
++.method public static synthetic $r8$lambda$iHAvEDHUZ0h3gUoWKf8wH-UyRh8(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
++    .registers 10
++
++    invoke-direct/range {p0 .. p9}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$track$12(Landroid/view/View;IIIIIIII)V
 +
 +    return-void
 +.end method
@@ -111070,10 +111071,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 +
-+.method public static synthetic $r8$lambda$t3hqBsA-9xT29oGVhPooO5eSWzo(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
++.method public static synthetic $r8$lambda$mgxZjlL5Jhh0vBRiPmSSJeHbdME(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/view/View;IIIIIIII)V
 +    .registers 10
 +
-+    invoke-direct/range {p0 .. p9}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$track$13(Landroid/view/View;IIIIIIII)V
++    invoke-direct/range {p0 .. p9}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->lambda$apply$8(Landroid/view/View;IIIIIIII)V
 +
 +    return-void
 +.end method
@@ -111110,6 +111111,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 +
++.method static bridge synthetic -$$Nest$sfputsLiquidReadAtMs(J)V
++    .registers 2
++
++    sput-wide p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidReadAtMs:J
++
++    return-void
++.end method
++
 +.method static constructor <clinit>()V
 +    .registers 2
 +
@@ -111136,33 +111145,38 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    sput-boolean v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidGlassClockEnabled:Z
 +
-+    .line 91
++    .line 40
++    const-wide/16 v0, 0x0
++
++    sput-wide v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidReadAtMs:J
++
++    .line 97
 +    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$1;
 +
 +    invoke-direct {v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$1;-><init>()V
 +
 +    sput-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->stretchPredicates:Ljava/lang/ClassValue;
 +
-+    .line 459
++    .line 464
 +    new-instance v0, Ljava/util/WeakHashMap;
 +
 +    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 +
-+    .line 460
++    .line 465
 +    invoke-static {v0}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
 +
 +    move-result-object v0
 +
-+    sput-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockDims:Ljava/util/Map;
++    sput-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockCache:Ljava/util/Map;
 +
-+    .line 459
++    .line 464
 +    return-void
 +.end method
 +
 +.method constructor <init>(Ldev/denver/dressroomadvanced/DressroomModule;)V
 +    .registers 4
 +
-+    .line 54
++    .line 60
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    .line 23
@@ -111287,24 +111301,24 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    iput-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->main:Landroid/os/Handler;
 +
-+    .line 55
++    .line 61
 +    iput-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->module:Ldev/denver/dressroomadvanced/DressroomModule;
 +
-+    .line 56
++    .line 62
 +    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$4;
 +
 +    invoke-direct {v0, p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime$4;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ldev/denver/dressroomadvanced/DressroomModule;)V
 +
 +    invoke-static {v0}, Ldev/denver/dressroomadvanced/ScreenIdentity;->observe(Ljava/lang/Runnable;)V
 +
-+    .line 73
++    .line 79
 +    return-void
 +.end method
 +
 +.method private apply(Landroid/view/View;)V
-+    .registers 22
++    .registers 20
 +
-+    .line 281
++    .line 287
 +    move-object/from16 v1, p0
 +
 +    move-object/from16 v2, p1
@@ -111313,18 +111327,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    const-string v3, "getScale"
 +
-+    .line 283
-+    const-wide/16 v9, 0xfa0
++    .line 289
++    const/4 v11, 0x0
 +
-+    const/16 v11, 0x8
-+
-+    const/4 v12, 0x4
-+
-+    const-wide/16 v13, 0xfa
-+
-+    const/4 v15, 0x0
-+
-+    :try_start_10
++    :try_start_9
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
 +    move-result-object v0
@@ -111332,19 +111338,36 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-virtual {v0, v2}, Ldev/denver/dressroomadvanced/ClockBinding;->font(Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    move-result-object v0
++    :try_end_11
++    .catch Ljava/lang/Exception; {:try_start_9 .. :try_end_11} :catch_283
 +
-+    .line 285
-+    if-eqz v0, :cond_1f
++    .line 291
++    if-eqz v0, :cond_1e
 +
-+    .line 286
++    .line 292
++    :try_start_13
 +    invoke-direct {v1, v2, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->read(Landroid/view/View;Ljava/lang/Object;)Landroid/os/Bundle;
 +
 +    move-result-object v0
++    :try_end_17
++    .catch Ljava/lang/Exception; {:try_start_13 .. :try_end_17} :catch_18
 +
-+    goto :goto_2b
++    goto :goto_2a
 +
-+    .line 287
-+    :cond_1f
++    .line 414
++    :catch_18
++    move-exception v0
++
++    move v12, v11
++
++    :goto_1a
++    const-wide/16 v15, 0xfa
++
++    goto/16 :goto_287
++
++    .line 293
++    :cond_1e
++    :try_start_1e
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
 +    move-result-object v0
@@ -111356,31 +111379,31 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {v1, v2, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->read(Landroid/view/View;I)Landroid/os/Bundle;
 +
 +    move-result-object v0
-+    :try_end_2b
-+    .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_2b} :catch_2bf
++    :try_end_2a
++    .catch Ljava/lang/Exception; {:try_start_1e .. :try_end_2a} :catch_283
 +
-+    .line 288
-+    :goto_2b
++    .line 294
++    :goto_2a
 +    nop
 +
-+    .line 289
-+    const/16 v16, 0x1
++    .line 295
++    const/4 v12, 0x1
 +
-+    :try_start_2e
++    :try_start_2c
 +    iget-object v4, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->module:Ldev/denver/dressroomadvanced/DressroomModule;
 +
 +    invoke-static {v4, v2, v0}, Ldev/denver/dressroomadvanced/VariableFonts;->configure(Ldev/denver/dressroomadvanced/DressroomModule;Landroid/view/View;Landroid/os/Bundle;)V
 +
-+    .line 290
-+    if-eqz v0, :cond_3a
++    .line 296
++    if-eqz v0, :cond_38
 +
 +    iget-object v4, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->settingsRetries:Ljava/util/Map;
 +
 +    invoke-interface {v4, v2}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 291
-+    :cond_3a
-+    if-nez v0, :cond_72
++    .line 297
++    :cond_38
++    if-nez v0, :cond_71
 +
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
@@ -111390,9 +111413,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v4
 +
-+    if-nez v4, :cond_72
++    if-nez v4, :cond_71
 +
-+    .line 292
++    .line 298
 +    iget-object v4, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->profiles:Ljava/util/Map;
 +
 +    invoke-interface {v4, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -111401,19 +111424,19 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast v4, Landroid/os/Bundle;
 +
-+    .line 293
-+    if-eqz v4, :cond_72
++    .line 299
++    if-eqz v4, :cond_71
 +
 +    const-string v5, "wallpaperId"
 +
-+    .line 294
++    .line 300
 +    const/4 v6, -0x1
 +
 +    invoke-virtual {v4, v5, v6}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 +
 +    move-result v5
 +
-+    .line 295
++    .line 301
 +    invoke-virtual {v2}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
 +    move-result-object v6
@@ -111422,16 +111445,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v6
 +
-+    if-ne v5, v6, :cond_72
++    if-ne v5, v6, :cond_71
 +
 +    const-string v5, "layoutOrientation"
 +
-+    .line 296
++    .line 302
 +    invoke-virtual {v4, v5}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
 +    move-result v5
 +
-+    .line 297
++    .line 303
 +    invoke-virtual {v2}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
 +    move-result-object v6
@@ -111439,39 +111462,41 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-static {v6}, Ldev/denver/dressroomadvanced/LayoutOrientation;->current(Landroid/content/Context;)I
 +
 +    move-result v6
-+    :try_end_6f
-+    .catch Ljava/lang/Exception; {:try_start_2e .. :try_end_6f} :catch_2bb
++    :try_end_6d
++    .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_6d} :catch_280
 +
-+    if-ne v5, v6, :cond_72
++    if-ne v5, v6, :cond_71
 +
-+    .line 298
-+    goto :goto_73
++    .line 304
++    move-object v13, v4
 +
-+    .line 300
-+    :cond_72
-+    move-object v4, v0
++    goto :goto_72
 +
-+    :goto_73
++    .line 306
++    :cond_71
++    move-object v13, v0
++
++    :goto_72
 +    nop
 +
-+    .line 320
++    .line 316
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->profiles:Ljava/util/Map;
 +
-+    .line 300
-+    if-nez v4, :cond_dc
++    .line 306
++    if-nez v13, :cond_a2
 +
-+    .line 301
-+    :try_start_78
++    .line 307
++    :try_start_77
 +    invoke-interface {v0, v2}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 302
++    .line 308
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->effects:Ljava/util/Set;
 +
 +    invoke-interface {v0, v2}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_8b
++    if-eqz v0, :cond_8a
 +
 +    const/4 v6, 0x0
 +
@@ -111485,8 +111510,8 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static/range {v2 .. v7}, Ldev/denver/dressroomadvanced/ShadowEffects;->apply(Landroid/view/View;ZFFFI)V
 +
-+    .line 303
-+    :cond_8b
++    .line 309
++    :cond_8a
 +    invoke-virtual {v2}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
 +    move-result-object v0
@@ -111495,149 +111520,87 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v0
 +
-+    .line 304
-+    if-nez v0, :cond_98
++    .line 310
++    invoke-static {v2, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->previewLiquidClock(Landroid/view/View;Z)V
 +
-+    invoke-static {v2}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clearLockscreenLiquidClock(Landroid/view/View;)V
-+
-+    .line 305
-+    :cond_98
++    .line 311
 +    const/4 v0, 0x0
 +
-+    invoke-static {v2, v15, v0}, Ldev/denver/dressroomadvanced/DepthEffects;->apply(Landroid/view/View;Z[B)V
++    invoke-static {v2, v11, v0}, Ldev/denver/dressroomadvanced/DepthEffects;->apply(Landroid/view/View;Z[B)V
 +
-+    .line 306
-+    invoke-static {v2, v15, v0}, Ldev/denver/dressroomadvanced/DepthEffects;->applyDigits(Landroid/view/View;Z[B)V
++    .line 312
++    invoke-static {v2, v11, v0}, Ldev/denver/dressroomadvanced/DepthEffects;->applyDigits(Landroid/view/View;Z[B)V
 +
-+    .line 307
++    .line 313
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->settingsRetries:Ljava/util/Map;
 +
-+    invoke-static {v15}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-interface {v0, v2}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    move-result-object v3
-+
-+    invoke-interface {v0, v2, v3}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-+
-+    move-result-object v0
-+
-+    check-cast v0, Ljava/lang/Integer;
-+
-+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
-+
-+    move-result v0
-+
-+    .line 308
-+    if-ge v0, v11, :cond_db
-+
-+    invoke-virtual {v2}, Landroid/view/View;->isAttachedToWindow()Z
-+
-+    move-result v3
-+
-+    if-eqz v3, :cond_db
-+
-+    .line 309
-+    iget-object v3, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->settingsRetries:Ljava/util/Map;
-+
-+    add-int/lit8 v4, v0, 0x1
-+
-+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-+
-+    move-result-object v4
-+
-+    invoke-interface {v3, v2, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-+
-+    .line 310
-+    new-instance v3, Ljava/lang/ref/WeakReference;
-+
-+    invoke-direct {v3, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-+
-+    .line 311
-+    iget-object v4, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->main:Landroid/os/Handler;
-+
-+    new-instance v5, Ldev/denver/dressroomadvanced/NativeClockRuntime$9;
-+
-+    invoke-direct {v5, v1, v3}, Ldev/denver/dressroomadvanced/NativeClockRuntime$9;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
-+
-+    .line 316
-+    invoke-static {v0, v12}, Ljava/lang/Math;->min(II)I
-+
-+    move-result v0
-+
-+    shl-long v6, v13, v0
-+
-+    invoke-static {v9, v10, v6, v7}, Ljava/lang/Math;->min(JJ)J
-+
-+    move-result-wide v6
-+
-+    .line 311
-+    invoke-virtual {v4, v5, v6, v7}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-+
-+    .line 318
-+    :cond_db
++    .line 314
 +    return-void
 +
-+    .line 320
-+    :cond_dc
-+    invoke-interface {v0, v2, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    .line 316
++    :cond_a2
++    invoke-interface {v0, v2, v13}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 321
-+    invoke-static {v4}, Ldev/denver/dressroomadvanced/FontAxisSettings;->nativeStretch(Landroid/os/Bundle;)Z
++    .line 317
++    invoke-static {v13}, Ldev/denver/dressroomadvanced/FontAxisSettings;->nativeStretch(Landroid/os/Bundle;)Z
 +
 +    move-result v0
-+    :try_end_e3
-+    .catch Ljava/lang/Exception; {:try_start_78 .. :try_end_e3} :catch_2bb
++    :try_end_a9
++    .catch Ljava/lang/Exception; {:try_start_77 .. :try_end_a9} :catch_280
 +
-+    const-string v5, "depthEnabled"
++    const-string v14, "depthEnabled"
 +
-+    if-eqz v0, :cond_19f
++    if-eqz v0, :cond_166
 +
-+    :try_start_e7
++    :try_start_ad
 +    const-string v0, "manual"
 +
-+    .line 322
-+    invoke-virtual {v4, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++    .line 318
++    invoke-virtual {v13, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 +
 +    move-result v0
 +
-+    if-nez v0, :cond_fa
++    if-nez v0, :cond_c0
 +
-+    invoke-virtual {v4, v5}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v13, v14}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_f6
++    if-eqz v0, :cond_bc
 +
-+    goto :goto_fa
++    goto :goto_c0
 +
-+    :cond_f6
-+    move-wide/from16 v17, v13
++    :cond_bc
++    const-wide/16 v15, 0xfa
 +
-+    goto/16 :goto_1a1
++    goto/16 :goto_168
 +
-+    :cond_fa
-+    :goto_fa
++    :cond_c0
++    :goto_c0
 +    const-string v0, "manualHeights"
 +
-+    .line 323
-+    invoke-virtual {v4, v0}, Landroid/os/Bundle;->getFloatArray(Ljava/lang/String;)[F
++    .line 319
++    invoke-virtual {v13, v0}, Landroid/os/Bundle;->getFloatArray(Ljava/lang/String;)[F
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_19c
++    if-eqz v0, :cond_163
 +
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->restoringFont:Ljava/util/Set;
 +
-+    .line 324
++    .line 320
 +    invoke-interface {v0, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 +
 +    move-result v0
-+    :try_end_108
-+    .catch Ljava/lang/Exception; {:try_start_e7 .. :try_end_108} :catch_2bb
++    :try_end_ce
++    .catch Ljava/lang/Exception; {:try_start_ad .. :try_end_ce} :catch_280
 +
-+    if-eqz v0, :cond_199
++    if-eqz v0, :cond_160
 +
-+    .line 326
-+    :try_start_10a
++    .line 322
++    :try_start_d0
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
 +    move-result-object v0
@@ -111646,52 +111609,52 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 327
-+    if-eqz v0, :cond_130
++    .line 323
++    if-eqz v0, :cond_f6
 +
-+    .line 328
++    .line 324
 +    nop
 +
-+    .line 329
-+    invoke-static {v4, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->savedHeights(Landroid/os/Bundle;Ljava/lang/Object;)Ljava/util/List;
++    .line 325
++    invoke-static {v13, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->savedHeights(Landroid/os/Bundle;Ljava/lang/Object;)Ljava/util/List;
 +
-+    move-result-object v6
++    move-result-object v4
 +
-+    .line 330
-+    invoke-static {v0, v6}, Ldev/denver/dressroomadvanced/SavedStretch;->font(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
++    .line 326
++    invoke-static {v0, v4}, Ldev/denver/dressroomadvanced/SavedStretch;->font(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
 +
-+    move-result-object v6
++    move-result-object v4
 +
-+    .line 331
-+    if-eq v6, v0, :cond_128
++    .line 327
++    if-eq v4, v0, :cond_ee
 +
 +    const-string v0, "setFontType"
 +
-+    filled-new-array {v6}, [Ljava/lang/Object;
++    filled-new-array {v4}, [Ljava/lang/Object;
 +
-+    move-result-object v6
++    move-result-object v4
 +
-+    invoke-static {v2, v0, v6}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-static {v2, v0, v4}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 332
-+    :cond_128
++    .line 328
++    :cond_ee
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->fontRetries:Ljava/util/Map;
 +
 +    invoke-interface {v0, v2}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 333
-+    move-wide/from16 v17, v13
++    .line 329
++    const-wide/16 v15, 0xfa
 +
-+    goto :goto_17b
++    goto :goto_142
 +
-+    :cond_130
++    :cond_f6
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->fontRetries:Ljava/util/Map;
 +
-+    invoke-static {v15}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 +
-+    move-result-object v6
++    move-result-object v4
 +
-+    invoke-interface {v0, v2, v6}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-interface {v0, v2, v4}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    move-result-object v0
 +
@@ -111701,22 +111664,24 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v0
 +
-+    if-ge v0, v12, :cond_179
++    const/4 v4, 0x4
++
++    if-ge v0, v4, :cond_140
 +
 +    invoke-virtual {v2}, Landroid/view/View;->isAttachedToWindow()Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_179
++    if-eqz v0, :cond_140
 +
-+    .line 334
++    .line 330
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->fontRetries:Ljava/util/Map;
 +
-+    invoke-static {v15}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 +
-+    move-result-object v6
++    move-result-object v4
 +
-+    invoke-interface {v0, v2, v6}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-interface {v0, v2, v4}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    move-result-object v0
 +
@@ -111726,151 +111691,151 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v0
 +
-+    .line 335
-+    iget-object v6, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->fontRetries:Ljava/util/Map;
++    .line 331
++    iget-object v4, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->fontRetries:Ljava/util/Map;
 +
-+    add-int/lit8 v7, v0, 0x1
++    add-int/lit8 v5, v0, 0x1
 +
-+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 +
-+    move-result-object v7
++    move-result-object v5
 +
-+    invoke-interface {v6, v2, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-interface {v4, v2, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 336
-+    new-instance v6, Ljava/lang/ref/WeakReference;
++    .line 332
++    new-instance v4, Ljava/lang/ref/WeakReference;
 +
-+    invoke-direct {v6, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-+
-+    .line 337
-+    iget-object v7, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->main:Landroid/os/Handler;
-+    :try_end_16a
-+    .catch Ljava/lang/Exception; {:try_start_10a .. :try_end_16a} :catch_182
-+    .catchall {:try_start_10a .. :try_end_16a} :catchall_17e
-+
-+    move-wide/from16 v17, v13
-+
-+    :try_start_16c
-+    new-instance v13, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;
-+
-+    invoke-direct {v13, v1, v6}, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
-+
-+    shl-long v9, v17, v0
-+
-+    invoke-virtual {v7, v13, v9, v10}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-+    :try_end_176
-+    .catch Ljava/lang/Exception; {:try_start_16c .. :try_end_176} :catch_177
-+    .catchall {:try_start_16c .. :try_end_176} :catchall_192
-+
-+    goto :goto_17b
-+
-+    .line 344
-+    :catch_177
-+    move-exception v0
-+
-+    goto :goto_185
++    invoke-direct {v4, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 +
 +    .line 333
-+    :cond_179
-+    move-wide/from16 v17, v13
++    iget-object v5, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->main:Landroid/os/Handler;
 +
-+    .line 347
-+    :goto_17b
-+    :try_start_17b
-+    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->restoringFont:Ljava/util/Set;
-+    :try_end_17d
-+    .catch Ljava/lang/Exception; {:try_start_17b .. :try_end_17d} :catch_2b9
++    new-instance v6, Ldev/denver/dressroomadvanced/NativeClockRuntime$9;
 +
-+    goto :goto_18e
++    invoke-direct {v6, v1, v4}, Ldev/denver/dressroomadvanced/NativeClockRuntime$9;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
++    :try_end_136
++    .catch Ljava/lang/Exception; {:try_start_d0 .. :try_end_136} :catch_149
++    .catchall {:try_start_d0 .. :try_end_136} :catchall_145
 +
-+    :catchall_17e
++    const-wide/16 v15, 0xfa
++
++    shl-long v9, v15, v0
++
++    :try_start_13a
++    invoke-virtual {v5, v6, v9, v10}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    :try_end_13d
++    .catch Ljava/lang/Exception; {:try_start_13a .. :try_end_13d} :catch_13e
++    .catchall {:try_start_13a .. :try_end_13d} :catchall_159
++
++    goto :goto_142
++
++    .line 340
++    :catch_13e
 +    move-exception v0
 +
-+    move-wide/from16 v17, v13
++    goto :goto_14c
 +
-+    goto :goto_193
++    .line 329
++    :cond_140
++    const-wide/16 v15, 0xfa
 +
-+    .line 344
-+    :catch_182
++    .line 343
++    :goto_142
++    :try_start_142
++    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->restoringFont:Ljava/util/Set;
++    :try_end_144
++    .catch Ljava/lang/Exception; {:try_start_142 .. :try_end_144} :catch_27e
++
++    goto :goto_155
++
++    :catchall_145
 +    move-exception v0
 +
-+    move-wide/from16 v17, v13
++    const-wide/16 v15, 0xfa
 +
-+    .line 345
-+    :goto_185
-+    :try_start_185
-+    iget-object v6, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->module:Ldev/denver/dressroomadvanced/DressroomModule;
++    goto :goto_15a
 +
-+    const-string v7, "Saved runtime stretch restore unavailable"
++    .line 340
++    :catch_149
++    move-exception v0
 +
-+    invoke-virtual {v6, v7, v0}, Ldev/denver/dressroomadvanced/DressroomModule;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
-+    :try_end_18c
-+    .catchall {:try_start_185 .. :try_end_18c} :catchall_192
++    const-wide/16 v15, 0xfa
 +
-+    .line 347
-+    :try_start_18c
++    .line 341
++    :goto_14c
++    :try_start_14c
++    iget-object v4, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->module:Ldev/denver/dressroomadvanced/DressroomModule;
++
++    const-string v5, "Saved runtime stretch restore unavailable"
++
++    invoke-virtual {v4, v5, v0}, Ldev/denver/dressroomadvanced/DressroomModule;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
++    :try_end_153
++    .catchall {:try_start_14c .. :try_end_153} :catchall_159
++
++    .line 343
++    :try_start_153
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->restoringFont:Ljava/util/Set;
 +
-+    :goto_18e
++    :goto_155
 +    invoke-interface {v0, v2}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 +
-+    .line 348
-+    goto :goto_1a1
++    .line 344
++    goto :goto_168
 +
-+    .line 347
-+    :catchall_192
++    .line 343
++    :catchall_159
 +    move-exception v0
 +
-+    :goto_193
++    :goto_15a
 +    iget-object v3, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->restoringFont:Ljava/util/Set;
 +
 +    invoke-interface {v3, v2}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 +
-+    .line 348
++    .line 344
 +    throw v0
 +
-+    .line 324
-+    :cond_199
-+    move-wide/from16 v17, v13
++    .line 320
++    :cond_160
++    const-wide/16 v15, 0xfa
 +
-+    goto :goto_1a1
++    goto :goto_168
 +
-+    .line 323
-+    :cond_19c
-+    move-wide/from16 v17, v13
++    .line 319
++    :cond_163
++    const-wide/16 v15, 0xfa
 +
-+    goto :goto_1a1
++    goto :goto_168
 +
-+    .line 321
-+    :cond_19f
-+    move-wide/from16 v17, v13
++    .line 317
++    :cond_166
++    const-wide/16 v15, 0xfa
 +
-+    .line 350
-+    :goto_1a1
++    .line 346
++    :goto_168
 +    const-string v0, "liquidGlassClock"
 +
 +    invoke-virtual {v2}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
-+    move-result-object v6
++    move-result-object v4
 +
-+    invoke-static {v6}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->readGlobalLiquidGlass(Landroid/content/Context;)Z
++    invoke-static {v4}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->readGlobalLiquidGlass(Landroid/content/Context;)Z
 +
-+    move-result v6
++    move-result v4
 +
-+    invoke-virtual {v4, v0, v6}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-virtual {v13, v0, v4}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
 +
 +    move-result v9
 +
-+    .line 351
++    .line 347
 +    sput-boolean v9, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidGlassClockEnabled:Z
-+    :try_end_1b1
-+    .catch Ljava/lang/Exception; {:try_start_18c .. :try_end_1b1} :catch_2b9
++    :try_end_178
++    .catch Ljava/lang/Exception; {:try_start_153 .. :try_end_178} :catch_27e
 +
-+    .line 352
++    .line 348
 +    nop
 +
-+    .line 354
-+    :try_start_1b2
++    .line 350
++    :try_start_179
 +    const-string v0, "getCategory"
 +
 +    invoke-static {v2, v0}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -111881,83 +111846,83 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 355
-+    const-string v6, "LOCK_SCREEN"
++    .line 351
++    const-string v4, "LOCK_SCREEN"
 +
-+    invoke-virtual {v6, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    move-result v6
-+    :try_end_1c2
-+    .catch Ljava/lang/Exception; {:try_start_1b2 .. :try_end_1c2} :catch_21e
++    move-result v4
++    :try_end_189
++    .catch Ljava/lang/Exception; {:try_start_179 .. :try_end_189} :catch_1e5
 +
-+    .line 356
-+    if-eqz v6, :cond_21c
++    .line 352
++    if-eqz v4, :cond_1e3
 +
-+    .line 358
-+    :try_start_1c4
++    .line 354
++    :try_start_18b
 +    const-string v0, "clockScale"
 +
-+    const/high16 v7, 0x7fc00000    # Float.NaN
++    const/high16 v5, 0x7fc00000    # Float.NaN
 +
-+    invoke-virtual {v4, v0, v7}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;F)F
++    invoke-virtual {v13, v0, v5}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;F)F
 +
 +    move-result v0
 +
-+    .line 359
++    .line 355
 +    invoke-static {v0}, Ljava/lang/Float;->isFinite(F)Z
 +
-+    move-result v7
-+    :try_end_1d0
-+    .catch Ljava/lang/Exception; {:try_start_1c4 .. :try_end_1d0} :catch_21a
++    move-result v5
++    :try_end_197
++    .catch Ljava/lang/Exception; {:try_start_18b .. :try_end_197} :catch_1e1
 +
-+    if-eqz v7, :cond_209
++    if-eqz v5, :cond_1d0
 +
-+    const/high16 v7, 0x3f000000    # 0.5f
++    const/high16 v5, 0x3f000000    # 0.5f
 +
-+    cmpl-float v7, v0, v7
++    cmpl-float v5, v0, v5
 +
-+    if-ltz v7, :cond_209
++    if-ltz v5, :cond_1d0
 +
-+    const/high16 v7, 0x40200000    # 2.5f
++    const/high16 v5, 0x40200000    # 2.5f
 +
-+    cmpg-float v7, v0, v7
++    cmpg-float v5, v0, v5
 +
-+    if-gtz v7, :cond_209
++    if-gtz v5, :cond_1d0
 +
-+    .line 361
-+    :try_start_1de
++    .line 357
++    :try_start_1a5
 +    invoke-static {v2, v3}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
-+    move-result-object v7
++    move-result-object v5
 +
-+    check-cast v7, Ljava/lang/Number;
++    check-cast v5, Ljava/lang/Number;
 +
-+    invoke-virtual {v7}, Ljava/lang/Number;->floatValue()F
++    invoke-virtual {v5}, Ljava/lang/Number;->floatValue()F
 +
-+    move-result v7
++    move-result v5
 +
-+    .line 362
-+    invoke-static {v7}, Ljava/lang/Float;->isFinite(F)Z
++    .line 358
++    invoke-static {v5}, Ljava/lang/Float;->isFinite(F)Z
 +
-+    move-result v10
++    move-result v6
 +
-+    if-eqz v10, :cond_1fa
++    if-eqz v6, :cond_1c1
 +
-+    sub-float/2addr v7, v0
++    sub-float/2addr v5, v0
 +
-+    invoke-static {v7}, Ljava/lang/Math;->abs(F)F
++    invoke-static {v5}, Ljava/lang/Math;->abs(F)F
 +
-+    move-result v7
++    move-result v5
 +
-+    const v10, 0x3c23d70a    # 0.01f
++    const v6, 0x3c23d70a    # 0.01f
 +
-+    cmpl-float v7, v7, v10
++    cmpl-float v5, v5, v6
 +
-+    if-lez v7, :cond_207
++    if-lez v5, :cond_1ce
 +
-+    .line 363
-+    :cond_1fa
-+    const-string v7, "setScale"
++    .line 359
++    :cond_1c1
++    const-string v5, "setScale"
 +
 +    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 +
@@ -111967,66 +111932,66 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    invoke-static {v2, v7, v0}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-+    :try_end_207
-+    .catch Ljava/lang/Exception; {:try_start_1de .. :try_end_207} :catch_208
++    invoke-static {v2, v5, v0}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_1ce
++    .catch Ljava/lang/Exception; {:try_start_1a5 .. :try_end_1ce} :catch_1cf
 +
-+    .line 366
-+    :cond_207
-+    goto :goto_209
++    .line 362
++    :cond_1ce
++    goto :goto_1d0
 +
-+    .line 365
-+    :catch_208
++    .line 361
++    :catch_1cf
 +    move-exception v0
 +
-+    .line 368
-+    :cond_209
-+    :goto_209
-+    :try_start_209
++    .line 364
++    :cond_1d0
++    :goto_1d0
++    :try_start_1d0
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->transformListeners:Ljava/util/Set;
 +
 +    invoke-interface {v0, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_21c
++    if-eqz v0, :cond_1e3
 +
-+    .line 369
-+    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;
++    .line 365
++    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;
 +
-+    invoke-direct {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;)V
++    invoke-direct {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime$10;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;)V
 +
 +    invoke-virtual {v2, v0}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
-+    :try_end_219
-+    .catch Ljava/lang/Exception; {:try_start_209 .. :try_end_219} :catch_21a
++    :try_end_1e0
++    .catch Ljava/lang/Exception; {:try_start_1d0 .. :try_end_1e0} :catch_1e1
 +
-+    goto :goto_21c
++    goto :goto_1e3
 +
-+    .line 382
-+    :catch_21a
++    .line 378
++    :catch_1e1
 +    move-exception v0
 +
-+    goto :goto_220
++    goto :goto_1e7
 +
-+    .line 383
-+    :cond_21c
-+    :goto_21c
-+    move v0, v6
++    .line 379
++    :cond_1e3
++    :goto_1e3
++    move v0, v4
 +
-+    goto :goto_221
++    goto :goto_1e8
 +
-+    .line 382
-+    :catch_21e
++    .line 378
++    :catch_1e5
 +    move-exception v0
 +
-+    move v6, v15
++    move v4, v11
 +
-+    :goto_220
-+    move v0, v6
++    :goto_1e7
++    move v0, v4
 +
-+    .line 384
-+    :goto_221
-+    :try_start_221
++    .line 380
++    :goto_1e8
++    :try_start_1e8
 +    invoke-static {v2, v3}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v3
@@ -112037,159 +112002,155 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v3
 +
-+    .line 385
++    .line 381
 +    invoke-static {v3}, Ljava/lang/Float;->isFinite(F)Z
 +
-+    move-result v6
++    move-result v4
 +
-+    if-eqz v6, :cond_236
++    if-eqz v4, :cond_1fd
 +
-+    const/4 v6, 0x0
++    const/4 v4, 0x0
 +
-+    cmpg-float v6, v3, v6
++    cmpg-float v4, v3, v4
 +
-+    if-gtz v6, :cond_238
++    if-gtz v4, :cond_1ff
 +
-+    :cond_236
++    :cond_1fd
 +    const/high16 v3, 0x3f800000    # 1.0f
 +
-+    .line 386
-+    :cond_238
-+    const-string v6, "enabled"
++    .line 382
++    :cond_1ff
++    const-string v4, "enabled"
 +
-+    .line 388
-+    invoke-virtual {v4, v6}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++    .line 384
++    invoke-virtual {v13, v4}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++
++    move-result v4
++
++    const-string v5, "radius"
++
++    .line 385
++    invoke-virtual {v13, v5}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;)F
++
++    move-result v5
++
++    div-float/2addr v5, v3
++
++    const-string v6, "dx"
++
++    .line 386
++    invoke-virtual {v13, v6}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;)F
 +
 +    move-result v6
 +
-+    const-string v7, "radius"
++    div-float/2addr v6, v3
 +
-+    .line 389
-+    invoke-virtual {v4, v7}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;)F
++    const-string v7, "dy"
++
++    .line 387
++    invoke-virtual {v13, v7}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;)F
 +
 +    move-result v7
 +
 +    div-float/2addr v7, v3
 +
-+    const-string v10, "dx"
-+
-+    .line 390
-+    invoke-virtual {v4, v10}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;)F
-+
-+    move-result v10
-+
-+    div-float/2addr v10, v3
-+
-+    const-string v13, "dy"
-+
-+    .line 391
-+    invoke-virtual {v4, v13}, Landroid/os/Bundle;->getFloat(Ljava/lang/String;)F
-+
-+    move-result v13
-+
-+    div-float/2addr v13, v3
-+
 +    const-string v3, "color"
 +
-+    .line 392
-+    invoke-virtual {v4, v3}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
++    .line 388
++    invoke-virtual {v13, v3}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
 +    move-result v3
 +
-+    .line 386
-+    move/from16 v19, v7
++    .line 382
++    move/from16 v17, v7
 +
 +    move v7, v3
 +
-+    move v3, v6
++    move v3, v4
 +
-+    move v6, v13
++    move v4, v5
 +
-+    move-object v13, v5
++    move v5, v6
 +
-+    move v5, v10
-+
-+    move-object v10, v4
-+
-+    move/from16 v4, v19
++    move/from16 v6, v17
 +
 +    invoke-static/range {v2 .. v7}, Ldev/denver/dressroomadvanced/ShadowEffects;->apply(Landroid/view/View;ZFFFI)V
 +
-+    .line 393
-+    if-eqz v0, :cond_26e
++    .line 389
++    if-eqz v0, :cond_233
 +
-+    if-eqz v9, :cond_26e
++    if-eqz v9, :cond_233
 +
-+    .line 394
-+    invoke-static {v2}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->applyLockscreenLiquidClock(Landroid/view/View;)V
++    .line 390
++    invoke-static {v2, v12}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->previewLiquidClock(Landroid/view/View;Z)V
 +
-+    goto :goto_271
++    goto :goto_236
 +
-+    .line 396
-+    :cond_26e
++    .line 392
++    :cond_233
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clearLockscreenLiquidClock(Landroid/view/View;)V
 +
-+    .line 398
-+    :goto_271
++    .line 394
++    :goto_236
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/DepthBinding;->provider(Ljava/lang/Object;)Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_28f
++    if-eqz v0, :cond_254
++
++    .line 395
++    nop
++
++    .line 397
++    invoke-virtual {v13, v14}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++
++    move-result v0
++
++    .line 398
++    invoke-virtual {v13, v8}, Landroid/os/Bundle;->getByteArray(Ljava/lang/String;)[B
++
++    move-result-object v3
++
++    .line 395
++    invoke-static {v2, v0, v3}, Ldev/denver/dressroomadvanced/DepthEffects;->apply(Landroid/view/View;Z[B)V
 +
 +    .line 399
 +    nop
 +
 +    .line 401
-+    invoke-virtual {v10, v13}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v13, v14}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 +
 +    move-result v0
 +
 +    .line 402
-+    invoke-virtual {v10, v8}, Landroid/os/Bundle;->getByteArray(Ljava/lang/String;)[B
++    invoke-virtual {v13, v8}, Landroid/os/Bundle;->getByteArray(Ljava/lang/String;)[B
 +
 +    move-result-object v3
 +
 +    .line 399
-+    invoke-static {v2, v0, v3}, Ldev/denver/dressroomadvanced/DepthEffects;->apply(Landroid/view/View;Z[B)V
-+
-+    .line 403
-+    nop
-+
-+    .line 405
-+    invoke-virtual {v10, v13}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
-+
-+    move-result v0
-+
-+    .line 406
-+    invoke-virtual {v10, v8}, Landroid/os/Bundle;->getByteArray(Ljava/lang/String;)[B
-+
-+    move-result-object v3
-+
-+    .line 403
 +    invoke-static {v2, v0, v3}, Ldev/denver/dressroomadvanced/DepthEffects;->applyDigits(Landroid/view/View;Z[B)V
 +
-+    .line 408
-+    :cond_28f
++    .line 404
++    :cond_254
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->effects:Ljava/util/Set;
 +
 +    invoke-interface {v0, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 +
-+    .line 409
++    .line 405
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
 +    move-result-object v0
 +
 +    invoke-virtual {v0, v2}, Ldev/denver/dressroomadvanced/ClockBinding;->refreshAppearance(Ljava/lang/Object;)V
 +
-+    .line 410
-+    invoke-static {v2, v10}, Ldev/denver/dressroomadvanced/VariableFonts;->needsRefresh(Landroid/view/View;Landroid/os/Bundle;)Z
++    .line 406
++    invoke-static {v2, v13}, Ldev/denver/dressroomadvanced/VariableFonts;->needsRefresh(Landroid/view/View;Landroid/os/Bundle;)Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_2b5
++    if-eqz v0, :cond_27a
 +
-+    .line 411
++    .line 407
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
 +    move-result-object v0
@@ -112198,60 +112159,58 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 412
-+    if-eqz v0, :cond_2b5
++    .line 408
++    if-eqz v0, :cond_27a
 +
-+    .line 413
++    .line 409
 +    invoke-static {v2}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
 +    move-result-object v3
 +
 +    invoke-virtual {v3, v2, v0}, Ldev/denver/dressroomadvanced/ClockBinding;->render(Ljava/lang/Object;Ljava/lang/Object;)V
 +
-+    .line 414
++    .line 410
 +    invoke-virtual {v2}, Landroid/view/View;->requestLayout()V
 +
-+    .line 417
-+    :cond_2b5
++    .line 413
++    :cond_27a
 +    invoke-virtual {v2}, Landroid/view/View;->invalidate()V
-+    :try_end_2b8
-+    .catch Ljava/lang/Exception; {:try_start_221 .. :try_end_2b8} :catch_2b9
++    :try_end_27d
++    .catch Ljava/lang/Exception; {:try_start_1e8 .. :try_end_27d} :catch_27e
 +
-+    .line 431
-+    goto :goto_30b
++    .line 427
++    goto :goto_2cb
 +
-+    .line 418
-+    :catch_2b9
++    .line 414
++    :catch_27e
 +    move-exception v0
 +
-+    goto :goto_2c4
++    goto :goto_287
 +
-+    :catch_2bb
++    :catch_280
 +    move-exception v0
 +
-+    move-wide/from16 v17, v13
++    goto/16 :goto_1a
 +
-+    goto :goto_2c4
-+
-+    :catch_2bf
++    :catch_283
 +    move-exception v0
 +
-+    move-wide/from16 v17, v13
++    const-wide/16 v15, 0xfa
 +
-+    move/from16 v16, v15
++    move v12, v11
 +
-+    .line 419
-+    :goto_2c4
++    .line 415
++    :goto_287
 +    iget-object v3, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->module:Ldev/denver/dressroomadvanced/DressroomModule;
 +
 +    const-string v4, "Runtime settings apply deferred"
 +
 +    invoke-virtual {v3, v4, v0}, Ldev/denver/dressroomadvanced/DressroomModule;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 +
-+    .line 420
++    .line 416
 +    iget-object v0, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->settingsRetries:Ljava/util/Map;
 +
-+    invoke-static {v15}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 +
 +    move-result-object v3
 +
@@ -112265,18 +112224,20 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v0
 +
-+    .line 421
-+    if-nez v16, :cond_30b
++    .line 417
++    if-nez v12, :cond_2cb
 +
-+    if-ge v0, v11, :cond_30b
++    const/4 v3, 0x3
++
++    if-ge v0, v3, :cond_2cb
 +
 +    invoke-virtual {v2}, Landroid/view/View;->isAttachedToWindow()Z
 +
 +    move-result v3
 +
-+    if-eqz v3, :cond_30b
++    if-eqz v3, :cond_2cb
 +
-+    .line 422
++    .line 418
 +    iget-object v3, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->settingsRetries:Ljava/util/Map;
 +
 +    add-int/lit8 v4, v0, 0x1
@@ -112287,44 +112248,40 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-interface {v3, v2, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 423
++    .line 419
 +    new-instance v3, Ljava/lang/ref/WeakReference;
 +
 +    invoke-direct {v3, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 +
-+    .line 424
++    .line 420
 +    iget-object v2, v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->main:Landroid/os/Handler;
 +
-+    new-instance v4, Ldev/denver/dressroomadvanced/NativeClockRuntime$12;
++    new-instance v4, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;
 +
-+    invoke-direct {v4, v1, v3}, Ldev/denver/dressroomadvanced/NativeClockRuntime$12;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
++    invoke-direct {v4, v1, v3}, Ldev/denver/dressroomadvanced/NativeClockRuntime$11;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
 +
-+    .line 429
-+    invoke-static {v0, v12}, Ljava/lang/Math;->min(II)I
++    shl-long v0, v15, v0
 +
-+    move-result v0
-+
-+    shl-long v0, v17, v0
-+
-+    const-wide/16 v5, 0xfa0
++    .line 425
++    const-wide/16 v5, 0x5dc
 +
 +    invoke-static {v5, v6, v0, v1}, Ljava/lang/Math;->min(JJ)J
 +
 +    move-result-wide v0
 +
-+    .line 424
++    .line 420
 +    invoke-virtual {v2, v4, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
-+    .line 432
-+    :cond_30b
-+    :goto_30b
++    .line 428
++    :cond_2cb
++    :goto_2cb
 +    return-void
 +.end method
 +
 +.method private applyBlur(Landroid/view/View;)V
 +    .registers 3
 +
-+    .line 179
++    .line 185
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
 +    move-result-object v0
@@ -112335,7 +112292,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/BlurEffects;->apply(Landroid/view/View;)V
 +
-+    .line 180
++    .line 186
 +    :cond_b
 +    return-void
 +.end method
@@ -112343,12 +112300,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private static applyClockTransform(Landroid/view/View;FF)V
 +    .registers 5
 +
-+    .line 511
++    .line 571
 +    if-nez p0, :cond_3
 +
 +    return-void
 +
-+    .line 512
++    .line 572
 +    :cond_3
 +    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 +
@@ -112368,13 +112325,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {p0, v0}, Landroid/view/View;->setPivotX(F)V
 +
-+    .line 513
++    .line 573
 +    :cond_14
 +    const/4 v0, 0x0
 +
 +    invoke-virtual {p0, v0}, Landroid/view/View;->setPivotY(F)V
 +
-+    .line 514
++    .line 574
 +    invoke-virtual {p0}, Landroid/view/View;->getScaleX()F
 +
 +    move-result v0
@@ -112393,7 +112350,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {p0, p1}, Landroid/view/View;->setScaleX(F)V
 +
-+    .line 515
++    .line 575
 +    :cond_2b
 +    invoke-virtual {p0}, Landroid/view/View;->getScaleY()F
 +
@@ -112411,7 +112368,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {p0, p2}, Landroid/view/View;->setScaleY(F)V
 +
-+    .line 516
++    .line 576
 +    :cond_3b
 +    const v0, 0x3f8147ae    # 1.01f
 +
@@ -112423,13 +112380,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-lez p1, :cond_62
 +
-+    .line 517
++    .line 577
 +    :cond_46
 +    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 +
 +    move-result-object p0
 +
-+    .line 518
++    .line 578
 +    const/4 p1, 0x0
 +
 +    move p2, p1
@@ -112445,23 +112402,23 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast p0, Landroid/view/ViewGroup;
 +
-+    .line 519
++    .line 579
 +    invoke-virtual {p0, p1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 +
-+    .line 520
++    .line 580
 +    invoke-virtual {p0, p1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 +
-+    .line 521
++    .line 581
 +    invoke-virtual {p0}, Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;
 +
 +    move-result-object p0
 +
-+    .line 518
++    .line 578
 +    add-int/lit8 p2, p2, 0x1
 +
 +    goto :goto_4c
 +
-+    .line 524
++    .line 584
 +    :cond_62
 +    return-void
 +.end method
@@ -112469,119 +112426,159 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method static applyLockscreenLiquidClock(Landroid/view/View;)V
 +    .registers 7
 +
-+    .line 489
++    .line 539
 +    if-nez p0, :cond_3
 +
 +    return-void
 +
-+    .line 491
++    .line 541
 +    :cond_3
 +    :try_start_3
 +    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 +
 +    move-result v0
 +
-+    if-lez v0, :cond_4c
++    if-lez v0, :cond_67
 +
 +    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 +
 +    move-result v0
 +
-+    if-lez v0, :cond_4c
++    if-lez v0, :cond_67
 +
-+    .line 492
-+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
-+
-+    move-result v0
-+
-+    .line 493
-+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
-+
-+    move-result v1
-+
-+    .line 494
-+    sget-object v2, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockDims:Ljava/util/Map;
-+
-+    invoke-interface {v2, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-+
-+    move-result-object v2
-+
-+    check-cast v2, [I
-+
-+    .line 495
-+    if-eqz v2, :cond_2c
-+
-+    const/4 v3, 0x0
-+
-+    aget v3, v2, v3
-+
-+    if-ne v3, v0, :cond_2c
-+
-+    const/4 v3, 0x1
-+
-+    aget v2, v2, v3
-+
-+    if-ne v2, v1, :cond_2c
-+
-+    .line 496
-+    return-void
-+
-+    .line 498
-+    :cond_2c
-+    new-instance v2, Landroid/graphics/RuntimeShader;
-+
-+    const-string v3, "uniform shader content;\nuniform float2 resolution;\nhalf4 main(float2 p) {\n    half4 c = content.eval(p);\n    if (c.a <= 0.005) return half4(0.0);\n    float stepPx = clamp(min(resolution.x, resolution.y) * 0.018, 2.2, 5.8);\n    float aL = content.eval(p + float2(-stepPx, 0.0)).a;\n    float aR = content.eval(p + float2(stepPx, 0.0)).a;\n    float aU = content.eval(p + float2(0.0, -stepPx)).a;\n    float aD = content.eval(p + float2(0.0, stepPx)).a;\n    float aUL = content.eval(p + float2(-stepPx, -stepPx) * 0.72).a;\n    float aDR = content.eval(p + float2(stepPx, stepPx) * 0.72).a;\n    float2 g = float2((aR - aL) + 0.5 * (aDR - aUL), (aD - aU) + 0.5 * (aDR - aUL));\n    float edge = clamp(length(g) * 1.15, 0.0, 1.0);\n    float3 n = normalize(float3(-g * 3.2, 1.0));\n    float3 lightTL = normalize(float3(-0.48, -0.74, 0.47));\n    float3 lightBR = normalize(float3(0.42, 0.65, 0.63));\n    float specTL = pow(max(dot(n, lightTL), 0.0), 7.5);\n    float specBR = pow(max(dot(n, lightBR), 0.0), 6.0);\n    float fresnel = pow(1.0 - clamp(n.z, 0.0, 1.0), 1.85);\n    float vGrad = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n    float sheenBand = smoothstep(0.62, 0.0, vGrad) * 0.22 + smoothstep(0.68, 1.0, vGrad) * 0.14;\n    float3 baseTint = mix(float3(0.92, 0.96, 1.0), float3(0.74, 0.86, 0.98), vGrad);\n    float3 glassCol = baseTint * (0.68 + sheenBand) + float3(0.55, 0.62, 0.70) * fresnel + float3(0.95, 0.98, 1.0) * specTL * (0.35 + 0.65 * edge) + float3(0.45, 0.62, 0.82) * specBR * edge;\n    glassCol = clamp(glassCol, 0.0, 1.0);\n    float glassAlpha = c.a * clamp(0.16 + 0.14 * sheenBand + 0.58 * edge + 0.28 * fresnel + 0.22 * specTL, 0.0, 0.94);\n    return half4(half3(glassCol * glassAlpha), half(glassAlpha));\n}\n"
-+
-+    invoke-direct {v2, v3}, Landroid/graphics/RuntimeShader;-><init>(Ljava/lang/String;)V
-+
-+    .line 500
-+    const-string v3, "resolution"
-+
-+    int-to-float v4, v0
-+
-+    int-to-float v5, v1
-+
-+    invoke-virtual {v2, v3, v4, v5}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;FF)V
-+
-+    .line 501
-+    const-string v3, "content"
-+
-+    .line 502
-+    invoke-static {v2, v3}, Landroid/graphics/RenderEffect;->createRuntimeShaderEffect(Landroid/graphics/RuntimeShader;Ljava/lang/String;)Landroid/graphics/RenderEffect;
-+
-+    move-result-object v2
-+
-+    .line 503
-+    invoke-static {p0, v2}, Ldev/denver/dressroomadvanced/ShadowEffects;->setLiquidEffect(Landroid/view/View;Landroid/graphics/RenderEffect;)V
-+
-+    .line 504
-+    sget-object v2, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockDims:Ljava/util/Map;
-+
-+    filled-new-array {v0, v1}, [I
++    .line 542
++    invoke-static {p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->resolveClockDigitsTarget(Landroid/view/View;)Landroid/view/View;
 +
 +    move-result-object v0
 +
-+    invoke-interface {v2, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-+    :try_end_4c
-+    .catchall {:try_start_3 .. :try_end_4c} :catchall_4d
++    .line 543
++    if-eq v0, p0, :cond_19
 +
-+    .line 507
-+    :cond_4c
-+    goto :goto_4e
++    .line 544
++    const/4 v1, 0x0
 +
-+    .line 506
-+    :catchall_4d
++    invoke-static {p0, v1}, Ldev/denver/dressroomadvanced/ShadowEffects;->setLiquidEffect(Landroid/view/View;Landroid/graphics/RenderEffect;)V
++
++    .line 546
++    :cond_19
++    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
++
++    move-result v1
++
++    .line 547
++    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
++
++    move-result v2
++
++    .line 548
++    if-lez v1, :cond_28
++
++    if-gtz v2, :cond_26
++
++    goto :goto_28
++
++    :cond_26
++    move-object p0, v0
++
++    goto :goto_31
++
++    .line 549
++    :cond_28
++    :goto_28
++    nop
++
++    .line 550
++    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
++
++    move-result v1
++
++    .line 551
++    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
++
++    move-result v2
++
++    .line 553
++    :goto_31
++    sget-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockCache:Ljava/util/Map;
++
++    invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;
++
++    .line 555
++    if-eqz v0, :cond_46
++
++    iget v3, v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;->w:I
++
++    if-ne v3, v1, :cond_46
++
++    iget v3, v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;->h:I
++
++    if-ne v3, v2, :cond_46
++
++    .line 556
++    iget-object v0, v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;->effect:Landroid/graphics/RenderEffect;
++
++    goto :goto_64
++
++    .line 558
++    :cond_46
++    new-instance v0, Landroid/graphics/RuntimeShader;
++
++    const-string v3, "uniform shader content;\nuniform float2 resolution;\nhalf4 main(float2 p) {\n    half4 c = content.eval(p);\n    if (c.a <= 0.005) return half4(0.0);\n    float r1 = clamp(min(resolution.x, resolution.y) * 0.014, 2.0, 4.5);\n    float r2 = r1 * 2.2;\n    float in1 = (content.eval(p + float2(-r1, 0.0)).a + content.eval(p + float2(r1, 0.0)).a\n               + content.eval(p + float2(0.0, -r1)).a + content.eval(p + float2(0.0, r1)).a) * 0.25;\n    float in2 = (content.eval(p + float2(-r2, -r2)).a + content.eval(p + float2(r2, -r2)).a\n               + content.eval(p + float2(-r2, r2)).a + content.eval(p + float2(r2, r2)).a) * 0.25;\n    float innerFrost = clamp(1.0 - (in1 * 0.55 + in2 * 0.45), 0.0, 1.0);\n    float v = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n    float botGlow = smoothstep(0.60, 1.0, v);\n    float topSheen = smoothstep(0.32, 0.0, v) * 0.14;\n    float3 bodyCol = mix(float3(0.76, 0.79, 0.83), float3(0.86, 0.92, 0.99), botGlow);\n    float3 frostCol = clamp(bodyCol + float3(topSheen + innerFrost * 0.16 + botGlow * 0.10), 0.0, 1.0);\n    float a = c.a * clamp(0.62 + 0.18 * innerFrost + 0.14 * botGlow, 0.0, 0.90);\n    return half4(half3(frostCol * a), half(a));\n}\n"
++
++    invoke-direct {v0, v3}, Landroid/graphics/RuntimeShader;-><init>(Ljava/lang/String;)V
++
++    .line 560
++    const-string v3, "resolution"
++
++    int-to-float v4, v1
++
++    int-to-float v5, v2
++
++    invoke-virtual {v0, v3, v4, v5}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;FF)V
++
++    .line 561
++    const-string v3, "content"
++
++    invoke-static {v0, v3}, Landroid/graphics/RenderEffect;->createRuntimeShaderEffect(Landroid/graphics/RuntimeShader;Ljava/lang/String;)Landroid/graphics/RenderEffect;
++
++    move-result-object v0
++
++    .line 562
++    sget-object v3, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockCache:Ljava/util/Map;
++
++    new-instance v4, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;
++
++    invoke-direct {v4, v1, v2, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$CachedLiquid;-><init>(IILandroid/graphics/RenderEffect;)V
++
++    invoke-interface {v3, p0, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    .line 564
++    :goto_64
++    invoke-static {p0, v0}, Ldev/denver/dressroomadvanced/ShadowEffects;->setLiquidEffect(Landroid/view/View;Landroid/graphics/RenderEffect;)V
++    :try_end_67
++    .catchall {:try_start_3 .. :try_end_67} :catchall_68
++
++    .line 567
++    :cond_67
++    goto :goto_69
++
++    .line 566
++    :catchall_68
 +    move-exception p0
 +
-+    .line 508
-+    :goto_4e
++    .line 568
++    :goto_69
 +    return-void
 +.end method
 +
 +.method public static attached(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 83
++    .line 89
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/DepthEffects;->isEditorClock(Landroid/view/View;)Z
 +
 +    move-result v0
@@ -112596,7 +112593,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-void
 +
-+    .line 84
++    .line 90
 +    :cond_e
 +    :try_start_e
 +    sget-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->INSTANCE:Ldev/denver/dressroomadvanced/NativeClockRuntime;
@@ -112619,7 +112616,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_24
 +    .catch Ljava/lang/Exception; {:try_start_e .. :try_end_24} :catch_25
 +
-+    .line 85
++    .line 91
 +    goto :goto_2b
 +
 +    :catch_25
@@ -112629,7 +112626,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static {v0, p0}, Ldev/denver/dressroomadvanced/DressroomModule;->note(Ljava/lang/String;Ljava/lang/Throwable;)V
 +
-+    .line 86
++    .line 92
 +    :goto_2b
 +    return-void
 +.end method
@@ -112637,7 +112634,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static blurBegin(Ljava/lang/Object;)V
 +    .registers 1
 +
-+    .line 173
++    .line 179
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/BlurEffects;->nativeBegin(Ljava/lang/Object;)V
 +
 +    return-void
@@ -112646,7 +112643,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static blurDefer(Ljava/lang/Object;IIZ)Z
 +    .registers 4
 +
-+    .line 172
++    .line 178
 +    invoke-static {p0, p1, p2, p3}, Ldev/denver/dressroomadvanced/BlurEffects;->defer(Ljava/lang/Object;IIZ)Z
 +
 +    move-result p0
@@ -112657,7 +112654,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static blurEnd()V
 +    .registers 0
 +
-+    .line 174
++    .line 180
 +    invoke-static {}, Ldev/denver/dressroomadvanced/BlurEffects;->nativeEnd()V
 +
 +    return-void
@@ -112666,7 +112663,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static blurForced(Landroid/view/View;)Z
 +    .registers 1
 +
-+    .line 169
++    .line 175
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/BlurEffects;->force(Landroid/view/View;)Z
 +
 +    move-result p0
@@ -112677,7 +112674,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static blurStable(Ljava/lang/Object;)Z
 +    .registers 1
 +
-+    .line 170
++    .line 176
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/BlurEffects;->stable(Ljava/lang/Object;)Z
 +
 +    move-result p0
@@ -112688,7 +112685,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static blurTone(Ljava/lang/Object;)Ljava/lang/Object;
 +    .registers 1
 +
-+    .line 171
++    .line 177
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/BlurEffects;->tone(Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    move-result-object p0
@@ -112699,7 +112696,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static changed(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 88
++    .line 94
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/DepthEffects;->isEditorClock(Landroid/view/View;)Z
 +
 +    move-result v0
@@ -112714,7 +112711,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-void
 +
-+    .line 89
++    .line 95
 +    :cond_e
 +    sget-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->INSTANCE:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
@@ -112726,51 +112723,76 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/DateEffects;->nativeChanged(Landroid/view/View;)V
 +
-+    .line 90
++    .line 96
 +    return-void
 +.end method
 +
 +.method static clearLockscreenLiquidClock(Landroid/view/View;)V
-+    .registers 2
++    .registers 3
 +
-+    .line 463
++    .line 506
 +    if-nez p0, :cond_3
 +
 +    return-void
 +
-+    .line 464
++    .line 507
 +    :cond_3
-+    sget-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockDims:Ljava/util/Map;
++    sget-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockCache:Ljava/util/Map;
 +
 +    invoke-interface {v0, p0}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 466
++    .line 508
++    invoke-static {p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->resolveClockDigitsTarget(Landroid/view/View;)Landroid/view/View;
++
++    move-result-object v0
++
++    .line 509
++    if-eqz v0, :cond_15
++
++    if-eq v0, p0, :cond_15
++
++    .line 510
++    sget-object v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidClockCache:Ljava/util/Map;
++
++    invoke-interface {v1, v0}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
++
++    .line 513
++    :cond_15
 +    nop
 +
-+    .line 467
-+    const/4 v0, 0x0
++    .line 514
++    const/4 v1, 0x0
 +
-+    :try_start_a
-+    invoke-static {p0, v0}, Ldev/denver/dressroomadvanced/ShadowEffects;->setLiquidEffect(Landroid/view/View;Landroid/graphics/RenderEffect;)V
-+    :try_end_d
-+    .catchall {:try_start_a .. :try_end_d} :catchall_e
++    :try_start_17
++    invoke-static {p0, v1}, Ldev/denver/dressroomadvanced/ShadowEffects;->setLiquidEffect(Landroid/view/View;Landroid/graphics/RenderEffect;)V
 +
-+    .line 470
-+    goto :goto_f
++    .line 515
++    if-eqz v0, :cond_21
 +
-+    .line 469
-+    :catchall_e
++    if-eq v0, p0, :cond_21
++
++    .line 516
++    invoke-static {v0, v1}, Ldev/denver/dressroomadvanced/ShadowEffects;->setLiquidEffect(Landroid/view/View;Landroid/graphics/RenderEffect;)V
++    :try_end_21
++    .catchall {:try_start_17 .. :try_end_21} :catchall_22
++
++    .line 520
++    :cond_21
++    goto :goto_23
++
++    .line 519
++    :catchall_22
 +    move-exception p0
 +
-+    .line 471
-+    :goto_f
++    .line 521
++    :goto_23
 +    return-void
 +.end method
 +
 +.method public static date(Landroid/view/View;)V
 +    .registers 1
 +
-+    .line 150
++    .line 156
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/DateEffects;->nativeChanged(Landroid/view/View;)V
 +
 +    return-void
@@ -112779,7 +112801,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static drawn(Landroid/view/View;)V
 +    .registers 1
 +
-+    .line 152
++    .line 158
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/ClockBlurSync;->drawn(Landroid/view/View;)V
 +
 +    return-void
@@ -112788,7 +112810,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static effect(Landroid/view/View;Landroid/graphics/RenderEffect;)V
 +    .registers 2
 +
-+    .line 151
++    .line 157
 +    invoke-static {p0, p1}, Ldev/denver/dressroomadvanced/ShadowEffects;->nativeEffect(Landroid/view/View;Landroid/graphics/RenderEffect;)Landroid/graphics/RenderEffect;
 +
 +    move-result-object p1
@@ -112798,35 +112820,125 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 +
++.method private static findByEntryName(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/view/View;
++    .registers 7
++
++    .line 485
++    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
++
++    move-result v0
++
++    .line 486
++    const/4 v1, 0x0
++
++    :goto_5
++    if-ge v1, v0, :cond_33
++
++    .line 487
++    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
++
++    move-result-object v2
++
++    .line 488
++    invoke-virtual {v2}, Landroid/view/View;->getId()I
++
++    move-result v3
++
++    .line 489
++    const/4 v4, -0x1
++
++    if-eq v3, v4, :cond_23
++
++    .line 491
++    :try_start_12
++    invoke-virtual {v2}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v4
++
++    invoke-virtual {v4, v3}, Landroid/content/res/Resources;->getResourceEntryName(I)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++    :try_end_1e
++    .catchall {:try_start_12 .. :try_end_1e} :catchall_22
++
++    if-eqz v3, :cond_21
++
++    .line 492
++    return-object v2
++
++    .line 495
++    :cond_21
++    goto :goto_23
++
++    .line 494
++    :catchall_22
++    move-exception v3
++
++    .line 497
++    :cond_23
++    :goto_23
++    instance-of v3, v2, Landroid/view/ViewGroup;
++
++    if-eqz v3, :cond_30
++
++    check-cast v2, Landroid/view/ViewGroup;
++
++    .line 498
++    invoke-static {v2, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->findByEntryName(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/view/View;
++
++    move-result-object v2
++
++    .line 499
++    if-eqz v2, :cond_30
++
++    return-object v2
++
++    .line 486
++    :cond_30
++    add-int/lit8 v1, v1, 0x1
++
++    goto :goto_5
++
++    .line 502
++    :cond_33
++    const/4 p0, 0x0
++
++    return-object p0
++.end method
++
 +.method private finishMediaReturn(Landroid/view/View;)V
 +    .registers 3
 +
-+    .line 274
++    .line 280
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->mediaRestorePending:Ljava/util/Set;
 +
 +    invoke-interface {v0, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 +
-+    .line 275
++    .line 281
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->mediaReturnStarted:Ljava/util/Set;
 +
 +    invoke-interface {v0, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 +
-+    .line 276
++    .line 282
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/MediaReturnCompletion;->cancel(Landroid/view/View;)V
 +
-+    .line 277
++    .line 283
 +    const/4 v0, 0x0
 +
 +    invoke-static {p1, v0}, Ldev/denver/dressroomadvanced/AodStretchExtras;->mediaReturn(Landroid/view/View;Z)V
 +
-+    .line 278
++    .line 284
 +    return-void
 +.end method
 +
 +.method public static fixed(Landroid/view/View;Landroid/graphics/Typeface;[Landroid/widget/TextView;)Landroid/graphics/Typeface;
 +    .registers 3
 +
-+    .line 145
++    .line 151
 +    invoke-static {p0, p1, p2}, Ldev/denver/dressroomadvanced/VariableFonts;->nativeFixed(Landroid/view/View;Landroid/graphics/Typeface;[Landroid/widget/TextView;)Landroid/graphics/Typeface;
 +
 +    move-result-object p0
@@ -112837,7 +112949,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static fixedDone([Landroid/widget/TextView;Landroid/graphics/Typeface;)V
 +    .registers 2
 +
-+    .line 146
++    .line 152
 +    invoke-static {p0, p1}, Ldev/denver/dressroomadvanced/VariableFonts;->nativeApplied([Landroid/widget/TextView;Landroid/graphics/Typeface;)V
 +
 +    return-void
@@ -112846,7 +112958,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static font(Landroid/view/View;Ljava/lang/Object;)Ljava/lang/Object;
 +    .registers 4
 +
-+    .line 121
++    .line 127
 +    :try_start_0
 +    const-string v0, "AOD"
 +
@@ -112874,7 +112986,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p1
 +
-+    .line 122
++    .line 128
 +    :cond_1a
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/DepthEffects;->isEditorClock(Landroid/view/View;)Z
 +
@@ -112899,7 +113011,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 123
++    .line 129
 +    :goto_2f
 +    if-nez v0, :cond_39
 +
@@ -112918,7 +113030,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-interface {v1, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 124
++    .line 130
 +    :goto_40
 +    sget-object v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->INSTANCE:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
@@ -112928,7 +113040,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/VariableFonts;->forget(Landroid/view/View;)V
 +
-+    .line 125
++    .line 131
 +    invoke-static {v0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->savedHeights(Landroid/os/Bundle;Ljava/lang/Object;)Ljava/util/List;
 +
 +    move-result-object p0
@@ -112941,50 +113053,24 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p0
 +
-+    .line 126
++    .line 132
 +    :catch_53
 +    move-exception p0
 +
 +    return-object p1
 +.end method
 +
-+.method private synthetic lambda$apply$10(Ljava/lang/ref/WeakReference;)V
-+    .registers 3
-+
-+    .line 426
-+    invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
-+
-+    move-result-object p1
-+
-+    check-cast p1, Landroid/view/View;
-+
-+    .line 427
-+    if-eqz p1, :cond_11
-+
-+    invoke-virtual {p1}, Landroid/view/View;->isAttachedToWindow()Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_11
-+
-+    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->apply(Landroid/view/View;)V
-+
-+    .line 428
-+    :cond_11
-+    return-void
-+.end method
-+
 +.method private synthetic lambda$apply$7(Ljava/lang/ref/WeakReference;)V
 +    .registers 3
 +
-+    .line 313
++    .line 335
 +    invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 +
 +    move-result-object p1
 +
 +    check-cast p1, Landroid/view/View;
 +
-+    .line 314
++    .line 336
 +    if-eqz p1, :cond_11
 +
 +    invoke-virtual {p1}, Landroid/view/View;->isAttachedToWindow()Z
@@ -112995,41 +113081,15 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->apply(Landroid/view/View;)V
 +
-+    .line 315
++    .line 337
 +    :cond_11
 +    return-void
 +.end method
 +
-+.method private synthetic lambda$apply$8(Ljava/lang/ref/WeakReference;)V
-+    .registers 3
-+
-+    .line 339
-+    invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
-+
-+    move-result-object p1
-+
-+    check-cast p1, Landroid/view/View;
-+
-+    .line 340
-+    if-eqz p1, :cond_11
-+
-+    invoke-virtual {p1}, Landroid/view/View;->isAttachedToWindow()Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_11
-+
-+    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->apply(Landroid/view/View;)V
-+
-+    .line 341
-+    :cond_11
-+    return-void
-+.end method
-+
-+.method private synthetic lambda$apply$9(Landroid/view/View;IIIIIIII)V
++.method private synthetic lambda$apply$8(Landroid/view/View;IIIIIIII)V
 +    .registers 10
 +
-+    .line 370
++    .line 366
 +    iget-object p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->profiles:Ljava/util/Map;
 +
 +    invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -113038,10 +113098,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast p2, Landroid/os/Bundle;
 +
-+    .line 371
++    .line 367
 +    if-eqz p2, :cond_13
 +
-+    .line 372
++    .line 368
 +    const-string p3, "liquidGlassClock"
 +
 +    sget-boolean p4, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidGlassClockEnabled:Z
@@ -113052,32 +113112,58 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_15
 +
-+    .line 373
++    .line 369
 +    :cond_13
 +    sget-boolean p2, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidGlassClockEnabled:Z
 +
-+    .line 374
++    .line 370
 +    :goto_15
 +    if-eqz p2, :cond_1b
 +
-+    .line 375
++    .line 371
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->applyLockscreenLiquidClock(Landroid/view/View;)V
 +
 +    goto :goto_1e
 +
-+    .line 377
++    .line 373
 +    :cond_1b
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clearLockscreenLiquidClock(Landroid/view/View;)V
 +
-+    .line 379
++    .line 375
 +    :goto_1e
++    return-void
++.end method
++
++.method private synthetic lambda$apply$9(Ljava/lang/ref/WeakReference;)V
++    .registers 3
++
++    .line 422
++    invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, Landroid/view/View;
++
++    .line 423
++    if-eqz p1, :cond_11
++
++    invoke-virtual {p1}, Landroid/view/View;->isAttachedToWindow()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_11
++
++    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->apply(Landroid/view/View;)V
++
++    .line 424
++    :cond_11
 +    return-void
 +.end method
 +
 +.method static synthetic lambda$mediaAfter$4(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 162
++    .line 168
 +    sget-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->INSTANCE:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
 +    invoke-direct {v0, p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->restoreAfterMedia(Landroid/view/View;)V
@@ -113101,7 +113187,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method static synthetic lambda$new$1(Ljava/lang/ref/WeakReference;)Z
 +    .registers 1
 +
-+    .line 63
++    .line 69
 +    invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 +
 +    move-result-object p0
@@ -113122,13 +113208,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private synthetic lambda$new$2(Ldev/denver/dressroomadvanced/DressroomModule;)V
 +    .registers 4
 +
-+    .line 57
++    .line 63
 +    invoke-static {}, Ldev/denver/dressroomadvanced/MediaDepthTransition;->screenChanged()V
 +
-+    .line 58
++    .line 64
 +    invoke-static {}, Ldev/denver/dressroomadvanced/MediaFullscreenExtras;->screenChanged()V
 +
-+    .line 59
++    .line 65
 +    new-instance v0, Ljava/util/ArrayList;
 +
 +    iget-object v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->mediaRestorePending:Ljava/util/Set;
@@ -113156,30 +113242,30 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_11
 +
-+    .line 60
++    .line 66
 +    :cond_21
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->mediaReturnStarted:Ljava/util/Set;
 +
 +    invoke-interface {v0}, Ljava/util/Set;->clear()V
 +
-+    .line 61
++    .line 67
 +    invoke-static {}, Ldev/denver/dressroomadvanced/RuntimeClockData;->invalidate()V
 +
-+    .line 62
++    .line 68
 +    iget-object p1, p1, Ldev/denver/dressroomadvanced/DressroomModule;->widgetEngine:Ldev/denver/dressroomadvanced/WidgetEngine;
 +
 +    invoke-virtual {p1}, Ldev/denver/dressroomadvanced/WidgetEngine;->invalidate()V
 +
-+    .line 63
++    .line 69
 +    iget-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clocks:Ljava/util/List;
 +
-+    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$16;
++    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$15;
 +
-+    invoke-direct {v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$16;-><init>()V
++    invoke-direct {v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$15;-><init>()V
 +
 +    invoke-interface {p1, v0}, Ljava/util/List;->removeIf(Ljava/util/function/Predicate;)Z
 +
-+    .line 64
++    .line 70
 +    iget-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clocks:Ljava/util/List;
 +
 +    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -113199,14 +113285,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast v0, Ljava/lang/ref/WeakReference;
 +
-+    .line 65
++    .line 71
 +    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 +
 +    move-result-object v0
 +
 +    check-cast v0, Landroid/view/View;
 +
-+    .line 66
++    .line 72
 +    if-eqz v0, :cond_61
 +
 +    invoke-virtual {v0}, Landroid/view/View;->isAttachedToWindow()Z
@@ -113215,20 +113301,20 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v1, :cond_61
 +
-+    .line 67
++    .line 73
 +    invoke-direct {p0, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->apply(Landroid/view/View;)V
 +
-+    .line 68
++    .line 74
 +    invoke-direct {p0, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->applyBlur(Landroid/view/View;)V
 +
-+    .line 69
++    .line 75
 +    invoke-static {v0}, Ldev/denver/dressroomadvanced/DateEffects;->apply(Landroid/view/View;)V
 +
-+    .line 71
++    .line 77
 +    :cond_61
 +    goto :goto_3e
 +
-+    .line 72
++    .line 78
 +    :cond_62
 +    return-void
 +.end method
@@ -113236,7 +113322,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private synthetic lambda$new$3(Ldev/denver/dressroomadvanced/DressroomModule;)V
 +    .registers 4
 +
-+    .line 56
++    .line 62
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->main:Landroid/os/Handler;
 +
 +    new-instance v1, Ldev/denver/dressroomadvanced/NativeClockRuntime$8;
@@ -113248,10 +113334,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-void
 +.end method
 +
-+.method static synthetic lambda$previewLiquidClock$11(Landroid/view/View;)V
++.method static synthetic lambda$previewLiquidClock$10(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 483
++    .line 533
 +    invoke-virtual {p0}, Landroid/view/View;->isAttachedToWindow()Z
 +
 +    move-result v0
@@ -113260,7 +113346,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->applyLockscreenLiquidClock(Landroid/view/View;)V
 +
-+    .line 484
++    .line 534
 +    :cond_9
 +    return-void
 +.end method
@@ -113268,7 +113354,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private synthetic lambda$restoreAfterMedia$5(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 260
++    .line 266
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->restoreAfterMedia(Landroid/view/View;)V
 +
 +    return-void
@@ -113277,14 +113363,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private synthetic lambda$restoreAfterMedia$6(Ljava/lang/ref/WeakReference;)V
 +    .registers 3
 +
-+    .line 259
++    .line 265
 +    invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 +
 +    move-result-object p1
 +
 +    check-cast p1, Landroid/view/View;
 +
-+    .line 260
++    .line 266
 +    if-eqz p1, :cond_10
 +
 +    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$7;
@@ -113293,15 +113379,15 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {p1, v0}, Landroid/view/View;->postOnAnimation(Ljava/lang/Runnable;)V
 +
-+    .line 261
++    .line 267
 +    :cond_10
 +    return-void
 +.end method
 +
-+.method static synthetic lambda$track$12(Ljava/lang/ref/WeakReference;)Z
++.method static synthetic lambda$track$11(Ljava/lang/ref/WeakReference;)Z
 +    .registers 1
 +
-+    .line 547
++    .line 607
 +    invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 +
 +    move-result-object p0
@@ -113319,10 +113405,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return p0
 +.end method
 +
-+.method private synthetic lambda$track$13(Landroid/view/View;IIIIIIII)V
++.method private synthetic lambda$track$12(Landroid/view/View;IIIIIIII)V
 +    .registers 10
 +
-+    .line 552
++    .line 612
 +    iget-object p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->profiles:Ljava/util/Map;
 +
 +    invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -113331,17 +113417,17 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast p2, Landroid/os/Bundle;
 +
-+    .line 553
++    .line 613
 +    if-eqz p2, :cond_24
 +
-+    .line 554
++    .line 614
 +    const-string p3, "layoutOrientation"
 +
 +    invoke-virtual {p2, p3}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 +
 +    move-result p3
 +
-+    .line 555
++    .line 615
 +    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
 +    move-result-object p4
@@ -113352,7 +113438,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-ne p3, p4, :cond_24
 +
-+    .line 556
++    .line 616
 +    invoke-static {p2}, Ldev/denver/dressroomadvanced/ScreenIdentity;->value(Landroid/os/Bundle;)I
 +
 +    move-result p3
@@ -113363,17 +113449,17 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eq p3, p4, :cond_35
 +
-+    .line 557
++    .line 617
 +    :cond_24
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->apply(Landroid/view/View;)V
 +
-+    .line 558
++    .line 618
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->applyBlur(Landroid/view/View;)V
 +
-+    .line 559
++    .line 619
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/DateEffects;->apply(Landroid/view/View;)V
 +
-+    .line 560
++    .line 620
 +    iget-object p2, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->profiles:Ljava/util/Map;
 +
 +    invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -113382,7 +113468,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast p2, Landroid/os/Bundle;
 +
-+    .line 562
++    .line 622
 +    :cond_35
 +    if-eqz p2, :cond_4f
 +
@@ -113392,27 +113478,27 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz p3, :cond_4f
 +
-+    .line 563
++    .line 623
 +    const-string p3, "depthEnabled"
 +
 +    invoke-virtual {p2, p3}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 +
 +    move-result p3
 +
-+    .line 564
++    .line 624
 +    const-string p4, "depthMask"
 +
 +    invoke-virtual {p2, p4}, Landroid/os/Bundle;->getByteArray(Ljava/lang/String;)[B
 +
 +    move-result-object p2
 +
-+    .line 565
++    .line 625
 +    invoke-static {p1, p3, p2}, Ldev/denver/dressroomadvanced/DepthEffects;->apply(Landroid/view/View;Z[B)V
 +
-+    .line 566
++    .line 626
 +    invoke-static {p1, p3, p2}, Ldev/denver/dressroomadvanced/DepthEffects;->applyDigits(Landroid/view/View;Z[B)V
 +
-+    .line 568
++    .line 628
 +    :cond_4f
 +    return-void
 +.end method
@@ -113420,17 +113506,17 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static lockFont(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/Object;
 +    .registers 2
 +
-+    .line 117
++    .line 123
 +    return-object p1
 +.end method
 +
 +.method public static mediaAfter(Landroid/view/View;Z)V
 +    .registers 2
 +
-+    .line 161
++    .line 167
 +    invoke-static {p0, p1}, Ldev/denver/dressroomadvanced/MediaDepthTransition;->update(Landroid/view/View;Z)V
 +
-+    .line 162
++    .line 168
 +    if-nez p1, :cond_17
 +
 +    sget-object p1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->INSTANCE:Ldev/denver/dressroomadvanced/NativeClockRuntime;
@@ -113449,7 +113535,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {p0, p1}, Landroid/view/View;->postOnAnimation(Ljava/lang/Runnable;)V
 +
-+    .line 163
++    .line 169
 +    :cond_17
 +    return-void
 +.end method
@@ -113457,7 +113543,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static mediaBefore(Landroid/view/View;Z)V
 +    .registers 3
 +
-+    .line 155
++    .line 161
 +    :try_start_0
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/ClockTransitionBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockTransitionBinding;
 +
@@ -113469,7 +113555,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v0
 +
-+    .line 156
++    .line 162
 +    if-eqz v0, :cond_1c
 +
 +    if-nez p1, :cond_1c
@@ -113486,7 +113572,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/BlurEffects;->discardOutline(Landroid/view/View;)Z
 +
-+    .line 157
++    .line 163
 +    :cond_1c
 +    if-eqz p1, :cond_28
 +
@@ -113500,7 +113586,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_28
 +
-+    .line 158
++    .line 164
 +    :catch_27
 +    move-exception p0
 +
@@ -113508,21 +113594,21 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :goto_28
 +    nop
 +
-+    .line 159
++    .line 165
 +    return-void
 +.end method
 +
 +.method static nativeStretchFont(Ljava/lang/Object;)Z
 +    .registers 3
 +
-+    .line 102
++    .line 108
 +    const/4 v0, 0x0
 +
 +    if-nez p0, :cond_4
 +
 +    return v0
 +
-+    .line 103
++    .line 109
 +    :cond_4
 +    :try_start_4
 +    const-string v1, "getFontType"
@@ -113546,7 +113632,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return p0
 +
-+    .line 104
++    .line 110
 +    :catch_15
 +    move-exception p0
 +
@@ -113556,7 +113642,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method static nativeStretchFont(Ljava/lang/Object;I)Z
 +    .registers 4
 +
-+    .line 98
++    .line 104
 +    :try_start_0
 +    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
@@ -113618,7 +113704,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 130
++    .line 136
 +    :try_start_0
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/DepthEffects;->isEditorClock(Landroid/view/View;)Z
 +
@@ -113636,7 +113722,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v0, :cond_2d
 +
-+    .line 131
++    .line 137
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->nativeStretchFont(Ljava/lang/Object;)Z
 +
 +    move-result v0
@@ -113667,7 +113753,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p0
 +
-+    .line 133
++    .line 139
 +    :cond_2d
 +    sget-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->INSTANCE:Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +
@@ -113691,7 +113777,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :goto_3b
 +    return-object p2
 +
-+    .line 135
++    .line 141
 +    :catch_3c
 +    move-exception p0
 +
@@ -113701,22 +113787,22 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method static previewLiquidClock(Landroid/view/View;Z)V
 +    .registers 2
 +
-+    .line 474
++    .line 524
 +    if-nez p0, :cond_3
 +
 +    return-void
 +
-+    .line 475
++    .line 525
 +    :cond_3
 +    if-nez p1, :cond_9
 +
-+    .line 476
++    .line 526
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clearLockscreenLiquidClock(Landroid/view/View;)V
 +
-+    .line 477
++    .line 527
 +    return-void
 +
-+    .line 479
++    .line 529
 +    :cond_9
 +    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 +
@@ -113730,12 +113816,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-lez p1, :cond_19
 +
-+    .line 480
++    .line 530
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->applyLockscreenLiquidClock(Landroid/view/View;)V
 +
 +    goto :goto_21
 +
-+    .line 482
++    .line 532
 +    :cond_19
 +    new-instance p1, Ldev/denver/dressroomadvanced/NativeClockRuntime$6;
 +
@@ -113743,7 +113829,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {p0, p1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 486
++    .line 536
 +    :goto_21
 +    return-void
 +.end method
@@ -113751,7 +113837,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static profile(Landroid/view/View;)Landroid/os/Bundle;
 +    .registers 4
 +
-+    .line 77
++    .line 83
 +    invoke-static {}, Ldev/denver/dressroomadvanced/DressroomModule;->get()Ldev/denver/dressroomadvanced/DressroomModule;
 +
 +    move-result-object v0
@@ -113760,12 +113846,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 78
++    .line 84
 +    if-eqz v0, :cond_b
 +
 +    return-object v0
 +
-+    .line 79
++    .line 85
 +    :cond_b
 +    const/4 v0, 0x0
 +
@@ -113797,7 +113883,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :goto_1e
 +    return-object v0
 +
-+    .line 80
++    .line 86
 +    :catch_1f
 +    move-exception p0
 +
@@ -113807,7 +113893,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static radius(I)I
 +    .registers 1
 +
-+    .line 175
++    .line 181
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/BlurEffects;->nativeRadius(I)I
 +
 +    move-result p0
@@ -113818,7 +113904,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private read(Landroid/view/View;I)Landroid/os/Bundle;
 +    .registers 6
 +
-+    .line 206
++    .line 212
 +    :try_start_0
 +    const-string v0, "getCategory"
 +
@@ -113830,7 +113916,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 207
++    .line 213
 +    const-string v1, "LOCK_SCREEN"
 +
 +    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -113851,7 +113937,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object v2
 +
-+    .line 208
++    .line 214
 +    :cond_1c
 +    invoke-static {}, Ldev/denver/dressroomadvanced/ScreenIdentity;->supported()Z
 +
@@ -113877,7 +113963,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object v2
 +
-+    .line 209
++    .line 215
 +    :cond_33
 +    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
@@ -113889,12 +113975,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-ltz v0, :cond_61
 +
-+    .line 211
++    .line 217
 +    new-instance v0, Landroid/os/Bundle;
 +
 +    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 +
-+    .line 212
++    .line 218
 +    const-string v1, "type"
 +
 +    const-string v2, "getClockType"
@@ -113911,12 +113997,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 +
-+    .line 213
++    .line 219
 +    const-string v1, "font"
 +
 +    invoke-virtual {v0, v1, p2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 +
-+    .line 214
++    .line 220
 +    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
 +    move-result-object p1
@@ -113927,7 +114013,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p1
 +
-+    .line 210
++    .line 216
 +    :cond_61
 +    new-instance p1, Ljava/lang/IllegalStateException;
 +
@@ -113939,11 +114025,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_69
 +    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_69} :catch_69
 +
-+    .line 215
++    .line 221
 +    :catch_69
 +    move-exception p1
 +
-+    .line 216
++    .line 222
 +    new-instance p2, Ljava/lang/IllegalStateException;
 +
 +    const-string v0, "Runtime settings temporarily unavailable"
@@ -113956,7 +114042,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private read(Landroid/view/View;Ljava/lang/Object;)Landroid/os/Bundle;
 +    .registers 6
 +
-+    .line 184
++    .line 190
 +    :try_start_0
 +    const-string v0, "getCategory"
 +
@@ -113968,7 +114054,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 185
++    .line 191
 +    const-string v1, "LOCK_SCREEN"
 +
 +    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -113989,7 +114075,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object v2
 +
-+    .line 186
++    .line 192
 +    :cond_1c
 +    invoke-static {}, Ldev/denver/dressroomadvanced/ScreenIdentity;->supported()Z
 +
@@ -114015,7 +114101,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object v2
 +
-+    .line 187
++    .line 193
 +    :cond_33
 +    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
@@ -114027,12 +114113,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-ltz v0, :cond_89
 +
-+    .line 189
++    .line 195
 +    new-instance v0, Landroid/os/Bundle;
 +
 +    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 +
-+    .line 190
++    .line 196
 +    const-string v1, "type"
 +
 +    const-string v2, "getClockType"
@@ -114049,7 +114135,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 +
-+    .line 191
++    .line 197
 +    const-string v1, "font"
 +
 +    const-string v2, "getFontType"
@@ -114068,7 +114154,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_64
 +    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_64} :catch_91
 +
-+    .line 193
++    .line 199
 +    :try_start_64
 +    const-string v1, "getFontPath"
 +
@@ -114076,7 +114162,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object p2
 +
-+    .line 194
++    .line 200
 +    instance-of v1, p2, Ljava/lang/String;
 +
 +    if-eqz v1, :cond_7e
@@ -114091,7 +114177,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-nez v1, :cond_7e
 +
-+    .line 195
++    .line 201
 +    const-string v1, "fontPath"
 +
 +    check-cast p2, Ljava/lang/String;
@@ -114100,15 +114186,15 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_7e
 +    .catch Ljava/lang/Exception; {:try_start_64 .. :try_end_7e} :catch_7f
 +
-+    .line 197
++    .line 203
 +    :cond_7e
 +    goto :goto_80
 +
-+    .line 196
++    .line 202
 +    :catch_7f
 +    move-exception p2
 +
-+    .line 198
++    .line 204
 +    :goto_80
 +    :try_start_80
 +    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -114121,7 +114207,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-object p1
 +
-+    .line 188
++    .line 194
 +    :cond_89
 +    new-instance p1, Ljava/lang/IllegalStateException;
 +
@@ -114133,11 +114219,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :try_end_91
 +    .catch Ljava/lang/Exception; {:try_start_80 .. :try_end_91} :catch_91
 +
-+    .line 199
++    .line 205
 +    :catch_91
 +    move-exception p1
 +
-+    .line 200
++    .line 206
 +    new-instance p2, Ljava/lang/IllegalStateException;
 +
 +    const-string v0, "Runtime settings temporarily unavailable"
@@ -114148,9 +114234,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 +
 +.method static readGlobalLiquidGlass(Landroid/content/Context;)Z
-+    .registers 5
++    .registers 8
 +
-+    .line 42
++    .line 43
 +    const-string v0, "liquidGlassClock"
 +
 +    if-nez p0, :cond_7
@@ -114161,51 +114247,84 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    .line 44
 +    :cond_7
-+    :try_start_7
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v1
++
++    .line 45
++    sget-wide v3, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidReadAtMs:J
++
++    const-wide/16 v5, 0x0
++
++    cmp-long v3, v3, v5
++
++    if-eqz v3, :cond_20
++
++    sget-wide v3, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidReadAtMs:J
++
++    sub-long v3, v1, v3
++
++    const-wide/16 v5, 0xbb8
++
++    cmp-long v3, v3, v5
++
++    if-gez v3, :cond_20
++
++    .line 46
++    sget-boolean p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidGlassClockEnabled:Z
++
++    return p0
++
++    .line 49
++    :cond_20
++    :try_start_20
 +    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object p0
 +
-+    sget-object v1, Ldev/denver/dressroomadvanced/SettingsProvider;->URI:Landroid/net/Uri;
++    sget-object v3, Ldev/denver/dressroomadvanced/SettingsProvider;->URI:Landroid/net/Uri;
 +
-+    const-string v2, "readGlobalLiquidGlass"
++    const-string v4, "readGlobalLiquidGlass"
 +
-+    const/4 v3, 0x0
++    const/4 v5, 0x0
 +
-+    invoke-virtual {p0, v1, v2, v3, v3}, Landroid/content/ContentResolver;->call(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
++    invoke-virtual {p0, v3, v4, v5, v5}, Landroid/content/ContentResolver;->call(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
 +
 +    move-result-object p0
 +
-+    .line 46
-+    if-eqz p0, :cond_23
++    .line 51
++    if-eqz p0, :cond_3e
 +
 +    invoke-virtual {p0, v0}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
 +
-+    move-result v1
++    move-result v3
 +
-+    if-eqz v1, :cond_23
++    if-eqz v3, :cond_3e
 +
-+    .line 47
-+    const/4 v1, 0x0
++    .line 52
++    const/4 v3, 0x0
 +
-+    invoke-virtual {p0, v0, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-virtual {p0, v0, v3}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
 +
 +    move-result p0
 +
 +    sput-boolean p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidGlassClockEnabled:Z
-+    :try_end_23
-+    .catchall {:try_start_7 .. :try_end_23} :catchall_24
 +
-+    .line 50
-+    :cond_23
-+    goto :goto_25
++    .line 53
++    sput-wide v1, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidReadAtMs:J
++    :try_end_3e
++    .catchall {:try_start_20 .. :try_end_3e} :catchall_3f
 +
-+    .line 49
-+    :catchall_24
++    .line 56
++    :cond_3e
++    goto :goto_40
++
++    .line 55
++    :catchall_3f
 +    move-exception p0
 +
-+    .line 51
-+    :goto_25
++    .line 57
++    :goto_40
 +    sget-boolean p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->sLiquidGlassClockEnabled:Z
 +
 +    return p0
@@ -114214,7 +114333,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static render(Landroid/view/View;Ljava/lang/Object;)Ljava/lang/Object;
 +    .registers 2
 +
-+    .line 148
++    .line 154
 +    invoke-static {p0, p1}, Ldev/denver/dressroomadvanced/VariableFonts;->nativeRender(Landroid/view/View;Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    move-result-object p0
@@ -114222,10 +114341,100 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    return-object p0
 +.end method
 +
++.method private static resolveClockDigitsTarget(Landroid/view/View;)Landroid/view/View;
++    .registers 4
++
++    .line 468
++    if-nez p0, :cond_4
++
++    const/4 p0, 0x0
++
++    return-object p0
++
++    .line 469
++    :cond_4
++    instance-of v0, p0, Landroid/view/ViewGroup;
++
++    if-eqz v0, :cond_41
++
++    move-object v0, p0
++
++    check-cast v0, Landroid/view/ViewGroup;
++
++    .line 470
++    const-string v1, "common_time_area_container"
++
++    invoke-static {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->findByEntryName(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/view/View;
++
++    move-result-object v1
++
++    .line 471
++    if-eqz v1, :cond_26
++
++    invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
++
++    move-result v2
++
++    if-nez v2, :cond_26
++
++    .line 472
++    invoke-virtual {v1}, Landroid/view/View;->getWidth()I
++
++    move-result v2
++
++    if-lez v2, :cond_26
++
++    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
++
++    move-result v2
++
++    if-lez v2, :cond_26
++
++    .line 473
++    return-object v1
++
++    .line 475
++    :cond_26
++    const-string v1, "common_stretch_time_area"
++
++    invoke-static {v0, v1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->findByEntryName(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/view/View;
++
++    move-result-object v0
++
++    .line 476
++    if-eqz v0, :cond_41
++
++    invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
++
++    move-result v1
++
++    if-nez v1, :cond_41
++
++    .line 477
++    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
++
++    move-result v1
++
++    if-lez v1, :cond_41
++
++    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
++
++    move-result v1
++
++    if-lez v1, :cond_41
++
++    .line 478
++    return-object v0
++
++    .line 481
++    :cond_41
++    return-object p0
++.end method
++
 +.method private restoreAfterMedia(Landroid/view/View;)V
 +    .registers 8
 +
-+    .line 222
++    .line 228
 +    const-string v0, "i"
 +
 +    :try_start_2
@@ -114239,7 +114448,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-void
 +
-+    .line 223
++    .line 229
 +    :cond_b
 +    invoke-virtual {p1}, Landroid/view/View;->isAttachedToWindow()Z
 +
@@ -114249,7 +114458,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-void
 +
-+    .line 224
++    .line 230
 +    :cond_12
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/ClockTransitionBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockTransitionBinding;
 +
@@ -114261,7 +114470,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v1
 +
-+    .line 225
++    .line 231
 +    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
 +    const-string v3, "h"
@@ -114276,13 +114485,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v2, :cond_2e
 +
-+    .line 226
++    .line 232
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->finishMediaReturn(Landroid/view/View;)V
 +
-+    .line 227
++    .line 233
 +    return-void
 +
-+    .line 229
++    .line 235
 +    :cond_2e
 +    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
@@ -114296,7 +114505,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v2
 +
-+    .line 230
++    .line 236
 +    if-eqz v2, :cond_49
 +
 +    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -114313,7 +114522,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-void
 +
-+    .line 231
++    .line 237
 +    :cond_49
 +    iget-object v3, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->profiles:Ljava/util/Map;
 +
@@ -114323,10 +114532,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast v3, Landroid/os/Bundle;
 +
-+    .line 232
++    .line 238
 +    if-eqz v3, :cond_ef
 +
-+    .line 233
++    .line 239
 +    invoke-static {v3}, Ldev/denver/dressroomadvanced/FontAxisSettings;->nativeStretch(Landroid/os/Bundle;)Z
 +
 +    move-result v4
@@ -114335,7 +114544,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    const-string v4, "manual"
 +
-+    .line 234
++    .line 240
 +    invoke-virtual {v3, v4}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 +
 +    move-result v4
@@ -114352,7 +114561,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto/16 :goto_ef
 +
-+    .line 238
++    .line 244
 +    :cond_6b
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
@@ -114362,25 +114571,25 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v4
 +
-+    .line 239
++    .line 245
 +    invoke-static {v3, v4}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->savedHeights(Landroid/os/Bundle;Ljava/lang/Object;)Ljava/util/List;
 +
 +    move-result-object v3
 +
-+    .line 240
++    .line 246
 +    if-eqz v4, :cond_eb
 +
 +    if-nez v3, :cond_7c
 +
 +    goto :goto_eb
 +
-+    .line 244
++    .line 250
 +    :cond_7c
 +    invoke-static {v4, v3}, Ldev/denver/dressroomadvanced/SavedStretch;->font(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
 +
 +    move-result-object v3
 +
-+    .line 245
++    .line 251
 +    if-eq v3, v4, :cond_8b
 +
 +    const-string v4, "setFontType"
@@ -114391,21 +114600,21 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static {p1, v4, v5}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 246
++    .line 252
 +    :cond_8b
 +    if-nez v2, :cond_d8
 +
-+    .line 247
++    .line 253
 +    nop
 +
-+    .line 248
++    .line 254
 +    invoke-static {v1, v0}, Ldev/denver/dressroomadvanced/Reflect;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v2
 +
 +    check-cast v2, Landroid/animation/Animator;
 +
-+    .line 249
++    .line 255
 +    if-eqz v2, :cond_a1
 +
 +    invoke-virtual {v2}, Landroid/animation/Animator;->isStarted()Z
@@ -114418,7 +114627,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-interface {v4, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 +
-+    .line 250
++    .line 256
 +    :cond_a1
 +    iget-object v4, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->mediaReturnStarted:Ljava/util/Set;
 +
@@ -114428,7 +114637,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v4, :cond_c7
 +
-+    .line 251
++    .line 257
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/ClockTransitionBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockTransitionBinding;
 +
 +    move-result-object v2
@@ -114453,7 +114662,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v2, p1, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 252
++    .line 258
 +    invoke-static {v1, v0}, Ldev/denver/dressroomadvanced/Reflect;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v0
@@ -114462,16 +114671,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    check-cast v2, Landroid/animation/Animator;
 +
-+    .line 254
++    .line 260
 +    :cond_c7
 +    new-instance v0, Ljava/lang/ref/WeakReference;
 +
 +    invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 +
-+    .line 255
-+    new-instance v1, Ldev/denver/dressroomadvanced/NativeClockRuntime$15;
++    .line 261
++    new-instance v1, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;
 +
-+    invoke-direct {v1, p0, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$15;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
++    invoke-direct {v1, p0, v0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Ljava/lang/ref/WeakReference;)V
 +
 +    invoke-static {p1, v2, v1}, Ldev/denver/dressroomadvanced/MediaReturnCompletion;->await(Landroid/view/View;Landroid/animation/Animator;Ljava/lang/Runnable;)Z
 +
@@ -114479,10 +114688,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    if-eqz v0, :cond_d8
 +
-+    .line 261
++    .line 267
 +    return-void
 +
-+    .line 263
++    .line 269
 +    :cond_d8
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
@@ -114490,53 +114699,53 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v0, p1, v3}, Ldev/denver/dressroomadvanced/ClockBinding;->render(Ljava/lang/Object;Ljava/lang/Object;)V
 +
-+    .line 264
++    .line 270
 +    const-string v0, "refresh"
 +
 +    invoke-static {p1, v0}, Ldev/denver/dressroomadvanced/Reflect;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
-+    .line 265
++    .line 271
 +    invoke-virtual {p1}, Landroid/view/View;->requestLayout()V
 +
-+    .line 266
++    .line 272
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->finishMediaReturn(Landroid/view/View;)V
 +
-+    .line 270
++    .line 276
 +    goto :goto_fe
 +
-+    .line 241
++    .line 247
 +    :cond_eb
 +    :goto_eb
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->finishMediaReturn(Landroid/view/View;)V
 +
-+    .line 242
++    .line 248
 +    return-void
 +
-+    .line 235
++    .line 241
 +    :cond_ef
 +    :goto_ef
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->finishMediaReturn(Landroid/view/View;)V
 +    :try_end_f2
 +    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_f2} :catch_f3
 +
-+    .line 236
++    .line 242
 +    return-void
 +
-+    .line 267
++    .line 273
 +    :catch_f3
 +    move-exception v0
 +
-+    .line 268
++    .line 274
 +    invoke-direct {p0, p1}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->finishMediaReturn(Landroid/view/View;)V
 +
-+    .line 269
++    .line 275
 +    iget-object p1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->module:Ldev/denver/dressroomadvanced/DressroomModule;
 +
 +    const-string v1, "Manual media-exit restore unavailable"
 +
 +    invoke-virtual {p1, v1, v0}, Ldev/denver/dressroomadvanced/DressroomModule;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 +
-+    .line 271
++    .line 277
 +    :goto_fe
 +    return-void
 +.end method
@@ -114555,7 +114764,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 109
++    .line 115
 +    const/4 p0, 0x0
 +
 +    return-object p0
@@ -114564,7 +114773,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static sdkStretch(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Boolean;)Ljava/lang/Boolean;
 +    .registers 4
 +
-+    .line 167
++    .line 173
 +    :try_start_0
 +    const-string p0, "getFontType"
 +
@@ -114633,12 +114842,12 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +        }
 +    .end annotation
 +
-+    .line 138
++    .line 144
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->profile(Landroid/view/View;)Landroid/os/Bundle;
 +
 +    move-result-object v0
 +
-+    .line 139
++    .line 145
 +    const/4 v1, -0x1
 +
 +    :try_start_5
@@ -114661,11 +114870,11 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return v1
 +
-+    .line 140
++    .line 146
 +    :cond_14
 +    nop
 +
-+    .line 141
++    .line 147
 +    const/4 p0, 0x0
 +
 +    if-eqz p1, :cond_49
@@ -114678,7 +114887,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    goto :goto_49
 +
-+    .line 142
++    .line 148
 +    :cond_1f
 +    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 +
@@ -114724,18 +114933,18 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :cond_46
 +    return p0
 +
-+    .line 143
++    .line 149
 +    :cond_47
 +    const/4 p0, 0x1
 +
 +    return p0
 +
-+    .line 141
++    .line 147
 +    :cond_49
 +    :goto_49
 +    return p0
 +
-+    .line 140
++    .line 146
 +    :catch_4a
 +    move-exception p0
 +
@@ -114745,14 +114954,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method private track(Landroid/view/View;)V
 +    .registers 7
 +
-+    .line 527
++    .line 587
 +    iget-boolean v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->unlockObserved:Z
 +
 +    const/4 v1, 0x1
 +
 +    if-nez v0, :cond_32
 +
-+    .line 528
++    .line 588
 +    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
 +    move-result-object v0
@@ -114767,28 +114976,28 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    .line 529
++    .line 589
 +    :cond_13
 +    new-instance v2, Landroid/content/IntentFilter;
 +
 +    invoke-direct {v2}, Landroid/content/IntentFilter;-><init>()V
 +
-+    .line 530
++    .line 590
 +    const-string v3, "android.intent.action.USER_UNLOCKED"
 +
 +    invoke-virtual {v2, v3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 +
-+    .line 531
++    .line 591
 +    const-string v3, "android.intent.action.USER_PRESENT"
 +
 +    invoke-virtual {v2, v3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 +
-+    .line 532
++    .line 592
 +    const-string v3, "android.intent.action.BOOT_COMPLETED"
 +
 +    invoke-virtual {v2, v3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 +
-+    .line 533
++    .line 593
 +    new-instance v3, Ldev/denver/dressroomadvanced/NativeClockRuntime$2;
 +
 +    invoke-direct {v3, p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$2;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;)V
@@ -114797,10 +115006,10 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-virtual {v0, v3, v2, v4}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
 +
-+    .line 543
++    .line 603
 +    iput-boolean v1, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->unlockObserved:Z
 +
-+    .line 546
++    .line 606
 +    :cond_32
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/ClockBinding;->of(Ljava/lang/Object;)Ldev/denver/dressroomadvanced/ClockBinding;
 +
@@ -114812,17 +115021,17 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-static {p1}, Ldev/denver/dressroomadvanced/MediaClockContrast;->track(Landroid/view/View;)V
 +
-+    .line 547
++    .line 607
 +    :cond_3d
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clocks:Ljava/util/List;
 +
-+    new-instance v2, Ldev/denver/dressroomadvanced/NativeClockRuntime$13;
++    new-instance v2, Ldev/denver/dressroomadvanced/NativeClockRuntime$12;
 +
-+    invoke-direct {v2}, Ldev/denver/dressroomadvanced/NativeClockRuntime$13;-><init>()V
++    invoke-direct {v2}, Ldev/denver/dressroomadvanced/NativeClockRuntime$12;-><init>()V
 +
 +    invoke-interface {v0, v2}, Ljava/util/List;->removeIf(Ljava/util/function/Predicate;)Z
 +
-+    .line 548
++    .line 608
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clocks:Ljava/util/List;
 +
 +    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -114850,7 +115059,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-void
 +
-+    .line 549
++    .line 609
 +    :cond_60
 +    iget-object v0, p0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->clocks:Ljava/util/List;
 +
@@ -114860,14 +115069,14 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 +
-+    .line 550
-+    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;
++    .line 610
++    new-instance v0, Ldev/denver/dressroomadvanced/NativeClockRuntime$13;
 +
-+    invoke-direct {v0, p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$14;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;)V
++    invoke-direct {v0, p0}, Ldev/denver/dressroomadvanced/NativeClockRuntime$13;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;)V
 +
 +    invoke-virtual {p1, v0}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 +
-+    .line 569
++    .line 629
 +    sget-object v0, Ldev/denver/dressroomadvanced/NativeClockRuntime;->observing:Ljava/util/concurrent/atomic/AtomicBoolean;
 +
 +    const/4 v2, 0x0
@@ -114880,13 +115089,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    return-void
 +
-+    .line 570
++    .line 630
 +    :cond_7c
 +    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
 +    move-result-object p1
 +
-+    .line 571
++    .line 631
 +    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object p1
@@ -114897,7 +115106,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    new-instance v3, Landroid/os/Handler;
 +
-+    .line 575
++    .line 635
 +    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 +
 +    move-result-object v4
@@ -114906,17 +115115,17 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-direct {v1, p0, v3}, Ldev/denver/dressroomadvanced/NativeClockRuntime$3;-><init>(Ldev/denver/dressroomadvanced/NativeClockRuntime;Landroid/os/Handler;)V
 +
-+    .line 572
++    .line 632
 +    invoke-virtual {p1, v0, v2, v1}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
 +
-+    .line 590
++    .line 651
 +    return-void
 +.end method
 +
 +.method public static transitionBegin(Landroid/view/View;)Ljava/lang/Object;
 +    .registers 1
 +
-+    .line 164
++    .line 170
 +    invoke-static {p0}, Ldev/denver/dressroomadvanced/AodStretchExtras;->begin(Landroid/view/View;)Ljava/lang/Object;
 +
 +    move-result-object p0
@@ -114927,7 +115136,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static transitionEnd(Landroid/view/View;Ljava/lang/Object;)V
 +    .registers 2
 +
-+    .line 165
++    .line 171
 +    invoke-static {p0, p1}, Ldev/denver/dressroomadvanced/AodStretchExtras;->end(Landroid/view/View;Ljava/lang/Object;)V
 +
 +    return-void
@@ -114936,7 +115145,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static typeface(Landroid/view/View;Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 +    .registers 2
 +
-+    .line 149
++    .line 155
 +    invoke-static {p0, p1}, Ldev/denver/dressroomadvanced/VariableFonts;->nativeTypeface(Landroid/view/View;Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 +
 +    move-result-object p0
@@ -114947,7 +115156,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static variable(Landroid/view/View;[Landroid/widget/TextView;)Z
 +    .registers 2
 +
-+    .line 147
++    .line 153
 +    invoke-static {p0, p1}, Ldev/denver/dressroomadvanced/VariableFonts;->nativeVariable(Landroid/view/View;[Landroid/widget/TextView;)Z
 +
 +    move-result p0
@@ -114958,7 +115167,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.method public static visibility(Ljava/lang/Object;F)F
 +    .registers 2
 +
-+    .line 176
++    .line 182
 +    invoke-static {p0, p1}, Ldev/denver/dressroomadvanced/BlurEffects;->nativeVisibility(Ljava/lang/Object;F)F
 +
 +    move-result p0

@@ -32,35 +32,24 @@ DRESSROOM_ADVANCED_APPLY_STAGE()
 # Live effect depth engine: on-device Depth Anything V2 Small INT8 (Apache-2.0) via ONNX Runtime.
 DRESSROOM_ADVANCED_ADD_DEPTH_ENGINE()
 {
-    local ENGINE_DIR="$SRC_DIR/unica/mods/Dressroom-Advanced/depth-engine"
-    local STAGING RESULT=0 FILE
+    local PREBUILT="$SRC_DIR/unica/mods/Dressroom-Advanced/depth-prebuilt"
     local APP="system/app/DressroomDepth"
     local ALLOWLIST="$WORK_DIR/system/system/etc/sysconfig/allowed-system-preload-apps.xml"
-    STAGING=$(mktemp -d "${TMP_DIR:-/tmp}/dressroom-depth.XXXXXX") || return 1
-    rmdir "$STAGING"
+    local FILE
 
-    export DRESSROOM_DEPTH_MODEL="$SRC_DIR/prebuilts/samsung/m3qxxx/system/etc/da2s_518_q4f16.onnx"
-
-    bash "$ENGINE_DIR/build.sh" rom "$STAGING" || RESULT=$?
-
-    if [[ "$RESULT" == 3 ]]; then
-        LOGW "Dressroom-Advanced depth engine inputs missing; Live effect will be unavailable"
+    if [[ ! -f "$PREBUILT/system/$APP/DressroomDepth.apk" ]]; then
+        LOGW "Prebuilt DressroomDepth missing at $PREBUILT; Live effect/Depth will be unavailable"
         return 0
     fi
-    [[ "$RESULT" == 0 ]] || { LOGE "Dressroom-Advanced depth engine build failed"; return 1; }
-    LOG "- Dressroom-Advanced: add Live effect depth engine (Depth Anything V2 Small ONNX)"
-    ADD_TO_WORK_DIR "$STAGING" "system" "$APP/DressroomDepth.apk" 0 0 644 "u:object_r:system_file:s0" || return 1
-    local ADDED_SO=0
-    for FILE in "$STAGING/$APP/lib/arm64/"*.so; do
+    LOG "- Dressroom-Advanced: adding prebuilt Live effect & Depth engine (SNPE DLC)"
+    ADD_TO_WORK_DIR "$PREBUILT" "system" "$APP/DressroomDepth.apk" 0 0 644 "u:object_r:system_file:s0" || return 1
+    for FILE in "$PREBUILT/system/$APP/lib/arm64/"*.so; do
         [[ -f "$FILE" ]] || continue
-        ADD_TO_WORK_DIR "$STAGING" "system" "$APP/lib/arm64/$(basename "$FILE")" 0 0 644 "u:object_r:system_file:s0" || return 1
-        ADDED_SO=$((ADDED_SO + 1))
+        ADD_TO_WORK_DIR "$PREBUILT" "system" "$APP/lib/arm64/$(basename "$FILE")" 0 0 644 "u:object_r:system_file:s0" || return 1
     done
-    if [[ "$ADDED_SO" -lt 2 ]] || [[ ! -f "$WORK_DIR/system/$APP/lib/arm64/libonnxruntime.so" ]] || [[ ! -f "$WORK_DIR/system/$APP/lib/arm64/libonnxruntime4j_jni.so" ]]; then
-        LOGE "Dressroom-Advanced depth engine native libraries missing in staging ($STAGING/$APP/lib/arm64)"
-        return 1
+    if [[ -f "$PREBUILT/system/system/etc/dressroom-depth/da2s_518_a16w8_sm8550.dlc" ]] ||        [[ -f "$PREBUILT/system/system/etc/dressroom-depth/da2s_518_a16w8_sm8550.dlc.00" ]]; then
+        ADD_TO_WORK_DIR "$PREBUILT" "system" "system/etc/dressroom-depth/da2s_518_a16w8_sm8550.dlc" 0 0 644 "u:object_r:system_file:s0" || return 1
     fi
-    ADD_TO_WORK_DIR "$STAGING" "system" "system/etc/dressroom-depth/da2s_518_q4f16.onnx" 0 0 644 "u:object_r:system_file:s0" || return 1
     for FILE in "$APP" "$APP/lib" "$APP/lib/arm64" "system/etc/dressroom-depth"; do
         SET_METADATA "system" "$FILE" 0 0 755 "u:object_r:system_file:s0"
     done
@@ -68,6 +57,6 @@ DRESSROOM_ADVANCED_ADD_DEPTH_ENGINE()
         EVAL "sed -i 's#^</config>#    <allowed-system-preload package=\"io.mesalabs.dressroom.depth\"/>\n</config>#' \"$ALLOWLIST\"" \
             || { LOGE "Failed to allow the Dressroom depth engine preload"; return 1; }
     fi
-    rm -rf "$STAGING"
 }
+
 DRESSROOM_ADVANCED_APPLY_STAGE "${1:-}" || return 1

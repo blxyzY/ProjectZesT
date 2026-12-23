@@ -9,7 +9,9 @@ p=argparse.ArgumentParser();p.add_argument('kind',choices=['dressroom','aod','sy
 if a.output.exists():raise SystemExit('Output exists; preserve it and choose a new directory')
 a.output.mkdir(parents=True)
 with tempfile.TemporaryDirectory(prefix='dressroom-full-preflight-') as temporary:
- trial=Path(temporary)/'decoded';shutil.copytree(a.decoded,trial)
+ trial=Path(temporary)/'decoded'
+ _ign=shutil.ignore_patterns('res','assets','original','unknown') if a.kind=='systemui' else None
+ shutil.copytree(a.decoded,trial,ignore=_ign)
  generators=[]
  if a.kind=='dressroom':
   generators+=[('0100-editor',[ROOT/'editor-runtime/generate.py',trial]),('0110-provider',[ROOT/'font-storage/generate-manifest-patch.py',trial/'AndroidManifest.xml'])]

@@ -23,10 +23,11 @@ if text.count("</application>") != 1:
 provider = ('    <provider android:name="dev.denver.dressroomadvanced.SettingsProvider" '
             'android:authorities="' + authority + '" android:directBootAware="true" '
             'android:process=":search" '
-            'android:exported="true" android:grantUriPermissions="false" />\n'
-            '    <activity android:name="dev.denver.dressroomadvanced.FontPickerActivity" '
-            'android:process=":search" '
-            'android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />\n')
+            'android:exported="true" android:grantUriPermissions="false" />\n')
+if 'dev.denver.dressroomadvanced.FontPickerActivity' not in text:
+    provider += ('    <activity android:name="dev.denver.dressroomadvanced.FontPickerActivity" '
+                 'android:process=":search" '
+                 'android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />\n')
 new = text.replace("</application>", provider + "</application>")
 ET.fromstring(new)
 if args.output.exists():

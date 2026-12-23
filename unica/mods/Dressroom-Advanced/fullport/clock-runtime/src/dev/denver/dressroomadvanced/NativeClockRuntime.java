@@ -37,14 +37,20 @@ public final class NativeClockRuntime {
     private static final java.util.concurrent.atomic.AtomicBoolean observing =
             new java.util.concurrent.atomic.AtomicBoolean();
     public static volatile boolean sLiquidGlassClockEnabled = false;
+    private static volatile long sLiquidReadAtMs = 0L;
 
     static boolean readGlobalLiquidGlass(android.content.Context context) {
         if (context == null) return sLiquidGlassClockEnabled;
+        long now = android.os.SystemClock.uptimeMillis();
+        if (sLiquidReadAtMs != 0L && (now - sLiquidReadAtMs) < 3000L) {
+            return sLiquidGlassClockEnabled;
+        }
         try {
             Bundle res = context.getContentResolver().call(
                     SettingsProvider.URI, "readGlobalLiquidGlass", null, null);
             if (res != null && res.containsKey("liquidGlassClock")) {
                 sLiquidGlassClockEnabled = res.getBoolean("liquidGlassClock", false);
+                sLiquidReadAtMs = now;
             }
         } catch (Throwable ignored) {
         }
@@ -301,20 +307,10 @@ public final class NativeClockRuntime {
                 profiles.remove(view);
                 if (effects.remove(view)) ShadowEffects.apply(view, false, 0, 0, 0, 0);
                 boolean globalLiquid = readGlobalLiquidGlass(view.getContext());
-                if (!globalLiquid) clearLockscreenLiquidClock(view);
+                previewLiquidClock(view, globalLiquid);
                 DepthEffects.apply(view, false, null);
                 DepthEffects.applyDigits(view, false, null);
-                int attempt = settingsRetries.getOrDefault(view, 0);
-                if (attempt < 8 && view.isAttachedToWindow()) {
-                    settingsRetries.put(view, attempt + 1);
-                    WeakReference<View> reference = new WeakReference<>(view);
-                    main.postDelayed(
-                            () -> {
-                                View clock = reference.get();
-                                if (clock != null && clock.isAttachedToWindow()) apply(clock);
-                            },
-                            Math.min(4000L, 250L << Math.min(attempt, 4)));
-                }
+                settingsRetries.remove(view);
                 return;
             }
             profiles.put(view, settings);
@@ -391,7 +387,7 @@ public final class NativeClockRuntime {
                     settings.getFloat("dy") / scale,
                     settings.getInt("color"));
             if (isLockScreen && wantLiquid) {
-                applyLockscreenLiquidClock(view);
+                previewLiquidClock(view, true);
             } else {
                 clearLockscreenLiquidClock(view);
             }
@@ -418,7 +414,7 @@ public final class NativeClockRuntime {
         } catch (Exception e) {
             module.report("Runtime settings apply deferred", e);
             int attempt = settingsRetries.getOrDefault(view, 0);
-            if (!providerReady && attempt < 8 && view.isAttachedToWindow()) {
+            if (!providerReady && attempt < 3 && view.isAttachedToWindow()) {
                 settingsRetries.put(view, attempt + 1);
                 WeakReference<View> reference = new WeakReference<>(view);
                 main.postDelayed(
@@ -426,7 +422,7 @@ public final class NativeClockRuntime {
                             View clock = reference.get();
                             if (clock != null && clock.isAttachedToWindow()) apply(clock);
                         },
-                        Math.min(4000L, 250L << Math.min(attempt, 4)));
+                        Math.min(1500L, 250L << attempt));
             }
         }
     }
@@ -437,39 +433,88 @@ public final class NativeClockRuntime {
             + "half4 main(float2 p) {\n"
             + "    half4 c = content.eval(p);\n"
             + "    if (c.a <= 0.005) return half4(0.0);\n"
-            + "    float stepPx = clamp(min(resolution.x, resolution.y) * 0.018, 2.2, 5.8);\n"
-            + "    float aL = content.eval(p + float2(-stepPx, 0.0)).a;\n"
-            + "    float aR = content.eval(p + float2(stepPx, 0.0)).a;\n"
-            + "    float aU = content.eval(p + float2(0.0, -stepPx)).a;\n"
-            + "    float aD = content.eval(p + float2(0.0, stepPx)).a;\n"
-            + "    float aUL = content.eval(p + float2(-stepPx, -stepPx) * 0.72).a;\n"
-            + "    float aDR = content.eval(p + float2(stepPx, stepPx) * 0.72).a;\n"
-            + "    float2 g = float2((aR - aL) + 0.5 * (aDR - aUL), (aD - aU) + 0.5 * (aDR - aUL));\n"
-            + "    float edge = clamp(length(g) * 1.15, 0.0, 1.0);\n"
-            + "    float3 n = normalize(float3(-g * 3.2, 1.0));\n"
-            + "    float3 lightTL = normalize(float3(-0.48, -0.74, 0.47));\n"
-            + "    float3 lightBR = normalize(float3(0.42, 0.65, 0.63));\n"
-            + "    float specTL = pow(max(dot(n, lightTL), 0.0), 7.5);\n"
-            + "    float specBR = pow(max(dot(n, lightBR), 0.0), 6.0);\n"
-            + "    float fresnel = pow(1.0 - clamp(n.z, 0.0, 1.0), 1.85);\n"
-            + "    float vGrad = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n"
-            + "    float sheenBand = smoothstep(0.62, 0.0, vGrad) * 0.22 + smoothstep(0.68, 1.0, vGrad) * 0.14;\n"
-            + "    float3 baseTint = mix(float3(0.92, 0.96, 1.0), float3(0.74, 0.86, 0.98), vGrad);\n"
-            + "    float3 glassCol = baseTint * (0.68 + sheenBand) + float3(0.55, 0.62, 0.70) * fresnel + float3(0.95, 0.98, 1.0) * specTL * (0.35 + 0.65 * edge) + float3(0.45, 0.62, 0.82) * specBR * edge;\n"
-            + "    glassCol = clamp(glassCol, 0.0, 1.0);\n"
-            + "    float glassAlpha = c.a * clamp(0.16 + 0.14 * sheenBand + 0.58 * edge + 0.28 * fresnel + 0.22 * specTL, 0.0, 0.94);\n"
-            + "    return half4(half3(glassCol * glassAlpha), half(glassAlpha));\n"
+            + "    float r1 = clamp(min(resolution.x, resolution.y) * 0.014, 2.0, 4.5);\n"
+            + "    float r2 = r1 * 2.2;\n"
+            + "    float in1 = (content.eval(p + float2(-r1, 0.0)).a + content.eval(p + float2(r1, 0.0)).a\n"
+            + "               + content.eval(p + float2(0.0, -r1)).a + content.eval(p + float2(0.0, r1)).a) * 0.25;\n"
+            + "    float in2 = (content.eval(p + float2(-r2, -r2)).a + content.eval(p + float2(r2, -r2)).a\n"
+            + "               + content.eval(p + float2(-r2, r2)).a + content.eval(p + float2(r2, r2)).a) * 0.25;\n"
+            + "    float innerFrost = clamp(1.0 - (in1 * 0.55 + in2 * 0.45), 0.0, 1.0);\n"
+            + "    float v = clamp(p.y / max(resolution.y, 1.0), 0.0, 1.0);\n"
+            + "    float botGlow = smoothstep(0.60, 1.0, v);\n"
+            + "    float topSheen = smoothstep(0.32, 0.0, v) * 0.14;\n"
+            + "    float3 bodyCol = mix(float3(0.76, 0.79, 0.83), float3(0.86, 0.92, 0.99), botGlow);\n"
+            + "    float3 frostCol = clamp(bodyCol + float3(topSheen + innerFrost * 0.16 + botGlow * 0.10), 0.0, 1.0);\n"
+            + "    float a = c.a * clamp(0.62 + 0.18 * innerFrost + 0.14 * botGlow, 0.0, 0.90);\n"
+            + "    return half4(half3(frostCol * a), half(a));\n"
             + "}\n";
 
-    private static final java.util.Map<View, int[]> sLiquidClockDims =
+    private static final class CachedLiquid {
+        final int w;
+        final int h;
+        final android.graphics.RenderEffect effect;
+
+        CachedLiquid(int w, int h, android.graphics.RenderEffect effect) {
+            this.w = w;
+            this.h = h;
+            this.effect = effect;
+        }
+    }
+
+    private static final java.util.Map<View, CachedLiquid> sLiquidClockCache =
             Collections.synchronizedMap(new WeakHashMap<>());
+
+    private static View resolveClockDigitsTarget(View root) {
+        if (root == null) return null;
+        if (root instanceof android.view.ViewGroup vg) {
+            View found = findByEntryName(vg, "common_time_area_container");
+            if (found != null && found.getVisibility() == View.VISIBLE
+                    && found.getWidth() > 0 && found.getHeight() > 0) {
+                return found;
+            }
+            found = findByEntryName(vg, "common_stretch_time_area");
+            if (found != null && found.getVisibility() == View.VISIBLE
+                    && found.getWidth() > 0 && found.getHeight() > 0) {
+                return found;
+            }
+        }
+        return root;
+    }
+
+    private static View findByEntryName(android.view.ViewGroup vg, String targetName) {
+        int count = vg.getChildCount();
+        for (int i = 0; i < count; i++) {
+            View c = vg.getChildAt(i);
+            int id = c.getId();
+            if (id != View.NO_ID) {
+                try {
+                    if (targetName.equals(c.getResources().getResourceEntryName(id))) {
+                        return c;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            if (c instanceof android.view.ViewGroup childVg) {
+                View r = findByEntryName(childVg, targetName);
+                if (r != null) return r;
+            }
+        }
+        return null;
+    }
 
     static void clearLockscreenLiquidClock(View root) {
         if (root == null) return;
-        sLiquidClockDims.remove(root);
+        sLiquidClockCache.remove(root);
+        View target = resolveClockDigitsTarget(root);
+        if (target != null && target != root) {
+            sLiquidClockCache.remove(target);
+        }
         try {
             if (android.os.Build.VERSION.SDK_INT >= 31) {
                 ShadowEffects.setLiquidEffect(root, null);
+                if (target != null && target != root) {
+                    ShadowEffects.setLiquidEffect(target, null);
+                }
             }
         } catch (Throwable ignored) {
         }
@@ -494,19 +539,29 @@ public final class NativeClockRuntime {
         if (root == null) return;
         try {
             if (android.os.Build.VERSION.SDK_INT >= 33 && root.getWidth() > 0 && root.getHeight() > 0) {
-                int w = root.getWidth();
-                int h = root.getHeight();
-                int[] prev = sLiquidClockDims.get(root);
-                if (prev != null && prev[0] == w && prev[1] == h) {
-                    return;
+                View target = resolveClockDigitsTarget(root);
+                if (target != root) {
+                    ShadowEffects.setLiquidEffect(root, null);
                 }
-                android.graphics.RuntimeShader shader =
-                        new android.graphics.RuntimeShader(LIQUID_GLASS_CLOCK_AGSL);
-                shader.setFloatUniform("resolution", (float) w, (float) h);
-                android.graphics.RenderEffect effect =
-                        android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "content");
-                ShadowEffects.setLiquidEffect(root, effect);
-                sLiquidClockDims.put(root, new int[] { w, h });
+                int w = target.getWidth();
+                int h = target.getHeight();
+                if (w <= 0 || h <= 0) {
+                    target = root;
+                    w = root.getWidth();
+                    h = root.getHeight();
+                }
+                CachedLiquid cached = sLiquidClockCache.get(target);
+                android.graphics.RenderEffect effect;
+                if (cached != null && cached.w == w && cached.h == h) {
+                    effect = cached.effect;
+                } else {
+                    android.graphics.RuntimeShader shader =
+                            new android.graphics.RuntimeShader(LIQUID_GLASS_CLOCK_AGSL);
+                    shader.setFloatUniform("resolution", (float) w, (float) h);
+                    effect = android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "content");
+                    sLiquidClockCache.put(target, new CachedLiquid(w, h, effect));
+                }
+                ShadowEffects.setLiquidEffect(target, effect);
             }
         } catch (Throwable ignored) {
         }
@@ -580,6 +635,7 @@ public final class NativeClockRuntime {
                         new ContentObserver(new Handler(Looper.getMainLooper())) {
                             @Override
                             public void onChange(boolean selfChange) {
+                                sLiquidReadAtMs = 0L;
                                 RuntimeClockData.invalidate();
                                 clocks.removeIf(ref -> ref.get() == null);
                                 for (WeakReference<View> ref : clocks) {

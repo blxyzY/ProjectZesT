@@ -294,7 +294,7 @@ final class DepthAuto {
                     // Do not interrupt JNI or start another native thread. A late valid result
                     // may still finish; LatestDepthWork keeps only one waiting request.
                 };
-        main.postDelayed(deadline, 60_000);
+        main.postDelayed(deadline, 8_000);
     }
 
     private void retryDetection(String message) {
