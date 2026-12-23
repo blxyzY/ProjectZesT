@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Add stub SemService class to framework.jar
+
+diff --git a/smali_classes6/com/android/server/SemService.smali b/smali_classes6/com/android/server/SemService.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes6/com/android/server/SemService.smali
+@@ -0,0 +1,13 @@
++.class public final Lcom/android/server/SemService;
++.super Ljava/lang/Object;
++.source "SemService.java"
++
++
++# direct methods
++.method public constructor blacklist <init>(Landroid/content/Context;)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
