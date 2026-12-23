@@ -320312,7 +320312,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
-@@ -0,0 +1,32205 @@
+@@ -0,0 +1,32211 @@
 +.class final Ldev/flexy/controlcenter/NotifCenter;
 +.super Landroid/view/View;
 +.source "NotifCenter.java"
@@ -350066,6 +350066,12 @@ index 000000000..111111111
 +    move-result v1
 +
 +    if-eqz v1, :cond_2a
++
++    invoke-static {}, Ldev/flexy/controlcenter/CCHost;->lockScreenUp()Z
++
++    move-result v1
++
++    if-nez v1, :cond_2a
 +
 +    goto :goto_2b
 +

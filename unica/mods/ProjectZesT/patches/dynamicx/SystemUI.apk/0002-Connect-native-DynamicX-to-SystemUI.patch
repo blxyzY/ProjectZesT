@@ -539,7 +539,7 @@ index b2b0bd10d..60e6916da 100644
      new-instance v0, Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;
  
      invoke-direct {v0}, Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;-><init>()V
-@@ -1630,6 +1644,16 @@
+@@ -1630,6 +1644,18 @@
  .method public static notifyUpdateItemNowbarObservers(Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;)V
      .locals 4
  
@@ -552,6 +552,8 @@ index b2b0bd10d..60e6916da 100644
 +    return-void
 +
 +    :zest_nb_item_allow
++
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->triggerClockRefresh()V
 +
      sget-object v0, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper;->nowbarObservers:Ljava/util/List;
  

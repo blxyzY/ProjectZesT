@@ -18736,7 +18736,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
-@@ -0,0 +1,11859 @@
+@@ -0,0 +1,11868 @@
 +.class public final Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;
 +.super Ljava/lang/Object;
 +.source "NativeDynamicXBridge.java"
@@ -28130,6 +28130,15 @@ index 000000000..111111111
 +    :cond_chk_sbn
 +    if-eqz p1, :cond_ret
 +
++    invoke-virtual {p1}, Landroid/service/notification/StatusBarNotification;->isOngoing()Z
++
++    move-result v1
++
++    if-nez v1, :cond_chk_pkg
++
++    return v0
++
++    :cond_chk_pkg
 +    invoke-virtual {p1}, Landroid/service/notification/StatusBarNotification;->getPackageName()Ljava/lang/String;
 +
 +    move-result-object v1
@@ -29725,7 +29734,7 @@ index 000000000..111111111
 +    return-void
 +.end method
 +
-+.method private static triggerClockRefresh()V
++.method public static triggerClockRefresh()V
 +    .registers 4
 +
 +    .line 846
