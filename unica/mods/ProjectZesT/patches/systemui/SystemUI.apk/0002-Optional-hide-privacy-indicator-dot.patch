@@ -1,0 +1,156 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Optional hide privacy indicator dot in status bar
+
+diff --git a/smali_classes3/com/android/systemui/statusbar/events/CoverPrivacyDotViewController.smali b/smali_classes3/com/android/systemui/statusbar/events/CoverPrivacyDotViewController.smali
+index ede036e90..1f8963eab 100644
+--- a/smali_classes3/com/android/systemui/statusbar/events/CoverPrivacyDotViewController.smali
++++ b/smali_classes3/com/android/systemui/statusbar/events/CoverPrivacyDotViewController.smali
+@@ -438,7 +438,19 @@
+ .end method
+ 
+ .method public final shouldShowDot(Lcom/android/systemui/statusbar/events/ViewState;)Z
+-    .locals 0
++    .locals 1
++
++    invoke-static {}, Lio/mesalabs/unica/ZesTPrivacyDotHelper;->isHidden()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_cover_privacy_dot_allow
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :zest_cover_privacy_dot_allow
+ 
+     iget-boolean p0, p1, Lcom/android/systemui/statusbar/events/ViewState;->systemPrivacyEventIsActive:Z
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/events/PrivacyDotViewControllerImpl.smali b/smali_classes3/com/android/systemui/statusbar/events/PrivacyDotViewControllerImpl.smali
+index 760bc4c20..6ca4e692d 100644
+--- a/smali_classes3/com/android/systemui/statusbar/events/PrivacyDotViewControllerImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/events/PrivacyDotViewControllerImpl.smali
+@@ -1918,7 +1918,19 @@
+ .end method
+ 
+ .method public shouldShowDot(Lcom/android/systemui/statusbar/events/ViewState;)Z
+-    .locals 0
++    .locals 1
++
++    invoke-static {}, Lio/mesalabs/unica/ZesTPrivacyDotHelper;->isHidden()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_privacy_dot_allow
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :zest_privacy_dot_allow
+ 
+     iget-boolean p0, p1, Lcom/android/systemui/statusbar/events/ViewState;->systemPrivacyEventIsActive:Z
+ 
+@@ -1945,6 +1957,20 @@
+ .method public final showDotView(Landroid/view/View;)V
+     .locals 3
+ 
++    invoke-static {}, Lio/mesalabs/unica/ZesTPrivacyDotHelper;->isHidden()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_privacy_dot_show
++
++    const/16 v0, 0x8
++
++    invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
++
++    return-void
++
++    :zest_privacy_dot_show
++
+     invoke-virtual {p1}, Landroid/view/View;->clearAnimation()V
+ 
+     const/4 v0, 0x0
+diff --git a/smali_classes3/com/android/systemui/statusbar/events/PrivacyEvent.smali b/smali_classes3/com/android/systemui/statusbar/events/PrivacyEvent.smali
+index 0ca35a458..3d11377fe 100644
+--- a/smali_classes3/com/android/systemui/statusbar/events/PrivacyEvent.smali
++++ b/smali_classes3/com/android/systemui/statusbar/events/PrivacyEvent.smali
+@@ -121,7 +121,19 @@
+ .end method
+ 
+ .method public final getShowAnimation()Z
+-    .locals 0
++    .locals 1
++
++    invoke-static {}, Lio/mesalabs/unica/ZesTPrivacyDotHelper;->isHidden()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_privacy_event_anim
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :zest_privacy_event_anim
+ 
+     iget-boolean p0, p0, Lcom/android/systemui/statusbar/events/PrivacyEvent;->showAnimation:Z
+ 
+diff --git a/smali_classes6/io/mesalabs/unica/ZesTPrivacyDotHelper.smali b/smali_classes6/io/mesalabs/unica/ZesTPrivacyDotHelper.smali
+new file mode 100644
+index 000000000..e2287b82d
+--- /dev/null
++++ b/smali_classes6/io/mesalabs/unica/ZesTPrivacyDotHelper.smali
+@@ -0,0 +1,50 @@
++.class public final Lio/mesalabs/unica/ZesTPrivacyDotHelper;
++.super Ljava/lang/Object;
++.source "ZesTPrivacyDotHelper.java"
++
++
++# direct methods
++.method public constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static isHidden()Z
++    .locals 4
++
++    const/4 v0, 0x0
++
++    :try_start_0
++    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_0
++
++    invoke-virtual {v1}, Landroid/app/Application;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_0
++
++    const-string v2, "zest_hide_privacy_dot"
++
++    invoke-static {v1, v2, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v1
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    const/4 v2, 0x1
++
++    if-ne v1, v2, :cond_0
++
++    return v2
++
++    :catch_0
++    :cond_0
++    return v0
++.end method

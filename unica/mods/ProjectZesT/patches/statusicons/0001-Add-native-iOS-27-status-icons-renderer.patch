@@ -2149,7 +2149,7 @@ new file mode 100644
 index 000000000..9a140d5cb
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/pixelstatusicons/BatteryModeStore.smali
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,111 @@
 +.class public Ldev/flexy/pixelstatusicons/BatteryModeStore;
 +.super Ljava/lang/Object;
 +.source "BatteryModeStore.java"
@@ -2189,6 +2189,21 @@ index 000000000..9a140d5cb
 +    return v2
 +
 +    :cond_1
++    const-string v2, "zlauncher_show_battery_pct"
++
++    const/4 v3, 0x1
++
++    invoke-static {p0, v2, v3}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v2
++
++    if-nez v2, :cond_zpct_on
++
++    const/4 v0, 0x2
++
++    return v0
++
++    :cond_zpct_on
 +    const-string v2, "pix_icon_only"
 +
 +    const/4 v3, 0x0
@@ -6212,13 +6227,13 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1b
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1c
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1d
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1e
 +    const-string v2, "px_ic_5g_mobiledata_updated"
@@ -6278,37 +6293,37 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x31
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x32
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x33
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x34
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x35
-+    const-string v2, "px_ic_4g_lte_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x36
-+    const-string v2, "px_ic_4g_lte_plus_mobiledata_updated"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x37
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x38
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x39
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3a
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3b
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3c
 +    const-string v2, "px_ic_5g_mobiledata_updated"
@@ -6434,16 +6449,16 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x65
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x66
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x67
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x68
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x69
 +    const-string v2, "px_ic_5g_mobiledata_updated"
@@ -6488,10 +6503,10 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_h_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x77
-+    const-string v2, "px_ic_4g_mobiledata_updated"
++    const-string v2, "px_ic_lte_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x78
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x79
 +    const-string v2, "px_ic_h_mobiledata_updated"
@@ -7080,13 +7095,13 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1b
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1c
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1d
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1e
 +    const-string v2, "px_ic_5g_mobiledata_updated_dual"
@@ -7140,37 +7155,37 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x31
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x32
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x33
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x34
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x35
-+    const-string v2, "px_ic_4g_lte_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x36
-+    const-string v2, "px_ic_4g_lte_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x37
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x38
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x39
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3a
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3b
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3c
 +    const-string v2, "px_ic_5g_mobiledata_updated_dual"
@@ -7296,16 +7311,16 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x65
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x66
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x67
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x68
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x69
 +    const-string v2, "px_ic_5g_mobiledata_updated_dual"
@@ -7350,10 +7365,10 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_h_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x77
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x78
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x79
 +    const-string v2, "px_ic_h_mobiledata_updated_dual"
@@ -7712,13 +7727,13 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1b
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1c
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1d
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x1e
 +    const-string v2, "px_ic_5g_mobiledata_updated_dual"
@@ -7772,37 +7787,37 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x31
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x32
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x33
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x34
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x35
-+    const-string v2, "px_ic_4g_lte_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x36
-+    const-string v2, "px_ic_4g_lte_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x37
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x38
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x39
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3a
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3b
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x3c
 +    const-string v2, "px_ic_5g_mobiledata_updated_dual"
@@ -7928,16 +7943,16 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_3g_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x65
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x66
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x67
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x68
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x69
 +    const-string v2, "px_ic_5g_mobiledata_updated_dual"
@@ -7982,10 +7997,10 @@ index 000000000..66d9fbcf1
 +    const-string v2, "px_ic_h_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x77
-+    const-string v2, "px_ic_4g_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x78
-+    const-string v2, "px_ic_4g_plus_mobiledata_updated_dual"
++    const-string v2, "px_ic_lte_plus_mobiledata_updated_dual"
 +    aput-object v2, v0, v1
 +    const/16 v1, 0x79
 +    const-string v2, "px_ic_h_mobiledata_updated_dual"
@@ -10466,7 +10481,7 @@ new file mode 100644
 index 000000000..74bd938f7
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/pixelstatusicons/PixelBattery.smali
-@@ -0,0 +1,2263 @@
+@@ -0,0 +1,2267 @@
 +.class public final Ldev/flexy/pixelstatusicons/PixelBattery;
 +.super Ljava/lang/Object;
 +.source "PixelBattery.kt"
@@ -11605,37 +11620,37 @@ index 000000000..74bd938f7
 +
 +    .line 228
 +    .local v1, "path":Landroid/graphics/Path;
-+    new-instance v0, Lkotlin/text/Regex;
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 +
 +    const-string v2, "[MLHVCZ]|-?\\d*\\.?\\d+"
 +
-+    invoke-direct {v0, v2}, Lkotlin/text/Regex;-><init>(Ljava/lang/String;)V
++    invoke-static {v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 +
-+    move-object v2, p1
++    move-result-object v2
 +
-+    check-cast v2, Ljava/lang/CharSequence;
++    invoke-virtual {v2, p1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 +
-+    const/4 v3, 0x2
++    move-result-object v2
 +
-+    const/4 v4, 0x0
++    :pb_tok_loop
++    invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
 +
++    move-result v3
++
++    if-eqz v3, :pb_tok_done
++
++    invoke-virtual {v2}, Ljava/util/regex/Matcher;->group()Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    goto :pb_tok_loop
++
++    :pb_tok_done
 +    const/4 v8, 0x0
-+
-+    invoke-static {v0, v2, v8, v3, v4}, Lkotlin/text/Regex;->findAll$default(Lkotlin/text/Regex;Ljava/lang/CharSequence;IILjava/lang/Object;)Lkotlin/sequences/Sequence;
-+
-+    move-result-object v0
-+
-+    new-instance v2, Ldev/flexy/pixelstatusicons/PixelBattery$$ExternalSyntheticLambda0;
-+
-+    invoke-direct {v2}, Ldev/flexy/pixelstatusicons/PixelBattery$$ExternalSyntheticLambda0;-><init>()V
-+
-+    invoke-static {v0, v2}, Lkotlin/sequences/SequencesKt;->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
-+
-+    move-result-object v0
-+
-+    invoke-static {v0}, Lkotlin/sequences/SequencesKt;->toList(Lkotlin/sequences/Sequence;)Ljava/util/List;
-+
-+    move-result-object v0
 +
 +    .line 229
 +    .local v0, "tokens":Ljava/util/List;
@@ -12535,7 +12550,11 @@ index 000000000..74bd938f7
 +    .line 133
 +    sget-object v3, Ldev/flexy/pixelstatusicons/PixelBattery;->paint:Landroid/graphics/Paint;
 +
-+    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
++    invoke-virtual {v11}, Ldev/flexy/pixelstatusicons/PixelBattery$Colors;->getBackgroundOnly()I
++
++    move-result v5
++
++    invoke-virtual {v3, v5}, Landroid/graphics/Paint;->setColor(I)V
 +
 +    .line 134
 +    sget-object v3, Ldev/flexy/pixelstatusicons/PixelBattery;->cap:Landroid/graphics/Path;

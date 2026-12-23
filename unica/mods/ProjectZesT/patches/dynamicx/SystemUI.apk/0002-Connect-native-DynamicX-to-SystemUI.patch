@@ -1,0 +1,655 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Connect native DynamicX 2.5.1 island to SystemUI
+
+diff --git a/smali/com/android/keyguard/KeyguardUpdateMonitor.smali b/smali/com/android/keyguard/KeyguardUpdateMonitor.smali
+index 6ccd21c9f..5943eebf1 100644
+--- a/smali/com/android/keyguard/KeyguardUpdateMonitor.smali
++++ b/smali/com/android/keyguard/KeyguardUpdateMonitor.smali
+@@ -7636,6 +7636,8 @@
+ 
+     :goto_1
+     invoke-static {}, Landroid/os/Trace;->endSection()V
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onFaceAuthenticated()V
++
+ 
+     return-void
+ .end method
+@@ -7807,6 +7809,8 @@
+     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+ 
+     invoke-static {}, Landroid/os/Trace;->endSection()V
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onFingerprintAuthenticated()V
++
+ 
+     return-void
+ 
+@@ -7817,6 +7821,8 @@
+     .catchall {:try_start_1 .. :try_end_1} :catchall_0
+ 
+     invoke-static {}, Landroid/os/Trace;->endSection()V
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onFingerprintAuthenticated()V
++
+ 
+     return-void
+ 
+diff --git a/smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali b/smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali
+index 961fe7e82..d95ea5aa6 100644
+--- a/smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali
++++ b/smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali
+@@ -376,4 +376,6 @@
+ 
+     invoke-super {p0}, Landroid/app/Application;->onCreate()V
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->initSystemUi(Landroid/app/Application;)V
++
+     new-instance v0, Landroid/util/TimingsTraceLog;
+diff --git a/smali_classes3/com/android/systemui/shade/ShadeExpansionStateManager.smali b/smali_classes3/com/android/systemui/shade/ShadeExpansionStateManager.smali
+index eca5774ad..000df1f68 100644
+--- a/smali_classes3/com/android/systemui/shade/ShadeExpansionStateManager.smali
++++ b/smali_classes3/com/android/systemui/shade/ShadeExpansionStateManager.smali
+@@ -81,6 +81,10 @@
+     check-cast p1, Lcom/android/systemui/dump/DumpManagerImpl;
+ 
+     invoke-virtual {p1, p0}, Lcom/android/systemui/dump/DumpManagerImpl;->registerDumpable(Lcom/android/systemui/Dumpable;)V
++    const-string v0, "com.android.systemui.shade.ShadeExpansionStateManager#<init>"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+@@ -260,6 +264,8 @@
+     goto :goto_0
+ 
+     :cond_1
++    invoke-static {p1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onShadeState(I)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/android/systemui/shared/system/TaskStackChangeListeners$Impl.smali b/smali_classes3/com/android/systemui/shared/system/TaskStackChangeListeners$Impl.smali
+index b6d4d5d83..876f113d6 100644
+--- a/smali_classes3/com/android/systemui/shared/system/TaskStackChangeListeners$Impl.smali
++++ b/smali_classes3/com/android/systemui/shared/system/TaskStackChangeListeners$Impl.smali
+@@ -1513,7 +1513,7 @@
+ .end method
+ 
+ .method public final onTaskMovedToFront(Landroid/app/ActivityManager$RunningTaskInfo;)V
+-    .locals 1
++    .locals 4
+ 
+     iget-object p0, p0, Lcom/android/systemui/shared/system/TaskStackChangeListeners$Impl;->mHandler:Landroid/os/Handler;
+ 
+@@ -1524,6 +1524,11 @@
+     move-result-object p0
+ 
+     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
++    const-string v0, "com.android.systemui.shared.system.TaskStackChangeListeners$Impl#onTaskMovedToFront"
++    move-object/from16 v1, p0
++    move-object/from16 v2, p1
++    invoke-static {v0, v1, v2}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter1(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+@@ -1565,7 +1570,7 @@
+ .end method
+ 
+ .method public final onTaskStackChanged()V
+-    .locals 3
++    .locals 4
+ 
+     iget-object v0, p0, Lcom/android/systemui/shared/system/TaskStackChangeListeners$Impl;->mTaskStackListeners:Ljava/util/List;
+ 
+@@ -1627,6 +1632,10 @@
+     iget-object p0, p0, Lcom/android/systemui/shared/system/TaskStackChangeListeners$Impl;->mHandler:Landroid/os/Handler;
+ 
+     invoke-virtual {p0, v1}, Landroid/os/Handler;->sendEmptyMessage(I)Z
++    const-string v0, "com.android.systemui.shared.system.TaskStackChangeListeners$Impl#onTaskStackChanged"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali b/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
+index 664b04934..bd0556c53 100644
+--- a/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
++++ b/smali_classes3/com/android/systemui/statusbar/NotificationListener.smali
+@@ -142,13 +142,17 @@
+ .end method
+ 
+ .method public final onListenerConnected()V
+-    .locals 1
++    .locals 4
+ 
+     invoke-direct {p0}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onListenerConnected()V
+ 
+     const-string v0, "com.android.systemui.statusbar.NotificationListener#onListenerConnected"
+ 
+     invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#onListenerConnected"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+@@ -275,13 +279,19 @@
+ .end method
+ 
+ .method public final onNotificationPosted(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;)V
+-    .locals 1
++    .locals 4
+ 
+     invoke-direct {p0, p1, p2}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onNotificationPosted(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;)V
+ 
+     const-string v0, "com.android.systemui.statusbar.NotificationListener#onNotificationPosted"
+ 
+     invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#onNotificationPosted"
++    move-object/from16 v1, p0
++    move-object/from16 v2, p1
++    move-object/from16 v3, p2
++    invoke-static {v0, v1, v2, v3}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter2(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+@@ -679,13 +689,19 @@
+ .end method
+ 
+ .method public final onNotificationRemoved(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;I)V
+-    .locals 1
++    .locals 4
+ 
+     invoke-direct {p0, p1, p2, p3}, Lcom/android/systemui/statusbar/NotificationListener;->nativeOriginal_onNotificationRemoved(Landroid/service/notification/StatusBarNotification;Landroid/service/notification/NotificationListenerService$RankingMap;I)V
+ 
+     const-string v0, "com.android.systemui.statusbar.NotificationListener#onNotificationRemoved"
+ 
+     invoke-static {p0, v0}, Ldev/flexy/controlcenter/NativeBridge;->onNotifListenerEvent(Ljava/lang/Object;Ljava/lang/String;)V
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#onNotificationRemoved"
++    move-object/from16 v1, p0
++    move-object/from16 v2, p1
++    move-object/from16 v3, p2
++    invoke-static {v0, v1, v2, v3}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter2(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+@@ -888,6 +904,10 @@
+     invoke-virtual {p0, v0, v1, v2}, Lcom/android/systemui/statusbar/phone/NotificationListenerWithPlugins;->registerAsSystemService(Landroid/content/Context;Landroid/content/ComponentName;I)V
+     :try_end_0
+     .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#registerAsSystemService"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ 
+@@ -899,6 +919,10 @@
+     const-string v1, "Unable to register notification listener"
+ 
+     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++    const-string v0, "com.android.systemui.statusbar.NotificationListener#registerAsSystemService"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+diff --git a/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali b/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
+index 5cf7d7b46..5e9a3ade9 100644
+--- a/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
++++ b/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
+@@ -656,7 +656,23 @@
+ .end method
+ 
+ .method public final isIconVisible()Z
+-    .locals 0
++    .locals 2
++
++    iget-object v0, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;
++
++    iget-object v1, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mNotification:Landroid/service/notification/StatusBarNotification;
++
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarIcon(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
++
++    move-result v0
++
++    if-eqz v0, :zest_sbv_vis_allow
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :zest_sbv_vis_allow
+ 
+     iget-object p0, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mIcon:Lcom/android/internal/statusbar/StatusBarIcon;
+ 
+@@ -887,6 +903,20 @@
+ .method public final onDraw(Landroid/graphics/Canvas;)V
+     .locals 6
+ 
++    iget-object v0, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;
++
++    iget-object v1, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mNotification:Landroid/service/notification/StatusBarNotification;
++
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarIcon(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
++
++    move-result v0
++
++    if-eqz v0, :zest_sbv_draw_allow
++
++    return-void
++
++    :zest_sbv_draw_allow
++
+     iget v0, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mIconAppearAmount:F
+ 
+     const/4 v1, 0x0
+diff --git a/smali_classes3/com/android/systemui/statusbar/StatusBarStateControllerImpl.smali b/smali_classes3/com/android/systemui/statusbar/StatusBarStateControllerImpl.smali
+index d314f6e8d..e1a6a8ade 100644
+--- a/smali_classes3/com/android/systemui/statusbar/StatusBarStateControllerImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/StatusBarStateControllerImpl.smali
+@@ -87,7 +87,7 @@
+ .end method
+ 
+ .method public constructor <init>(Lcom/android/internal/logging/UiEventLogger;Lcom/android/systemui/util/kotlin/JavaAdapter;Ldagger/Lazy;Ldagger/Lazy;Ldagger/Lazy;Ldagger/Lazy;Ldagger/Lazy;Ldagger/Lazy;Ldagger/Lazy;Ldagger/Lazy;Ldagger/Lazy;)V
+-    .locals 0
++    .locals 4
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "(",
+@@ -155,6 +155,10 @@
+ 
+     :cond_0
+     invoke-static/range {p0 .. p0}, Ldev/flexy/controlcenter/NativeBridge;->onConstructed(Ljava/lang/Object;)V
++    const-string v0, "com.android.systemui.statusbar.StatusBarStateControllerImpl#<init>"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+diff --git a/smali_classes3/com/android/systemui/statusbar/chips/mediaprojection/domain/interactor/MediaProjectionChipInteractor$special$$inlined$map$1$2.smali b/smali_classes3/com/android/systemui/statusbar/chips/mediaprojection/domain/interactor/MediaProjectionChipInteractor$special$$inlined$map$1$2.smali
+index cddb0578f..19e61f6ad 100644
+--- a/smali_classes3/com/android/systemui/statusbar/chips/mediaprojection/domain/interactor/MediaProjectionChipInteractor$special$$inlined$map$1$2.smali
++++ b/smali_classes3/com/android/systemui/statusbar/chips/mediaprojection/domain/interactor/MediaProjectionChipInteractor$special$$inlined$map$1$2.smali
+@@ -137,6 +137,18 @@
+ 
+     move-result-object v7
+ 
++    invoke-static {v7}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideOngoingPackage(Ljava/lang/String;)Z
++
++    move-result v8
++
++    if-eqz v8, :zest_mp_chip_allow
++
++    sget-object p1, Lcom/android/systemui/statusbar/chips/mediaprojection/domain/model/ProjectionChipModel$NotProjecting;->INSTANCE:Lcom/android/systemui/statusbar/chips/mediaprojection/domain/model/ProjectionChipModel$NotProjecting;
++
++    goto/16 :goto_6
++
++    :zest_mp_chip_allow
++
+     invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+     invoke-static {v6, v7}, Lcom/android/systemui/util/Utils;->isHeadlessRemoteDisplayProvider(Landroid/content/pm/PackageManager;Ljava/lang/String;)Z
+diff --git a/smali_classes3/com/android/systemui/statusbar/chips/notification/domain/interactor/SingleNotificationChipInteractor$notificationChip$1.smali b/smali_classes3/com/android/systemui/statusbar/chips/notification/domain/interactor/SingleNotificationChipInteractor$notificationChip$1.smali
+index 4a459ff6a..c8f735750 100644
+--- a/smali_classes3/com/android/systemui/statusbar/chips/notification/domain/interactor/SingleNotificationChipInteractor$notificationChip$1.smali
++++ b/smali_classes3/com/android/systemui/statusbar/chips/notification/domain/interactor/SingleNotificationChipInteractor$notificationChip$1.smali
+@@ -95,6 +95,18 @@
+ 
+     invoke-static/range {p1 .. p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+ 
++    iget-object v3, v1, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;->packageName:Ljava/lang/String;
++
++    invoke-static {v3}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideOngoingPackage(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-eqz v3, :zest_notif_chip_allow
++
++    return-object v4
++
++    :zest_notif_chip_allow
++
+     iget-object v0, v0, Lcom/android/systemui/statusbar/chips/notification/domain/interactor/SingleNotificationChipInteractor$notificationChip$1;->this$0:Lcom/android/systemui/statusbar/chips/notification/domain/interactor/SingleNotificationChipInteractor;
+ 
+     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+diff --git a/smali_classes3/com/android/systemui/statusbar/chips/screenrecord/domain/interactor/ScreenRecordChipInteractor$screenRecordState$1.smali b/smali_classes3/com/android/systemui/statusbar/chips/screenrecord/domain/interactor/ScreenRecordChipInteractor$screenRecordState$1.smali
+index 3ec53af61..d32438ee4 100644
+--- a/smali_classes3/com/android/systemui/statusbar/chips/screenrecord/domain/interactor/ScreenRecordChipInteractor$screenRecordState$1.smali
++++ b/smali_classes3/com/android/systemui/statusbar/chips/screenrecord/domain/interactor/ScreenRecordChipInteractor$screenRecordState$1.smali
+@@ -105,6 +105,18 @@
+ 
+     invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+ 
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z
++
++    move-result v3
++
++    if-eqz v3, :zest_sr_chip_allow
++
++    sget-object v0, Lcom/android/systemui/statusbar/chips/screenrecord/domain/model/ScreenRecordChipModel$DoingNothing;->INSTANCE:Lcom/android/systemui/statusbar/chips/screenrecord/domain/model/ScreenRecordChipModel$DoingNothing;
++
++    return-object v0
++
++    :zest_sr_chip_allow
++
+     if-eqz v2, :cond_0
+ 
+     instance-of p1, v0, Lcom/android/systemui/screenrecord/data/model/ScreenRecordModel$Starting;
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali b/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
+index 811f8621d..082fc77d4 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarView.smali
+@@ -197,7 +197,7 @@
+ .end method
+ 
+ .method public final onAttachedToWindow()V
+-    .locals 1
++    .locals 4
+ 
+     invoke-super {p0}, Landroid/widget/FrameLayout;->onAttachedToWindow()V
+ 
+@@ -210,6 +210,10 @@
+     const/4 v0, 0x0
+ 
+     invoke-virtual {p0, v0}, Landroid/view/ViewRootImpl;->setForceInvertAllowed(Z)V
++    const-string v0, "com.android.systemui.statusbar.phone.PhoneStatusBarView#onAttachedToWindow"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+@@ -233,13 +237,17 @@
+ .end method
+ 
+ .method public final onDetachedFromWindow()V
+-    .locals 1
++    .locals 4
+ 
+     invoke-super {p0}, Landroid/widget/FrameLayout;->onDetachedFromWindow()V
+ 
+     const/4 v0, 0x0
+ 
+     iput-object v0, p0, Lcom/android/systemui/statusbar/phone/PhoneStatusBarView;->mDisplayCutout:Landroid/view/DisplayCutout;
++    const-string v0, "com.android.systemui.statusbar.phone.PhoneStatusBarView#onDetachedFromWindow"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarViewController.smali b/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarViewController.smali
+index eba068688..15695e203 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarViewController.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/PhoneStatusBarViewController.smali
+@@ -1353,6 +1353,10 @@
+     invoke-direct {v1, p0}, Lcom/android/systemui/statusbar/phone/PhoneStatusBarViewController$onViewAttached$2;-><init>(Lcom/android/systemui/statusbar/phone/PhoneStatusBarViewController;)V
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->post(Ljava/lang/Runnable;)Z
++    const-string v0, "com.android.systemui.statusbar.phone.PhoneStatusBarViewController#onViewAttached"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+@@ -1502,6 +1506,10 @@
+     iget-object p0, p0, Lcom/android/systemui/statusbar/phone/PhoneStatusBarViewController;->darkIconDispatcher:Lcom/android/systemui/plugins/DarkIconDispatcher;
+ 
+     invoke-interface {p0, v2}, Lcom/android/systemui/plugins/DarkIconDispatcher;->removeDarkReceiver(Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;)V
++    const-string v0, "com.android.systemui.statusbar.phone.PhoneStatusBarViewController#onViewDetached"
++    move-object/from16 v1, p0
++    invoke-static {v0, v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onAfter0(Ljava/lang/String;Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/ChipAnimationController.smali b/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/ChipAnimationController.smali
+index 4ae9fc00f..5a815f787 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/ChipAnimationController.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/ChipAnimationController.smali
+@@ -430,6 +430,16 @@
+ .method public final animateChipShow(Landroid/view/View;Z)V
+     .locals 2
+ 
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_chip_anim_allow
++
++    return-void
++
++    :zest_chip_anim_allow
++
+     new-instance v0, Lcom/android/systemui/statusbar/phone/ongoingactivity/ChipAnimationController$animateChipShow$1;
+ 
+     const/4 v1, 0x0
+@@ -558,6 +568,16 @@
+ .method public final handleOnGoingActivityChipAnimation(Z)V
+     .locals 9
+ 
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_oa_anim_allow
++
++    return-void
++
++    :zest_oa_anim_allow
++
+     iget-object v0, p0, Lcom/android/systemui/statusbar/phone/ongoingactivity/ChipAnimationController;->onGoingActivityChip:Landroid/view/View;
+ 
+     if-eqz v0, :cond_0
+@@ -642,6 +662,16 @@
+ .method public final handleOnGoingCallChipAnimation(Z)V
+     .locals 7
+ 
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_oc_anim_allow
++
++    return-void
++
++    :zest_oc_anim_allow
++
+     iget-object v2, p0, Lcom/android/systemui/statusbar/phone/ongoingactivity/ChipAnimationController;->onGoingCallChip:Landroid/view/View;
+ 
+     if-eqz v2, :cond_1
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController.smali b/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController.smali
+index 3c84d3664..b1cc1e585 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController.smali
+@@ -449,6 +449,8 @@
+     invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController$chipInfoServiceBinder$1;-><init>(Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController;)V
+ 
+     iput-object p1, p0, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController;->chipInfoServiceBinder:Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityController$chipInfoServiceBinder$1;
++    invoke-static/range {p0 .. p0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onOngoingActivityInit(Ljava/lang/Object;)V
++
+ 
+     return-void
+ .end method
+@@ -3227,6 +3229,16 @@
+ .method public final sendChipInfoForAppExitAnimation()V
+     .locals 14
+ 
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_exit_allow
++
++    return-void
++
++    :zest_exit_allow
++
+     const-string/jumbo v0, "sendChipInfoForAppExitAnimation check OA data"
+ 
+     const-string/jumbo v1, "{OngoingActivityController}"
+@@ -4780,6 +4792,16 @@
+ 
+     const/4 v2, 0x0
+ 
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z
++
++    move-result v3
++
++    if-eqz v3, :zest_nowbar_allow
++
++    goto :cond_0
++
++    :zest_nowbar_allow
++
+     if-eqz v0, :cond_1
+ 
+     :cond_0
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper.smali b/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper.smali
+index b2b0bd10d..60e6916da 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper.smali
+@@ -317,6 +317,20 @@
+ .method public static convertOngoingActivityData(Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;)Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;
+     .locals 7
+ 
++    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;->mPackageName:Ljava/lang/String;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideOngoingPackage(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :zest_conv_oa_allow
++
++    const/4 v0, 0x0
++
++    return-object v0
++
++    :zest_conv_oa_allow
++
+     new-instance v0, Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;
+ 
+     invoke-direct {v0}, Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;-><init>()V
+@@ -1630,6 +1644,16 @@
+ .method public static notifyUpdateItemNowbarObservers(Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;)V
+     .locals 4
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideNowBarItem(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :zest_nb_item_allow
++
++    return-void
++
++    :zest_nb_item_allow
++
+     sget-object v0, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper;->nowbarObservers:Ljava/util/List;
+ 
+     check-cast v0, Ljava/util/ArrayList;
+@@ -2118,6 +2142,20 @@
+ .method public static shouldHide(Lcom/android/systemui/statusbar/NotificationLockscreenUserManager;Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;)Z
+     .locals 8
+ 
++    iget-object v0, p1, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;->mPackageName:Ljava/lang/String;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideOngoingPackage(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :zest_oa_hide_allow
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :zest_oa_hide_allow
++
+     iget-object v0, p1, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;->mPendingIntent:Landroid/app/PendingIntent;
+ 
+     iget-object v1, p1, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityData;->mPackageName:Ljava/lang/String;
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/ongoingcast/SamsungOngoingCastViewModel$SamsungCastChipBundle.smali b/smali_classes3/com/android/systemui/statusbar/phone/ongoingcast/SamsungOngoingCastViewModel$SamsungCastChipBundle.smali
+index 453b5e6e3..e879558a8 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/ongoingcast/SamsungOngoingCastViewModel$SamsungCastChipBundle.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/ongoingcast/SamsungOngoingCastViewModel$SamsungCastChipBundle.smali
+@@ -303,6 +303,18 @@
+ .method public final isActiveScreenRecord()Z
+     .locals 3
+ 
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z
++
++    move-result v0
++
++    if-eqz v0, :zest_cast_sr_allow
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :zest_cast_sr_allow
++
+     iget-object v0, p0, Lcom/android/systemui/statusbar/phone/ongoingcast/SamsungOngoingCastViewModel$SamsungCastChipBundle;->shareToApp:Lcom/android/systemui/statusbar/chips/ui/model/OngoingActivityChipModel;
+ 
+     instance-of v1, v0, Lcom/android/systemui/statusbar/chips/ui/model/OngoingActivityChipModel$Active;
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl.smali b/smali_classes3/com/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl.smali
+index 559a184e6..2c66c25ad 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl.smali
+@@ -1688,6 +1688,16 @@
+ .method public final setIconVisibility(Ljava/lang/String;Z)V
+     .locals 2
+ 
++    invoke-static {p1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarSlot(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :zest_sbic_vis_allow
++
++    const/4 p2, 0x0
++
++    :zest_sbic_vis_allow
++
+     const/4 v0, 0x0
+ 
+     iget-object v1, p0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;->mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;
+diff --git a/smali_classes3/com/android/systemui/statusbar/pipeline/shared/ui/binder/HomeStatusBarViewBinderImpl.smali b/smali_classes3/com/android/systemui/statusbar/pipeline/shared/ui/binder/HomeStatusBarViewBinderImpl.smali
+--- a/smali_classes3/com/android/systemui/statusbar/pipeline/shared/ui/binder/HomeStatusBarViewBinderImpl.smali
++++ b/smali_classes3/com/android/systemui/statusbar/pipeline/shared/ui/binder/HomeStatusBarViewBinderImpl.smali
+@@ -48,6 +48,16 @@
+ .method public static adjustVisibility(Landroid/view/View;Lcom/android/systemui/statusbar/pipeline/shared/ui/model/VisibilityModel;)V
+     .locals 5
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarChipView(Landroid/view/View;)Z
++
++    move-result v0
++
++    if-eqz v0, :zest_hsb_vis_allow
++
++    return-void
++
++    :zest_hsb_vis_allow
++
+     iget v0, p1, Lcom/android/systemui/statusbar/pipeline/shared/ui/model/VisibilityModel;->visibility:I
+ 
+     iget-boolean p1, p1, Lcom/android/systemui/statusbar/pipeline/shared/ui/model/VisibilityModel;->shouldAnimateChange:Z
+diff --git a/smali_classes2/com/android/systemui/privacy/PrivacyItemController$notifyChanges$1.smali b/smali_classes2/com/android/systemui/privacy/PrivacyItemController$notifyChanges$1.smali
+--- a/smali_classes2/com/android/systemui/privacy/PrivacyItemController$notifyChanges$1.smali
++++ b/smali_classes2/com/android/systemui/privacy/PrivacyItemController$notifyChanges$1.smali
+@@ -28,6 +28,8 @@
+ 
+     move-result-object v0
+ 
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->onPrivacyItemsChanged(Ljava/util/List;)V
++
+     iget-object p0, p0, Lcom/android/systemui/privacy/PrivacyItemController$notifyChanges$1;->this$0:Lcom/android/systemui/privacy/PrivacyItemController;
+ 
+     iget-object p0, p0, Lcom/android/systemui/privacy/PrivacyItemController;->callbacks:Ljava/util/List;

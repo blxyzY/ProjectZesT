@@ -28,6 +28,7 @@ prebuilts/bootable/deprecated-ota/updater binary
 prebuilts/*/*/*/** binary
 unica/mods/miracle/system/** binary
 unica/mods/prophide/system/bin/rezetprop binary
+unica/mods/ProjectZesT/system/bin/bootanimation_zip binary
 unica/mods/ProjectZesT/bootanimation_zip/system/bin/bootanimation_zip binary
 
 # Device-specific prebuilt blobs

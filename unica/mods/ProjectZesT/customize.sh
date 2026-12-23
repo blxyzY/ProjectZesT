@@ -27,12 +27,12 @@ if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev
     return 1
 fi
 LOG "- Installing Control Center 3.85 native SystemUI renderer"
-EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes6\""
-EVAL "tar -xJf \"$MODPATH/controlcenter/controlcenter-renderer-smali.tar.xz\" -C \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes6\""
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/controlcenter/0002-Connect-native-Control-Center-to-SystemUI.patch" || return 1
+    "$MODPATH/patches/controlcenter/0001-Add-native-Control-Center-renderer.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/controlcenter/0003-Connect-Control-Center-2.61-NotifCenter-to-SystemUI.patch" || return 1
+    "$MODPATH/patches/controlcenter/0002-Connect-native-Control-Center-to-SystemUI.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/controlcenter/0003-Connect-Control-Center-2.61-NotifCenter-to-SystemUI.patch" || return 1
 SET_PROP "system" "ro.unica.control_center" "true"
 
 # ==============================================================================
@@ -40,7 +40,7 @@ SET_PROP "system" "ro.unica.control_center" "true"
 # ==============================================================================
 LOG "- Adding DynamicX Inter font assets to SystemUI.apk"
 EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/fonts\""
-EVAL "cp -a \"$MODPATH/SystemUI.apk/assets/fonts/\"*.ttf \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/fonts/\""
+EVAL "cp -a \"$MODPATH/overlays/SystemUI.apk/assets/fonts/\"*.ttf \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/fonts/\""
 DECODE_APK "system" "priv-app/SecSettings/SecSettings.apk" || return 1
 SET_PROP "system" "ro.unica.dynamic_island" "true"
 
@@ -53,8 +53,8 @@ if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/dev
 fi
 LOG "- Adding SFProRounded-Bold.otf asset and iOS status bar vector drawables to SystemUI.apk"
 EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/pixelstatusicons\""
-EVAL "cp -a \"$MODPATH/SystemUI.apk/assets/pixelstatusicons/SFProRounded-Bold.otf\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/pixelstatusicons/SFProRounded-Bold.otf\""
-EVAL "cp -a \"$MODPATH/SystemUI.apk/res/drawable/\"*.xml \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/res/drawable/\""
+EVAL "cp -a \"$MODPATH/overlays/SystemUI.apk/assets/pixelstatusicons/SFProRounded-Bold.otf\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/assets/pixelstatusicons/SFProRounded-Bold.otf\""
+EVAL "cp -a \"$MODPATH/overlays/SystemUI.apk/res/drawable/\"*.xml \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/res/drawable/\""
 
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/statusicons/0001-Add-native-iOS-27-status-icons-renderer.patch" || return 1
@@ -65,19 +65,11 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/statusicons/0004-Update-native-iOS-27-status-icons-overrides.patch" || return 1
 
-# Improve status bar icons: force iOS SF Pro Rounded font, keep One UI hotspot, use iOS airplane
+# Improve status bar icons: force iOS SF Pro Rounded font (keep ALL iOS statusbar icons including hotspot)
 SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "smali_classes6/dev/flexy/pixelstatusicons/FontFix.smali" "replaceall" \
     'pixelstatusicons/SFProRounded-Mid.otf' \
     'pixelstatusicons/SFProRounded-Bold.otf' > /dev/null
-SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "smali_classes6/dev/flexy/pixelstatusicons/IconRemap.smali" "replaceall" \
-    '"sec_stat_sys_hotspot"' '"_skip_sec_hotspot"' > /dev/null
-SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "smali_classes6/dev/flexy/pixelstatusicons/IconRemap.smali" "replaceall" \
-    '"stat_sys_hotspot"' '"_skip_stat_hotspot"' > /dev/null
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/statusicons/0005-Keep-battery-cap-neutral-color.patch" || return 1
 
 if [ -d "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes3/com/android/systemui/statusbar/policy" ]; then
     EVAL "mkdir -p \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali_classes7/com/android/systemui/statusbar\""
@@ -101,7 +93,8 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/iosvolume/SystemUI.apk/0003-Fix-iOS-Volume-lag-recovery-and-appVolume-default.patch" || return 1
 
 EVAL "mkdir -p \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/assets/licenses\""
-EVAL "cp -a \"$MODPATH/SecSettings.apk/assets/licenses/\"*.txt \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/assets/licenses/\""
+EVAL "cp -a \"$MODPATH/overlays/SecSettings.apk/assets/licenses/\"*.txt \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/assets/licenses/\""
+EVAL "cp -a \"$MODPATH/overlays/SecSettings.apk/assets/zest_log_rules.json\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/assets/zest_log_rules.json\""
 APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
     "$MODPATH/patches/iosvolume/SecSettings.apk/0001-Add-native-iOS-Volume-Bar-settings.patch" || return 1
 APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
@@ -109,51 +102,37 @@ APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
 SET_PROP "system" "ro.unica.ios_volume" "true"
 
 # ==============================================================================
-# iOneUi Native Animations
+# zLauncher Native Animations & DynamicX Close-to-Island
 # ==============================================================================
 DECODE_APK "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" || return 1
-if compgen -G "$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk/smali*/io/orvex/oneui/xposed/NativeBridge.smali" > /dev/null; then
-    ABORT "iOneUi is already in the decoded TouchWizHome_2017.apk. Rebuild from a clean target."
+if compgen -G "$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk/smali*/com/zest/zlauncher/ZLauncherNative.smali" > /dev/null; then
+    ABORT "zLauncher is already in the decoded TouchWizHome_2017.apk. Rebuild from a clean target."
     return 1
 fi
+LOG "- Installing native zLauncher animations & Stacked Recents into TouchWizHome_2017.apk"
 APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
-    "$MODPATH/patches/ioneui/TouchWizHome_2017.apk/0001-Add-native-iOneUi-launcher-engine.patch" || return 1
+    "$MODPATH/patches/zlauncher/TouchWizHome_2017.apk/0001-Add-native-zLauncher-engine.patch" || return 1
 APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
-    "$MODPATH/patches/ioneui/TouchWizHome_2017.apk/0002-Connect-native-iOneUi-to-TouchWizHome.patch" || return 1
-APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
-    "$MODPATH/patches/ioneui/TouchWizHome_2017.apk/0003-Update-iOneUi-defaults-and-hooks.patch" || return 1
+    "$MODPATH/patches/zlauncher/TouchWizHome_2017.apk/0002-Connect-native-zLauncher-to-TouchWizHome.patch" || return 1
 LOG "- Connecting DynamicX close-to-island animation into TouchWizHome_2017.apk"
-EVAL "python3 \"$MODPATH/dynamicx/connect_launcher.py\" \"$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk\"" || return 1
-
-if compgen -G "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/smali*/io/orvex/oneui/xposed/NativeBridge.smali" > /dev/null; then
-    ABORT "iOneUi is already in the decoded SystemUI.apk. Rebuild from a clean target."
-    return 1
-fi
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/ioneui/SystemUI.apk/0001-Add-native-iOneUi-systemui-engine.patch" || return 1
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/patches/ioneui/SystemUI.apk/0002-Connect-native-iOneUi-to-SystemUI.patch" || return 1
-SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "smali/com/android/systemui/application/impl/SystemUIApplicationImpl.smali" "replace" \
-    "onCreate()V" \
-    "invoke-super {p0}, Landroid/app/Application;->onCreate()V" \
-    "invoke-super {p0}, Landroid/app/Application;->onCreate()V\n\n    invoke-static {p0}, Lio/orvex/oneui/xposed/NativeBridge;->initSystemUi(Landroid/app/Application;)V" \
-    > /dev/null
+APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
+    "$MODPATH/patches/dynamicx/TouchWizHome_2017.apk/0001-Connect-DynamicX-to-TouchWizHome.patch" || return 1
+SET_PROP "system" "ro.unica.zlauncher" "true"
 
 # =============================================================================
 # Ambient Weather Wallpaper / VisualCloudCore Patches
 # =============================================================================
 LOG "- Patch stock DressRoom Ambient Weather feature gate"
 APPLY_PATCH "system" "system/priv-app/DressRoom/DressRoom.apk" \
-    "$MODPATH/dressroom/DressRoom.apk/0001-Bypass-AICore-weather-feature-check.patch"
+    "$MODPATH/patches/dressroom/DressRoom.apk/0001-Bypass-AICore-weather-feature-check.patch"
 
 LOG "- Patch DressRoom UN1CA lockscreen font picker integration"
 # Firmware updates can rename the obfuscated callers. Resolve exact instruction
 # sequences and dry-run the whole patch before modifying the decoded APK.
 REZOSS_DRESSROOM_PATCH=$(mktemp /tmp/rezoss-dressroom-fonts.XXXXXX.patch) || return 1
-if ! EVAL "python3 \"$MODPATH/dressroom/resolve_font_patch.py\" \
+if ! EVAL "python3 \"$MODPATH/patches/dressroom/resolve_font_patch.py\" \
     \"$APKTOOL_DIR/system/priv-app/DressRoom/DressRoom.apk\" \
-    \"$MODPATH/dressroom/DressRoom.apk/0002-Expose-UN1CA-selected-fonts-to-lockscreen-picker.patch\" \
+    \"$MODPATH/patches/dressroom/DressRoom.apk/0002-Expose-UN1CA-selected-fonts-to-lockscreen-picker.patch\" \
     > \"$REZOSS_DRESSROOM_PATCH\""; then
     rm -- "$REZOSS_DRESSROOM_PATCH"
     unset REZOSS_DRESSROOM_PATCH
@@ -177,7 +156,7 @@ fi
 if ! "$REZOSS_DRESSROOM_NATIVE_FULL"; then
     LOG "- Add lockscreen clock height and widget size controls"
     APPLY_PATCH "system" "system/priv-app/DressRoom/DressRoom.apk" \
-        "$MODPATH/dressroom/DressRoom.apk/0003-Add-clock-height-and-widget-size-controls.patch"
+        "$MODPATH/patches/dressroom/DressRoom.apk/0003-Add-clock-height-and-widget-size-controls.patch"
 fi
 LOG "- Remove canceled lockscreen Depth Effect integration"
 DELETE_FROM_WORK_DIR "system" "system/lib64/libunica_depth_effect.so"
@@ -189,7 +168,7 @@ DECODE_APK "system" "system/priv-app/DressRoom/DressRoom.apk" || return 1
 if grep -q -F 'DepthEffectToggle;->bind' "$REZOSS_DEPTH_DRESSROOM_DIR/$REZOSS_DEPTH_DRESSROOM_HOOK" || \
         grep -q -F 'unica_depth_effect' "$REZOSS_DEPTH_DRESSROOM_DIR/$REZOSS_DEPTH_DRESSROOM_LAYOUT"; then
     APPLY_PATCH "system" "system/priv-app/DressRoom/DressRoom.apk" \
-        "$MODPATH/dressroom/DressRoom.apk/0004-Remove-Depth-Effect-toggle.patch"
+        "$MODPATH/patches/dressroom/DressRoom.apk/0004-Remove-Depth-Effect-toggle.patch"
 fi
 unset REZOSS_DEPTH_DRESSROOM_DIR REZOSS_DEPTH_DRESSROOM_HOOK REZOSS_DEPTH_DRESSROOM_LAYOUT
 
@@ -201,7 +180,7 @@ REZOSS_DEPTH_SYSTEMUI_HOOK="smali_classes2/com/android/systemui/keyguard/ui/bind
 DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk" || return 1
 if grep -q -F 'DepthEffectController;->attach' "$REZOSS_DEPTH_SYSTEMUI_DIR/$REZOSS_DEPTH_SYSTEMUI_HOOK"; then
     APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-        "$MODPATH/systemui/SystemUI.apk/0008-Remove-lockscreen-Depth-Effect-compositor-hook.patch"
+        "$MODPATH/patches/systemui/SystemUI.apk/0001-Remove-lockscreen-Depth-Effect-compositor-hook.patch"
 fi
 unset REZOSS_DEPTH_SYSTEMUI_DIR REZOSS_DEPTH_SYSTEMUI_HOOK
 
@@ -221,8 +200,8 @@ REZOSS_AOD_PROFILE_ARGS=()
 if "$REZOSS_DRESSROOM_NATIVE_FULL"; then
     REZOSS_AOD_PROFILE_ARGS+=(--native-full)
 fi
-python3 "$MODPATH/aodservice/prepare_patches.py" "$REZOSS_AOD_DECODE" \
-    "$MODPATH/aodservice/AODService_v80.apk" "$REZOSS_AOD_PATCH_DIR" "${REZOSS_AOD_PROFILE_ARGS[@]}" || return 1
+python3 "$MODPATH/patches/aodservice/prepare_patches.py" "$REZOSS_AOD_DECODE" \
+    "$MODPATH/patches/aodservice/AODService_v80.apk" "$REZOSS_AOD_PATCH_DIR" "${REZOSS_AOD_PROFILE_ARGS[@]}" || return 1
 
 LOG "- Patch AODService UN1CA clock font list integration"
 APPLY_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
@@ -280,19 +259,13 @@ if compgen -G "$_DX_SYSUI/smali*/io/dynamicmotion/zoryx/xposed/NativeDynamicXBri
     ABORT "DynamicX 2.5.1 is already in the decoded SystemUI.apk. Rebuild from a clean target."
     return 1
 fi
-_DX_MAX_DEX=1
-for _d in "$_DX_SYSUI"/smali_classes*; do
-    [ -d "$_d" ] || continue
-    _n="${_d##*smali_classes}"
-    if [[ "$_n" =~ ^[0-9]+$ ]] && (( _n > _DX_MAX_DEX )); then
-        _DX_MAX_DEX="$_n"
-    fi
-done
-_DX_DEX_DIR="$_DX_SYSUI/smali_classes$((_DX_MAX_DEX + 1))"
-EVAL "mkdir -p \"$_DX_DEX_DIR\""
-EVAL "tar -xJf \"$MODPATH/dynamicx/dynamicx-renderer-smali.tar.xz\" -C \"$_DX_DEX_DIR\""
-EVAL "python3 \"$MODPATH/dynamicx/connect_systemui.py\" \"$_DX_SYSUI\""
-unset _DX_SYSUI _DX_MAX_DEX _DX_DEX_DIR _d _n
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/dynamicx/SystemUI.apk/0001-Add-native-DynamicX-renderer-part1.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/dynamicx/SystemUI.apk/0001-Add-native-DynamicX-renderer-part2.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/dynamicx/SystemUI.apk/0002-Connect-native-DynamicX-to-SystemUI.patch" || return 1
+unset _DX_SYSUI
 
 # ==============================================================================
 #  4GB / 6GB RAM & LMKD / SLMK / Dalvik Optimization (from 12GB+ flagship base)
@@ -346,11 +319,11 @@ SET_PROP "vendor" "ro.zram.first_wb_delay_mins" "180"
 #  Mountless AOSP Boot Animation (.zip) Support + Exclusive Settings Access
 # ==============================================================================
 LOG "- Adding mountless AOSP .zip bootanimation support"
-ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
+SET_METADATA "system" \
     "system/bin/bootanimation_zip" 0 2000 755 "u:object_r:bootanim_exec:s0"
-ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
+SET_METADATA "system" \
     "system/etc/init/zest_bootanimation.rc" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
+SET_METADATA "system" \
     "system/etc/unica/zest_bootanimation.sh" 0 2000 755 "u:object_r:system_file:s0"
 
 _BOOTANIM_FC="$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
@@ -382,33 +355,25 @@ unset _BOOTANIM_CIL _RULE
 #  Optional Hide Privacy Indicator Dot (SystemUI)
 # ==============================================================================
 LOG "- Patching SystemUI for optional hide privacy indicator dot"
-EVAL "python3 \"$MODPATH/systemui/patch_privacy_dot.py\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk\"" || return 1
-
-# ==============================================================================
-#  PLS TFT LCD Full AOD + Live Touch Support (Galaxy A23 / a23xq)
-# ==============================================================================
-if [[ "$TARGET_CODENAME" == "a23" || "$TARGET_CODENAME" == "a23xq" ]]; then
-    LOG "- Patching services.jar for LCD Full AOD and live touch support"
-    DECODE_APK "system" "system/framework/services.jar" || return 1
-    EVAL "python3 \"$MODPATH/systemui/patch_lcd_aod.py\" \"$APKTOOL_DIR/system/framework/services.jar\"" || return 1
-fi
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/systemui/SystemUI.apk/0002-Optional-hide-privacy-indicator-dot.patch" || return 1
 
 # ==============================================================================
 #  Mountless Custom Boot Sound Support
 # ==============================================================================
 LOG "- Adding mountless custom boot sound support"
-ADD_TO_WORK_DIR "$MODPATH/bootsound" "system" \
+SET_METADATA "system" \
     "system/etc/init/zest_bootsound.rc" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "$MODPATH/bootsound" "system" \
+SET_METADATA "system" \
     "system/etc/unica/zest_bootsound.sh" 0 2000 755 "u:object_r:system_file:s0"
 
 # ==============================================================================
 #  Mountless System App Installer (OverlayFS + tmpfs fallback, no module/repack)
 # ==============================================================================
 LOG "- Adding mountless system app installer support"
-ADD_TO_WORK_DIR "$MODPATH/sysapps" "system" \
+SET_METADATA "system" \
     "system/etc/init/zest_sysapps.rc" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "$MODPATH/sysapps" "system" \
+SET_METADATA "system" \
     "system/etc/unica/zest_sysapps.sh" 0 2000 755 "u:object_r:system_file:s0"
 SET_PROP "system" "ro.control_privapp_permissions" "log"
 
@@ -416,9 +381,9 @@ SET_PROP "system" "ro.control_privapp_permissions" "log"
 #  Performance & Thermal Monitor (RAM, CPU/GPU Temp, Stable Ping, Cooling, Thermal)
 # ==============================================================================
 LOG "- Adding ZesT Performance, Stable Ping, Touch Responsive, Cooling & Thermal scripts"
-ADD_TO_WORK_DIR "$MODPATH/perf" "system" \
+SET_METADATA "system" \
     "system/etc/init/zest_perf.rc" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "$MODPATH/perf" "system" \
+SET_METADATA "system" \
     "system/etc/unica/zest_perf.sh" 0 2000 755 "u:object_r:system_file:s0"
 
 # Allow Game Booster / GOS / SDHMS (priv_app & system_app) to read thermal & battery sysfs sensors cleanly
@@ -435,6 +400,18 @@ for _RULE in \
     fi
 done
 unset _PERF_CIL _RULE
+
+# ==============================================================================
+#  Ensure SmartManager / Battery floating_feature matches installed SmartManager APK
+# ==============================================================================
+if [ -d "$WORK_DIR/system/system/priv-app/SmartManagerCN" ] && [ ! -d "$WORK_DIR/system/system/priv-app/SmartManager_v5" ]; then
+    LOG "- Syncing SmartManager floating_feature to com.samsung.android.sm_cn"
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SMARTMANAGER_CONFIG_PACKAGE_NAME" "com.samsung.android.sm_cn"
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SECURITY_CONFIG_DEVICEMONITOR_PACKAGE_NAME" "com.samsung.android.sm.devicesecurity.tcm"
+elif [ -d "$WORK_DIR/system/system/priv-app/SmartManager_v5" ]; then
+    LOG "- Syncing SmartManager floating_feature to com.samsung.android.lool"
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SMARTMANAGER_CONFIG_PACKAGE_NAME" "com.samsung.android.lool"
+fi
 
 
 
