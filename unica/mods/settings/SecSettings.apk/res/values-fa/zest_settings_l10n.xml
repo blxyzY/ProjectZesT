@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (نمایه بازی با FPS بالا)</string>
     <string name="zest_set_109">شیائومی 15 اولترا</string>
     <string name="zest_set_110">25010PN30G (نمایه پرچمدار شیائومی)</string>
-    <string name="zest_set_111">iIsland 0.3، مرکز کنترل، نمادهای وضعیت، ایموجی و فونت‌های زنده</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">قفل انیمیشن، انتقال جن، نماد صفحه اصلی و سرعت قاب را باز کنید</string>
     <string name="zest_set_113">مخفی کردن اطلاعات شخصی، جعل دستگاه، دوربین، هوش مصنوعی Galaxy و مدیر برنامه</string>
     <string name="zest_set_114">فونت ها و درباره تصویر تلفن</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">ویرایش کاشی‌ها و طرح‌بندی سفارشی</string>
     <string name="zest_cc_advanced_summary">سفارشی کردن سفارش کاشی، صفحات، و ضامن های اضافی</string>
     <string name="zest_cc_glass_edge27_title">لبه شیشه مایع</string>
-    <string name="zest_cc_glass_edge27_summary">حاشیه هایلایت ویژه iOS 26 در اطراف کاشی های شیشه ای</string>
+    <string name="zest_cc_glass_edge27_summary">حاشیه هایلایت ویژه iOS در اطراف کاشی های شیشه ای</string>
     <string name="zest_cc_glass_clarity_title">شفافیت شیشه</string>
     <string name="zest_cc_glass_clarity_summary">شفافیت و شدت یخ زدگی کاشی های مرکز کنترل را تنظیم کنید</string>
     <string name="zest_cc_legacy_motion_title">حرکت کلاسیک</string>

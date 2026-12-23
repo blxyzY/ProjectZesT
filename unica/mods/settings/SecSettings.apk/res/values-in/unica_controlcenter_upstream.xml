@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="cc_up_xposed_description">System UI One UI 8.5: Pusat Kontrol iOS 27 sebagai pengganti panel pengaturan cepat (panel terpisah; notifikasi tetap dari One UI).</string>
+    <string name="cc_up_xposed_description">System UI One UI 8.5: Pusat Kontrol iOS sebagai pengganti panel pengaturan cepat (panel terpisah; notifikasi tetap dari One UI).</string>
     <string name="cc_up_title_main">Pusat Kontrol</string>
     <string name="cc_up_back">Kembali</string>
     <string name="cc_up_preview_description">Pratinjau Pusat Kontrol dengan font dan bahasa yang dipilih</string>

@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (Cấu hình chơi game FPS cao)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (Cấu hình flagship Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, Trung tâm điều khiển, Biểu tượng trạng thái, Emoji &amp; Phông chữ trực tiếp</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Hoạt ảnh mở khóa, chuyển cảnh Genie, biểu tượng màn hình chính &amp; điều phối khung hình</string>
     <string name="zest_set_113">Ẩn thông tin cá nhân, Giả lập thiết bị, Camera, Galaxy AI &amp; Quản lý ứng dụng</string>
     <string name="zest_set_114">Phông chữ &amp; Ảnh giới thiệu</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Chỉnh sửa ô &amp; Bố cục tùy chỉnh</string>
     <string name="zest_cc_advanced_summary">Tùy chỉnh thứ tự ô, trang và các phím tắt bổ sung</string>
     <string name="zest_cc_glass_edge27_title">Viền sáng Liquid Glass</string>
-    <string name="zest_cc_glass_edge27_summary">Viền phản chiếu ánh sáng kiểu iOS 26 quanh các ô kính</string>
+    <string name="zest_cc_glass_edge27_summary">Viền phản chiếu ánh sáng kiểu iOS quanh các ô kính</string>
     <string name="zest_cc_glass_clarity_title">Độ trong của kính</string>
     <string name="zest_cc_glass_clarity_summary">Điều chỉnh độ trong suốt và độ mờ sương của các ô Trung tâm điều khiển</string>
     <string name="zest_cc_legacy_motion_title">Chuyển động cổ điển</string>

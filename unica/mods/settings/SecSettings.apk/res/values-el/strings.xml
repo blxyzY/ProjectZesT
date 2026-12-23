@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">Το ColorOS Control Center είναι ενεργό αυτήν τη στιγμή. Η ενεργοποίηση και των δύο ταυτόχρονα μπορεί να προκαλέσει διενέξεις διεπαφής χρήστη.\n\nΑπενεργοποίηση ColorOS Control Center και άνοιγμα του Κέντρου Ελέγχου iOS;</string>
     <string name="unica_cc_conflict_switch">Διακόπτης</string>
     <string name="unica_cc_conflict_cancel">Ματαίωση</string>
-    <string name="zest_ios_mods_category_title">iOS Mods</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS Emoji</string>
     <string name="zest_ios_emoji_summary">Χρήση Apple iOS Color Emoji (απαιτείται επανεκκίνηση)</string>
     <string name="zest_font_manager_title">Γραμματοσειρές &amp; Σχετικά με την εικόνα του τηλεφώνου</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Επαναφέρετε τις προεπιλεγμένες εφαρμογές για όλες τις συντομεύσεις του Κέντρου Ελέγχου</string>
     <string name="zest_di_screen_title">Δυναμικό νησί</string>
     <string name="zest_di_enable_title">Ενεργοποίηση Dynamic Island</string>
-    <string name="zest_di_enable_summary">Χρησιμοποιήστε το εγγενές νησί DynamicX 2.5.1 στο SystemUI</string>
+    <string name="zest_di_enable_summary">Χρησιμοποιήστε το εγγενές νησί Dynamic Island στο SystemUI</string>
     <string name="zest_di_cat_display">Επίδειξη</string>
     <string name="zest_di_notch_title">Λειτουργία εγκοπής</string>
     <string name="zest_di_notch_summary">Συνδέστε το νησί στο επάνω πλαίσιο για τηλέφωνα με εγκοπή U/V</string>

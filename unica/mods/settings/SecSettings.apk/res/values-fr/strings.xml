@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">Le centre de contrôle ColorOS est actuellement actif. L’activation des deux en même temps peut provoquer des conflits d’interface utilisateur.\n\nDésactiver le centre de contrôle ColorOS et ouvrir le centre de contrôle iOS ?</string>
     <string name="unica_cc_conflict_switch">Changer</string>
     <string name="unica_cc_conflict_cancel">Annuler</string>
-    <string name="zest_ios_mods_category_title">Mods iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS Émoji</string>
     <string name="zest_ios_emoji_summary">Utiliser Apple iOS Color Emoji (nécessite un redémarrage)</string>
     <string name="zest_font_manager_title">Polices et à propos de l’image du téléphone</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Restaurer les applications par défaut pour tous les raccourcis du Control Center</string>
     <string name="zest_di_screen_title">Île dynamique</string>
     <string name="zest_di_enable_title">Activer l’îlot dynamique</string>
-    <string name="zest_di_enable_summary">Utiliser l’îlot natif DynamicX 2.5.1 dans SystemUI</string>
+    <string name="zest_di_enable_summary">Utiliser l’îlot natif Dynamic Island dans SystemUI</string>
     <string name="zest_di_cat_display">Affichage</string>
     <string name="zest_di_notch_title">Mode encoche</string>
     <string name="zest_di_notch_summary">Fixez l’îlot au cadre supérieur pour les téléphones à encoche U/V</string>

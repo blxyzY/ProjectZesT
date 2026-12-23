@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">Зараз активний Центр керування ColorOS. Одночасне ввімкнення обох може спричинити конфлікти інтерфейсу.\n\nВимкнути Центр керування ColorOS і відкрити Центр керування iOS?</string>
     <string name="unica_cc_conflict_switch">Перемкнути</string>
     <string name="unica_cc_conflict_cancel">Скасувати</string>
-    <string name="zest_ios_mods_category_title">Моди iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">Емодзі iOS</string>
     <string name="zest_ios_emoji_summary">Використовувати Apple iOS Color Emoji (потрібне перезавантаження)</string>
     <string name="zest_font_manager_title">Шрифти та фото «Про телефон»</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Відновити стандартні додатки для всіх ярликів Центру керування</string>
     <string name="zest_di_screen_title">Dynamic Island</string>
     <string name="zest_di_enable_title">Увімкнути Dynamic Island</string>
-    <string name="zest_di_enable_summary">Використовувати нативний острівець DynamicX 2.5.1 у SystemUI</string>
+    <string name="zest_di_enable_summary">Використовувати нативний острівець Dynamic Island у SystemUI</string>
     <string name="zest_di_cat_display">Відображення</string>
     <string name="zest_di_notch_title">Режим вирізу</string>
     <string name="zest_di_notch_summary">Прикріпити острівець до верхньої рамки для екранів з U/V-вирізом</string>

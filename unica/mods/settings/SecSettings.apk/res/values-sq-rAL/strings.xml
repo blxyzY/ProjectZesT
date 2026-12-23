@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">Qendra e Kontrollit të ColorOS është aktualisht aktive. Aktivizimi i të dyjave në të njëjtën kohë mund të shkaktojë konflikte të ndërfaqes së përdoruesit.\n\nTë çaktivizohet Qendra e Kontrollit të ColorOS dhe të hapet Qendra e Kontrollit të iOS?</string>
     <string name="unica_cc_conflict_switch">Ndërro</string>
     <string name="unica_cc_conflict_cancel">Anulo</string>
-    <string name="zest_ios_mods_category_title">Modat iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS Emoji</string>
     <string name="zest_ios_emoji_summary">Përdor Apple iOS Color Emoji (kërkon rindezje)</string>
     <string name="zest_font_manager_title">Fontet &amp; Rreth Imazhit të Telefonit</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Rivendos aplikacionet e paracaktuara për të gjitha shkurtoret e Qendrës së Kontrollit</string>
     <string name="zest_di_screen_title">Ishulli dinamik</string>
     <string name="zest_di_enable_title">Aktivizo ”Ishulli dinamik”.</string>
-    <string name="zest_di_enable_summary">Përdorni ishullin origjinal DynamicX 2.5.1 në SystemUI</string>
+    <string name="zest_di_enable_summary">Përdorni ishullin origjinal Dynamic Island në SystemUI</string>
     <string name="zest_di_cat_display">Ekrani</string>
     <string name="zest_di_notch_title">Modaliteti Notch</string>
     <string name="zest_di_notch_summary">Lidhni ishullin në kornizën e sipërme për telefonat me nivele U/V</string>

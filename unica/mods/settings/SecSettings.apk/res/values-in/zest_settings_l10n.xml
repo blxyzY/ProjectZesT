@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (Profil gaming FPS tinggi)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (Profil flagship Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, Pusat Kontrol, Ikon Status, Emoji &amp; Font Langsung</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Animasi buka kunci, transisi Genie, ikon Beranda &amp; Frame pacing</string>
     <string name="zest_set_113">Sembunyikan Info Pribadi, Device Spoofer, Kamera, Galaxy AI &amp; Manajer Aplikasi</string>
     <string name="zest_set_114">Font &amp; Gambar Tentang Ponsel</string>
@@ -202,7 +202,7 @@
     <string name="zest_cc_advanced_title">Ubah Tile &amp; Tata Letak Lanjutan</string>
     <string name="zest_cc_advanced_summary">Atur urutan tile, halaman, dan kontrol tambahan</string>
     <string name="zest_cc_glass_edge27_title">Garis Tepi Liquid Glass</string>
-    <string name="zest_cc_glass_edge27_summary">Kilau tepi kaca iOS 26 di sekeliling tiap tile</string>
+    <string name="zest_cc_glass_edge27_summary">Kilau tepi kaca iOS di sekeliling tiap tile</string>
     <string name="zest_cc_glass_clarity_title">Kejernihan Kaca</string>
     <string name="zest_cc_glass_clarity_summary">Atur transparansi dan intensitas kaca pada tile Control Center</string>
     <string name="zest_cc_legacy_motion_title">Animasi Klasik</string>

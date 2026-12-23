@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (Yuqori FPS o’yin profili)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (Xiaomi flagman profili)</string>
-    <string name="zest_set_111">iIsland 0.3, Boshqaruv markazi, holat piktogrammalari, kulgichlar va jonli shriftlar</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Animatsiya, Genie o‘tishlari, Uy belgisi va kadrlar tezligini oching</string>
     <string name="zest_set_113">Shaxsiy ma’lumotlarni, qurilma spooferini, kamerani, Galaxy AI va ilovalar menejerini yashirish</string>
     <string name="zest_set_114">Shriftlar va telefon haqida rasm</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Plitkalar va moslashtirilgan tartibni tahrirlash</string>
     <string name="zest_cc_advanced_summary">Plitkalar tartibini, sahifalarni va qo’shimcha o’tish tugmalarini moslashtiring</string>
     <string name="zest_cc_glass_edge27_title">Suyuq shisha qirrali jant</string>
-    <string name="zest_cc_glass_edge27_summary">iOS 26 shisha plitkalar atrofidagi yorqin chegara chegarasi</string>
+    <string name="zest_cc_glass_edge27_summary">iOS shisha plitkalar atrofidagi yorqin chegara chegarasi</string>
     <string name="zest_cc_glass_clarity_title">Shisha tiniqligi</string>
     <string name="zest_cc_glass_clarity_summary">Boshqaruv markazi plitkalarining shaffofligi va muzlash intensivligini sozlang</string>
     <string name="zest_cc_legacy_motion_title">Klassik harakat</string>

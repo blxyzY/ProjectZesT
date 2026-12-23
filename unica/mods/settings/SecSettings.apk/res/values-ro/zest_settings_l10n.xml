@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (Profil de joc FPS ridicat)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (profil emblematic Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, Centru de control, Pictograme de stare, Emoji și fonturi live</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Deblocați animația, tranzițiile Genie, pictograma Acasă și ritmul cadru</string>
     <string name="zest_set_113">Ascunde informațiile personale, Device Spoofer, Camera, Galaxy AI și App Manager</string>
     <string name="zest_set_114">Fonturi și Despre imaginea telefonului</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Editați plăci și aspect personalizat</string>
     <string name="zest_cc_advanced_summary">Personalizați ordinea plăcilor, paginile și comutarile suplimentare</string>
     <string name="zest_cc_glass_edge27_title">Bord de sticlă lichidă</string>
-    <string name="zest_cc_glass_edge27_summary">Chenar de evidențiere speculară iOS 26 în jurul plăcilor de sticlă</string>
+    <string name="zest_cc_glass_edge27_summary">Chenar de evidențiere speculară iOS în jurul plăcilor de sticlă</string>
     <string name="zest_cc_glass_clarity_title">Claritatea sticlei</string>
     <string name="zest_cc_glass_clarity_summary">Reglați transparența și intensitatea înghețului plăcilor din Centrul de control</string>
     <string name="zest_cc_legacy_motion_title">Mișcare clasică</string>

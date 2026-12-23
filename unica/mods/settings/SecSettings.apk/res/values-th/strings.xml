@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ศูนย์ควบคุม ColorOS กำลังเปิดใช้งานอยู่ การเปิดทั้งสองอย่างพร้อมกันอาจทำให้ UI ขัดแย้งกัน\n\nปิดศูนย์ควบคุม ColorOS และเปิดศูนย์ควบคุม iOS หรือไม่?</string>
     <string name="unica_cc_conflict_switch">สลับ</string>
     <string name="unica_cc_conflict_cancel">ยกเลิก</string>
-    <string name="zest_ios_mods_category_title">ม็อด iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">อีโมจิ iOS</string>
     <string name="zest_ios_emoji_summary">ใช้ Apple iOS Color Emoji (ต้องรีสตาร์ท)</string>
     <string name="zest_font_manager_title">ฟอนต์และรูปเกี่ยวกับโทรศัพท์</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">คืนค่าแอปเริ่มต้นสำหรับทางลัดศูนย์ควบคุมทั้งหมด</string>
     <string name="zest_di_screen_title">Dynamic Island</string>
     <string name="zest_di_enable_title">เปิดใช้ Dynamic Island</string>
-    <string name="zest_di_enable_summary">ใช้ DynamicX 2.5.1 Island ใน SystemUI</string>
+    <string name="zest_di_enable_summary">ใช้ Dynamic Island Island ใน SystemUI</string>
     <string name="zest_di_cat_display">การแสดงผล</string>
     <string name="zest_di_notch_title">โหมดรอยบาก</string>
     <string name="zest_di_notch_summary">ยึดเกาะติดกับขอบบนสำหรับโทรศัพท์รอยบากทรง U/V</string>

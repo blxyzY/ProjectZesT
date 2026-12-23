@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="cc_up_app_name">Control Center</string>
-    <string name="cc_up_xposed_description">"One UI 8.5 System UI: iOS 27's Control Center in place of the quick settings panel (the split panel; notifications stay One UI's)."</string>
+    <string name="cc_up_xposed_description">"One UI System UI: iOS Control Center in place of the quick settings panel (the split panel; notifications stay One UI's)."</string>
     <string name="cc_up_title_main">Control Center</string>
     <string name="cc_up_back">Back</string>
     <string name="cc_up_preview_description">Preview of the Control Center with the chosen font and language</string>

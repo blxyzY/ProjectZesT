@@ -10,5 +10,6 @@
     <SecPreference android:icon="@drawable/ic_zest_volume" android:title="@string/zest_bootsound_title" android:key="zest_bootsound_manager" android:summary="@string/zest_bootsound_summary" android:fragment="io.mesalabs.unica.settings.exclusive.BootSoundManagerFragment" />
     <SecPreference android:icon="@drawable/ic_zest_sysapp" android:title="@string/zest_custom_sysapp_title" android:key="zest_custom_sysapp_manager" android:summary="@string/zest_custom_sysapp_summary" android:fragment="io.mesalabs.unica.settings.exclusive.CustomSystemAppFragment" />
     <SecPreference android:icon="@drawable/ic_zest_pacing" android:title="@string/zest_perf_title" android:key="zest_perf_manager" android:summary="@string/zest_perf_summary" android:fragment="io.mesalabs.unica.settings.exclusive.ZestPerformanceFragment" />
+    <SecPreference android:icon="@drawable/ic_zest_pacing" android:title="Screen resolution" android:key="zest_screen_resolution" android:summary="Switch between 1080p (FHD+) and 720p (HD+)" />
     <SecPreference android:icon="@drawable/ic_zest_sysapp" android:title="@string/zest_sysapp_title" android:key="zest_sysapp_manager" android:summary="@string/zest_sysapp_summary" android:fragment="io.mesalabs.unica.settings.exclusive.SystemAppManagerFragment" />
 </PreferenceScreen>

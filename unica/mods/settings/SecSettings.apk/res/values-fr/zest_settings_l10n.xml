@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (profil de jeu FPS élevé)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (profil phare Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, centre de contrôle, icônes d’état, emoji et polices en direct</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Déverrouillez l’animation, les transitions Genie, l’icône d’accueil et le rythme des images</string>
     <string name="zest_set_113">Masquer les informations personnelles, l’usurpation d’appareil, l’appareil photo, Galaxy AI et le gestionnaire d’applications</string>
     <string name="zest_set_114">Polices et image À propos</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Modifier les vignettes et la mise en page personnalisée</string>
     <string name="zest_cc_advanced_summary">Personnalisez l’ordre des vignettes, les pages et les bascules supplémentaires</string>
     <string name="zest_cc_glass_edge27_title">Bordure en verre liquide</string>
-    <string name="zest_cc_glass_edge27_summary">Bordure de surbrillance spéculaire iOS 26 autour des carreaux de verre</string>
+    <string name="zest_cc_glass_edge27_summary">Bordure de surbrillance spéculaire iOS autour des carreaux de verre</string>
     <string name="zest_cc_glass_clarity_title">Clarté du verre</string>
     <string name="zest_cc_glass_clarity_summary">Ajuster la transparence et l’intensité du gel des vignettes du Control Center</string>
     <string name="zest_cc_legacy_motion_title">Mouvement classique</string>

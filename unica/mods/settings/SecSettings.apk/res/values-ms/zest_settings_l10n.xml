@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (Profil permainan FPS tinggi)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (profil perdana Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, Pusat Kawalan, Ikon Status, Emoji &amp; Fon Langsung</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Buka kunci animasi, peralihan Jin, ikon Rumah &amp; pacing Bingkai</string>
     <string name="zest_set_113">Sembunyikan Maklumat Peribadi, Penipu Peranti, Kamera, Galaxy AI &amp; Pengurus Apl</string>
     <string name="zest_set_114">Fon &amp; Imej Perihal Telefon</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Edit Jubin &amp; Reka Letak Tersuai</string>
     <string name="zest_cc_advanced_summary">Sesuaikan susunan jubin, halaman dan togol tambahan</string>
     <string name="zest_cc_glass_edge27_title">Rim Tepi Kaca Cecair</string>
-    <string name="zest_cc_glass_edge27_summary">Sempadan sorotan spekular iOS 26 di sekeliling jubin kaca</string>
+    <string name="zest_cc_glass_edge27_summary">Sempadan sorotan spekular iOS di sekeliling jubin kaca</string>
     <string name="zest_cc_glass_clarity_title">Kejelasan Kaca</string>
     <string name="zest_cc_glass_clarity_summary">Laraskan ketelusan dan keamatan fros jubin Pusat Kawalan</string>
     <string name="zest_cc_legacy_motion_title">Gerakan Klasik</string>

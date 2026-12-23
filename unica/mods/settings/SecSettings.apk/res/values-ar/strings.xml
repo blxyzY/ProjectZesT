@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">مركز التحكم ColorOS نشط حاليًا. قد يؤدي تمكين كليهما في نفس الوقت إلى حدوث تعارضات في واجهة المستخدم.\n\nهل تريد تعطيل مركز تحكم ColorOS وفتح مركز تحكم iOS؟</string>
     <string name="unica_cc_conflict_switch">يُحوّل</string>
     <string name="unica_cc_conflict_cancel">يلغي</string>
-    <string name="zest_ios_mods_category_title">تعديلات iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">رموز iOS التعبيرية</string>
     <string name="zest_ios_emoji_summary">استخدام رموز Apple iOS (يتطلب إعادة التشغيل)</string>
     <string name="zest_font_manager_title">الخطوط وصورة حول الهاتف</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">استعادة التطبيقات الافتراضية لجميع اختصارات مركز التحكم</string>
     <string name="zest_di_screen_title">جزيرة ديناميكية</string>
     <string name="zest_di_enable_title">تمكين الجزيرة الديناميكية</string>
-    <string name="zest_di_enable_summary">استخدم جزيرة DynamicX 2.5.1 الأصلية في SystemUI</string>
+    <string name="zest_di_enable_summary">استخدم جزيرة Dynamic Island الأصلية في SystemUI</string>
     <string name="zest_di_cat_display">عرض</string>
     <string name="zest_di_notch_title">وضع الشق</string>
     <string name="zest_di_notch_summary">قم بتوصيل الجزيرة بالإطار العلوي للهواتف ذات الفتحة U/V</string>

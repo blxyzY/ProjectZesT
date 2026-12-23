@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (High FPS játékprofil)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (Xiaomi zászlóshajó profil)</string>
-    <string name="zest_set_111">iIsland 0.3, Vezérlőközpont, állapotikonok, hangulatjelek és élő betűtípusok</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Animáció feloldása, Genie átmenetek, Kezdőlap ikon és Frame ütemezés</string>
     <string name="zest_set_113">Személyes adatok elrejtése, Eszköz Spoofer, Kamera, Galaxy AI és App Manager</string>
     <string name="zest_set_114">Betűtípusok és a telefonról kép</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Csempe és egyéni elrendezés szerkesztése</string>
     <string name="zest_cc_advanced_summary">Testreszabhatja a csempe sorrendjét, az oldalakat és az extra kapcsolókat</string>
     <string name="zest_cc_glass_edge27_title">Folyékony üveg szélű felni</string>
-    <string name="zest_cc_glass_edge27_summary">iOS 26 tükörfényes kiemelő szegély üveglapok körül</string>
+    <string name="zest_cc_glass_edge27_summary">iOS tükörfényes kiemelő szegély üveglapok körül</string>
     <string name="zest_cc_glass_clarity_title">Üvegtisztaság</string>
     <string name="zest_cc_glass_clarity_summary">Állítsa be a Vezérlőközpont csempék átlátszóságát és fagyintenzitását</string>
     <string name="zest_cc_legacy_motion_title">Klasszikus mozgás</string>

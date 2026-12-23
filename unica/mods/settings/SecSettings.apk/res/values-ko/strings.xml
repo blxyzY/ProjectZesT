@@ -80,7 +80,7 @@
     <string name="unica_camera_feature_summary">삼성 카메라 기능 플래그 및 값을 편집합니다.</string>
     <string name="unica_camera_feature_title">카메라 기능</string>
     <string name="unica_camera_feature_values_title">카메라 기능.xml 값</string>
-    <string name="unica_status_icons_title">iOS 27 상태 표시줄 아이콘</string>
+    <string name="unica_status_icons_title">iOS 상태 표시줄 아이콘</string>
     <string name="unica_status_icons_summary">iOS 스타일 상태 표시줄, 배터리, Wi-Fi 및 신호 아이콘을 사용자 정의하세요.</string>
     <string name="zest_ios_volume_toggle_title">iOS 볼륨 바</string>
     <string name="zest_ios_volume_toggle_summary">기본 App Volume Mixer를 갖춘 Liquid Glass 볼륨 HUD</string>
@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS 제어 센터가 현재 활성화되어 있습니다. 두 가지를 동시에 활성화하면 UI 충돌이 발생할 수 있습니다.\n\nColorOS 제어 센터를 비활성화하고 iOS 제어 센터를 열까요?</string>
     <string name="unica_cc_conflict_switch">스위치</string>
     <string name="unica_cc_conflict_cancel">취소</string>
-    <string name="zest_ios_mods_category_title">iOS 모드</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS 이모티콘</string>
     <string name="zest_ios_emoji_summary">Apple iOS 컬러 이모티콘 사용(재부팅 필요)</string>
     <string name="zest_font_manager_title">글꼴 및 전화 이미지 정보</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">모든 제어 센터 단축키에 대한 기본 앱 복원</string>
     <string name="zest_di_screen_title">다이나믹 아일랜드</string>
     <string name="zest_di_enable_title">동적 섬 활성화</string>
-    <string name="zest_di_enable_summary">SystemUI에서 기본 DynamicX 2.5.1 아일랜드 사용</string>
+    <string name="zest_di_enable_summary">SystemUI에서 기본 Dynamic Island 아일랜드 사용</string>
     <string name="zest_di_cat_display">표시하다</string>
     <string name="zest_di_notch_title">노치 모드</string>
     <string name="zest_di_notch_summary">U/V 노치폰 상단 프레임에 아일랜드 부착</string>

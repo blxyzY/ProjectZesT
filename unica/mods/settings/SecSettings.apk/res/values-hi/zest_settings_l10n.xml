@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (उच्च FPS गेमिंग प्रोफ़ाइल)</string>
     <string name="zest_set_109">Xiaomi 15 अल्ट्रा</string>
     <string name="zest_set_110">25010PN30G (Xiaomi फ्लैगशिप प्रोफ़ाइल)</string>
-    <string name="zest_set_111">आईआइलैंड 0.3, नियंत्रण केंद्र, स्थिति चिह्न, इमोजी और लाइव फ़ॉन्ट्स</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">एनीमेशन, जिनी ट्रांज़िशन, होम आइकन और फ़्रेम पेसिंग अनलॉक करें</string>
     <string name="zest_set_113">व्यक्तिगत जानकारी, डिवाइस स्पूफर, कैमरा, गैलेक्सी एआई और ऐप मैनेजर छुपाएं</string>
     <string name="zest_set_114">फ़ॉन्ट और फ़ोन जानकारी छवि</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">टाइल्स और कस्टम लेआउट संपादित करें</string>
     <string name="zest_cc_advanced_summary">टाइल ऑर्डर, पेज और अतिरिक्त टॉगल को अनुकूलित करें</string>
     <string name="zest_cc_glass_edge27_title">लिक्विड ग्लास एज रिम</string>
-    <string name="zest_cc_glass_edge27_summary">ग्लास टाइल्स के चारों ओर iOS 26 स्पेक्युलर हाइलाइट बॉर्डर</string>
+    <string name="zest_cc_glass_edge27_summary">ग्लास टाइल्स के चारों ओर iOS स्पेक्युलर हाइलाइट बॉर्डर</string>
     <string name="zest_cc_glass_clarity_title">कांच की स्पष्टता</string>
     <string name="zest_cc_glass_clarity_summary">नियंत्रण केंद्र टाइल्स की पारदर्शिता और ठंढ की तीव्रता को समायोजित करें</string>
     <string name="zest_cc_legacy_motion_title">क्लासिक मोशन</string>

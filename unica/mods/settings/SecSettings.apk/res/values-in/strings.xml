@@ -65,7 +65,7 @@
     <string name="zest_exclusive_pin_wrong">PIN salah.</string>
     <string name="zest_exclusive_placeholder_title">Zest Ekslusif Feature</string>
     <string name="zest_exclusive_placeholder_summary">Fitur eksklusif berhasil dibuka.</string>
-    <string name="zest_ios_mods_category_title">Mod iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">Emoji iOS</string>
     <string name="zest_ios_emoji_summary">Gunakan Apple iOS Color Emoji (perlu mulai ulang)</string>
     <string name="zest_font_manager_title">Font &amp; Gambar Tentang Ponsel</string>
@@ -110,7 +110,7 @@
     <string name="zest_cc_reset_apps_summary">Kembalikan aplikasi bawaan untuk semua pintasan Pusat Kontrol</string>
     <string name="zest_di_screen_title">Dynamic Island</string>
     <string name="zest_di_enable_title">Aktifkan Dynamic Island</string>
-    <string name="zest_di_enable_summary">Gunakan DynamicX 2.5.1 bawaan di SystemUI</string>
+    <string name="zest_di_enable_summary">Gunakan Dynamic Island bawaan di SystemUI</string>
     <string name="zest_di_cat_display">Tampilan</string>
     <string name="zest_di_notch_title">Mode Notch</string>
     <string name="zest_di_notch_summary">Tempelkan island ke tepi atas untuk layar berponi U/V</string>

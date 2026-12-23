@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (Yüksək FPS oyun profili)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (Xiaomi flaqman profili)</string>
-    <string name="zest_set_111">iIsland 0.3, İdarəetmə Mərkəzi, Vəziyyət Nişanları, Emoji və Canlı Şriftlər</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Animasiya, Cin keçidləri, Ev ikonası və Çərçivə sürətini kiliddən çıxarın</string>
     <string name="zest_set_113">Şəxsi Məlumatı, Cihaz Spooferini, Kameranı, Galaxy AI və Tətbiq Menecerini gizlədin</string>
     <string name="zest_set_114">Şriftlər və Telefon Şəkli Haqqında</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Plitələr və Fərdi Düzəni redaktə edin</string>
     <string name="zest_cc_advanced_summary">Kafel sırasını, səhifələri və əlavə keçidləri fərdiləşdirin</string>
     <string name="zest_cc_glass_edge27_title">Maye Şüşə Kənar Haşiyə</string>
-    <string name="zest_cc_glass_edge27_summary">iOS 26 şüşə plitələr ətrafında xüsusi vurğulama sərhədi</string>
+    <string name="zest_cc_glass_edge27_summary">iOS şüşə plitələr ətrafında xüsusi vurğulama sərhədi</string>
     <string name="zest_cc_glass_clarity_title">Şüşə şəffaflığı</string>
     <string name="zest_cc_glass_clarity_summary">İdarəetmə Mərkəzinin plitələrinin şəffaflığını və şaxta intensivliyini tənzimləyin</string>
     <string name="zest_cc_legacy_motion_title">Klassik Hərəkət</string>

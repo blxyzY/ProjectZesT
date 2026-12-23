@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (ملف تعريف ألعاب FPS عالي)</string>
     <string name="zest_set_109">شاومى 15 الترا</string>
     <string name="zest_set_110">25010PN30G (ملف تعريف Xiaomi الرئيسي)</string>
-    <string name="zest_set_111">iIsland 0.3 ومركز التحكم وأيقونات الحالة والرموز التعبيرية والخطوط المباشرة</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">فتح الرسوم المتحركة، وانتقالات الجني، وأيقونة الصفحة الرئيسية، وسرعة الإطار</string>
     <string name="zest_set_113">إخفاء المعلومات الشخصية وتزييف الجهاز والكاميرا وGalaxy AI ومدير التطبيقات</string>
     <string name="zest_set_114">الخطوط وصورة حول الهاتف</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">تحرير البلاط والتخطيط المخصص</string>
     <string name="zest_cc_advanced_summary">تخصيص ترتيب البلاط والصفحات والمفاتيح الإضافية</string>
     <string name="zest_cc_glass_edge27_title">حافة زجاجية سائلة</string>
-    <string name="zest_cc_glass_edge27_summary">iOS 26 تسليط الضوء على الحدود حول البلاط الزجاجي</string>
+    <string name="zest_cc_glass_edge27_summary">iOS تسليط الضوء على الحدود حول البلاط الزجاجي</string>
     <string name="zest_cc_glass_clarity_title">وضوح الزجاج</string>
     <string name="zest_cc_glass_clarity_summary">اضبط الشفافية وكثافة الصقيع لبلاطات مركز التحكم</string>
     <string name="zest_cc_legacy_motion_title">الحركة الكلاسيكية</string>

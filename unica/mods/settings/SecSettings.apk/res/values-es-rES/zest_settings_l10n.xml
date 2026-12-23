@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (perfil de juego de alto FPS)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (perfil insignia de Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, Centro de control, íconos de estado, emojis y fuentes en vivo</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Desbloquear animación, transiciones Genie, icono de inicio y ritmo de cuadros</string>
     <string name="zest_set_113">Ocultar información personal, falsificación de dispositivos, cámara, Galaxy AI y administrador de aplicaciones</string>
     <string name="zest_set_114">Fuentes e imagen de Acerca del teléfono</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Editar mosaicos y diseño personalizado</string>
     <string name="zest_cc_advanced_summary">Personaliza el orden de los mosaicos, las páginas y opciones adicionales</string>
     <string name="zest_cc_glass_edge27_title">Borde de vidrio líquido</string>
-    <string name="zest_cc_glass_edge27_summary">Borde resaltado especular de iOS 26 alrededor de azulejos de vidrio</string>
+    <string name="zest_cc_glass_edge27_summary">Borde resaltado especular de iOS alrededor de azulejos de vidrio</string>
     <string name="zest_cc_glass_clarity_title">Claridad del vidrio</string>
     <string name="zest_cc_glass_clarity_summary">Ajustar la transparencia y la intensidad de la escarcha de los mosaicos del Centro de control</string>
     <string name="zest_cc_legacy_motion_title">Movimiento clásico</string>

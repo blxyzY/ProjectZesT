@@ -3,7 +3,6 @@
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
     <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_enable_title" android:key="unica_control_center" android:summary="@string/zest_cc_enable_summary" android:defaultValue="true" />
     <SecSwitchPreference android:persistent="false" android:title="@string/zest_nc_enable_title" android:key="unica_notif_center" android:summary="@string/zest_nc_enable_summary" android:defaultValue="true" />
-    <SecSwitchPreference android:persistent="false" android:title="@string/zest_ln_enable_title" android:key="unica_lockscreen_notif" android:summary="@string/zest_ln_enable_summary" android:defaultValue="true" />
     <SecPreferenceCategory android:title="@string/zest_cc_cat_appearance">
         <SecPreference android:persistent="false" android:title="@string/zest_cc_glass_refract_title" android:key="glass_refract" android:summary="@string/zest_cc_glass_refract_summary" />
         <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_live_blur_title" android:key="live_blur" android:summary="@string/zest_cc_live_blur_summary" android:defaultValue="true" />

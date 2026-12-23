@@ -80,7 +80,7 @@
     <string name="unica_camera_feature_summary">Edit Samsung Camera feature flags and values.</string>
     <string name="unica_camera_feature_title">Camera Feature</string>
     <string name="unica_camera_feature_values_title">camera-feature.xml values</string>
-    <string name="unica_status_icons_title">iOS 27 Status Bar Icons</string>
+    <string name="unica_status_icons_title">iOS Status Bar Icons</string>
     <string name="unica_status_icons_summary">Customize iOS-style status bar, battery, Wi-Fi, and signal icons</string>
     <string name="zest_ios_volume_toggle_title">iOS Volume Bar</string>
     <string name="zest_ios_volume_toggle_summary">Liquid Glass volume HUD with native App Volume Mixer</string>
@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS Control Center is currently active. Enabling both at the same time may cause UI conflicts.\n\nDisable ColorOS Control Center and open iOS Control Center?</string>
     <string name="unica_cc_conflict_switch">Switch</string>
     <string name="unica_cc_conflict_cancel">Cancel</string>
-    <string name="zest_ios_mods_category_title">Mods do iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">Emojis do iOS</string>
     <string name="zest_ios_emoji_summary">Usar Apple iOS Color Emoji (requer reinicialização)</string>
     <string name="zest_font_manager_title">Fontes e Imagem Sobre o telefone</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Restore default apps for all Control Center shortcuts</string>
     <string name="zest_di_screen_title">Dynamic Island</string>
     <string name="zest_di_enable_title">Enable Dynamic Island</string>
-    <string name="zest_di_enable_summary">Use native DynamicX 2.5.1 island in SystemUI</string>
+    <string name="zest_di_enable_summary">Use native Dynamic Island island in SystemUI</string>
     <string name="zest_di_cat_display">Display</string>
     <string name="zest_di_notch_title">Notch Mode</string>
     <string name="zest_di_notch_summary">Attach island to the top frame for U/V notch phones</string>

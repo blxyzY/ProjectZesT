@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">Trung tâm điều khiển ColorOS hiện đang bật. Bật cả hai cùng lúc có thể gây xung đột giao diện.\n\nTắt Trung tâm điều khiển ColorOS và mở Trung tâm điều khiển iOS?</string>
     <string name="unica_cc_conflict_switch">Chuyển đổi</string>
     <string name="unica_cc_conflict_cancel">Hủy</string>
-    <string name="zest_ios_mods_category_title">Mod iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">Biểu tượng cảm xúc iOS</string>
     <string name="zest_ios_emoji_summary">Dùng Apple iOS Color Emoji (cần khởi động lại)</string>
     <string name="zest_font_manager_title">Phông chữ &amp; Ảnh Giới thiệu điện thoại</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Khôi phục ứng dụng mặc định cho tất cả lối tắt Trung tâm điều khiển</string>
     <string name="zest_di_screen_title">Dynamic Island</string>
     <string name="zest_di_enable_title">Bật Dynamic Island</string>
-    <string name="zest_di_enable_summary">Sử dụng DynamicX 2.5.1 Island trong SystemUI</string>
+    <string name="zest_di_enable_summary">Sử dụng Dynamic Island Island trong SystemUI</string>
     <string name="zest_di_cat_display">Hiển thị</string>
     <string name="zest_di_notch_title">Chế độ tai thỏ</string>
     <string name="zest_di_notch_summary">Gắn đảo vào cạnh trên đối với điện thoại tai thỏ chữ U/V</string>

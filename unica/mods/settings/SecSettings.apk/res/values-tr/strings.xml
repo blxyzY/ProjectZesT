@@ -80,7 +80,7 @@
     <string name="unica_camera_feature_summary">Samsung Kamera özellik bayraklarını ve değerlerini düzenle.</string>
     <string name="unica_camera_feature_title">Kamera Özellikleri</string>
     <string name="unica_camera_feature_values_title">camera-feature.xml değerleri</string>
-    <string name="unica_status_icons_title">iOS 27 Durum Çubuğu Simgeleri</string>
+    <string name="unica_status_icons_title">iOS Durum Çubuğu Simgeleri</string>
     <string name="unica_status_icons_summary">iOS tarzı durum çubuğu, pil, Wi-Fi ve sinyal simgelerini özelleştir</string>
     <string name="zest_ios_volume_toggle_title">iOS Ses Çubuğu</string>
     <string name="zest_ios_volume_toggle_summary">Yerel Uygulama Ses Mikseri ile Liquid Glass ses paneli</string>
@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS Denetim Merkezi şu anda etkin. İkisini aynı anda etkinleştirmek arayüz çakışmalarına neden olabilir.\n\nColorOS Denetim Merkezi devre dışı bırakılıp iOS Denetim Merkezi açılsın mı?</string>
     <string name="unica_cc_conflict_switch">Geçiş yap</string>
     <string name="unica_cc_conflict_cancel">İptal</string>
-    <string name="zest_ios_mods_category_title">iOS Modları</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS Emojileri</string>
     <string name="zest_ios_emoji_summary">Apple iOS Renkli Emojilerini kullan (yeniden başlatma gerekir)</string>
     <string name="zest_font_manager_title">Yazı Tipleri ve Telefon Hakkında Görseli</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Tüm Denetim Merkezi kısayolları için varsayılan uygulamaları geri yükle</string>
     <string name="zest_di_screen_title">Dynamic Island</string>
     <string name="zest_di_enable_title">Dynamic Island’ı Etkinleştir</string>
-    <string name="zest_di_enable_summary">SystemUI içinde yerel DynamicX 2.5.1 adasını kullan</string>
+    <string name="zest_di_enable_summary">SystemUI içinde yerel Dynamic Island adasını kullan</string>
     <string name="zest_di_cat_display">Görünüm</string>
     <string name="zest_di_notch_title">Çentik Modu</string>
     <string name="zest_di_notch_summary">U/V çentikli telefonlar için adayı üst çerçeveye sabitle</string>

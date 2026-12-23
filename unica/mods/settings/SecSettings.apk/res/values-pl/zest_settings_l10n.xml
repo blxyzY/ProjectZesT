@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (profil gier o wysokiej liczbie klatek na sekundę)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (flagowy profil Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, Centrum sterowania, Ikony stanu, Emoji i aktywne czcionki</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Odblokuj animację, przejścia Genie, ikonę strony głównej i tempo klatek</string>
     <string name="zest_set_113">Ukryj dane osobowe, fałszerstwo urządzenia, kamerę, Galaxy AI i menedżera aplikacji</string>
     <string name="zest_set_114">Czcionki i informacje o obrazie telefonu</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Edytuj kafelki i układ niestandardowy</string>
     <string name="zest_cc_advanced_summary">Dostosuj kolejność kafelków, strony i dodatkowe przełączniki</string>
     <string name="zest_cc_glass_edge27_title">Obręcz krawędziowa z płynnego szkła</string>
-    <string name="zest_cc_glass_edge27_summary">Odblaskowe obramowanie podświetlenia iOS 26 wokół szklanych płytek</string>
+    <string name="zest_cc_glass_edge27_summary">Odblaskowe obramowanie podświetlenia iOS wokół szklanych płytek</string>
     <string name="zest_cc_glass_clarity_title">Szklana przejrzystość</string>
     <string name="zest_cc_glass_clarity_summary">Dostosuj przezroczystość i intensywność szronu płytek Centrum sterowania</string>
     <string name="zest_cc_legacy_motion_title">Klasyczny ruch</string>

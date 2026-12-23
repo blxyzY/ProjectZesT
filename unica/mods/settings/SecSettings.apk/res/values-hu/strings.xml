@@ -80,7 +80,7 @@
     <string name="unica_camera_feature_summary">Szerkessze a Samsung fényképezőgép funkciójelzőit és értékeit.</string>
     <string name="unica_camera_feature_title">Kamera funkció</string>
     <string name="unica_camera_feature_values_title">camera-feature.xml értékeket</string>
-    <string name="unica_status_icons_title">iOS 27 állapotsor ikonok</string>
+    <string name="unica_status_icons_title">iOS állapotsor ikonok</string>
     <string name="unica_status_icons_summary">Testreszabhatja az iOS-stílusú állapotsort, az akkumulátort, a Wi-Fi-t és a jel ikonokat</string>
     <string name="zest_ios_volume_toggle_title">iOS hangerősáv</string>
     <string name="zest_ios_volume_toggle_summary">Folyékony üveg térfogatú HUD natív App Volume Mixerrel</string>
@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">A ColorOS Control Center jelenleg aktív. Mindkettő egyidejű engedélyezése UI ütközést okozhat.\n\nLetiltja a ColorOS Vezérlőközpontot, és megnyitja az iOS Vezérlőközpontot?</string>
     <string name="unica_cc_conflict_switch">Kapcsoló</string>
     <string name="unica_cc_conflict_cancel">Mégsem</string>
-    <string name="zest_ios_mods_category_title">iOS modok</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS Emoji</string>
     <string name="zest_ios_emoji_summary">Apple iOS Color Emoji használata (újraindítás szükséges)</string>
     <string name="zest_font_manager_title">Betűtípusok és a telefonról kép</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Állítsa vissza az alapértelmezett alkalmazásokat a Vezérlőközpont összes parancsikonjához</string>
     <string name="zest_di_screen_title">Dinamikus sziget</string>
     <string name="zest_di_enable_title">Dynamic Island engedélyezése</string>
-    <string name="zest_di_enable_summary">Használja a natív DynamicX 2.5.1 szigetet a SystemUI-ban</string>
+    <string name="zest_di_enable_summary">Használja a natív Dynamic Island szigetet a SystemUI-ban</string>
     <string name="zest_di_cat_display">Kijelző</string>
     <string name="zest_di_notch_title">Bevágás mód</string>
     <string name="zest_di_notch_summary">Rögzítse a szigetet a felső kerethez az U/V bevágású telefonokhoz</string>

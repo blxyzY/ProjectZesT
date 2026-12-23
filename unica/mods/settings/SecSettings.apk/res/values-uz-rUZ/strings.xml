@@ -80,7 +80,7 @@
     <string name="unica_camera_feature_summary">Samsung Camera funksiyasi bayroqlari va qiymatlarini tahrirlang.</string>
     <string name="unica_camera_feature_title">Kamera xususiyati</string>
     <string name="unica_camera_feature_values_title">camera-feature.xml qiymatlari</string>
-    <string name="unica_status_icons_title">iOS 27 holati paneli piktogrammalari</string>
+    <string name="unica_status_icons_title">iOS holati paneli piktogrammalari</string>
     <string name="unica_status_icons_summary">IOS uslubidagi holat paneli, batareya, Wi-Fi va signal belgilarini sozlang</string>
     <string name="zest_ios_volume_toggle_title">iOS ovoz balandligi paneli</string>
     <string name="zest_ios_volume_toggle_summary">Suyuq shisha hajmi HUD mahalliy ilova ovoz balandligini mikser bilan</string>
@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS boshqaruv markazi hozirda faol. Ikkalasini bir vaqtda yoqish UI ziddiyatlariga olib kelishi mumkin.\n\nColorOS boshqaruv markazi o’chirilsin va iOS boshqaruv markazi ochilsinmi?</string>
     <string name="unica_cc_conflict_switch">Oʻzgartirish</string>
     <string name="unica_cc_conflict_cancel">Bekor qilish</string>
-    <string name="zest_ios_mods_category_title">iOS modlari</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS Emoji</string>
     <string name="zest_ios_emoji_summary">Apple iOS rangli kulgichdan foydalaning (qayta yuklashni talab qiladi)</string>
     <string name="zest_font_manager_title">Shriftlar va telefon haqida rasm</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Boshqarish markazining barcha yorliqlari uchun standart ilovalarni tiklang</string>
     <string name="zest_di_screen_title">Dinamik orol</string>
     <string name="zest_di_enable_title">Dinamik orolni yoqing</string>
-    <string name="zest_di_enable_summary">SystemUI-da mahalliy DynamicX 2.5.1 orolidan foydalaning</string>
+    <string name="zest_di_enable_summary">SystemUI-da mahalliy Dynamic Island orolidan foydalaning</string>
     <string name="zest_di_cat_display">Displey</string>
     <string name="zest_di_notch_title">Teshik rejimi</string>
     <string name="zest_di_notch_summary">U/V chiziqli telefonlar uchun orolni yuqori ramkaga ulang</string>

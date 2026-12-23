@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (Yüksek FPS oyun profili)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (Xiaomi amiral gemisi profili)</string>
-    <string name="zest_set_111">iIsland 0.3, Denetim Merkezi, Durum Simgeleri, Emoji ve Canlı Yazı Tipleri</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Kilit açma animasyonu, Genie geçişleri, Ana ekran simgesi ve Kare zamanlaması</string>
     <string name="zest_set_113">Kişisel Bilgileri Gizle, Cihaz Taklitçisi, Kamera, Galaxy AI ve Uygulama Yöneticisi</string>
     <string name="zest_set_114">Yazı Tipleri ve Telefon Hakkında</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Kareleri ve Özel Düzeni Düzenle</string>
     <string name="zest_cc_advanced_summary">Kare sırasını, sayfaları ve ek anahtarları özelleştir</string>
     <string name="zest_cc_glass_edge27_title">Liquid Glass Kenar Çerçevesi</string>
-    <string name="zest_cc_glass_edge27_summary">Cam kareler çevresinde iOS 26 yansımalı vurgu kenarlığı</string>
+    <string name="zest_cc_glass_edge27_summary">Cam kareler çevresinde iOS yansımalı vurgu kenarlığı</string>
     <string name="zest_cc_glass_clarity_title">Cam Netliği</string>
     <string name="zest_cc_glass_clarity_summary">Denetim Merkezi karelerinin şeffaflık ve buzlanma yoğunluğunu ayarla</string>
     <string name="zest_cc_legacy_motion_title">Klasik Hareket</string>

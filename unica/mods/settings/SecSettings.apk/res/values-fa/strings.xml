@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">مرکز کنترل ColorOS در حال حاضر فعال است. فعال کردن هر دو به طور همزمان ممکن است باعث تداخل رابط کاربری شود.\n\nControl Center ColorOS غیرفعال شود و مرکز کنترل iOS باز شود؟</string>
     <string name="unica_cc_conflict_switch">سوئیچ</string>
     <string name="unica_cc_conflict_cancel">لغو کنید</string>
-    <string name="zest_ios_mods_category_title">مدهای iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">ایموجی iOS</string>
     <string name="zest_ios_emoji_summary">استفاده از Apple iOS Color Emoji (نیاز به راه اندازی مجدد)</string>
     <string name="zest_font_manager_title">فونت ها و درباره تصویر تلفن</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">برنامه های پیش فرض را برای همه میانبرهای مرکز کنترل بازیابی کنید</string>
     <string name="zest_di_screen_title">جزیره پویا</string>
     <string name="zest_di_enable_title">Dynamic Island را فعال کنید</string>
-    <string name="zest_di_enable_summary">از جزیره بومی DynamicX 2.5.1 در SystemUI استفاده کنید</string>
+    <string name="zest_di_enable_summary">از جزیره بومی Dynamic Island در SystemUI استفاده کنید</string>
     <string name="zest_di_cat_display">نمایش</string>
     <string name="zest_di_notch_title">حالت بریدگی</string>
     <string name="zest_di_notch_summary">جزیره را به قاب بالایی گوشی‌های با ناچ U/V وصل کنید</string>

@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (โปรไฟล์เกมมิ่ง FPS สูง)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (โปรไฟล์เรือธง Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, ศูนย์ควบคุม, ไอคอนสถานะ, อีโมจิ และฟอนต์สด</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">แอนิเมชันปลดล็อก, การเปลี่ยนผ่าน Genie, ไอคอนหน้าหลัก และการคุมจังหวะเฟรม</string>
     <string name="zest_set_113">ซ่อนข้อมูลส่วนตัว, จำลองรุ่นอุปกรณ์, กล้อง, Galaxy AI และตัวจัดการแอป</string>
     <string name="zest_set_114">ฟอนต์และรูปเกี่ยวกับโทรศัพท์</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">แก้ไขไทล์และเลย์เอาต์กำหนดเอง</string>
     <string name="zest_cc_advanced_summary">ปรับแต่งลำดับไทล์ หน้า และปุ่มสลับเพิ่มเติม</string>
     <string name="zest_cc_glass_edge27_title">ขอบเรืองแสง Liquid Glass</string>
-    <string name="zest_cc_glass_edge27_summary">เส้นขอบไฮไลต์สะท้อนแสงแบบ iOS 26 รอบไทล์กระจก</string>
+    <string name="zest_cc_glass_edge27_summary">เส้นขอบไฮไลต์สะท้อนแสงแบบ iOS รอบไทล์กระจก</string>
     <string name="zest_cc_glass_clarity_title">ความใสของกระจก</string>
     <string name="zest_cc_glass_clarity_summary">ปรับความโปร่งใสและความขุ่นฝ้าของไทล์ศูนย์ควบคุม</string>
     <string name="zest_cc_legacy_motion_title">การเคลื่อนไหวแบบคลาสสิก</string>

@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (高 FPS ゲーム プロファイル)</string>
     <string name="zest_set_109">シャオミ 15 ウルトラ</string>
     <string name="zest_set_110">25010PN30G (Xiaomi フラッグシップ プロファイル)</string>
-    <string name="zest_set_111">iIsland 0.3、コントロールセンター、ステータスアイコン、絵文字、ライブフォント</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">アニメーション、ジニートランジション、ホームアイコン、フレームペーシングのロックを解除</string>
     <string name="zest_set_113">個人情報、デバイススプーファー、カメラ、Galaxy AI、アプリマネージャーを非表示にします</string>
     <string name="zest_set_114">フォントと端末情報画像</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">タイルとカスタムレイアウトの編集</string>
     <string name="zest_cc_advanced_summary">タイルの順序、ページ、追加のトグルをカスタマイズする</string>
     <string name="zest_cc_glass_edge27_title">液体ガラスエッジリム</string>
-    <string name="zest_cc_glass_edge27_summary">iOS 26 ガラス タイルの周囲の鏡面ハイライト境界線</string>
+    <string name="zest_cc_glass_edge27_summary">iOS ガラス タイルの周囲の鏡面ハイライト境界線</string>
     <string name="zest_cc_glass_clarity_title">ガラスの透明度</string>
     <string name="zest_cc_glass_clarity_summary">コントロールセンタータイルの透明度と霜の強さを調整する</string>
     <string name="zest_cc_legacy_motion_title">クラシックモーション</string>

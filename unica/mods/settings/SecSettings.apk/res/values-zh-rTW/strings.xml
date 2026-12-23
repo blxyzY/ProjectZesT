@@ -80,7 +80,7 @@
     <string name="unica_camera_feature_summary">編輯三星相機的功能旗標與參數值。</string>
     <string name="unica_camera_feature_title">相機功能特性</string>
     <string name="unica_camera_feature_values_title">camera-feature.xml 參數值</string>
-    <string name="unica_status_icons_title">iOS 27 狀態列圖示</string>
+    <string name="unica_status_icons_title">iOS 狀態列圖示</string>
     <string name="unica_status_icons_summary">自訂 iOS 風格的狀態列、電池、Wi-Fi 與訊號圖示</string>
     <string name="zest_ios_volume_toggle_title">iOS 音量條</string>
     <string name="zest_ios_volume_toggle_summary">液態玻璃音量 HUD 與原生個別應用程式音量混音器</string>
@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS 控制中心目前處於啟用狀態。同時啟用兩者可能會導致介面衝突。\n\n是否停用 ColorOS 控制中心並開啟 iOS 控制中心？</string>
     <string name="unica_cc_conflict_switch">切換</string>
     <string name="unica_cc_conflict_cancel">取消</string>
-    <string name="zest_ios_mods_category_title">iOS 模組</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS 表情符號</string>
     <string name="zest_ios_emoji_summary">使用 Apple iOS 彩色表情符號（需要重新啟動）</string>
     <string name="zest_font_manager_title">字體與關於手機圖片</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">將所有控制中心捷徑恢復為預設應用程式</string>
     <string name="zest_di_screen_title">動態島</string>
     <string name="zest_di_enable_title">啟用動態島</string>
-    <string name="zest_di_enable_summary">在 SystemUI 中使用原生 DynamicX 2.5.1 動態島</string>
+    <string name="zest_di_enable_summary">在 SystemUI 中使用原生 Dynamic Island 動態島</string>
     <string name="zest_di_cat_display">顯示</string>
     <string name="zest_di_notch_title">瀏海屏模式</string>
     <string name="zest_di_notch_summary">針對水滴/U/V 型瀏海手機將動態島貼合頂部邊框</string>

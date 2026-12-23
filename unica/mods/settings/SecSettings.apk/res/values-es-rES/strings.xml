@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">El Centro de control de ColorOS está actualmente activo. Habilitar ambos al mismo tiempo puede causar conflictos en la interfaz de usuario.\n\n¿Desactivar el Centro de control de ColorOS y abrir el Centro de control de iOS?</string>
     <string name="unica_cc_conflict_switch">Cambiar</string>
     <string name="unica_cc_conflict_cancel">Cancelar</string>
-    <string name="zest_ios_mods_category_title">Mods de iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">Emojis de iOS</string>
     <string name="zest_ios_emoji_summary">Usar Apple iOS Color Emoji (requiere reiniciar)</string>
     <string name="zest_font_manager_title">Fuentes e imagen de Acerca del teléfono</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Restaurar aplicaciones predeterminadas para todos los accesos directos del Centro de control</string>
     <string name="zest_di_screen_title">Isla dinámica</string>
     <string name="zest_di_enable_title">Habilitar isla dinámica</string>
-    <string name="zest_di_enable_summary">Utilice la isla nativa DynamicX 2.5.1 en SystemUI</string>
+    <string name="zest_di_enable_summary">Utilice la isla nativa Dynamic Island en SystemUI</string>
     <string name="zest_di_cat_display">Pantalla</string>
     <string name="zest_di_notch_title">Modo de muesca</string>
     <string name="zest_di_notch_summary">Conecte la isla al marco superior para teléfonos con muesca U/V</string>

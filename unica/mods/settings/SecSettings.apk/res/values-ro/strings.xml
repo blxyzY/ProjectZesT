@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">Centrul de control ColorOS este activ în prezent. Activarea ambelor în același timp poate cauza conflicte de interfață.\n\nDezactivați Centrul de control ColorOS și deschideți Centrul de control iOS?</string>
     <string name="unica_cc_conflict_switch">Comutator</string>
     <string name="unica_cc_conflict_cancel">Anulează</string>
-    <string name="zest_ios_mods_category_title">Moduri iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">Emoji iOS</string>
     <string name="zest_ios_emoji_summary">Utilizați Apple iOS Color Emoji (necesită repornire)</string>
     <string name="zest_font_manager_title">Fonturi și Despre imaginea telefonului</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Restabiliți aplicațiile implicite pentru toate comenzile rapide din Centrul de control</string>
     <string name="zest_di_screen_title">Insula dinamică</string>
     <string name="zest_di_enable_title">Activați Insula dinamică</string>
-    <string name="zest_di_enable_summary">Utilizați insula nativă DynamicX 2.5.1 în SystemUI</string>
+    <string name="zest_di_enable_summary">Utilizați insula nativă Dynamic Island în SystemUI</string>
     <string name="zest_di_cat_display">Afișare</string>
     <string name="zest_di_notch_title">Modul Notch</string>
     <string name="zest_di_notch_summary">Atașați insulă la cadrul superior pentru telefoanele cu notch U/V</string>

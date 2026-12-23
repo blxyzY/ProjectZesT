@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ЦолорОС Цонтрол Центер је тренутно активан. Омогућавање оба у исто време може довести до сукоба корисничког интерфејса.__ПХ0____ПХ1__Онемогућити ЦолорОС Цонтрол Центер и отворити иОС Цонтрол Центер?</string>
     <string name="unica_cc_conflict_switch">Свитцх</string>
     <string name="unica_cc_conflict_cancel">Откажи</string>
-    <string name="zest_ios_mods_category_title">иОС модови</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">иОС емоџи</string>
     <string name="zest_ios_emoji_summary">Користите Аппле иОС Цолор Емоји (захтева поновно покретање)</string>
     <string name="zest_font_manager_title">Фонтови и слика о телефону</string>

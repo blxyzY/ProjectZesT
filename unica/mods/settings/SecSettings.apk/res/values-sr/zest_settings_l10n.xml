@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (гејминг профил са високим FPS-ом)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (Xiaomi водећи профил)</string>
-    <string name="zest_set_111">iIsland 0.3, Контролни центар, иконице статуса, емоџији и фонтови уживо</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Анимација откључавања, Genie прелази, иконице почетног екрана и темпо кадрова</string>
     <string name="zest_set_113">Сакривање личних података, лажирање уређаја, камера, Galaxy AI и менаџер апликација</string>
     <string name="zest_set_114">Фонтови и слика О телефону</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Уреди плочице и прилагођени распоред</string>
     <string name="zest_cc_advanced_summary">Прилагоди редослед плочица, странице и додатне прекидаче</string>
     <string name="zest_cc_glass_edge27_title">Liquid Glass сјајни руб</string>
-    <string name="zest_cc_glass_edge27_summary">iOS 26 зрцални ивични оквир око стаклених плочица</string>
+    <string name="zest_cc_glass_edge27_summary">iOS зрцални ивични оквир око стаклених плочица</string>
     <string name="zest_cc_glass_clarity_title">Провидност стакла</string>
     <string name="zest_cc_glass_clarity_summary">Подеси провидност и интензитет матирања плочица Контролног центра</string>
     <string name="zest_cc_legacy_motion_title">Класични покрети</string>

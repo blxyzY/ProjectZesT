@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">Цэнтр кіравання ColorOS зараз актыўны. Адначасовае ўключэнне абодвух можа выклікаць канфлікты інтэрфейсу.\n\nАдключыць Цэнтр кіравання ColorOS і адкрыць Цэнтр кіравання iOS?</string>
     <string name="unica_cc_conflict_switch">Пераключальнік</string>
     <string name="unica_cc_conflict_cancel">Адмяніць</string>
-    <string name="zest_ios_mods_category_title">Моды iOS</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">Эмодзі для iOS</string>
     <string name="zest_ios_emoji_summary">Выкарыстоўвайце Apple iOS Color Emoji (патрабуецца перазагрузка)</string>
     <string name="zest_font_manager_title">Шрыфты і малюнак пра тэлефон</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Аднавіць праграмы па змаўчанні для ўсіх ярлыкоў Цэнтра кіравання</string>
     <string name="zest_di_screen_title">Дынамічны востраў</string>
     <string name="zest_di_enable_title">Уключыць дынамічны востраў</string>
-    <string name="zest_di_enable_summary">Выкарыстоўвайце родны востраў DynamicX 2.5.1 у SystemUI</string>
+    <string name="zest_di_enable_summary">Выкарыстоўвайце родны востраў Dynamic Island у SystemUI</string>
     <string name="zest_di_cat_display">Дысплей</string>
     <string name="zest_di_notch_title">Рэжым Notch</string>
     <string name="zest_di_notch_summary">Прымацуйце востраў да верхняй рамы для тэлефонаў з надрэзам U/V</string>

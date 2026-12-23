@@ -80,7 +80,7 @@
     <string name="unica_camera_feature_summary">Samsung Camera funksiyasının bayraqlarını və dəyərlərini redaktə edin.</string>
     <string name="unica_camera_feature_title">Kamera Xüsusiyyəti</string>
     <string name="unica_camera_feature_values_title">camera-feature.xml dəyərləri</string>
-    <string name="unica_status_icons_title">iOS 27 Status Bar Nişanları</string>
+    <string name="unica_status_icons_title">iOS Status Bar Nişanları</string>
     <string name="unica_status_icons_summary">iOS üslublu status paneli, batareya, Wi-Fi və siqnal nişanlarını fərdiləşdirin</string>
     <string name="zest_ios_volume_toggle_title">iOS Səs Barı</string>
     <string name="zest_ios_volume_toggle_summary">Doğma Tətbiq Həcmi Mikser ilə Maye Şüşə həcmi HUD</string>
@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS İdarəetmə Mərkəzi hazırda aktivdir. Hər ikisini eyni anda aktivləşdirmək UI konfliktlərinə səbəb ola bilər.\n\nColorOS İdarəetmə Mərkəzi deaktiv edilsin və iOS İdarəetmə Mərkəzi açılsın?</string>
     <string name="unica_cc_conflict_switch">Keçid</string>
     <string name="unica_cc_conflict_cancel">Ləğv et</string>
-    <string name="zest_ios_mods_category_title">iOS Modları</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS Emoji</string>
     <string name="zest_ios_emoji_summary">Apple iOS Rəngli Emoji istifadə edin (yenidən yükləmə tələb olunur)</string>
     <string name="zest_font_manager_title">Şriftlər və Telefon Şəkli Haqqında</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Bütün İdarəetmə Mərkəzinin qısa yolları üçün standart tətbiqləri bərpa edin</string>
     <string name="zest_di_screen_title">Dinamik ada</string>
     <string name="zest_di_enable_title">Dinamik Adanı aktivləşdirin</string>
-    <string name="zest_di_enable_summary">SystemUI-də yerli DynamicX 2.5.1 adasından istifadə edin</string>
+    <string name="zest_di_enable_summary">SystemUI-də yerli Dynamic Island adasından istifadə edin</string>
     <string name="zest_di_cat_display">Ekran</string>
     <string name="zest_di_notch_title">Kəsik rejimi</string>
     <string name="zest_di_notch_summary">U/V çentikli telefonlar üçün adanı yuxarı çərçivəyə bağlayın</string>

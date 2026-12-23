@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501（高影格率遊戲設定檔）</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G（小米旗艦設定檔）</string>
-    <string name="zest_set_111">iIsland 0.3、控制中心、狀態列圖示、表情符號與即時字體</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">解鎖動畫、Genie 轉場、主畫面圖示與影格調度</string>
     <string name="zest_set_113">隱藏個人資訊、機型偽裝、相機、Galaxy AI 與應用程式管理</string>
     <string name="zest_set_114">字體與關於手機圖片</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">編輯方塊與自訂版面</string>
     <string name="zest_cc_advanced_summary">自訂方塊順序、頁面與額外開關</string>
     <string name="zest_cc_glass_edge27_title">液態玻璃邊緣亮邊</string>
-    <string name="zest_cc_glass_edge27_summary">玻璃方塊周圍的 iOS 26 鏡面高光邊框</string>
+    <string name="zest_cc_glass_edge27_summary">玻璃方塊周圍的 iOS 鏡面高光邊框</string>
     <string name="zest_cc_glass_clarity_title">玻璃通透度</string>
     <string name="zest_cc_glass_clarity_summary">調整控制中心方塊的透明度與霧面質感</string>
     <string name="zest_cc_legacy_motion_title">經典動態</string>

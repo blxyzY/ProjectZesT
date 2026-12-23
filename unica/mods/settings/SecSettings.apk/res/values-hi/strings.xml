@@ -80,7 +80,7 @@
     <string name="unica_camera_feature_summary">सैमसंग कैमरा फ़ीचर फ़्लैग और मान संपादित करें।</string>
     <string name="unica_camera_feature_title">कैमरा फीचर</string>
     <string name="unica_camera_feature_values_title">कैमरा-फ़ीचर.एक्सएमएल मान</string>
-    <string name="unica_status_icons_title">iOS 27 स्टेटस बार आइकन</string>
+    <string name="unica_status_icons_title">iOS स्टेटस बार आइकन</string>
     <string name="unica_status_icons_summary">आईओएस-शैली स्टेटस बार, बैटरी, वाई-फाई और सिग्नल आइकन को कस्टमाइज़ करें</string>
     <string name="zest_ios_volume_toggle_title">आईओएस वॉल्यूम बार</string>
     <string name="zest_ios_volume_toggle_summary">देशी ऐप वॉल्यूम मिक्सर के साथ लिक्विड ग्लास वॉल्यूम HUD</string>
@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS नियंत्रण केंद्र वर्तमान में सक्रिय है। एक ही समय में दोनों को सक्षम करने से यूआई विरोध हो सकता है।\n\n ColorOS नियंत्रण केंद्र अक्षम करें और iOS नियंत्रण केंद्र खोलें?</string>
     <string name="unica_cc_conflict_switch">स्विच करें</string>
     <string name="unica_cc_conflict_cancel">रद्द करें</string>
-    <string name="zest_ios_mods_category_title">आईओएस मॉड्स</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">आईओएस इमोजी</string>
     <string name="zest_ios_emoji_summary">Apple iOS कलर इमोजी का उपयोग करें (रीबूट की आवश्यकता है)</string>
     <string name="zest_font_manager_title">फ़ॉन्ट और फ़ोन छवि के बारे में</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">सभी नियंत्रण केंद्र शॉर्टकट के लिए डिफ़ॉल्ट ऐप्स पुनर्स्थापित करें</string>
     <string name="zest_di_screen_title">गतिशील द्वीप</string>
     <string name="zest_di_enable_title">गतिशील द्वीप सक्षम करें</string>
-    <string name="zest_di_enable_summary">SystemUI में देशी DynamicX 2.5.1 द्वीप का उपयोग करें</string>
+    <string name="zest_di_enable_summary">SystemUI में देशी Dynamic Island द्वीप का उपयोग करें</string>
     <string name="zest_di_cat_display">प्रदर्शन</string>
     <string name="zest_di_notch_title">नॉच मोड</string>
     <string name="zest_di_notch_summary">यू/वी नॉच फोन के लिए शीर्ष फ्रेम में द्वीप संलग्न करें</string>

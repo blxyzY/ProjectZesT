@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (Προφίλ παιχνιδιού υψηλού FPS)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (προφίλ ναυαρχίδα της Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, Κέντρο Ελέγχου, Εικονίδια κατάστασης, Emoji &amp; Ζωντανές γραμματοσειρές</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Ξεκλείδωμα κινούμενων εικόνων, μεταβάσεις τζίνι, εικονίδιο αρχικής σελίδας και βηματισμός καρέ</string>
     <string name="zest_set_113">Απόκρυψη προσωπικών πληροφοριών, πλαστογράφηση συσκευής, κάμερα, Galaxy AI και Διαχείριση εφαρμογών</string>
     <string name="zest_set_114">Γραμματοσειρές &amp; Σχετικά με την εικόνα του τηλεφώνου</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Επεξεργασία πλακιδίων και προσαρμοσμένης διάταξης</string>
     <string name="zest_cc_advanced_summary">Προσαρμόστε τη σειρά πλακιδίων, τις σελίδες και τις επιπλέον εναλλαγές</string>
     <string name="zest_cc_glass_edge27_title">Liquid Glass Edge Rim</string>
-    <string name="zest_cc_glass_edge27_summary">iOS 26 κατοπτρικό περίγραμμα επισήμανσης γύρω από γυάλινα πλακίδια</string>
+    <string name="zest_cc_glass_edge27_summary">iOS κατοπτρικό περίγραμμα επισήμανσης γύρω από γυάλινα πλακίδια</string>
     <string name="zest_cc_glass_clarity_title">Διαύγεια γυαλιού</string>
     <string name="zest_cc_glass_clarity_summary">Προσαρμόστε τη διαφάνεια και την ένταση του παγετού των πλακιδίων του Κέντρου Ελέγχου</string>
     <string name="zest_cc_legacy_motion_title">Κλασική κίνηση</string>

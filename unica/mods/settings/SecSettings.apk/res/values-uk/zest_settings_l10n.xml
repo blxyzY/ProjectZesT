@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501 (ігровий профіль високого FPS)</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G (флагманський профіль Xiaomi)</string>
-    <string name="zest_set_111">iIsland 0.3, Центр керування, значки стану, емодзі та живі шрифти</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">Анімація розблокування, переходи Genie, значки екрана та синхронізація кадрів</string>
     <string name="zest_set_113">Приховування особистих даних, підміна пристрою, камера, Galaxy AI та менеджер додатків</string>
     <string name="zest_set_114">Шрифти та фото «Про телефон»</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">Редагувати плитки та макет</string>
     <string name="zest_cc_advanced_summary">Налаштувати порядок плиток, сторінки та додаткові перемикачі</string>
     <string name="zest_cc_glass_edge27_title">Глянцева кромка Liquid Glass</string>
-    <string name="zest_cc_glass_edge27_summary">Дзеркальний контурний відблиск у стилі iOS 26 навколо скляних плиток</string>
+    <string name="zest_cc_glass_edge27_summary">Дзеркальний контурний відблиск у стилі iOS навколо скляних плиток</string>
     <string name="zest_cc_glass_clarity_title">Прозорість скла</string>
     <string name="zest_cc_glass_clarity_summary">Налаштувати прозорість та інтенсивність матовості плиток Центру керування</string>
     <string name="zest_cc_legacy_motion_title">Класична анімація</string>

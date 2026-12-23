@@ -111,7 +111,7 @@
     <string name="zest_set_108">ASUS_AI2501（高帧率游戏配置文件）</string>
     <string name="zest_set_109">Xiaomi 15 Ultra</string>
     <string name="zest_set_110">25010PN30G（小米旗舰配置文件）</string>
-    <string name="zest_set_111">iIsland 0.3、控制中心、状态栏图标、表情与实时字体</string>
+    <string name="zest_set_111">Animations, Dynamic Island, Control Center, Status Icons, Emoji &amp; Fonts</string>
     <string name="zest_set_112">解锁动画、Genie 过渡、桌面图标与帧率调度</string>
     <string name="zest_set_113">隐藏个人信息、机型伪装、相机、Galaxy AI 与应用管理</string>
     <string name="zest_set_114">字体与关于手机图片</string>
@@ -198,7 +198,7 @@
     <string name="zest_cc_advanced_title">编辑磁贴与自定义布局</string>
     <string name="zest_cc_advanced_summary">自定义磁贴顺序、页面与额外开关</string>
     <string name="zest_cc_glass_edge27_title">液态玻璃边缘亮边</string>
-    <string name="zest_cc_glass_edge27_summary">玻璃磁贴周围的 iOS 26 镜面高光边框</string>
+    <string name="zest_cc_glass_edge27_summary">玻璃磁贴周围的 iOS 镜面高光边框</string>
     <string name="zest_cc_glass_clarity_title">玻璃通透度</string>
     <string name="zest_cc_glass_clarity_summary">调节控制中心磁贴的透明度与磨砂质感</string>
     <string name="zest_cc_legacy_motion_title">经典动效</string>

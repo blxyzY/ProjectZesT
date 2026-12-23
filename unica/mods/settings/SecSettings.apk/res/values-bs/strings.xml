@@ -117,7 +117,7 @@
     <string name="unica_cc_conflict_enable_ios">ColorOS Control Center je trenutno aktivan. Omogućavanje oba u isto vrijeme može uzrokovati sukobe korisničkog interfejsa.\n\nOnemogućiti ColorOS Control Center i otvoriti iOS Control Center?</string>
     <string name="unica_cc_conflict_switch">Prekidač</string>
     <string name="unica_cc_conflict_cancel">Otkaži</string>
-    <string name="zest_ios_mods_category_title">iOS modovi</string>
+    <string name="zest_ios_mods_category_title">zLauncher</string>
     <string name="zest_ios_emoji_title">iOS Emoji</string>
     <string name="zest_ios_emoji_summary">Koristite Apple iOS Color Emoji (zahtijeva ponovno pokretanje)</string>
     <string name="zest_font_manager_title">Fontovi i slika o telefonu</string>
@@ -162,7 +162,7 @@
     <string name="zest_cc_reset_apps_summary">Vratite zadane aplikacije za sve prečice Kontrolnog centra</string>
     <string name="zest_di_screen_title">Dynamic Island</string>
     <string name="zest_di_enable_title">Omogućite Dynamic Island</string>
-    <string name="zest_di_enable_summary">Koristite izvorni DynamicX 2.5.1 island u SystemUI</string>
+    <string name="zest_di_enable_summary">Koristite izvorni Dynamic Island island u SystemUI</string>
     <string name="zest_di_cat_display">Display</string>
     <string name="zest_di_notch_title">Notch Mode</string>
     <string name="zest_di_notch_summary">Pričvrstite ostrvo na gornji okvir za telefone sa U/V zarezom</string>
