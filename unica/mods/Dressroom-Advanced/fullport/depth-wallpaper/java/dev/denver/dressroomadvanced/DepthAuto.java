@@ -289,12 +289,13 @@ final class DepthAuto {
                     String message =
                             "Samsung's subject detector has not finished. If it stays here, restart"
                                 + " Dressroom.";
+                    DepthEffects.pendingSource(false);
                     DepthEffects.detectionFailure(message);
                     module.depthStatus(message);
                     // Do not interrupt JNI or start another native thread. A late valid result
                     // may still finish; LatestDepthWork keeps only one waiting request.
                 };
-        main.postDelayed(deadline, 8_000);
+        main.postDelayed(deadline, 3_500);
     }
 
     private void retryDetection(String message) {
@@ -304,6 +305,7 @@ final class DepthAuto {
             module.depthStatus("Waiting for the wallpaper preview…");
             schedule(350, false);
         } else {
+            DepthEffects.pendingSource(false);
             resolved = stamp;
             String failure = message + ". Tap Detect wallpaper subject to retry.";
             if (DepthEffects.liveMask(image.get()) != null) {

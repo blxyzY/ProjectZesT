@@ -321241,7 +321241,9 @@ index 000000000..111111111
 +
 +    sput-boolean v0, Ldev/flexy/controlcenter/NotifCenter;->lockNotifOff:Z
 +
-+    sput-boolean v0, Ldev/flexy/controlcenter/NotifCenter;->silentClosed:Z
++    const/4 v2, 0x0
++
++    sput-boolean v2, Ldev/flexy/controlcenter/NotifCenter;->silentClosed:Z
 +
 +    .line 107
 +    const-string v1, "content://dev.flexy.controlcenter.settings"
@@ -349345,9 +349347,7 @@ index 000000000..111111111
 +    return-void
 +
 +    :pswitch_1b9
-+    sget-boolean v0, Ldev/flexy/controlcenter/NotifCenter;->silentClosed:Z
-+
-+    xor-int/lit8 v0, v0, 0x1
++    const/4 v0, 0x0
 +
 +    sput-boolean v0, Ldev/flexy/controlcenter/NotifCenter;->silentClosed:Z
 +

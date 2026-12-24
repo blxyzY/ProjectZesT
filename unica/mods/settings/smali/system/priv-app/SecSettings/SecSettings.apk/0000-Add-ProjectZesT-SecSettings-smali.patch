@@ -50464,7 +50464,7 @@ index 0000000..bc3b860
 +
 +    .line 90
 +    :cond_12
-+    invoke-virtual {v1}, Lio/mesalabs/unica/settings/exclusive/ZestLogFragment;->getActivity()Landroid/app/Activity;
++    invoke-virtual {v1}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
 +
 +    move-result-object v0
 +
