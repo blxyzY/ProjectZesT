@@ -153,3 +153,14 @@ index a7064e4..5ef77a0 100644
      const-string v1, "onCreate"
  
      invoke-static {p0, v1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+diff --git a/smali_classes4/com/honeyspace/ui/honeypots/tasklist/presentation/layoutmanager/StackLayoutManager.smali b/smali_classes4/com/honeyspace/ui/honeypots/tasklist/presentation/layoutmanager/StackLayoutManager.smali
+--- a/smali_classes4/com/honeyspace/ui/honeypots/tasklist/presentation/layoutmanager/StackLayoutManager.smali
++++ b/smali_classes4/com/honeyspace/ui/honeypots/tasklist/presentation/layoutmanager/StackLayoutManager.smali
+@@ -324,5 +324,7 @@
+ 
+     invoke-virtual {p0, p1}, Lcom/honeyspace/ui/honeypots/tasklist/presentation/layoutmanager/StackLayoutManager;->x(Landroidx/recyclerview/widget/RecyclerView$Recycler;)V
+ 
++    invoke-static {p0, p1}, Lcom/zest/zlauncher/ZLauncherStackFix;->onLayoutChildren(Ljava/lang/Object;Ljava/lang/Object;)V
++
+     return-void
+ .end method
