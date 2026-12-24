@@ -21445,7 +21445,7 @@ new file mode 100644
 index 0000000..171f5d9
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestIosModsFragment$1.smali
-@@ -0,0 +1,140 @@
+@@ -0,0 +1,165 @@
 +.class Lio/mesalabs/unica/settings/exclusive/ZestIosModsFragment$1;
 +.super Ljava/lang/Object;
 +.source "ZestIosModsFragment.java"
@@ -21548,7 +21548,7 @@ index 0000000..171f5d9
 +    .line 79
 +    iget-boolean v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestIosModsFragment$1;->val$isBatteryPct:Z
 +
-+    if-eqz v1, :cond_2e
++    if-eqz v1, :cond_zest_restart_tw
 +
 +    .line 80
 +    const-string v1, "pix_icon_only"
@@ -21569,6 +21569,31 @@ index 0000000..171f5d9
 +    const-string v1, "display_battery_percentage"
 +
 +    invoke-static {p2, v1, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++
++    goto :cond_2e
++
++    :cond_zest_restart_tw
++    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestIosModsFragment$1;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestIosModsFragment;
++
++    invoke-virtual {v1}, Lio/mesalabs/unica/settings/exclusive/ZestIosModsFragment;->getContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_2e
++
++    const-string v2, "activity"
++
++    invoke-virtual {v1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/app/ActivityManager;
++
++    if-eqz v1, :cond_2e
++
++    const-string v2, "com.sec.android.app.launcher"
++
++    invoke-virtual {v1, v2}, Landroid/app/ActivityManager;->forceStopPackage(Ljava/lang/String;)V
 +    :try_end_2c
 +    .catchall {:try_start_10 .. :try_end_2c} :catchall_2d
 +
@@ -21591,7 +21616,7 @@ new file mode 100644
 index 0000000..de0a727
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestIosModsFragment$2$1.smali
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,114 @@
 +.class Lio/mesalabs/unica/settings/exclusive/ZestIosModsFragment$2$1;
 +.super Ljava/lang/Object;
 +.source "ZestIosModsFragment.java"
@@ -21663,6 +21688,24 @@ index 0000000..de0a727
 +    const-string v1, "zlauncher_speed"
 +
 +    invoke-static {v0, v1, p2}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++
++    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestIosModsFragment$2$1;->val$c:Landroid/content/Context;
++
++    const-string v1, "activity"
++
++    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/app/ActivityManager;
++
++    if-eqz v0, :cond_zest_spd_done
++
++    const-string v1, "com.sec.android.app.launcher"
++
++    invoke-virtual {v0, v1}, Landroid/app/ActivityManager;->forceStopPackage(Ljava/lang/String;)V
++
++    :cond_zest_spd_done
 +    :try_end_b
 +    .catchall {:try_start_0 .. :try_end_b} :catchall_c
 +

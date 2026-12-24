@@ -18736,7 +18736,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
-@@ -0,0 +1,11877 @@
+@@ -0,0 +1,11800 @@
 +.class public final Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;
 +.super Ljava/lang/Object;
 +.source "NativeDynamicXBridge.java"
@@ -28283,83 +28283,6 @@ index 000000000..111111111
 +
 +    .line 269
 +    const-string v1, "screencapture"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "hotspot"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "tether"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "wifi_ap"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "mobileap"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "zen"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "donotdisturb"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "noti_donotdisturb"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "dnd"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "sleep"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "bedtime"
-+
-+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v1
-+    if-nez v1, :cond_66
-+
-+    const-string v1, "com.samsung.android.routines"
 +
 +    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 +

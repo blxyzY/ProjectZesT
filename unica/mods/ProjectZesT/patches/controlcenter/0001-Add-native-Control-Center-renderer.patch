@@ -109496,7 +109496,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/CtlControls.smali
-@@ -0,0 +1,3140 @@
+@@ -0,0 +1,3151 @@
 +.class final Ldev/flexy/controlcenter/CtlControls;
 +.super Ljava/lang/Object;
 +.source "CtlControls.java"
@@ -111751,6 +111751,17 @@ index 000000000..111111111
 +
 +    .prologue
 +    .line 458
++    const-string v0, "custom(com.samsung.android.sm_cn/com.samsung.android.sm.battery.ui.mode.BatteryModeTile)"
++
++    invoke-static {v0}, Ldev/flexy/controlcenter/CtlTiles;->click(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_zest_lool_ps
++
++    return-void
++
++    :cond_zest_lool_ps
 +    const-string v0, "custom(com.samsung.android.lool/com.samsung.android.sm.battery.ui.mode.BatteryModeTile)"
 +
 +    invoke-static {v0}, Ldev/flexy/controlcenter/CtlTiles;->click(Ljava/lang/String;)Z
@@ -116165,7 +116176,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/CtlTiles.smali
-@@ -0,0 +1,5405 @@
+@@ -0,0 +1,5415 @@
 +.class final Ldev/flexy/controlcenter/CtlTiles;
 +.super Ljava/lang/Object;
 +.source "CtlTiles.java"
@@ -121250,6 +121261,16 @@ index 000000000..111111111
 +    invoke-static {v1, v2, v0, v3}, Ldev/flexy/controlcenter/CtlTiles;->pkg(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
 +
 +    .line 715
++    const-string v1, "com.samsung.android.sm_cn"
++
++    const/4 v2, 0x0
++
++    sget-object v3, Ldev/flexy/controlcenter/CtlText;->T_POWER_SHARE:[Ljava/lang/String;
++
++    move-object/from16 v0, v19
++
++    invoke-static {v1, v2, v0, v3}, Ldev/flexy/controlcenter/CtlTiles;->pkg(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
++
 +    const-string v1, "com.samsung.android.lool"
 +
 +    const/4 v2, 0x0
