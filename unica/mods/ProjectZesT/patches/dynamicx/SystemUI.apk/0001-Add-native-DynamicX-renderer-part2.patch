@@ -1806502,7 +1806502,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes10/o/z91.smali
-@@ -0,0 +1,1917 @@
+@@ -0,0 +1,1923 @@
 +.class public final Lo/z91;
 +.super Ljava/lang/Object;
 +.source "r8-map-id-2e97b26b468a7363064c0e3cd4c2a572f2a9f0d332eb1b455c46edac15a07289"
@@ -1808016,6 +1808016,12 @@ index 000000000..111111111
 +    .line 525
 +    .line 526
 +    add-float/2addr v10, v7
++
++    const v4, 0x4015c28f    # 2.34f
++
++    mul-float v4, v4, p4
++
++    add-float/2addr v10, v4
 +
 +    .line 527
 +    iget-object v4, v0, Lo/z91;->O1:Lo/e91;
