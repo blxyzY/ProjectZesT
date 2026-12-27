@@ -319177,7 +319177,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/NotifCenter$3.smali
-@@ -0,0 +1,78 @@
+@@ -0,0 +1,70 @@
 +.class Ldev/flexy/controlcenter/NotifCenter$3;
 +.super Lde/robv/android/xposed/XC_MethodHook;
 +.source "NotifCenter.java"
@@ -319227,16 +319227,8 @@ index 000000000..111111111
 +
 +    .line 596
 +    :cond_d
-+    invoke-static {p1}, Ldev/flexy/controlcenter/ZestHelper;->shouldThrottleProgressNotif(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)Z
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_zest_skip_changed
-+
 +    # invokes: Ldev/flexy/controlcenter/NotifCenter;->changed()V
 +    invoke-static {}, Ldev/flexy/controlcenter/NotifCenter;->access$600()V
-+
-+    :cond_zest_skip_changed
 +    :try_end_10
 +    .catchall {:try_start_0 .. :try_end_10} :catchall_11
 +
