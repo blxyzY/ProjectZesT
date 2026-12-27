@@ -138,7 +138,7 @@ BUILD_IMAGE_MKFS()
 }
 
 # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/verity_utils.py#224
-CALCULATE_AVB_MAX_IMAGE_SIZE() { avbtool add_hashtree_footer --partition_size "$1" --calc_max_image_size; }
+CALCULATE_AVB_MAX_IMAGE_SIZE() { avbtool add_hashtree_footer --do_not_generate_fec --partition_size "$1" --calc_max_image_size; }
 
 # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/verity_utils.py#157
 CALCULATE_AVB_MIN_PARTITION_SIZE()
@@ -226,6 +226,7 @@ GET_AVBTOOL_CMD()
     local CMD
 
     CMD+="avbtool add_hashtree_footer "
+    CMD+="--do_not_generate_fec "
     CMD+="--image \"$OUTPUT_FILE\" "
     CMD+="--partition_size \"$IMAGE_SIZE\" "
     CMD+="--partition_name \"$PARTITION\" "
