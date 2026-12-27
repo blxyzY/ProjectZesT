@@ -320,25 +320,6 @@ SET_PROP "vendor" "ro.slmk.2nd.swap_free_low_percentage" "20"
 SET_PROP "vendor" "ro.zram.mark_idle_delay_mins" "15"
 SET_PROP "vendor" "ro.zram.first_wb_delay_mins" "180"
 
-# Flagship fast UI / app rendering (SkiaGL + HWUI caches + low-latency SF + speed-profile dexopt)
-SET_PROP "system" "debug.hwui.renderer" "skiagl"
-SET_PROP "system" "ro.hwui.texture_cache_size" "48"
-SET_PROP "system" "ro.hwui.layer_cache_size" "32"
-SET_PROP "system" "ro.hwui.r_buffer_cache_size" "6"
-SET_PROP "system" "ro.hwui.path_cache_size" "16"
-SET_PROP "system" "ro.hwui.gradient_cache_size" "1"
-SET_PROP "system" "ro.hwui.drop_shadow_cache_size" "4"
-SET_PROP "system" "ro.hwui.text_small_cache_width" "1024"
-SET_PROP "system" "ro.hwui.text_small_cache_height" "1024"
-SET_PROP "system" "ro.hwui.text_large_cache_width" "2048"
-SET_PROP "system" "ro.hwui.text_large_cache_height" "1024"
-SET_PROP "system" "debug.sf.latch_unsignaled" "1"
-SET_PROP "system" "debug.sf.enable_hwc_vds" "1"
-SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
-SET_PROP "system" "pm.dexopt.install" "speed-profile"
-SET_PROP "system" "pm.dexopt.bg-dexopt" "speed-profile"
-SET_PROP "system" "persist.sys.ui.hw" "1"
-
 # ==============================================================================
 #  Mountless AOSP Boot Animation (.zip) Support + Exclusive Settings Access
 # ==============================================================================

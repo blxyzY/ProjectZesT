@@ -668,7 +668,7 @@ index 000000000..111111111
 +    .line 58
 +    const-string v1, "blur_enabled"
 +
-+    sget-object v3, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++    sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
 +    invoke-interface {v0, v1, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
@@ -707,7 +707,7 @@ index 000000000..111111111
 +    .line 65
 +    const-string v1, "notification_dock_auto_expand"
 +
-+    sget-object v3, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++    sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
 +    invoke-interface {v0, v1, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
@@ -734,7 +734,7 @@ index 000000000..111111111
 +    .line 68
 +    const-string v1, "auto_expand_plugins"
 +
-+    const-string v4, "call_plugin,battery_plugin,bluetooth_plugin,dnd_plugin,hotspot_plugin"
++    const-string v4, "notification_plugin,call_plugin,battery_plugin,bluetooth_plugin,dnd_plugin,hotspot_plugin"
 +
 +    invoke-interface {v0, v1, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
@@ -1379,14 +1379,14 @@ index 000000000..111111111
 +    .line 189
 +    const-string v4, "bubble_direct_expand"
 +
-+    sget-object v5, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++    sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
 +    invoke-interface {v3, v4, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    .line 190
 +    const-string v4, "notification_dock_auto_expand"
 +
-+    sget-object v5, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++    sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
 +    invoke-interface {v3, v4, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
@@ -742179,11 +742179,11 @@ index 000000000..111111111
 +    .line 130
 +    const-string v31, "pauze"
 +
-+    const-string v34, "bhnti"
++    const-string v34, "jeda"
 +
-+    const-string v35, "berhenti"
++    const-string v35, "dijeda"
 +
-+    const-string v36, "henti"
++    const-string v36, "pause"
 +
 +    .line 131
 +    .line 132

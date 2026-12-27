@@ -168,9 +168,9 @@ apply_touch()
 
 apply_vm_and_render()
 {
-    # Reduce kswapd0 thrashing & speed up app launch/rendering on 4GB/6GB RAM devices
-    write_node /proc/sys/vm/swappiness 60
-    write_node /proc/sys/vm/vfs_cache_pressure 80
+    # Reduce kswapd0 thrashing & keep 4GB/6GB RAM responsive with zRAM
+    write_node /proc/sys/vm/swappiness 130
+    write_node /proc/sys/vm/vfs_cache_pressure 130
     write_node /proc/sys/vm/page-cluster 0
     write_node /proc/sys/vm/dirty_ratio 15
     write_node /proc/sys/vm/dirty_background_ratio 5
