@@ -1643592,7 +1643592,7 @@ index 000000000..111111111
 +
 +    .line 290
 +    .line 291
-+    mul-int/lit8 v6, v18, 0x2
++    mul-int/lit8 v6, v18, 0x4
 +
 +    .line 292
 +    .line 293
@@ -1643604,7 +1643604,7 @@ index 000000000..111111111
 +
 +    .line 296
 +    :cond_c
-+    sget-object v6, Landroid/graphics/Bitmap$Config;->RGB_565:Landroid/graphics/Bitmap$Config;
++    sget-object v6, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 +
 +    .line 297
 +    .line 298
@@ -1643632,7 +1643632,7 @@ index 000000000..111111111
 +    .line 308
 +    .line 309
 +    :cond_e
-+    sget-object v6, Landroid/graphics/Bitmap$Config;->RGB_565:Landroid/graphics/Bitmap$Config;
++    sget-object v6, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 +
 +    .line 310
 +    .line 311

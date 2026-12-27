@@ -1360152,7 +1360152,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes10/o/ki1.smali
-@@ -0,0 +1,6921 @@
+@@ -0,0 +1,6923 @@
 +.class public abstract Lo/ki1;
 +.super Ljava/lang/Object;
 +.source "r8-map-id-2e97b26b468a7363064c0e3cd4c2a572f2a9f0d332eb1b455c46edac15a07289"
@@ -1363219,7 +1363219,7 @@ index 000000000..111111111
 +
 +    move-result v9
 +
-+    if-nez v9, :zest_clk_pause
++    if-nez v9, :zest_clk_stop
 +
 +    const-string v9, "berhenti"
 +
@@ -1363227,7 +1363227,7 @@ index 000000000..111111111
 +
 +    move-result v9
 +
-+    if-nez v9, :zest_clk_pause
++    if-nez v9, :zest_clk_stop
 +
 +    const-string v9, "hentikan"
 +
@@ -1363236,6 +1363236,8 @@ index 000000000..111111111
 +    move-result v9
 +
 +    if-eqz v9, :cond_49
++
++    goto/16 :zest_clk_stop
 +
 +    :zest_clk_pause
 +    const/4 v3, 0x1

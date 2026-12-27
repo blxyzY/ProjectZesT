@@ -2324,7 +2324,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/com/owegv/glass/GlassParams.smali
-@@ -0,0 +1,493 @@
+@@ -0,0 +1,533 @@
 +.class public final Lcom/owegv/glass/GlassParams;
 +.super Ljava/lang/Object;
 +.source "SourceFile"
@@ -2799,7 +2799,47 @@ index 000000000..111111111
 +.method public static liquid(F)Lcom/owegv/glass/GlassParams;
 +    .locals 1
 +
-+    invoke-static {p0}, Lcom/owegv/glass/GlassParams;->frosted(F)Lcom/owegv/glass/GlassParams;
++    .line 1
++    invoke-static {}, Lcom/owegv/glass/GlassParams;->builder()Lcom/owegv/glass/GlassParams$Builder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Lcom/owegv/glass/GlassParams$Builder;->radius(F)Lcom/owegv/glass/GlassParams$Builder;
++
++    move-result-object p0
++
++    const/high16 v0, 0x42400000    # 48.0f
++
++    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->thickness(F)Lcom/owegv/glass/GlassParams$Builder;
++
++    move-result-object p0
++
++    const/high16 v0, 0x42000000    # 32.0f
++
++    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->refraction(F)Lcom/owegv/glass/GlassParams$Builder;
++
++    move-result-object p0
++
++    const/high16 v0, 0x40400000    # 3.0f
++
++    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->blur(F)Lcom/owegv/glass/GlassParams$Builder;
++
++    move-result-object p0
++
++    .line 2
++    const v0, 0x25ffffff
++
++    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->tint(I)Lcom/owegv/glass/GlassParams$Builder;
++
++    move-result-object p0
++
++    const v0, 0x3ecccccd    # 0.4f
++
++    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->highlightStrength(F)Lcom/owegv/glass/GlassParams$Builder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Lcom/owegv/glass/GlassParams$Builder;->build()Lcom/owegv/glass/GlassParams;
 +
 +    move-result-object p0
 +
@@ -414855,7 +414895,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/Symbols.smali
-@@ -0,0 +1,4559 @@
+@@ -0,0 +1,4557 @@
 +.class final Ldev/flexy/controlcenter/Symbols;
 +.super Ljava/lang/Object;
 +.source "Symbols.java"
@@ -419184,11 +419224,9 @@ index 000000000..111111111
 +    move v0, v1
 +
 +    :goto_6
-+    const/4 v2, 0x1
++    xor-int/lit8 v2, v0, 0x1
 +
 +    sput-boolean v2, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
-+
-+    const/4 v0, 0x0
 +
 +    invoke-static {v0}, Ldev/flexy/controlcenter/CCView;->setEdgeRefract(Z)V
 +    :try_end_4
