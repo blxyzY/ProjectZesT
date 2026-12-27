@@ -2827,7 +2827,7 @@ index 000000000..111111111
 +    move-result-object p0
 +
 +    .line 2
-+    const v0, 0x5c181b22
++    const v0, 0x7a1e222b
 +
 +    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->tint(I)Lcom/owegv/glass/GlassParams$Builder;
 +
@@ -213031,7 +213031,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/Glass$Look.smali
-@@ -0,0 +1,1447 @@
+@@ -0,0 +1,1453 @@
 +.class final Ldev/flexy/controlcenter/Glass$Look;
 +.super Ljava/lang/Object;
 +.source "Glass.java"
@@ -213759,19 +213759,17 @@ index 000000000..111111111
 +
 +    iput-boolean v1, v0, Ldev/flexy/controlcenter/Glass$Look;->edgeRefract:Z
 +
-+    const v1, 0x4815171c
++    const v1, 0x7a1e222b
 +
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->veil:I
 +
-+    const v1, 0x5c181b22
-+
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->surface:I
 +
-+    const v1, -0x71eae8e3    # 0x8E15171D
++    const v1, -0x63e3dfd7    # 0x9C1C2029
 +
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->solid:I
 +
-+    const v1, 0x3e3851ec    # 0.18f
++    const/4 v1, 0x0
 +
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->erase:F
 +
@@ -213783,15 +213781,23 @@ index 000000000..111111111
 +
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->refractionAmount:F
 +
-+    const/high16 v1, 0x3f000000    # 0.50f
++    const v1, 0x3ee66666    # 0.45f
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->rimWidth:F
++
++    const v1, 0x3e99999a    # 0.30f
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->rimBlur:F
++
++    const v1, 0x3e75c28f    # 0.24f
 +
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->rimAlpha:F
 +
-+    const/high16 v1, 0x3e800000    # 0.25f
++    const v1, 0x3dcccccd    # 0.10f
 +
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->glowAlpha:F
 +
-+    const v1, 0x3f333333    # 0.70f
++    const v1, 0x3e4ccccd    # 0.20f
 +
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->ringAlpha:F
 +
@@ -327868,7 +327874,7 @@ index 000000000..111111111
 +    goto :goto_zest_nc_col
 +
 +    :cond_zest_nc_clear
-+    const v5, 0x68161820
++    const v5, 0x781a1e26
 +
 +    :goto_zest_nc_col
 +    move-object/from16 v0, p0
@@ -334148,11 +334154,11 @@ index 000000000..111111111
 +    :cond_zest_liquid_col
 +    ushr-int/lit8 v0, p5, 0x18
 +
-+    const/16 v1, 0x68
++    const/16 v1, 0x78
 +
 +    if-ge v0, v1, :cond_zest_keep_col
 +
-+    const p5, 0x68161820
++    const p5, 0x781a1e26
 +
 +    :cond_zest_keep_col
 +    .line 2475
