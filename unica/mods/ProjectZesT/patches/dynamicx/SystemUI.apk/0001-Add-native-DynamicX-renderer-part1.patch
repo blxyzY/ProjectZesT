@@ -19120,7 +19120,7 @@ index 000000000..111111111
 +    .line 67
 +    const/4 v1, 0x1
 +
-+    sput-boolean v0, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->sBlurEnabled:Z
++    sput-boolean v1, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->sBlurEnabled:Z
 +
 +    .line 68
 +    const/16 v2, 0x32
@@ -27104,7 +27104,7 @@ index 000000000..111111111
 +    .line 164
 +    const-string v7, "blur_enabled"
 +
-+    invoke-virtual {v8, v7, v5}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
++    invoke-virtual {v8, v7, v6}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
 +
 +    move-result v7
 +
@@ -27337,7 +27337,7 @@ index 000000000..111111111
 +    sput-boolean v5, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->sLiquidIsland:Z
 +
 +    .line 194
-+    sput-boolean v5, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->sBlurEnabled:Z
++    sput-boolean v6, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->sBlurEnabled:Z
 +
 +    .line 195
 +    sput-boolean v5, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->sNotchMode:Z
@@ -740977,7 +740977,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes10/o/fg.smali
-@@ -0,0 +1,15453 @@
+@@ -0,0 +1,15457 @@
 +.class public abstract Lo/fg;
 +.super Ljava/lang/Object;
 +.source "r8-map-id-2e97b26b468a7363064c0e3cd4c2a572f2a9f0d332eb1b455c46edac15a07289"
@@ -742574,7 +742574,11 @@ index 000000000..111111111
 +
 +    .line 322
 +    .line 323
-+    filled-new-array/range {v5 .. v38}, [Ljava/lang/String;
++    const-string v39, "berhenti"
++
++    const-string v40, "henti"
++
++    filled-new-array/range {v5 .. v40}, [Ljava/lang/String;
 +
 +    .line 324
 +    .line 325
