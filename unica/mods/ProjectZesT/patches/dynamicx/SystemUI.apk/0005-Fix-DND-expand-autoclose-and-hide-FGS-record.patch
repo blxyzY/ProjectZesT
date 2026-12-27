@@ -60,7 +60,7 @@ new file mode 100644
 index 0000000..2e2265a
 --- /dev/null
 +++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1.smali
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,173 @@
 +.class Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;
 +.super Ljava/lang/Object;
 +.source "ZesTIslandHelper.java"
@@ -81,6 +81,8 @@ index 0000000..2e2265a
 +
 +
 +# instance fields
++.field private retries:I
++
 +.field final synthetic val$h:Landroid/os/Handler;
 +
 +.field final synthetic val$plugin:Ljava/lang/Object;
@@ -130,6 +132,16 @@ index 0000000..2e2265a
 +
 +    if-eqz v0, :cond_1a
 +
++    iget v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->retries:I
++
++    add-int/lit8 v0, v0, 0x1
++
++    iput v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->retries:I
++
++    const/4 v1, 0x4
++
++    if-gt v0, v1, :cond_zest_clr_touch
++
 +    .line 260
 +    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$h:Landroid/os/Handler;
 +
@@ -139,6 +151,17 @@ index 0000000..2e2265a
 +
 +    .line 261
 +    return-void
++
++    :cond_zest_clr_touch
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetfTouching()Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$plugin:Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
 +
 +    .line 263
 +    :cond_1a
@@ -216,7 +239,7 @@ new file mode 100644
 index 0000000..4306b1d
 --- /dev/null
 +++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2.smali
-@@ -0,0 +1,149 @@
+@@ -0,0 +1,172 @@
 +.class Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;
 +.super Ljava/lang/Object;
 +.source "ZesTIslandHelper.java"
@@ -237,6 +260,8 @@ index 0000000..4306b1d
 +
 +
 +# instance fields
++.field private retries:I
++
 +.field final synthetic val$h:Landroid/os/Handler;
 +
 +.field final synthetic val$plugin:Ljava/lang/Object;
@@ -286,6 +311,16 @@ index 0000000..4306b1d
 +
 +    if-eqz v0, :cond_1a
 +
++    iget v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->retries:I
++
++    add-int/lit8 v0, v0, 0x1
++
++    iput v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->retries:I
++
++    const/4 v1, 0x4
++
++    if-gt v0, v1, :cond_zest_clr_touch
++
 +    .line 317
 +    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$h:Landroid/os/Handler;
 +
@@ -295,6 +330,17 @@ index 0000000..4306b1d
 +
 +    .line 318
 +    return-void
++
++    :cond_zest_clr_touch
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetfTouching()Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$plugin:Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
 +
 +    .line 320
 +    :cond_1a
