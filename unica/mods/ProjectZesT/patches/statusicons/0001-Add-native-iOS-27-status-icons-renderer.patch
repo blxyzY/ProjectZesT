@@ -2566,7 +2566,7 @@ new file mode 100644
 index 000000000..a8ef2f6d6
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/pixelstatusicons/ChargingChipHook$PixelChipBattery.smali
-@@ -0,0 +1,262 @@
+@@ -0,0 +1,270 @@
 +.class final Ldev/flexy/pixelstatusicons/ChargingChipHook$PixelChipBattery;
 +.super Landroid/view/View;
 +.source "ChargingChipHook.kt"
@@ -2615,6 +2615,8 @@ index 000000000..a8ef2f6d6
 +# instance fields
 +.field private level:I
 +
++.field private final rect:Landroid/graphics/Rect;
++
 +
 +# direct methods
 +.method public constructor <init>(Landroid/content/Context;)V
@@ -2632,6 +2634,12 @@ index 000000000..a8ef2f6d6
 +    const/16 v0, 0x64
 +
 +    iput v0, p0, Ldev/flexy/pixelstatusicons/ChargingChipHook$PixelChipBattery;->level:I
++
++    new-instance v0, Landroid/graphics/Rect;
++
++    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
++
++    iput-object v0, p0, Ldev/flexy/pixelstatusicons/ChargingChipHook$PixelChipBattery;->rect:Landroid/graphics/Rect;
 +
 +    .line 113
 +    return-void
@@ -2717,7 +2725,7 @@ index 000000000..a8ef2f6d6
 +    nop
 +
 +    .line 132
-+    new-instance v3, Landroid/graphics/Rect;
++    iget-object v3, p0, Ldev/flexy/pixelstatusicons/ChargingChipHook$PixelChipBattery;->rect:Landroid/graphics/Rect;
 +
 +    invoke-virtual {p0}, Ldev/flexy/pixelstatusicons/ChargingChipHook$PixelChipBattery;->getWidth()I
 +
@@ -2729,7 +2737,7 @@ index 000000000..a8ef2f6d6
 +
 +    const/4 v4, 0x0
 +
-+    invoke-direct {v3, v4, v4, v0, v2}, Landroid/graphics/Rect;-><init>(IIII)V
++    invoke-virtual {v3, v4, v4, v0, v2}, Landroid/graphics/Rect;->set(IIII)V
 +
 +    .line 133
 +    iget v4, p0, Ldev/flexy/pixelstatusicons/ChargingChipHook$PixelChipBattery;->level:I

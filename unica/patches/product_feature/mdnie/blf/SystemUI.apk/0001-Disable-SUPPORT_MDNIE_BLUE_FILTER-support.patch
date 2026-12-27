@@ -89,51 +89,35 @@ index 0000000..4b9eeb1
 +    return-void
 +.end method
 diff --git a/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile.smali b/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile.smali
-new file mode 100644
-index 0000000..1111111
---- /dev/null
+--- a/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile.smali
 +++ b/smali_classes3/com/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile.smali
-@@ -0,0 +1,273 @@
-+.class public final Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;
-+.super Ljava/lang/Object;
-+.source "qb/117137107 cd2f5db9fd68ac9c44017d36da5a226dd2eb13925252526a5f4b424fc1785b37"
-+
-+# interfaces
-+.implements Lcom/android/systemui/statusbar/CommandQueue$Callbacks;
-+
-+
-+# static fields
-+.field public static final synthetic $r8$clinit:I
-+
-+
-+# instance fields
+@@ -11,6 +11,12 @@
+ 
+ 
+ # instance fields
 +.field public final context:Landroid/content/Context;
 +
 +.field public mBLFView:Landroid/widget/FrameLayout;
 +
 +.field public final mainThreadHandler$delegate:Lkotlin/Lazy;
 +
-+.field private final settingsHelper:Lcom/android/systemui/util/SettingsHelper;
-+
-+
-+# direct methods
-+.method static constructor <clinit>()V
-+    .locals 2
-+
-+    new-instance v0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$Companion;
-+
-+    const/4 v1, 0x0
-+
-+    invoke-direct {v0, v1}, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-+
-+    return-void
-+.end method
-+
-+.method public constructor <init>(Landroid/content/Context;Lcom/android/systemui/util/SettingsHelper;)V
+ .field private final settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+ 
+ 
+@@ -28,17 +34,240 @@
+ .end method
+ 
+ .method public constructor <init>(Landroid/content/Context;Lcom/android/systemui/util/SettingsHelper;)V
+-    .locals 0
 +    .locals 1
-+
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
+ 
+     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+ 
+-    new-instance p1, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$$ExternalSyntheticLambda0;
+-
+-    invoke-direct {p1}, Ljava/lang/Object;-><init>()V
+-
+-    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
 +    new-instance v0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile$$ExternalSyntheticLambda0;
 +
 +    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
@@ -145,11 +129,11 @@ index 0000000..1111111
 +    iput-object v0, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->mainThreadHandler$delegate:Lkotlin/Lazy;
 +
 +    iput-object p1, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->context:Landroid/content/Context;
-+
-+    iput-object p2, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->settingsHelper:Lcom/android/systemui/util/SettingsHelper;
-+
-+    return-void
-+.end method
+ 
+     iput-object p2, p0, Lcom/android/systemui/qp/qs/tiles/SBlueLightFilterSWTile;->settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+ 
+     return-void
+ .end method
 +
 +
 +# virtual methods

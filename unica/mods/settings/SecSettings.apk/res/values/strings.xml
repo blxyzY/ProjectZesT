@@ -457,6 +457,8 @@
     <string name="zest_di_liquid_summary">Translucent frosted liquid glass pill with specular rim and live blur</string>
     <string name="zest_di_close_anim_title">Close-to-Island Animation</string>
     <string name="zest_di_close_anim_summary">Choose between 3 close-to-island animations with metaball fusion</string>
+    <string name="zest_di_close_anim_target_title">Close animation target</string>
+    <string name="zest_di_close_anim_target_summary">Choose whether the app animation ends at the left, center, or right of the island</string>
     <string name="zest_perf_title">Performance &amp; Thermal Monitor</string>
     <string name="zest_perf_summary">Live RAM, CPU/GPU temperature, Stable Ping, CPU/GPU cooling &amp; thermal control</string>
     <string name="zest_perf_cat_monitor">Live Hardware Monitor</string>

@@ -1,0 +1,13 @@
+diff --git a/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationSectionsManager.smali b/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationSectionsManager.smali
+--- a/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationSectionsManager.smali
++++ b/smali_classes3/com/android/systemui/statusbar/notification/stack/NotificationSectionsManager.smali
+@@ -530,5 +530,9 @@
+     check-cast v2, Lcom/android/systemui/statusbar/notification/collection/render/SectionHeaderNodeControllerImpl;
+ 
+     invoke-virtual {v2, v0}, Lcom/android/systemui/statusbar/notification/collection/render/SectionHeaderNodeControllerImpl;->reinflateView(Landroid/view/ViewGroup;)V
++    invoke-virtual {v2}, Lcom/android/systemui/statusbar/notification/collection/render/SectionHeaderNodeControllerImpl;->getView()Landroid/view/View;
++    move-result-object v2
++    const/16 v3, 0x8
++    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+ 
+     iget-object v0, p0, Lcom/android/systemui/statusbar/notification/stack/NotificationSectionsManager;->parent:Lcom/android/systemui/statusbar/notification/stack/NotificationStackScrollLayout;

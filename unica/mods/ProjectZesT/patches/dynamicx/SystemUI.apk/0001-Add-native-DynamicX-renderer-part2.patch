@@ -80942,7 +80942,7 @@ index 000000000..111111111
 +
 +    .line 1226
 +    .line 1227
-+    const-wide/16 v2, 0x1f4
++    const-wide/16 v2, 0x3e8
 +
 +    .line 1228
 +    .line 1229
@@ -588908,7 +588908,7 @@ index 000000000..111111111
 +    move-result v6
 +
 +    .line 111
-+    const v7, 0x88b8
++    const v7, 0x3a98
 +
 +    .line 112
 +    .line 113
@@ -1609691,7 +1609691,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes10/o/xk2.smali
-@@ -0,0 +1,263 @@
+@@ -0,0 +1,288 @@
 +.class public final Lo/xk2;
 +.super Lde/robv/android/xposed/XC_MethodHook;
 +.source "r8-map-id-2e97b26b468a7363064c0e3cd4c2a572f2a9f0d332eb1b455c46edac15a07289"
@@ -1609754,6 +1609754,31 @@ index 000000000..111111111
 +
 +    .line 10
 +    :pswitch_0
++    :try_start_zest_th
++    const-string v0, "noti posted"
++
++    iget-object v1, p0, Lo/xk2;->lo:Ljava/lang/String;
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_zest_run_dx
++
++    invoke-static {p1}, Ldev/flexy/controlcenter/ZestHelper;->shouldThrottleProgressNotif(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_zest_run_dx
++
++    goto :goto_0
++    :try_end_zest_th
++    .catchall {:try_start_zest_th .. :try_end_zest_th} :catchall_zest_th
++
++    :catchall_zest_th
++    move-exception v0
++
++    :cond_zest_run_dx
 +    :try_start_0
 +    iget-object v0, p0, Lo/xk2;->lI:Lo/mg0;
 +
@@ -1806502,7 +1806527,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes10/o/z91.smali
-@@ -0,0 +1,1923 @@
+@@ -0,0 +1,1931 @@
 +.class public final Lo/z91;
 +.super Ljava/lang/Object;
 +.source "r8-map-id-2e97b26b468a7363064c0e3cd4c2a572f2a9f0d332eb1b455c46edac15a07289"
@@ -1807145,6 +1807170,18 @@ index 000000000..111111111
 +
 +    .line 128
 +    invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
++
++    const v11, 0x3fc66666    # 1.55f
++
++    mul-float v11, v11, p4
++
++    cmpg-float v11, p3, v11
++
++    if-gez v11, :cond_zest_eq_wide
++
++    return v6
++
++    :cond_zest_eq_wide
 +
 +    .line 129
 +    .line 130
@@ -1808017,11 +1808054,7 @@ index 000000000..111111111
 +    .line 526
 +    add-float/2addr v10, v7
 +
-+    const v4, 0x4015c28f    # 2.34f
-+
-+    mul-float v4, v4, p4
-+
-+    add-float/2addr v10, v4
++    nop
 +
 +    .line 527
 +    iget-object v4, v0, Lo/z91;->O1:Lo/e91;

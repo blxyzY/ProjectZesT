@@ -1,0 +1,2782 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Suppress notification island in DND, auto-shrink/close expanded island, and hide screen record StatusBar/FGS indicators
+
+diff --git a/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali b/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
+index e17acc2..058e09c 100644
+--- a/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
++++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
+@@ -9389,6 +9389,17 @@
+     return v0
+     :cond_media_done
+ 
++    invoke-static {p0, p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordStatusBar(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_zest_not_sr_icon
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_zest_not_sr_icon
+     invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z
+ 
+     move-result v1
+@@ -9489,6 +9500,17 @@
+ 
+     if-eqz p0, :cond_68
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isExplicitScreenRecordSlot(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_zest_not_sr_slot
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_zest_not_sr_slot
+     invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z
+ 
+     move-result v1
+@@ -11263,7 +11285,11 @@
+ 
+     if-nez v0, :cond_hide
+ 
+-    return v1
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->shouldHideStatusBarChipView(Landroid/view/View;)Z
++
++    move-result v0
++
++    return v0
+ 
+     :cond_hide
+     const/16 v0, 0x8
+diff --git a/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1.smali b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1.smali
+new file mode 100644
+index 0000000..2e2265a
+--- /dev/null
++++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1.smali
+@@ -0,0 +1,150 @@
++.class Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;
++.super Ljava/lang/Object;
++.source "ZesTIslandHelper.java"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingMethod;
++    value = Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->scheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# instance fields
++.field final synthetic val$h:Landroid/os/Handler;
++
++.field final synthetic val$plugin:Ljava/lang/Object;
++
++
++# direct methods
++.method constructor <init>(Ljava/lang/Object;Landroid/os/Handler;)V
++    .locals 0
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "()V"
++        }
++    .end annotation
++
++    .line 255
++    iput-object p1, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$plugin:Ljava/lang/Object;
++
++    iput-object p2, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$h:Landroid/os/Handler;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public run()V
++    .locals 3
++
++    .line 259
++    :try_start_0
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetfTouching()Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_1a
++
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetfTouching()Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$plugin:Ljava/lang/Object;
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->getBoolean(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_1a
++
++    .line 260
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$h:Landroid/os/Handler;
++
++    const-wide/16 v1, 0x5dc
++
++    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++
++    .line 261
++    return-void
++
++    .line 263
++    :cond_1a
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$plugin:Ljava/lang/Object;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$smisXhiActive(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_23
++
++    return-void
++
++    .line 264
++    :cond_23
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$plugin:Ljava/lang/Object;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$smisStateFlowTrue(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_45
++
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetmShrink()Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_45
++
++    .line 265
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetmShrink()Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$plugin:Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    .line 266
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$h:Landroid/os/Handler;
++
++    const-wide/16 v1, 0x384
++
++    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++
++    .line 267
++    return-void
++
++    .line 269
++    :cond_45
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;->val$plugin:Ljava/lang/Object;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$smcloseXhiNow(Ljava/lang/Object;)V
++    :try_end_4a
++    .catchall {:try_start_0 .. :try_end_4a} :catchall_4b
++
++    goto :goto_4c
++
++    .line 270
++    :catchall_4b
++    move-exception v0
++
++    :goto_4c
++    nop
++
++    .line 271
++    return-void
++.end method
+diff --git a/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2.smali b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2.smali
+new file mode 100644
+index 0000000..4306b1d
+--- /dev/null
++++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2.smali
+@@ -0,0 +1,149 @@
++.class Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;
++.super Ljava/lang/Object;
++.source "ZesTIslandHelper.java"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingMethod;
++    value = Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifShowAfter(Ljava/lang/Object;Ljava/lang/Object;)V
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# instance fields
++.field final synthetic val$h:Landroid/os/Handler;
++
++.field final synthetic val$plugin:Ljava/lang/Object;
++
++
++# direct methods
++.method constructor <init>(Ljava/lang/Object;Landroid/os/Handler;)V
++    .locals 0
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "()V"
++        }
++    .end annotation
++
++    .line 312
++    iput-object p1, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$plugin:Ljava/lang/Object;
++
++    iput-object p2, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$h:Landroid/os/Handler;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public run()V
++    .locals 3
++
++    .line 316
++    :try_start_0
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetfTouching()Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_1a
++
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetfTouching()Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$plugin:Ljava/lang/Object;
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->getBoolean(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_1a
++
++    .line 317
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$h:Landroid/os/Handler;
++
++    const-wide/16 v1, 0x640
++
++    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++
++    .line 318
++    return-void
++
++    .line 320
++    :cond_1a
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$plugin:Ljava/lang/Object;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$smisXhiActive(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_23
++
++    return-void
++
++    .line 321
++    :cond_23
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$plugin:Ljava/lang/Object;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$smisStateFlowTrue(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_45
++
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetmShrink()Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_45
++
++    .line 322
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$sfgetmShrink()Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$plugin:Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    .line 323
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$plugin:Ljava/lang/Object;
++
++    const-wide/16 v1, 0x384
++
++    invoke-static {v0, v1, v2}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$smscheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++
++    goto :goto_4c
++
++    .line 325
++    :cond_45
++    iget-object v0, p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;->val$plugin:Ljava/lang/Object;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->-$$Nest$smcloseXhiNow(Ljava/lang/Object;)V
++    :try_end_4a
++    .catchall {:try_start_0 .. :try_end_4a} :catchall_4b
++
++    goto :goto_4c
++
++    .line 327
++    :catchall_4b
++    move-exception v0
++
++    :goto_4c
++    nop
++
++    .line 328
++    return-void
++.end method
+diff --git a/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper.smali b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper.smali
+new file mode 100644
+index 0000000..f1a6103
+--- /dev/null
++++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper.smali
+@@ -0,0 +1,2068 @@
++.class public final Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;
++.super Ljava/lang/Object;
++.source "ZesTIslandHelper.java"
++
++
++# static fields
++.field private static fApp:Ljava/lang/reflect/Field;
++
++.field private static fCollapseLong:Ljava/lang/reflect/Field;
++
++.field private static fDockAutoExp:Ljava/lang/reflect/Field;
++
++.field private static fDurationMs:Ljava/lang/reflect/Field;
++
++.field private static fIlFlow:Ljava/lang/reflect/Field;
++
++.field private static fL7Ll:Ljava/lang/reflect/Field;
++
++.field private static fO1Mode:Ljava/lang/reflect/Field;
++
++.field private static fShowing:Ljava/lang/reflect/Field;
++
++.field private static fStickyLll:Ljava/lang/reflect/Field;
++
++.field private static fTouching:Ljava/lang/reflect/Field;
++
++.field private static mCloseO1:Ljava/lang/reflect/Method;
++
++.field private static mDismiss:Ljava/lang/reflect/Method;
++
++.field private static mFlowGetValue:Ljava/lang/reflect/Method;
++
++.field private static mShrink:Ljava/lang/reflect/Method;
++
++.field private static sMainHandler:Landroid/os/Handler;
++
++.field private static sNotifAutoCloseTask:Ljava/lang/Runnable;
++
++.field private static sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++.field private static volatile sReflectInit:Z
++
++.field private static sXh1PluginRef:Ljava/lang/ref/WeakReference;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/lang/ref/WeakReference<",
++            "Ljava/lang/Object;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++
++# direct methods
++.method static bridge synthetic -$$Nest$sfgetfTouching()Ljava/lang/reflect/Field;
++    .locals 1
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fTouching:Ljava/lang/reflect/Field;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfgetmShrink()Ljava/lang/reflect/Method;
++    .locals 1
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mShrink:Ljava/lang/reflect/Method;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$smcloseXhiNow(Ljava/lang/Object;)V
++    .locals 0
++
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->closeXhiNow(Ljava/lang/Object;)V
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$smisStateFlowTrue(Ljava/lang/Object;)Z
++    .locals 0
++
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isStateFlowTrue(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    return p0
++.end method
++
++.method static bridge synthetic -$$Nest$smisXhiActive(Ljava/lang/Object;)Z
++    .locals 0
++
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isXhiActive(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    return p0
++.end method
++
++.method static bridge synthetic -$$Nest$smscheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++    .locals 0
++
++    invoke-static {p0, p1, p2}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->scheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++
++    return-void
++.end method
++
++.method static constructor <clinit>()V
++    .locals 1
++
++    .line 22
++    const/4 v0, 0x0
++
++    sput-boolean v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sReflectInit:Z
++
++    return-void
++.end method
++
++.method public constructor <init>()V
++    .locals 0
++
++    .line 21
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method private static cancelAllIdleTasks()V
++    .locals 3
++
++    .line 236
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->getMainHandler()Landroid/os/Handler;
++
++    move-result-object v0
++
++    .line 237
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifAutoCloseTask:Ljava/lang/Runnable;
++
++    const/4 v2, 0x0
++
++    if-eqz v1, :cond_10
++
++    .line 238
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifAutoCloseTask:Ljava/lang/Runnable;
++
++    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    .line 239
++    sput-object v2, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifAutoCloseTask:Ljava/lang/Runnable;
++
++    .line 241
++    :cond_10
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    if-eqz v1, :cond_1b
++
++    .line 242
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    .line 243
++    sput-object v2, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    .line 245
++    :cond_1b
++    return-void
++.end method
++
++.method private static closeXhiNow(Ljava/lang/Object;)V
++    .locals 2
++
++    .line 227
++    if-nez p0, :cond_3
++
++    return-void
++
++    .line 229
++    :cond_3
++    :try_start_3
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fO1Mode:Ljava/lang/reflect/Field;
++
++    const/4 v1, 0x0
++
++    if-eqz v0, :cond_12
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fO1Mode:Ljava/lang/reflect/Field;
++
++    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->getBoolean(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_12
++
++    const/4 v0, 0x1
++
++    goto :goto_13
++
++    :cond_12
++    move v0, v1
++
++    .line 230
++    :goto_13
++    if-eqz v0, :cond_21
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mCloseO1:Ljava/lang/reflect/Method;
++
++    if-eqz v0, :cond_21
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mCloseO1:Ljava/lang/reflect/Method;
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    goto :goto_32
++
++    .line 231
++    :cond_21
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mDismiss:Ljava/lang/reflect/Method;
++
++    if-eqz v0, :cond_32
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mDismiss:Ljava/lang/reflect/Method;
++
++    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++
++    filled-new-array {v1}, [Ljava/lang/Object;
++
++    move-result-object v1
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_30
++    .catchall {:try_start_3 .. :try_end_30} :catchall_31
++
++    goto :goto_32
++
++    .line 232
++    :catchall_31
++    move-exception p0
++
++    :cond_32
++    :goto_32
++    nop
++
++    .line 233
++    return-void
++.end method
++
++.method public static enforceCompactConfig(Ljava/lang/Object;)V
++    .locals 4
++
++    .line 277
++    if-nez p0, :cond_3
++
++    return-void
++
++    .line 278
++    :cond_3
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->ensureReflect(Ljava/lang/Object;)V
++
++    .line 280
++    :try_start_6
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fCollapseLong:Ljava/lang/reflect/Field;
++
++    if-eqz v0, :cond_10
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fCollapseLong:Ljava/lang/reflect/Field;
++
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
++
++    .line 281
++    :cond_10
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDockAutoExp:Ljava/lang/reflect/Field;
++
++    if-eqz v0, :cond_1a
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDockAutoExp:Ljava/lang/reflect/Field;
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
++
++    .line 282
++    :cond_1a
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDurationMs:Ljava/lang/reflect/Field;
++
++    if-eqz v0, :cond_39
++
++    .line 283
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDurationMs:Ljava/lang/reflect/Field;
++
++    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->getLong(Ljava/lang/Object;)J
++
++    move-result-wide v0
++
++    .line 284
++    const-wide/16 v2, 0x0
++
++    cmp-long v2, v0, v2
++
++    if-lez v2, :cond_30
++
++    const-wide/16 v2, 0x3a98
++
++    cmp-long v0, v0, v2
++
++    if-lez v0, :cond_39
++
++    :cond_30
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDurationMs:Ljava/lang/reflect/Field;
++
++    const-wide/16 v1, 0x1194
++
++    invoke-virtual {v0, p0, v1, v2}, Ljava/lang/reflect/Field;->setLong(Ljava/lang/Object;J)V
++    :try_end_37
++    .catchall {:try_start_6 .. :try_end_37} :catchall_38
++
++    goto :goto_39
++
++    .line 286
++    :catchall_38
++    move-exception p0
++
++    :cond_39
++    :goto_39
++    nop
++
++    .line 287
++    return-void
++.end method
++
++.method private static declared-synchronized ensureReflect(Ljava/lang/Object;)V
++    .locals 6
++
++    const-class v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;
++
++    monitor-enter v0
++
++    .line 79
++    :try_start_3
++    sget-boolean v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sReflectInit:Z
++
++    if-nez v1, :cond_7e
++
++    if-nez p0, :cond_a
++
++    goto :goto_7e
++
++    .line 80
++    :cond_a
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    .line 81
++    const-string v1, "O1"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fCollapseLong:Ljava/lang/reflect/Field;
++
++    .line 82
++    const-string v1, "ll1"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDockAutoExp:Ljava/lang/reflect/Field;
++
++    .line 83
++    const-string v1, "OI"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDurationMs:Ljava/lang/reflect/Field;
++
++    .line 84
++    const-string v1, "ol"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fTouching:Ljava/lang/reflect/Field;
++
++    .line 85
++    const-string v1, "o0"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fShowing:Ljava/lang/reflect/Field;
++
++    .line 86
++    const-string v1, "o1"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fO1Mode:Ljava/lang/reflect/Field;
++
++    .line 87
++    const-string v1, "ll"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fL7Ll:Ljava/lang/reflect/Field;
++
++    .line 88
++    const-string v1, "lll"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fStickyLll:Ljava/lang/reflect/Field;
++
++    .line 89
++    const-string v1, "Il"
++
++    invoke-static {p0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fIlFlow:Ljava/lang/reflect/Field;
++
++    .line 90
++    const-string v1, "lOl"
++
++    const/4 v2, 0x0
++
++    new-array v3, v2, [Ljava/lang/Class;
++
++    invoke-static {p0, v1, v3}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findMethodHierarchy(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mShrink:Ljava/lang/reflect/Method;
++
++    .line 91
++    const-string v1, "lOO"
++
++    new-array v3, v2, [Ljava/lang/Class;
++
++    invoke-static {p0, v1, v3}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findMethodHierarchy(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mCloseO1:Ljava/lang/reflect/Method;
++
++    .line 92
++    const-string v1, "lO0"
++
++    const/4 v3, 0x1
++
++    new-array v4, v3, [Ljava/lang/Class;
++
++    sget-object v5, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
++
++    aput-object v5, v4, v2
++
++    invoke-static {p0, v1, v4}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findMethodHierarchy(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object p0
++
++    sput-object p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mDismiss:Ljava/lang/reflect/Method;
++
++    .line 93
++    sput-boolean v3, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sReflectInit:Z
++    :try_end_7c
++    .catchall {:try_start_3 .. :try_end_7c} :catchall_80
++
++    .line 94
++    monitor-exit v0
++
++    return-void
++
++    .line 79
++    :cond_7e
++    :goto_7e
++    monitor-exit v0
++
++    return-void
++
++    .line 78
++    :catchall_80
++    move-exception p0
++
++    :try_start_81
++    monitor-exit v0
++    :try_end_82
++    .catchall {:try_start_81 .. :try_end_82} :catchall_80
++
++    throw p0
++.end method
++
++.method private static findFieldHierarchy(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++    .locals 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/lang/Class<",
++            "*>;",
++            "Ljava/lang/String;",
++            ")",
++            "Ljava/lang/reflect/Field;"
++        }
++    .end annotation
++
++    .line 51
++    nop
++
++    .line 52
++    :goto_1
++    if-eqz p0, :cond_16
++
++    const-class v0, Ljava/lang/Object;
++
++    if-eq p0, v0, :cond_16
++
++    .line 54
++    :try_start_7
++    invoke-virtual {p0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    .line 55
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++    :try_end_f
++    .catchall {:try_start_7 .. :try_end_f} :catchall_10
++
++    .line 56
++    return-object v0
++
++    .line 57
++    :catchall_10
++    move-exception v0
++
++    .line 58
++    invoke-virtual {p0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    .line 59
++    goto :goto_1
++
++    .line 61
++    :cond_16
++    const/4 p0, 0x0
++
++    return-object p0
++.end method
++
++.method private static varargs findMethodHierarchy(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++    .locals 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/lang/Class<",
++            "*>;",
++            "Ljava/lang/String;",
++            "[",
++            "Ljava/lang/Class<",
++            "*>;)",
++            "Ljava/lang/reflect/Method;"
++        }
++    .end annotation
++
++    .line 65
++    nop
++
++    .line 66
++    :goto_1
++    if-eqz p0, :cond_16
++
++    const-class v0, Ljava/lang/Object;
++
++    if-eq p0, v0, :cond_16
++
++    .line 68
++    :try_start_7
++    invoke-virtual {p0, p1, p2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    .line 69
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
++    :try_end_f
++    .catchall {:try_start_7 .. :try_end_f} :catchall_10
++
++    .line 70
++    return-object v0
++
++    .line 71
++    :catchall_10
++    move-exception v0
++
++    .line 72
++    invoke-virtual {p0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    .line 73
++    goto :goto_1
++
++    .line 75
++    :cond_16
++    const/4 p0, 0x0
++
++    return-object p0
++.end method
++
++.method private static getMainHandler()Landroid/os/Handler;
++    .locals 2
++
++    .line 44
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sMainHandler:Landroid/os/Handler;
++
++    if-nez v0, :cond_f
++
++    .line 45
++    new-instance v0, Landroid/os/Handler;
++
++    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    sput-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sMainHandler:Landroid/os/Handler;
++
++    .line 47
++    :cond_f
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sMainHandler:Landroid/os/Handler;
++
++    return-object v0
++.end method
++
++.method public static isDndActive()Z
++    .locals 4
++
++    .line 114
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->resolveAppContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    .line 115
++    const/4 v1, 0x0
++
++    if-nez v0, :cond_8
++
++    return v1
++
++    .line 117
++    :cond_8
++    const/4 v2, 0x1
++
++    :try_start_9
++    const-string v3, "notification"
++
++    invoke-virtual {v0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Landroid/app/NotificationManager;
++
++    .line 118
++    if-eqz v3, :cond_1d
++
++    .line 119
++    invoke-virtual {v3}, Landroid/app/NotificationManager;->getCurrentInterruptionFilter()I
++
++    move-result v3
++    :try_end_17
++    .catchall {:try_start_9 .. :try_end_17} :catchall_1c
++
++    .line 120
++    if-eq v3, v2, :cond_1d
++
++    if-eqz v3, :cond_1d
++
++    .line 122
++    return v2
++
++    .line 125
++    :catchall_1c
++    move-exception v3
++
++    :cond_1d
++    nop
++
++    .line 127
++    :try_start_1e
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v3, "zen_mode"
++
++    invoke-static {v0, v3, v1}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v0
++    :try_end_28
++    .catchall {:try_start_1e .. :try_end_28} :catchall_2c
++
++    if-lez v0, :cond_2b
++
++    move v1, v2
++
++    :cond_2b
++    return v1
++
++    .line 128
++    :catchall_2c
++    move-exception v0
++
++    .line 129
++    return v1
++.end method
++
++.method public static isOngoingScreenRecordSbn(Landroid/service/notification/StatusBarNotification;)Z
++    .locals 4
++
++    .line 146
++    const/4 v0, 0x0
++
++    if-nez p0, :cond_4
++
++    return v0
++
++    .line 147
++    :cond_4
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getNotification()Landroid/app/Notification;
++
++    move-result-object v1
++
++    .line 148
++    if-nez v1, :cond_b
++
++    return v0
++
++    .line 150
++    :cond_b
++    :try_start_b
++    iget v2, v1, Landroid/app/Notification;->flags:I
++
++    and-int/lit8 v2, v2, 0x62
++
++    if-nez v2, :cond_12
++
++    return v0
++
++    .line 151
++    :cond_12
++    iget v2, v1, Landroid/app/Notification;->flags:I
++
++    and-int/lit8 v2, v2, 0x10
++
++    if-eqz v2, :cond_19
++
++    return v0
++
++    .line 152
++    :cond_19
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getPackageName()Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-static {v2}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result v2
++
++    const/4 v3, 0x1
++
++    if-eqz v2, :cond_25
++
++    return v3
++
++    .line 153
++    :cond_25
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getKey()Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-static {v2}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_30
++
++    return v3
++
++    .line 154
++    :cond_30
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getTag()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_3b
++
++    return v3
++
++    .line 155
++    :cond_3b
++    invoke-virtual {v1}, Landroid/app/Notification;->getChannelId()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_46
++
++    return v3
++
++    .line 156
++    :cond_46
++    iget-object p0, v1, Landroid/app/Notification;->extras:Landroid/os/Bundle;
++
++    .line 157
++    if-eqz p0, :cond_ad
++
++    .line 158
++    const-string v1, "android.title"
++
++    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
++
++    move-result-object v1
++
++    .line 159
++    const-string v2, "android.text"
++
++    invoke-virtual {p0, v2}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
++
++    move-result-object p0
++    :try_end_56
++    .catchall {:try_start_b .. :try_end_56} :catchall_ac
++
++    .line 160
++    const-string v2, ""
++
++    if-eqz v1, :cond_5f
++
++    :try_start_5a
++    invoke-interface {v1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    goto :goto_60
++
++    :cond_5f
++    move-object v1, v2
++
++    :goto_60
++    if-eqz p0, :cond_66
++
++    invoke-interface {p0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
++
++    move-result-object v2
++
++    :cond_66
++    new-instance p0, Ljava/lang/StringBuilder;
++
++    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v1, " "
++
++    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 161
++    const-string v1, "recording screen"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_ab
++
++    const-string v1, "merekam layar"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_ab
++
++    const-string v1, "recording_screen"
++
++    .line 162
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_ab
++
++    const-string v1, "screenrecord"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_ab
++
++    const-string v1, "smartcapture"
++
++    .line 163
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++    :try_end_a9
++    .catchall {:try_start_5a .. :try_end_a9} :catchall_ac
++
++    if-eqz p0, :cond_ad
++
++    .line 164
++    :cond_ab
++    return v3
++
++    .line 167
++    :catchall_ac
++    move-exception p0
++
++    :cond_ad
++    nop
++
++    .line 168
++    return v0
++.end method
++
++.method public static isScreenRecordPkg(Ljava/lang/String;)Z
++    .locals 2
++
++    .line 134
++    const/4 v0, 0x0
++
++    if-eqz p0, :cond_4a
++
++    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_a
++
++    goto :goto_4a
++
++    .line 135
++    :cond_a
++    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 136
++    const-string v1, "smartcapture"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_48
++
++    .line 137
++    const-string v1, "screenrecord"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_48
++
++    .line 138
++    const-string v1, "screen_record"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_48
++
++    .line 139
++    const-string v1, "screenrecorder"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_48
++
++    .line 140
++    const-string v1, "screen_capture"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_48
++
++    .line 141
++    const-string v1, "screencapture"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_48
++
++    .line 142
++    const-string v1, "recording"
++
++    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_49
++
++    :cond_48
++    const/4 v0, 0x1
++
++    .line 136
++    :cond_49
++    return v0
++
++    .line 134
++    :cond_4a
++    :goto_4a
++    return v0
++.end method
++
++.method public static isExplicitScreenRecordSlot(Ljava/lang/String;)Z
++    .registers 3
++
++    .line 12
++    const/4 v0, 0x0
++
++    if-eqz p0, :cond_3a
++
++    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_a
++
++    goto :goto_3a
++
++    .line 13
++    :cond_a
++    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 14
++    const-string v1, "screen_record"
++
++    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_38
++
++    .line 15
++    const-string v1, "screenrecord"
++
++    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_38
++
++    .line 16
++    const-string v1, "screen_recorder"
++
++    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_38
++
++    .line 17
++    const-string v1, "record_screen"
++
++    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_38
++
++    .line 18
++    const-string v1, "mute_record"
++
++    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_39
++
++    :cond_38
++    const/4 v0, 0x1
++
++    .line 14
++    :cond_39
++    return v0
++
++    .line 12
++    :cond_3a
++    :goto_3a
++    return v0
++.end method
++
++.method public static isOngoingScreenRecordModel(Ljava/lang/Object;)Z
++    .registers 3
++
++    .line 22
++    instance-of v0, p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;
++
++    const/4 v1, 0x0
++
++    if-nez v0, :cond_6
++
++    return v1
++
++    .line 23
++    :cond_6
++    check-cast p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;
++
++    .line 24
++    iget-object v0, p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;->packageName:Ljava/lang/String;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_19
++
++    iget-object v0, p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;->key:Ljava/lang/String;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_19
++
++    return v1
++
++    .line 25
++    :cond_19
++    iget-boolean v0, p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;->isOngoingEvent:Z
++
++    if-nez v0, :cond_25
++
++    iget-boolean v0, p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;->isForegroundService:Z
++
++    if-nez v0, :cond_25
++
++    iget-boolean p0, p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;->isOngoingActivity:Z
++
++    if-eqz p0, :cond_26
++
++    :cond_25
++    const/4 v1, 0x1
++
++    :cond_26
++    return v1
++.end method
++
++.method public static isScreenRecordStatusBar(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
++    .registers 2
++
++    .line 29
++    if-eqz p1, :cond_7
++
++    .line 30
++    invoke-static {p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isOngoingScreenRecordSbn(Landroid/service/notification/StatusBarNotification;)Z
++
++    move-result p0
++
++    return p0
++
++    .line 32
++    :cond_7
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isExplicitScreenRecordSlot(Ljava/lang/String;)Z
++
++    move-result p0
++
++    return p0
++.end method
++
++.method private static isStateFlowTrue(Ljava/lang/Object;)Z
++    .locals 4
++
++    .line 200
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fIlFlow:Ljava/lang/reflect/Field;
++
++    const/4 v1, 0x0
++
++    if-eqz v0, :cond_3b
++
++    if-nez p0, :cond_8
++
++    goto :goto_3b
++
++    .line 202
++    :cond_8
++    :try_start_8
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fIlFlow:Ljava/lang/reflect/Field;
++
++    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    .line 203
++    if-nez p0, :cond_11
++
++    return v1
++
++    .line 204
++    :cond_11
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mFlowGetValue:Ljava/lang/reflect/Method;
++
++    if-nez v0, :cond_23
++
++    .line 205
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const-string v2, "getValue"
++
++    new-array v3, v1, [Ljava/lang/Class;
++
++    invoke-static {v0, v2, v3}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->findMethodHierarchy(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    sput-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mFlowGetValue:Ljava/lang/reflect/Method;
++
++    .line 207
++    :cond_23
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mFlowGetValue:Ljava/lang/reflect/Method;
++
++    if-eqz v0, :cond_38
++
++    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++
++    sget-object v2, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->mFlowGetValue:Ljava/lang/reflect/Method;
++
++    new-array v3, v1, [Ljava/lang/Object;
++
++    invoke-virtual {v2, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    invoke-virtual {v0, p0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++    :try_end_35
++    .catchall {:try_start_8 .. :try_end_35} :catchall_39
++
++    if-eqz p0, :cond_38
++
++    const/4 v1, 0x1
++
++    :cond_38
++    return v1
++
++    .line 208
++    :catchall_39
++    move-exception p0
++
++    .line 209
++    return v1
++
++    .line 200
++    :cond_3b
++    :goto_3b
++    return v1
++.end method
++
++.method private static isXhiActive(Ljava/lang/Object;)Z
++    .locals 3
++
++    .line 214
++    const/4 v0, 0x0
++
++    if-nez p0, :cond_4
++
++    return v0
++
++    .line 216
++    :cond_4
++    :try_start_4
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fO1Mode:Ljava/lang/reflect/Field;
++
++    const/4 v2, 0x1
++
++    if-eqz v1, :cond_13
++
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fO1Mode:Ljava/lang/reflect/Field;
++
++    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->getBoolean(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_13
++
++    move v1, v2
++
++    goto :goto_14
++
++    :cond_13
++    move v1, v0
++
++    .line 217
++    :goto_14
++    if-eqz v1, :cond_24
++
++    .line 218
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fL7Ll:Ljava/lang/reflect/Field;
++
++    if-eqz v1, :cond_22
++
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fL7Ll:Ljava/lang/reflect/Field;
++
++    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
++
++    move-result p0
++
++    if-eq p0, v2, :cond_23
++
++    :cond_22
++    move v0, v2
++
++    :cond_23
++    return v0
++
++    .line 220
++    :cond_24
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fShowing:Ljava/lang/reflect/Field;
++
++    if-eqz v1, :cond_30
++
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fShowing:Ljava/lang/reflect/Field;
++
++    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->getBoolean(Ljava/lang/Object;)Z
++
++    move-result p0
++    :try_end_2e
++    .catchall {:try_start_4 .. :try_end_2e} :catchall_32
++
++    if-eqz p0, :cond_31
++
++    :cond_30
++    move v0, v2
++
++    :cond_31
++    return v0
++
++    .line 221
++    :catchall_32
++    move-exception p0
++
++    .line 222
++    return v0
++.end method
++
++.method public static onNotifClose(Ljava/lang/Object;)V
++    .locals 0
++
++    .line 360
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->cancelAllIdleTasks()V
++
++    .line 361
++    return-void
++.end method
++
++.method public static onNotifDragProgress(Ljava/lang/Object;F)V
++    .locals 2
++
++    .line 345
++    const v0, 0x3e99999a    # 0.3f
++
++    cmpl-float p1, p1, v0
++
++    if-ltz p1, :cond_e
++
++    if-eqz p0, :cond_e
++
++    .line 346
++    const-wide/16 v0, 0xc80
++
++    invoke-static {p0, v0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->scheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++
++    .line 348
++    :cond_e
++    return-void
++.end method
++
++.method public static onNotifExpandAfter(Ljava/lang/Object;)V
++    .locals 2
++
++    .line 335
++    if-nez p0, :cond_3
++
++    return-void
++
++    .line 336
++    :cond_3
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->ensureReflect(Ljava/lang/Object;)V
++
++    .line 338
++    :try_start_6
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fStickyLll:Ljava/lang/reflect/Field;
++
++    if-eqz v0, :cond_10
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fStickyLll:Ljava/lang/reflect/Field;
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
++
++    .line 339
++    :cond_10
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fCollapseLong:Ljava/lang/reflect/Field;
++
++    if-eqz v0, :cond_1c
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fCollapseLong:Ljava/lang/reflect/Field;
++
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
++    :try_end_1a
++    .catchall {:try_start_6 .. :try_end_1a} :catchall_1b
++
++    goto :goto_1c
++
++    .line 340
++    :catchall_1b
++    move-exception v0
++
++    :cond_1c
++    :goto_1c
++    nop
++
++    .line 341
++    const-wide/16 v0, 0xc80
++
++    invoke-static {p0, v0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->scheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++
++    .line 342
++    return-void
++.end method
++
++.method public static onNotifShowAfter(Ljava/lang/Object;Ljava/lang/Object;)V
++    .locals 7
++
++    .line 303
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->cancelAllIdleTasks()V
++
++    .line 304
++    if-eqz p1, :cond_45
++
++    if-nez p0, :cond_8
++
++    goto :goto_45
++
++    .line 305
++    :cond_8
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->ensureReflect(Ljava/lang/Object;)V
++
++    .line 306
++    new-instance p1, Ljava/lang/ref/WeakReference;
++
++    invoke-direct {p1, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
++
++    sput-object p1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sXh1PluginRef:Ljava/lang/ref/WeakReference;
++
++    .line 307
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->enforceCompactConfig(Ljava/lang/Object;)V
++
++    .line 309
++    :try_start_15
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->getMainHandler()Landroid/os/Handler;
++
++    move-result-object p1
++
++    .line 310
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDurationMs:Ljava/lang/reflect/Field;
++
++    const-wide/16 v1, 0x1194
++
++    if-eqz v0, :cond_26
++
++    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDurationMs:Ljava/lang/reflect/Field;
++
++    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->getLong(Ljava/lang/Object;)J
++
++    move-result-wide v3
++
++    goto :goto_27
++
++    :cond_26
++    move-wide v3, v1
++
++    .line 311
++    :goto_27
++    const-wide/16 v5, 0x9c4
++
++    cmp-long v0, v3, v5
++
++    if-ltz v0, :cond_35
++
++    const-wide/16 v5, 0x3a98
++
++    cmp-long v0, v3, v5
++
++    if-lez v0, :cond_34
++
++    goto :goto_35
++
++    :cond_34
++    move-wide v1, v3
++
++    .line 312
++    :cond_35
++    :goto_35
++    new-instance v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;
++
++    invoke-direct {v0, p0, p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$2;-><init>(Ljava/lang/Object;Landroid/os/Handler;)V
++
++    sput-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifAutoCloseTask:Ljava/lang/Runnable;
++
++    .line 330
++    sget-object p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifAutoCloseTask:Ljava/lang/Runnable;
++
++    invoke-virtual {p1, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    :try_end_41
++    .catchall {:try_start_15 .. :try_end_41} :catchall_42
++
++    goto :goto_43
++
++    .line 331
++    :catchall_42
++    move-exception p0
++
++    :goto_43
++    nop
++
++    .line 332
++    return-void
++
++    .line 304
++    :cond_45
++    :goto_45
++    return-void
++.end method
++
++.method public static onNotifShowBefore(Ljava/lang/Object;Ljava/lang/Object;)Z
++    .locals 1
++
++    .line 290
++    const/4 v0, 0x0
++
++    if-eqz p1, :cond_1e
++
++    if-nez p0, :cond_6
++
++    goto :goto_1e
++
++    .line 291
++    :cond_6
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->ensureReflect(Ljava/lang/Object;)V
++
++    .line 292
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isDndActive()Z
++
++    move-result p1
++
++    if-eqz p1, :cond_1d
++
++    .line 293
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->cancelAllIdleTasks()V
++
++    .line 294
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isXhiActive(Ljava/lang/Object;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_1b
++
++    .line 295
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->closeXhiNow(Ljava/lang/Object;)V
++
++    .line 297
++    :cond_1b
++    const/4 p0, 0x1
++
++    return p0
++
++    .line 299
++    :cond_1d
++    return v0
++
++    .line 290
++    :cond_1e
++    :goto_1e
++    return v0
++.end method
++
++.method public static onNotifShrunk(Ljava/lang/Object;)V
++    .locals 2
++
++    .line 351
++    if-nez p0, :cond_3
++
++    return-void
++
++    .line 352
++    :cond_3
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->getMainHandler()Landroid/os/Handler;
++
++    move-result-object v0
++
++    .line 353
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifAutoCloseTask:Ljava/lang/Runnable;
++
++    if-eqz v1, :cond_10
++
++    .line 354
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifAutoCloseTask:Ljava/lang/Runnable;
++
++    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    .line 356
++    :cond_10
++    const-wide/16 v0, 0x384
++
++    invoke-static {p0, v0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->scheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++
++    .line 357
++    return-void
++.end method
++
++.method public static onNotifTouch(Landroid/view/MotionEvent;)V
++    .locals 2
++
++    .line 364
++    if-nez p0, :cond_3
++
++    return-void
++
++    .line 365
++    :cond_3
++    invoke-virtual {p0}, Landroid/view/MotionEvent;->getActionMasked()I
++
++    move-result p0
++
++    .line 366
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->getMainHandler()Landroid/os/Handler;
++
++    move-result-object v0
++
++    .line 367
++    if-nez p0, :cond_17
++
++    .line 368
++    sget-object p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    if-eqz p0, :cond_36
++
++    .line 369
++    sget-object p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    invoke-virtual {v0, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    goto :goto_36
++
++    .line 371
++    :cond_17
++    const/4 v0, 0x1
++
++    if-eq p0, v0, :cond_1d
++
++    const/4 v0, 0x3
++
++    if-ne p0, v0, :cond_36
++
++    .line 372
++    :cond_1d
++    sget-object p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sXh1PluginRef:Ljava/lang/ref/WeakReference;
++
++    if-eqz p0, :cond_28
++
++    sget-object p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sXh1PluginRef:Ljava/lang/ref/WeakReference;
++
++    invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
++
++    move-result-object p0
++
++    goto :goto_29
++
++    :cond_28
++    const/4 p0, 0x0
++
++    .line 373
++    :goto_29
++    if-eqz p0, :cond_36
++
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isXhiActive(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_36
++
++    .line 374
++    const-wide/16 v0, 0xc80
++
++    invoke-static {p0, v0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->scheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++
++    .line 377
++    :cond_36
++    :goto_36
++    return-void
++.end method
++
++.method private static resolveAppContext()Landroid/content/Context;
++    .locals 5
++
++    .line 98
++    const/4 v0, 0x0
++
++    :try_start_1
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fApp:Ljava/lang/reflect/Field;
++
++    if-nez v1, :cond_15
++
++    .line 99
++    const-class v1, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;
++
++    const-string v2, "sApp"
++
++    invoke-virtual {v1, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fApp:Ljava/lang/reflect/Field;
++
++    .line 100
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fApp:Ljava/lang/reflect/Field;
++
++    const/4 v2, 0x1
++
++    invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++
++    .line 102
++    :cond_15
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fApp:Ljava/lang/reflect/Field;
++
++    invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    .line 103
++    instance-of v2, v1, Landroid/content/Context;
++
++    if-eqz v2, :cond_23
++
++    check-cast v1, Landroid/content/Context;
++    :try_end_21
++    .catchall {:try_start_1 .. :try_end_21} :catchall_22
++
++    return-object v1
++
++    .line 104
++    :catchall_22
++    move-exception v1
++
++    :cond_23
++    nop
++
++    .line 106
++    :try_start_24
++    const-string v1, "android.app.ActivityThread"
++
++    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v1
++
++    .line 107
++    const-string v2, "currentApplication"
++
++    const/4 v3, 0x0
++
++    new-array v4, v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    new-array v2, v3, [Ljava/lang/Object;
++
++    invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    .line 108
++    instance-of v2, v1, Landroid/content/Context;
++
++    if-eqz v2, :cond_41
++
++    check-cast v1, Landroid/content/Context;
++    :try_end_3f
++    .catchall {:try_start_24 .. :try_end_3f} :catchall_40
++
++    return-object v1
++
++    .line 109
++    :catchall_40
++    move-exception v1
++
++    :cond_41
++    nop
++
++    .line 110
++    return-object v0
++.end method
++
++.method private static scheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
++    .locals 2
++
++    .line 248
++    if-nez p0, :cond_3
++
++    return-void
++
++    .line 249
++    :cond_3
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->ensureReflect(Ljava/lang/Object;)V
++
++    .line 250
++    new-instance v0, Ljava/lang/ref/WeakReference;
++
++    invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
++
++    sput-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sXh1PluginRef:Ljava/lang/ref/WeakReference;
++
++    .line 251
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->getMainHandler()Landroid/os/Handler;
++
++    move-result-object v0
++
++    .line 252
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    if-eqz v1, :cond_1a
++
++    .line 253
++    sget-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    .line 255
++    :cond_1a
++    new-instance v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;
++
++    invoke-direct {v1, p0, v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1;-><init>(Ljava/lang/Object;Landroid/os/Handler;)V
++
++    sput-object v1, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    .line 273
++    sget-object p0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->sNotifExpandAutoCloseTask:Ljava/lang/Runnable;
++
++    invoke-virtual {v0, p0, p1, p2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++
++    .line 274
++    return-void
++.end method
++
++.method public static shouldHideStatusBarChipView(Landroid/view/View;)Z
++    .locals 3
++
++    .line 181
++    const/4 v0, 0x0
++
++    if-nez p0, :cond_4
++
++    return v0
++
++    .line 183
++    :cond_4
++    :try_start_4
++    invoke-virtual {p0}, Landroid/view/View;->getId()I
++
++    move-result v1
++
++    .line 184
++    const/4 v2, -0x1
++
++    if-ne v1, v2, :cond_c
++
++    return v0
++
++    .line 185
++    :cond_c
++    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v2
++
++    invoke-virtual {v2, v1}, Landroid/content/res/Resources;->getResourceEntryName(I)Ljava/lang/String;
++
++    move-result-object v1
++
++    .line 186
++    if-eqz v1, :cond_48
++
++    .line 187
++    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object v1
++
++    .line 188
++    const-string v2, "screen_record"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_3c
++
++    const-string v2, "screenrecord"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_3c
++
++    const-string v2, "samsung_ongoing"
++
++    .line 189
++    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_3c
++
++    const-string v2, "ongoing_activity_capsule"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_48
++
++    .line 190
++    :cond_3c
++    const/16 v1, 0x8
++
++    invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
++
++    .line 191
++    const/4 v1, 0x0
++
++    invoke-virtual {p0, v1}, Landroid/view/View;->setAlpha(F)V
++    :try_end_45
++    .catchall {:try_start_4 .. :try_end_45} :catchall_47
++
++    .line 192
++    const/4 p0, 0x1
++
++    return p0
++
++    .line 195
++    :catchall_47
++    move-exception p0
++
++    :cond_48
++    nop
++
++    .line 196
++    return v0
++.end method
++
++.method public static stripNotifPlugin(Ljava/util/Set;)Ljava/util/Set;
++    .locals 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;)",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++
++    .line 380
++    if-eqz p0, :cond_13
++
++    const-string v0, "notification_plugin"
++
++    invoke-interface {p0, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_13
++
++    .line 381
++    new-instance v1, Ljava/util/HashSet;
++
++    invoke-direct {v1, p0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
++
++    .line 382
++    invoke-virtual {v1, v0}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
++
++    .line 383
++    return-object v1
++
++    .line 385
++    :cond_13
++    return-object p0
++.end method
+diff --git a/smali_classes10/o/oh1.smali b/smali_classes10/o/oh1.smali
+index aa4d062..cda3e0f 100644
+--- a/smali_classes10/o/oh1.smali
++++ b/smali_classes10/o/oh1.smali
+@@ -4007,6 +4007,8 @@
+ .method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+     .locals 4
+ 
++    invoke-static {p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifTouch(Landroid/view/MotionEvent;)V
++
+     .line 1
+     iget-object v0, p0, Lo/oh1;->o10:Landroid/widget/EditText;
+ 
+diff --git a/smali_classes10/o/s2.smali b/smali_classes10/o/s2.smali
+index 376b5bc..24ae752 100644
+--- a/smali_classes10/o/s2.smali
++++ b/smali_classes10/o/s2.smali
+@@ -337,6 +337,10 @@
+     .line 85
+     move-result-object p0
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->stripNotifPlugin(Ljava/util/Set;)Ljava/util/Set;
++
++    move-result-object p0
++
+     .line 86
+     return-object p0
+ .end method
+diff --git a/smali_classes10/o/xh1.smali b/smali_classes10/o/xh1.smali
+index 88c2b91..87e8ea9 100644
+--- a/smali_classes10/o/xh1.smali
++++ b/smali_classes10/o/xh1.smali
+@@ -1390,6 +1390,15 @@
+ .method public final l0I(Lo/vg1;)V
+     .locals 7
+ 
++    invoke-static {p0, p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifShowBefore(Ljava/lang/Object;Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_zest_dnd_ok
++
++    return-void
++
++    :cond_zest_dnd_ok
+     .line 1
+     iget-boolean v0, p0, Lo/xh1;->llo:Z
+ 
+@@ -1653,6 +1662,8 @@
+     .line 128
+     invoke-virtual {p0}, Lo/xh1;->l1l()V
+ 
++    invoke-static {p0, p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifShowAfter(Ljava/lang/Object;Ljava/lang/Object;)V
++
+     .line 129
+     .line 130
+     .line 131
+@@ -2087,6 +2098,8 @@
+     .line 341
+     .line 342
+     :cond_12
++    invoke-static {p0, p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifShowAfter(Ljava/lang/Object;Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -2795,6 +2808,8 @@
+     :goto_3
+     iput-object v0, p0, Lo/xh1;->lII:Ljava/util/Set;
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->enforceCompactConfig(Ljava/lang/Object;)V
++
+     .line 290
+     .line 291
+     return-void
+@@ -3982,6 +3997,8 @@
+ .method public final l1l()V
+     .locals 5
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifExpandAfter(Ljava/lang/Object;)V
++
+     .line 1
+     iget-object v0, p0, Lo/xh1;->Il:Lo/nh2;
+ 
+@@ -4199,6 +4216,8 @@
+ .method public final l1o()V
+     .locals 4
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifExpandAfter(Ljava/lang/Object;)V
++
+     .line 1
+     iget-object v0, p0, Lo/xh1;->I1:Lo/eh2;
+ 
+@@ -4988,6 +5007,8 @@
+ .method public final lO0(Z)V
+     .locals 5
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifClose(Ljava/lang/Object;)V
++
+     .line 1
+     iget-boolean v0, p0, Lo/xh1;->o0:Z
+ 
+@@ -5325,6 +5346,8 @@
+     .line 79
+     .line 80
+     .line 81
++    invoke-static/range {p0 .. p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifExpandAfter(Ljava/lang/Object;)V
++
+     return-void
+ 
+     .line 82
+@@ -6065,6 +6088,8 @@
+     .line 428
+     .line 429
+     .line 430
++    invoke-static/range {p0 .. p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifExpandAfter(Ljava/lang/Object;)V
++
+     return-void
+ 
+     .line 431
+@@ -6319,6 +6344,8 @@
+     .line 547
+     .line 548
+     .line 549
++    invoke-static/range {p0 .. p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifExpandAfter(Ljava/lang/Object;)V
++
+     return-void
+ 
+     .line 550
+@@ -6329,6 +6356,8 @@
+     .line 551
+     .line 552
+     .line 553
++    invoke-static/range {p0 .. p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifExpandAfter(Ljava/lang/Object;)V
++
+     return-void
+ 
+     .line 554
+@@ -6345,12 +6374,16 @@
+     .line 559
+     :cond_21
+     :goto_8
++    invoke-static/range {p0 .. p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifExpandAfter(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+ .method public final lOO()V
+     .locals 4
+ 
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifClose(Ljava/lang/Object;)V
++
+     .line 1
+     const/4 v0, 0x0
+ 
+@@ -6643,6 +6676,8 @@
+     .line 73
+     .line 74
+     .line 75
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifShrunk(Ljava/lang/Object;)V
++
+     return-void
+ 
+     .line 76
+@@ -6690,6 +6725,8 @@
+     .line 95
+     .line 96
+     .line 97
++    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifShrunk(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+@@ -6863,6 +6900,8 @@
+ .method public final ll0(F)V
+     .locals 1
+ 
++    invoke-static {p0, p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->onNotifDragProgress(Ljava/lang/Object;F)V
++
+     .line 1
+     iget-boolean v0, p0, Lo/xh1;->o1:Z
+ 
+diff --git a/smali_classes3/com/android/systemui/qs/FgsManagerControllerImpl$UserPackage.smali b/smali_classes3/com/android/systemui/qs/FgsManagerControllerImpl$UserPackage.smali
+index 9cefb60..f3a573c 100644
+--- a/smali_classes3/com/android/systemui/qs/FgsManagerControllerImpl$UserPackage.smali
++++ b/smali_classes3/com/android/systemui/qs/FgsManagerControllerImpl$UserPackage.smali
+@@ -62,6 +62,21 @@
+ 
+     iput-object p1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControl:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
+ 
++    invoke-static {p3}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_zest_fgs_init
++
++    sget-object p1, Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;->HIDE_ENTRY:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
++
++    iput-object p1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControl:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
++
++    const/4 p1, 0x1
++
++    iput-boolean p1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControlInitialized:Z
++
++    :cond_zest_fgs_init
+     return-void
+ .end method
+ 
+@@ -186,6 +201,19 @@
+ .method public final getUiControl()Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
+     .locals 1
+ 
++    iget-object v0, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->packageName:Ljava/lang/String;
++
++    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_zest_fgs_get
++
++    sget-object p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;->HIDE_ENTRY:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
++
++    return-object p0
++
++    :cond_zest_fgs_get
+     iget-boolean v0, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControlInitialized:Z
+ 
+     if-nez v0, :cond_7
+@@ -361,6 +389,19 @@
+     iput-object v1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControl:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
+ 
+     :cond_7f
++    iget-object v1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->packageName:Ljava/lang/String;
++
++    invoke-static {v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_zest_fgs_upd
++
++    sget-object v1, Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;->HIDE_ENTRY:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
++
++    iput-object v1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControl:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
++
++    :cond_zest_fgs_upd
+     const/4 v1, 0x1
+ 
+     iput-boolean v1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControlInitialized:Z
+diff --git a/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali b/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
+--- a/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
++++ b/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
+@@ -1210,6 +1210,25 @@
+     invoke-virtual {p0, p1, p2}, Landroid/widget/ImageView;->setMeasuredDimension(II)V
+ 
+     :cond_1c
+     :goto_1c
++    iget-object p1, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;
++
++    iget-object p2, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mNotification:Landroid/service/notification/StatusBarNotification;
++
++    invoke-static {p1, p2}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarIcon(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_zest_sbv_meas_ok
++
++    const/4 p1, 0x0
++
++    invoke-virtual {p0, p1, p1}, Landroid/widget/ImageView;->setMeasuredDimension(II)V
++
++    const/16 p1, 0x8
++
++    invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setVisibility(I)V
++
++    :cond_zest_sbv_meas_ok
+     return-void
+ .end method
+diff --git a/smali_classes3/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor$filteredNotifSet$1$1$2.smali b/smali_classes3/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor$filteredNotifSet$1$1$2.smali
+--- a/smali_classes3/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor$filteredNotifSet$1$1$2.smali
++++ b/smali_classes3/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor$filteredNotifSet$1$1$2.smali
+@@ -280,6 +280,15 @@
+     goto :goto_b7
+ 
+     :cond_b6
++    invoke-static {p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isOngoingScreenRecordModel(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_zest_not_sr_model
++
++    goto :goto_b7
++
++    :cond_zest_not_sr_model
+     move v0, v1
+ 
+     :cond_b7
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/NotificationIconContainer.smali b/smali_classes3/com/android/systemui/statusbar/phone/NotificationIconContainer.smali
+--- a/smali_classes3/com/android/systemui/statusbar/phone/NotificationIconContainer.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/NotificationIconContainer.smali
+@@ -297,5 +297,40 @@
+     check-cast v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;
+ 
++    instance-of v11, v9, Lcom/android/systemui/statusbar/StatusBarIconView;
++
++    if-eqz v11, :cond_zest_nic_show
++
++    move-object v11, v9
++
++    check-cast v11, Lcom/android/systemui/statusbar/StatusBarIconView;
++
++    iget-object v12, v11, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;
++
++    iget-object v11, v11, Lcom/android/systemui/statusbar/StatusBarIconView;->mNotification:Landroid/service/notification/StatusBarNotification;
++
++    invoke-static {v12, v11}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarIcon(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
++
++    move-result v11
++
++    if-eqz v11, :cond_zest_nic_show
++
++    const/4 v11, 0x1
++
++    iput-boolean v11, v10, Lcom/android/systemui/statusbar/notification/stack/ViewState;->hidden:Z
++
++    const/4 v11, 0x0
++
++    iput v11, v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;->iconAppearAmount:F
++
++    const/4 v11, 0x2
++
++    iput v11, v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;->visibleState:I
++
++    add-int/lit8 v6, v6, 0x1
++
++    goto :goto_34
++
++    :cond_zest_nic_show
+     iget v11, v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;->iconAppearAmount:F
+ 
+     const/high16 v12, 0x3f800000    # 1.0f

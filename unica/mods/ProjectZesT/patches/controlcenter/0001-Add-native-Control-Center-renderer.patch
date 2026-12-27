@@ -2758,32 +2758,32 @@ index 000000000..111111111
 +
 +    move-result-object p0
 +
-+    const/high16 v0, 0x41000000    # 8.0f
++    const/4 v0, 0x0
 +
 +    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->refraction(F)Lcom/owegv/glass/GlassParams$Builder;
 +
 +    move-result-object p0
 +
-+    const/high16 v0, 0x41900000    # 18.0f
++    const/high16 v0, 0x41e00000    # 28.0f
 +
 +    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->blur(F)Lcom/owegv/glass/GlassParams$Builder;
 +
 +    move-result-object p0
 +
-+    const v0, 0x66ffffff
++    const v0, -0x4befece6    # 0xB410131A
 +
 +    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->tint(I)Lcom/owegv/glass/GlassParams$Builder;
 +
 +    move-result-object p0
 +
 +    .line 2
-+    const v0, 0x3f4ccccd    # 0.8f
++    const/high16 v0, 0x3f800000    # 1.0f
 +
 +    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->saturation(F)Lcom/owegv/glass/GlassParams$Builder;
 +
 +    move-result-object p0
 +
-+    const v0, 0x3e4ccccd    # 0.2f
++    const v0, 0x3e6147ae    # 0.22f
 +
 +    invoke-virtual {p0, v0}, Lcom/owegv/glass/GlassParams$Builder;->borderStrength(F)Lcom/owegv/glass/GlassParams$Builder;
 +
@@ -11509,7 +11509,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/BackdropPainter.smali
-@@ -0,0 +1,1835 @@
+@@ -0,0 +1,1845 @@
 +.class final Ldev/flexy/controlcenter/BackdropPainter;
 +.super Ljava/lang/Object;
 +.source "BackdropPainter.java"
@@ -11566,11 +11566,7 @@ index 000000000..111111111
 +    const/4 v1, 0x0
 +
 +    .line 34
-+    const/16 v0, 0x8c
-+
-+    invoke-static {v0, v1, v1, v1}, Landroid/graphics/Color;->argb(IIII)I
-+
-+    move-result v0
++    const v0, 0x6206080e
 +
 +    sput v0, Ldev/flexy/controlcenter/BackdropPainter;->DIM:I
 +
@@ -12561,6 +12557,20 @@ index 000000000..111111111
 +
 +    .line 161
 +    if-nez v1, :cond_0
++
++    move-object v0, p1
++
++    iget-object v1, p0, Ldev/flexy/controlcenter/BackdropPainter;->view:Landroid/view/View;
++
++    iget-object v2, p0, Ldev/flexy/controlcenter/BackdropPainter;->dim:Landroid/graphics/Paint;
++
++    move v3, p2
++
++    move v4, p3
++
++    move v5, p4
++
++    invoke-static/range {v0 .. v5}, Ldev/flexy/controlcenter/ZestHelper;->drawLiveScrim(Landroid/graphics/Canvas;Landroid/view/View;Landroid/graphics/Paint;FFF)V
 +
 +    const/4 v0, 0x0
 +
@@ -32256,7 +32266,7 @@ index 000000000..111111111
 +    .line 1411
 +    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->prewarm:Ljava/lang/Runnable;
 +
-+    const-wide/16 v2, 0x10
++    const-wide/16 v2, 0x20
 +
 +    invoke-virtual {p0, v0, v2, v3}, Ldev/flexy/controlcenter/CCView;->postDelayed(Ljava/lang/Runnable;J)Z
 +
@@ -37910,7 +37920,7 @@ index 000000000..111111111
 +    .line 1248
 +    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->prewarm:Ljava/lang/Runnable;
 +
-+    const-wide/16 v2, 0x64
++    const-wide/16 v2, 0xc8
 +
 +    invoke-virtual {p0, v0, v2, v3}, Ldev/flexy/controlcenter/CCView;->postDelayed(Ljava/lang/Runnable;J)Z
 +    :try_end_0
@@ -37955,7 +37965,7 @@ index 000000000..111111111
 +
 +    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->prewarm:Ljava/lang/Runnable;
 +
-+    const-wide/16 v2, 0x10
++    const-wide/16 v2, 0x20
 +
 +    invoke-virtual {p0, v0, v2, v3}, Ldev/flexy/controlcenter/CCView;->postDelayed(Ljava/lang/Runnable;J)Z
 +    :try_end_2
@@ -45251,7 +45261,7 @@ index 000000000..111111111
 +    .line 1361
 +    iget-object v0, p0, Ldev/flexy/controlcenter/CCView;->prewarm:Ljava/lang/Runnable;
 +
-+    const-wide/16 v2, 0x10
++    const-wide/16 v2, 0x20
 +
 +    invoke-virtual {p0, v0, v2, v3}, Ldev/flexy/controlcenter/CCView;->postDelayed(Ljava/lang/Runnable;J)Z
 +    :try_end_0
@@ -213021,7 +213031,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/Glass$Look.smali
-@@ -0,0 +1,1358 @@
+@@ -0,0 +1,1411 @@
 +.class final Ldev/flexy/controlcenter/Glass$Look;
 +.super Ljava/lang/Object;
 +.source "Glass.java"
@@ -213692,6 +213702,59 @@ index 000000000..111111111
 +    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->ringWidth:F
 +
 +    .line 1207
++    sget-boolean v1, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v1, :cond_zest_mod_liquid
++
++    const/4 v1, 0x0
++
++    iput-boolean v1, v0, Ldev/flexy/controlcenter/Glass$Look;->edgeRefract:Z
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->refractionHeight:F
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->refractionAmount:F
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->depthEffect:F
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->ringAlpha:F
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->glowAlpha:F
++
++    const/high16 v1, 0x3f800000    # 1.0f
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->zoom:F
++
++    const v1, 0x3f333333    # 0.70f
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->rimWidth:F
++
++    const v1, 0x3e6147ae    # 0.22f
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->rimBlur:F
++
++    const v1, 0x7415171c
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->veil:I
++
++    const v1, -0x7be8e6e0    # 0x84171920
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->surface:I
++
++    const v1, -0x59eae8e3    # 0xA615171D
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->solid:I
++
++    const v1, 0x3dcccccd    # 0.10f
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->erase:F
++
++    const v1, 0x3e23d70a    # 0.16f
++
++    iput v1, v0, Ldev/flexy/controlcenter/Glass$Look;->rimAlpha:F
++
++    return-object v0
++
++    :cond_zest_mod_liquid
 +    const/4 v1, 0x1
 +
 +    iput-boolean v1, v0, Ldev/flexy/controlcenter/Glass$Look;->edgeRefract:Z
@@ -216490,7 +216553,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/Glass.smali
-@@ -0,0 +1,9323 @@
+@@ -0,0 +1,9483 @@
 +.class final Ldev/flexy/controlcenter/Glass;
 +.super Ljava/lang/Object;
 +.source "Glass.java"
@@ -219360,6 +219423,35 @@ index 000000000..111111111
 +
 +    invoke-static {v10, v0, v1, v2, v3}, Ldev/flexy/controlcenter/Capsule;->corner(FFFZ[F)V
 +
++    sget-boolean v3, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v3, :cond_zest_glass_shader
++
++    move-object/from16 v0, p1
++
++    move-object/from16 v1, p2
++
++    move-object/from16 v2, p3
++
++    move/from16 v3, p4
++
++    move/from16 v4, p5
++
++    move-object/from16 v5, p6
++
++    move/from16 v6, p7
++
++    move/from16 v7, p8
++
++    move/from16 v8, p9
++
++    move/from16 v9, p10
++
++    invoke-static/range {v0 .. v9}, Ldev/flexy/controlcenter/ZestHelper;->drawFastGlassShapes(Landroid/graphics/Canvas;Ldev/flexy/controlcenter/Glass$Look;Landroid/graphics/RectF;FZLandroid/graphics/RectF;FZFF)V
++
++    goto/16 :goto_0
++
++    :cond_zest_glass_shader
 +    .line 1947
 +    move-object/from16 v0, p0
 +
@@ -222222,6 +222314,19 @@ index 000000000..111111111
 +
 +    iget v4, p6, Ldev/flexy/controlcenter/Glass$Look;->rimAlpha:F
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :zest_sga_rim_ok
++
++    const v0, 0x3e6147ae    # 0.22f
++
++    cmpl-float v5, v4, v0
++
++    if-lez v5, :zest_sga_rim_ok
++
++    move v4, v0
++
++    :zest_sga_rim_ok
 +    iget v5, p6, Ldev/flexy/controlcenter/Glass$Look;->rimFalloff:F
 +
 +    move-object v0, p1
@@ -222253,6 +222358,14 @@ index 000000000..111111111
 +    mul-float/2addr v2, v0
 +
 +    iget v3, p6, Ldev/flexy/controlcenter/Glass$Look;->ringAlpha:F
++
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :zest_sga_ring_ok
++
++    const/4 v3, 0x0
++
++    :zest_sga_ring_ok
 +
 +    iget v0, p6, Ldev/flexy/controlcenter/Glass$Look;->ringWidth:F
 +
@@ -222471,6 +222584,21 @@ index 000000000..111111111
 +
 +    move-object v0, p1
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :zest_sgc_lens_ok
++
++    const/4 v2, 0x0
++
++    const/4 v3, 0x0
++
++    const/4 v4, 0x0
++
++    const/4 v5, 0x0
++
++    :zest_sgc_lens_ok
++    move-object v0, p1
++
 +    .line 2636
 +    invoke-virtual/range {v0 .. v5}, Ldev/flexy/controlcenter/Glass$GProg;->set(IFFFF)V
 +
@@ -222506,6 +222634,19 @@ index 000000000..111111111
 +
 +    iget v4, p6, Ldev/flexy/controlcenter/Glass$Look;->rimAlpha:F
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :zest_sgc_rim_ok
++
++    const v0, 0x3e6147ae    # 0.22f
++
++    cmpl-float v5, v4, v0
++
++    if-lez v5, :zest_sgc_rim_ok
++
++    move v4, v0
++
++    :zest_sgc_rim_ok
 +    iget v5, p6, Ldev/flexy/controlcenter/Glass$Look;->rimFalloff:F
 +
 +    move-object v0, p1
@@ -222523,6 +222664,13 @@ index 000000000..111111111
 +
 +    iget v5, p6, Ldev/flexy/controlcenter/Glass$Look;->zoom:F
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :zest_sgc_zoom_ok
++
++    const/high16 v5, 0x3f800000    # 1.0f
++
++    :zest_sgc_zoom_ok
 +    move-object v0, p1
 +
 +    invoke-virtual/range {v0 .. v5}, Ldev/flexy/controlcenter/Glass$GProg;->set(IFFFF)V
@@ -222537,6 +222685,14 @@ index 000000000..111111111
 +    mul-float/2addr v2, v0
 +
 +    iget v3, p6, Ldev/flexy/controlcenter/Glass$Look;->ringAlpha:F
++
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :zest_sgc_ring_ok
++
++    const/4 v3, 0x0
++
++    :zest_sgc_ring_ok
 +
 +    iget v0, p6, Ldev/flexy/controlcenter/Glass$Look;->ringWidth:F
 +
@@ -222815,9 +222971,44 @@ index 000000000..111111111
 +
 +    if-eqz v0, :zest_glass_liquid
 +
-+    const/4 v0, 0x3
++    iget-object v0, p0, Ldev/flexy/controlcenter/Glass;->uNames:[Ljava/lang/String;
 +
-+    if-ne p1, v0, :zest_glass_chk_rim
++    if-eqz v0, :zest_glass_liquid
++
++    if-ltz p1, :zest_glass_liquid
++
++    array-length v1, v0
++
++    if-ge p1, v1, :zest_glass_liquid
++
++    aget-object v0, v0, p1
++
++    const-string v1, "lens"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :zest_zero_refr
++
++    const-string v1, "gLens"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :zest_zero_refr
++
++    const-string v1, "refr"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :zest_chk_edge
++
++    :zest_zero_refr
++    const/4 p2, 0x0
 +
 +    const/4 p3, 0x0
 +
@@ -222827,21 +223018,53 @@ index 000000000..111111111
 +
 +    goto :zest_glass_liquid
 +
-+    :zest_glass_chk_rim
-+    const/4 v0, 0x6
++    :zest_chk_edge
++    const-string v1, "edge"
 +
-+    if-ne p1, v0, :zest_glass_chk_edge
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    const/4 p4, 0x0
++    move-result v1
++
++    if-nez v1, :zest_zero_edge
++
++    const-string v1, "gEdge"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :zest_chk_rim
++
++    :zest_zero_edge
++    const/4 p3, 0x0
 +
 +    goto :zest_glass_liquid
 +
-+    :zest_glass_chk_edge
-+    const/16 v0, 0x8
++    :zest_chk_rim
++    const-string v1, "rim"
 +
-+    if-ne p1, v0, :zest_glass_liquid
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    const/4 p3, 0x0
++    move-result v1
++
++    if-nez v1, :zest_cap_rim
++
++    const-string v1, "gRim"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :zest_glass_liquid
++
++    :zest_cap_rim
++    const v1, 0x3e6147ae    # 0.22f
++
++    cmpl-float v2, p4, v1
++
++    if-lez v2, :zest_glass_liquid
++
++    move p4, v1
 +
 +    :zest_glass_liquid
 +    .line 2875
@@ -225274,7 +225497,7 @@ index 000000000..111111111
 +    .locals 3
 +
 +    .prologue
-+    const/16 v2, 0x60
++    const/16 v2, 0x18
 +
 +    const/4 v0, 0x1
 +
@@ -227525,7 +227748,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/GlassLook.smali
-@@ -0,0 +1,1596 @@
+@@ -0,0 +1,1603 @@
 +.class final Ldev/flexy/controlcenter/GlassLook;
 +.super Ljava/lang/Object;
 +.source "GlassLook.java"
@@ -227555,7 +227778,7 @@ index 000000000..111111111
 +    sput v0, Ldev/flexy/controlcenter/GlassLook;->clarity:F
 +
 +    .line 25
-+    const/4 v0, 0x1
++    const/4 v0, 0x0
 +
 +    sput-boolean v0, Ldev/flexy/controlcenter/GlassLook;->edge27:Z
 +
@@ -227915,6 +228138,13 @@ index 000000000..111111111
 +.method static adjust(Ldev/flexy/controlcenter/Glass$Look;)Ldev/flexy/controlcenter/Glass$Look;
 +    .locals 9
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :cond_zest_adj
++
++    return-object p0
++
++    :cond_zest_adj
 +    .line 114
 +    if-nez p0, :cond_0
 +
@@ -318987,7 +319217,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/NotifCenter$3.smali
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,78 @@
 +.class Ldev/flexy/controlcenter/NotifCenter$3;
 +.super Lde/robv/android/xposed/XC_MethodHook;
 +.source "NotifCenter.java"
@@ -319037,8 +319267,16 @@ index 000000000..111111111
 +
 +    .line 596
 +    :cond_d
++    invoke-static {p1}, Ldev/flexy/controlcenter/ZestHelper;->shouldThrottleProgressNotif(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_zest_skip_changed
++
 +    # invokes: Ldev/flexy/controlcenter/NotifCenter;->changed()V
 +    invoke-static {}, Ldev/flexy/controlcenter/NotifCenter;->access$600()V
++
++    :cond_zest_skip_changed
 +    :try_end_10
 +    .catchall {:try_start_0 .. :try_end_10} :catchall_11
 +
@@ -320333,7 +320571,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
-@@ -0,0 +1,32211 @@
+@@ -0,0 +1,32191 @@
 +.class final Ldev/flexy/controlcenter/NotifCenter;
 +.super Landroid/view/View;
 +.source "NotifCenter.java"
@@ -321458,13 +321696,13 @@ index 000000000..111111111
 +
 +    const-string v8, "header_date"
 +
-+    const-string v9, "clock"
++    const-string v9, "header_clock"
 +
-+    const-string v10, "date"
++    const-string v10, "header_date"
 +
-+    const-string v11, "date_view"
++    const-string v11, "header_date"
 +
-+    const-string v12, "date_clock"
++    const-string v12, "header_clock"
 +
 +    const-string v13, "scrim_notifications"
 +
@@ -321472,7 +321710,7 @@ index 000000000..111111111
 +
 +    const-string v15, "notification_center_header"
 +
-+    const-string v16, "nowbar"
++    const-string v16, "shade_header"
 +
 +    const-string v17, "notification_panel_header"
 +
@@ -321487,7 +321725,7 @@ index 000000000..111111111
 +    sput-object v1, Ldev/flexy/controlcenter/NotifCenter;->HIDE_IDS:[Ljava/lang/String;
 +
 +    .line 1005
-+    const-string v14, "Nowbar"
++    const-string v14, "ShadeHeader"
 +
 +    const-string v15, "HeadsUp"
 +
@@ -321509,11 +321747,11 @@ index 000000000..111111111
 +
 +    const-string v10, "QSHeader"
 +
-+    const-string v11, "Clock"
++    const-string v11, "ShadeHeader"
 +
-+    const-string v12, "DateView"
++    const-string v12, "ShadeHeader"
 +
-+    const-string v13, "NowBar"
++    const-string v13, "ShadeHeader"
 +
 +    filled-new-array/range {v2 .. v15}, [Ljava/lang/String;
 +
@@ -323409,54 +323647,7 @@ index 000000000..111111111
 +    return v2
 +
 +    :cond_2b
-+    iget-boolean v5, v0, Ldev/flexy/controlcenter/NotifCenter;->lyAny:Z
-+
-+    const/4 v6, 0x0
-+
-+    if-eqz v5, :cond_36
-+
-+    const v5, 0x41f4cccd    # 30.6f
-+
-+    iget v6, v0, Ldev/flexy/controlcenter/NotifCenter;->u:F
-+
-+    mul-float/2addr v6, v5
-+
-+    :cond_36
-+    add-float v12, v2, v6
-+
-+    iget v11, v0, Ldev/flexy/controlcenter/NotifCenter;->lyOrder:I
-+
-+    add-int/lit8 v5, v11, 0x1
-+
-+    iput v5, v0, Ldev/flexy/controlcenter/NotifCenter;->lyOrder:I
-+
-+    iget v5, v0, Ldev/flexy/controlcenter/NotifCenter;->u:F
-+
-+    const/high16 v6, 0x42080000    # 34.0f
-+
-+    mul-float v13, v5, v6
-+
-+    const/4 v5, 0x0
-+
-+    invoke-interface {v3, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
-+
-+    move-result-object v14
-+
-+    check-cast v14, Ldev/flexy/controlcenter/NotifCenter$Item;
-+
-+    move-object v8, v0
-+
-+    const/4 v9, 0x7
-+
-+    const-string v10, "silenthdr"
-+
-+    invoke-direct/range {v8 .. v14}, Ldev/flexy/controlcenter/NotifCenter;->add(ILjava/lang/String;IFFLdev/flexy/controlcenter/NotifCenter$Item;)F
-+
-+    move-result v15
-+
-+    const/4 v5, 0x0
-+
-+    iput-boolean v5, v0, Ldev/flexy/controlcenter/NotifCenter;->lyAny:Z
++    move v15, v2
 +
 +    sget-boolean v5, Ldev/flexy/controlcenter/NotifCenter;->silentClosed:Z
 +
@@ -326661,48 +326852,9 @@ index 000000000..111111111
 +    if-eqz v1, :cond_101
 +
 +    .line 1505
-+    if-eqz v11, :cond_b9
++    const v1, 0x3ec8c8c9    # 0.392157f (~100/255)
 +
-+    const/high16 v1, 0x3f000000    # 0.5f
-+
-+    goto :goto_bc
-+
-+    :cond_b9
-+    const v1, 0x3f0c8c8d
-+
-+    :goto_bc
 +    mul-float/2addr v0, v1
-+
-+    .line 1506
-+    if-eqz v11, :cond_d4
-+
-+    .line 1510
-+    invoke-static {}, Ldev/flexy/controlcenter/NotifCenter;->ccDimUnder()F
-+
-+    move-result v1
-+
-+    .line 1511
-+    cmpl-float v2, v1, v13
-+
-+    if-lez v2, :cond_d4
-+
-+    cmpl-float v2, v1, v0
-+
-+    if-ltz v2, :cond_cc
-+
-+    goto :goto_d3
-+
-+    :cond_cc
-+    sub-float v0, v14, v0
-+
-+    sub-float v1, v14, v1
-+
-+    div-float/2addr v0, v1
-+
-+    sub-float v13, v14, v0
-+
-+    :goto_d3
-+    move v0, v13
 +
 +    .line 1513
 +    :cond_d4
@@ -326715,7 +326867,7 @@ index 000000000..111111111
 +    .line 1514
 +    iget-object v1, v7, Ldev/flexy/controlcenter/NotifCenter;->fill:Landroid/graphics/Paint;
 +
-+    const/high16 v2, -0x1000000
++    const v2, -0xf9f7f2    # 0xFF06080E
 +
 +    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 +
@@ -327679,8 +327831,18 @@ index 000000000..111111111
 +
 +    mul-float v3, v1, v0
 +
++    sget-boolean v5, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v5, :cond_zest_nc_clear
++
++    const v5, -0x77e9e7e0    # 0x88161820
++
++    goto :goto_zest_nc_col
++
++    :cond_zest_nc_clear
 +    const v5, 0x329d9d9d
 +
++    :goto_zest_nc_col
 +    move-object/from16 v0, p0
 +
 +    move-object/from16 v1, p1
@@ -329124,7 +329286,7 @@ index 000000000..111111111
 +
 +    move-result v0
 +
-+    const v1, 0x3f4ccccd    # 0.8f
++    const v1, 0x3ee66666    # 0.45f
 +
 +    mul-float/2addr v0, v1
 +
@@ -329137,7 +329299,7 @@ index 000000000..111111111
 +    return-void
 +
 +    :cond_e
-+    const/4 v1, 0x0
++    const v1, 0x4060a
 +
 +    invoke-static {v1, v0}, Ldev/flexy/controlcenter/NotifCenter;->withAlpha(IF)I
 +
@@ -332743,6 +332905,49 @@ index 000000000..111111111
 +.method private edges(Landroid/graphics/Canvas;Landroid/graphics/RectF;FF)V
 +    .registers 15
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :cond_zest_orig_edges
++
++    iget-object v0, p0, Ldev/flexy/controlcenter/NotifCenter;->dark:Landroid/graphics/Paint;
++
++    const/high16 v1, 0x3fc00000    # 1.5f
++
++    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
++
++    const v1, 0x3de147ae    # 0.11f (~28/255)
++
++    mul-float/2addr v1, p4
++
++    const/16 v2, 0xff
++
++    invoke-static {v1, v2, v2, v2}, Ldev/flexy/controlcenter/NotifCenter;->argb(FIII)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
++
++    iget v4, p2, Landroid/graphics/RectF;->left:F
++
++    iget v5, p2, Landroid/graphics/RectF;->top:F
++
++    iget v6, p2, Landroid/graphics/RectF;->right:F
++
++    iget v7, p2, Landroid/graphics/RectF;->bottom:F
++
++    move-object v3, p0
++
++    move v8, p3
++
++    invoke-direct/range {v3 .. v8}, Ldev/flexy/controlcenter/NotifCenter;->squircle(FFFFF)Landroid/graphics/Path;
++
++    move-result-object v1
++
++    invoke-virtual {p1, v1, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
++
++    return-void
++
++    :cond_zest_orig_edges
 +    .line 2540
 +    nop
 +
@@ -333165,22 +333370,6 @@ index 000000000..111111111
 +
 +    if-nez v0, :cond_34
 +
-+    const-string v0, "NowBar"
-+
-+    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NotifCenter;->kind(Landroid/view/View;Ljava/lang/String;)Z
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_34
-+
-+    const-string v0, "Nowbar"
-+
-+    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NotifCenter;->kind(Landroid/view/View;Ljava/lang/String;)Z
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_34
-+
 +    const-string v0, "NotificationIconContainer"
 +
 +    invoke-static {p0, v0}, Ldev/flexy/controlcenter/NotifCenter;->kind(Landroid/view/View;Ljava/lang/String;)Z
@@ -333590,21 +333779,7 @@ index 000000000..111111111
 +
 +    .line 991
 +    :goto_14
-+    invoke-static {}, Ldev/flexy/controlcenter/NotifCenter;->ncShare()F
-+
-+    move-result v2
-+
-+    sub-float/2addr v2, v0
-+
-+    invoke-virtual {p0}, Ldev/flexy/controlcenter/NotifCenter;->getWidth()I
-+
-+    move-result v0
-+
-+    int-to-float v0, v0
-+
-+    mul-float/2addr v2, v0
-+
-+    mul-float/2addr v2, v1
++    const/4 v2, 0x0
 +
 +    goto :goto_22
 +
@@ -333928,6 +334103,19 @@ index 000000000..111111111
 +.method private glass(Landroid/graphics/Canvas;Landroid/graphics/RectF;FFI)V
 +    .registers 13
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :cond_zest_keep_col
++
++    ushr-int/lit8 v0, p5, 0x18
++
++    const/16 v1, 0xa8
++
++    if-ge v0, v1, :cond_zest_keep_col
++
++    const p5, -0x77e9e7e0    # 0x88161820
++
++    :cond_zest_keep_col
 +    .line 2475
 +    iget-object v0, p0, Ldev/flexy/controlcenter/NotifCenter;->fill:Landroid/graphics/Paint;
 +
@@ -334041,6 +334229,13 @@ index 000000000..111111111
 +.method private glow(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/RectF;F)V
 +    .registers 22
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :cond_zest_orig_glow
++
++    return-void
++
++    :cond_zest_orig_glow
 +    .line 2490
 +    move-object/from16 v0, p0
 +
@@ -334377,7 +334572,7 @@ index 000000000..111111111
 +
 +    if-ge v0, v1, :cond_b
 +
-+    const/4 v0, 0x5
++    const/4 v0, 0x4
 +
 +    return v0
 +
@@ -334388,7 +334583,7 @@ index 000000000..111111111
 +
 +    if-eqz v0, :cond_19
 +
-+    const/4 v0, 0x5
++    const/4 v0, 0x4
 +
 +    return v0
 +
@@ -334397,7 +334592,7 @@ index 000000000..111111111
 +
 +    if-gez v0, :cond_19
 +
-+    const/4 v0, 0x5
++    const/4 v0, 0x4
 +
 +    return v0
 +
@@ -335816,7 +336011,7 @@ index 000000000..111111111
 +
 +    sub-long v5, v3, v5
 +
-+    const-wide/16 v7, 0x64
++    const-wide/16 v7, 0x4b0
 +
 +    cmp-long p0, v5, v7
 +
@@ -337403,7 +337598,7 @@ index 000000000..111111111
 +    sub-float/2addr v1, v4
 +
 +    .line 1851
-+    const/high16 v3, 0x44020000    # 520.0f
++    const/high16 v3, 0x43c80000    # 400.0f
 +
 +    iget v4, p0, Ldev/flexy/controlcenter/NotifCenter;->u:F
 +
@@ -340635,6 +340830,14 @@ index 000000000..111111111
 +    if-eqz v3, :cond_3a
 +
 +    check-cast v2, Landroid/graphics/drawable/Drawable;
++
++    invoke-virtual {p0}, Ldev/flexy/controlcenter/NotifCenter;->getContext()Landroid/content/Context;
++
++    move-result-object v3
++
++    invoke-static {v3, p1, v2}, Ldev/flexy/controlcenter/ZestHelper;->fixSmartCaptureIcon(Landroid/content/Context;Ljava/lang/String;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v2
 +    :try_end_39
 +    .catchall {:try_start_d .. :try_end_39} :catchall_3b
 +
@@ -340655,6 +340858,14 @@ index 000000000..111111111
 +    :cond_3e
 +    :goto_3e
 +    invoke-virtual {v0, p1}, Landroid/content/pm/PackageManager;->getApplicationIcon(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v2
++
++    invoke-virtual {p0}, Ldev/flexy/controlcenter/NotifCenter;->getContext()Landroid/content/Context;
++
++    move-result-object v3
++
++    invoke-static {v3, p1, v2}, Ldev/flexy/controlcenter/ZestHelper;->fixSmartCaptureIcon(Landroid/content/Context;Ljava/lang/String;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
 +
 +    move-result-object p1
 +
@@ -344581,6 +344792,13 @@ index 000000000..111111111
 +.method private seeThrough(Landroid/graphics/Canvas;Ldev/flexy/controlcenter/NotifCenter$Row;FFFFI)V
 +    .registers 27
 +
++    sget-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz v0, :cond_zest_orig_see
++
++    return-void
++
++    :cond_zest_orig_see
 +    .line 2763
 +    move-object/from16 v8, p0
 +
@@ -361673,7 +361891,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/OwegvSearch.smali
-@@ -0,0 +1,824 @@
+@@ -0,0 +1,835 @@
 +.class final Ldev/flexy/controlcenter/OwegvSearch;
 +.super Ljava/lang/Object;
 +.source "OwegvSearch.java"
@@ -362249,6 +362467,17 @@ index 000000000..111111111
 +.method private static params(FFFFI)Lcom/owegv/glass/GlassParams;
 +    .locals 0
 +
++    sget-boolean p1, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
++
++    if-eqz p1, :cond_zest_owegv_norm
++
++    invoke-static {p0}, Lcom/owegv/glass/GlassParams;->frosted(F)Lcom/owegv/glass/GlassParams;
++
++    move-result-object p0
++
++    return-object p0
++
++    :cond_zest_owegv_norm
 +    .line 95
 +    sget p1, Ldev/flexy/controlcenter/Owegv;->preset:I
 +
@@ -414674,7 +414903,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/Symbols.smali
-@@ -0,0 +1,4588 @@
+@@ -0,0 +1,4557 @@
 +.class final Ldev/flexy/controlcenter/Symbols;
 +.super Ljava/lang/Object;
 +.source "Symbols.java"
@@ -418958,37 +419187,12 @@ index 000000000..111111111
 +    .line 474
 +    :cond_1
 +    :goto_1
-+    iget v0, p0, Ldev/flexy/controlcenter/Symbols$Row;->backdrop:I
-+
-+    if-ltz v0, :cond_2
-+
-+    .line 476
 +    :try_start_2
-+    iget v0, p0, Ldev/flexy/controlcenter/Symbols$Row;->backdrop:I
-+
-+    const/4 v2, 0x2
-+
-+    if-ne v0, v2, :zest_bd_blur_on
-+
-+    sput-boolean v1, Ldev/flexy/controlcenter/ZestCcExtras;->noBlur:Z
-+
-+    const/4 v2, 0x0
-+
-+    invoke-static {v2}, Ldev/flexy/controlcenter/SystemBlur;->setUserLegacy(Z)V
-+
-+    goto :goto_3
-+
-+    :zest_bd_blur_on
 +    const/4 v2, 0x0
 +
 +    sput-boolean v2, Ldev/flexy/controlcenter/ZestCcExtras;->noBlur:Z
 +
-+    if-ne v0, v1, :cond_5
-+
-+    move v0, v1
-+
-+    :goto_2
-+    invoke-static {v0}, Ldev/flexy/controlcenter/SystemBlur;->setUserLegacy(Z)V
++    invoke-static {v2}, Ldev/flexy/controlcenter/SystemBlur;->setUserLegacy(Z)V
 +    :try_end_2
 +    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_2} :catch_2
 +
@@ -419062,12 +419266,6 @@ index 000000000..111111111
 +    invoke-static {v3, v0}, Ldev/flexy/controlcenter/XLog;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
 +
 +    goto :goto_1
-+
-+    :cond_5
-+    move v0, v2
-+
-+    .line 476
-+    goto :goto_2
 +
 +    .line 477
 +    :catch_2
@@ -423915,7 +424113,7 @@ new file mode 100644
 index 000000000..111111111
 --- /dev/null
 +++ b/smali_classes6/dev/flexy/controlcenter/SystemBlur.smali
-@@ -0,0 +1,4502 @@
+@@ -0,0 +1,4512 @@
 +.class final Ldev/flexy/controlcenter/SystemBlur;
 +.super Ljava/lang/Object;
 +.source "SystemBlur.java"
@@ -424975,6 +425173,16 @@ index 000000000..111111111
 +    move-result v1
 +
 +    invoke-static {v0, v1}, Ljava/lang/Math;->max(FF)F
++
++    move-result v0
++
++    const v1, 0x3f0ccccd    # 0.55f
++
++    mul-float/2addr v0, v1
++
++    const v1, 0x3ee66666    # 0.45f
++
++    invoke-static {v1, v0}, Ljava/lang/Math;->min(FF)F
 +
 +    move-result v0
 +
@@ -454020,7 +454228,7 @@ index 000000000..111111111
 +    sput-boolean v0, Ldev/flexy/controlcenter/ZestCcExtras;->noBlur:Z
 +
 +    .line 46
-+    const/4 v2, 0x0
++    const/4 v2, 0x1
 +
 +    sput-boolean v2, Ldev/flexy/controlcenter/ZestCcExtras;->frostedTiles:Z
 +
@@ -467278,4 +467486,1518 @@ index 000000000..111111111
 +    :goto_3bc
 +    return-void
 +.end method
-
+diff --git a/smali_classes6/dev/flexy/controlcenter/ZestHelper.smali b/smali_classes6/dev/flexy/controlcenter/ZestHelper.smali
+new file mode 100644
+index 000000000..111111111
+--- /dev/null
++++ b/smali_classes6/dev/flexy/controlcenter/ZestHelper.smali
+@@ -0,0 +1,1509 @@
++.class public final Ldev/flexy/controlcenter/ZestHelper;
++.super Ljava/lang/Object;
++.source "ZestHelper.java"
++
++
++# static fields
++.field private static final FAST_GLASS_FILL:Landroid/graphics/Paint;
++
++.field private static final FAST_GLASS_RIM:Landroid/graphics/Paint;
++
++.field private static volatile sSmartCaptureBadgeBmp:Landroid/graphics/Bitmap;
++
++.field private static final sProgPostMs:Ljava/util/HashMap;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/HashMap<",
++            "Ljava/lang/String;",
++            "Ljava/lang/Long;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++
++# direct methods
++.method static constructor <clinit>()V
++    .registers 2
++
++    .line 16
++    new-instance v0, Landroid/graphics/Paint;
++
++    const/4 v1, 0x1
++
++    invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
++
++    sput-object v0, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_FILL:Landroid/graphics/Paint;
++
++    .line 17
++    new-instance v0, Landroid/graphics/Paint;
++
++    invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
++
++    sput-object v0, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_RIM:Landroid/graphics/Paint;
++
++    .line 18
++    new-instance v0, Ljava/util/HashMap;
++
++    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
++
++    sput-object v0, Ldev/flexy/controlcenter/ZestHelper;->sProgPostMs:Ljava/util/HashMap;
++
++    .line 21
++    sget-object v0, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_FILL:Landroid/graphics/Paint;
++
++    sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
++
++    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
++
++    .line 22
++    sget-object v0, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_RIM:Landroid/graphics/Paint;
++
++    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
++
++    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
++
++    .line 23
++    sget-object v0, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_RIM:Landroid/graphics/Paint;
++
++    const/high16 v1, 0x3fc00000    # 1.5f
++
++    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
++
++    .line 24
++    return-void
++.end method
++
++.method public constructor <init>()V
++    .registers 1
++
++    .line 15
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method private static drawFastGlassRect(Landroid/graphics/Canvas;Landroid/graphics/RectF;FZIF)V
++    .registers 10
++
++    .line 60
++    invoke-virtual {p1}, Landroid/graphics/RectF;->width()F
++
++    move-result v0
++
++    .line 61
++    invoke-virtual {p1}, Landroid/graphics/RectF;->height()F
++
++    move-result v1
++
++    .line 62
++    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
++
++    move-result v0
++
++    const/high16 v1, 0x3f000000    # 0.5f
++
++    mul-float/2addr v0, v1
++
++    .line 63
++    const/4 v1, 0x0
++
++    cmpl-float v2, p2, v1
++
++    if-lez v2, :cond_19
++
++    invoke-static {p2, v0}, Ljava/lang/Math;->min(FF)F
++
++    move-result v0
++
++    goto :goto_1d
++
++    :cond_19
++    if-eqz p3, :cond_1c
++
++    goto :goto_1d
++
++    :cond_1c
++    move v0, v1
++
++    .line 64
++    :goto_1d
++    ushr-int/lit8 p2, p4, 0x18
++
++    const/16 p3, 0xff
++
++    and-int/2addr p2, p3
++
++    .line 65
++    int-to-float p2, p2
++
++    mul-float/2addr p2, p5
++
++    invoke-static {p2}, Ljava/lang/Math;->round(F)I
++
++    move-result p2
++
++    invoke-static {p3, p2}, Ljava/lang/Math;->min(II)I
++
++    move-result p2
++
++    const/4 v1, 0x0
++
++    invoke-static {v1, p2}, Ljava/lang/Math;->max(II)I
++
++    move-result p2
++
++    .line 66
++    if-gtz p2, :cond_34
++
++    return-void
++
++    .line 67
++    :cond_34
++    sget-object v2, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_FILL:Landroid/graphics/Paint;
++
++    shl-int/lit8 p2, p2, 0x18
++
++    const v3, 0xffffff
++
++    and-int/2addr p4, v3
++
++    or-int/2addr p2, p4
++
++    invoke-virtual {v2, p2}, Landroid/graphics/Paint;->setColor(I)V
++
++    .line 68
++    sget-object p2, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_FILL:Landroid/graphics/Paint;
++
++    invoke-virtual {p0, p1, v0, v0, p2}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
++
++    .line 69
++    const/high16 p2, 0x41e00000    # 28.0f
++
++    mul-float/2addr p5, p2
++
++    invoke-static {p5}, Ljava/lang/Math;->round(F)I
++
++    move-result p2
++
++    invoke-static {p3, p2}, Ljava/lang/Math;->min(II)I
++
++    move-result p2
++
++    invoke-static {v1, p2}, Ljava/lang/Math;->max(II)I
++
++    move-result p2
++
++    .line 70
++    if-lez p2, :cond_63
++
++    .line 71
++    sget-object p3, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_RIM:Landroid/graphics/Paint;
++
++    shl-int/lit8 p2, p2, 0x18
++
++    or-int/2addr p2, v3
++
++    invoke-virtual {p3, p2}, Landroid/graphics/Paint;->setColor(I)V
++
++    .line 72
++    sget-object p2, Ldev/flexy/controlcenter/ZestHelper;->FAST_GLASS_RIM:Landroid/graphics/Paint;
++
++    invoke-virtual {p0, p1, v0, v0, p2}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
++
++    .line 74
++    :cond_63
++    return-void
++.end method
++
++.method public static drawFastGlassShapes(Landroid/graphics/Canvas;Ldev/flexy/controlcenter/Glass$Look;Landroid/graphics/RectF;FZLandroid/graphics/RectF;FZFF)V
++    .registers 18
++
++    .line 43
++    if-eqz p0, :cond_68
++
++    if-eqz p2, :cond_68
++
++    const v0, 0x3ba3d70a    # 0.005f
++
++    cmpg-float v0, p9, v0
++
++    if-lez v0, :cond_68
++
++    invoke-virtual {p2}, Landroid/graphics/RectF;->width()F
++
++    move-result v0
++
++    const/4 v1, 0x0
++
++    cmpg-float v0, v0, v1
++
++    if-lez v0, :cond_68
++
++    invoke-virtual {p2}, Landroid/graphics/RectF;->height()F
++
++    move-result v0
++
++    cmpg-float v0, v0, v1
++
++    if-gtz v0, :cond_1d
++
++    goto :goto_68
++
++    .line 46
++    :cond_1d
++    nop
++
++    .line 47
++    if-eqz p1, :cond_38
++
++    .line 48
++    iget v0, p1, Ldev/flexy/controlcenter/Glass$Look;->tint:I
++
++    .line 49
++    iget p1, p1, Ldev/flexy/controlcenter/Glass$Look;->surface:I
++
++    .line 50
++    ushr-int/lit8 v2, v0, 0x18
++
++    and-int/lit16 v2, v2, 0xff
++
++    const/16 v3, 0x80
++
++    if-lt v2, v3, :cond_2e
++
++    move v6, v0
++
++    goto :goto_3c
++
++    .line 51
++    :cond_2e
++    ushr-int/lit8 v0, p1, 0x18
++
++    and-int/lit16 v0, v0, 0xff
++
++    const/16 v2, 0x98
++
++    if-lt v0, v2, :cond_z_tint50
++
++    move v6, p1
++
++    goto :goto_3c
++
++    :cond_z_tint50
++    const/16 v2, 0x50
++
++    if-lt v0, v2, :cond_38
++
++    const v0, 0xffffff
++
++    and-int/2addr v0, p1
++
++    const/high16 v2, -0x7c000000    # 0x84000000
++
++    or-int/2addr v0, v2
++
++    move v6, v0
++
++    goto :goto_3c
++
++    .line 53
++    :cond_38
++    const v0, -0x7be8e6df    # 0x84171921
++
++    move v6, v0
++
++    :goto_3c
++    move-object v2, p0
++
++    move-object v3, p2
++
++    move v4, p3
++
++    move v5, p4
++
++    move/from16 v7, p9
++
++    invoke-static/range {v2 .. v7}, Ldev/flexy/controlcenter/ZestHelper;->drawFastGlassRect(Landroid/graphics/Canvas;Landroid/graphics/RectF;FZIF)V
++
++    .line 54
++    if-eqz p5, :cond_67
++
++    const p1, 0x3c23d70a    # 0.01f
++
++    cmpl-float p1, p8, p1
++
++    if-lez p1, :cond_67
++
++    invoke-virtual {p5}, Landroid/graphics/RectF;->width()F
++
++    move-result p1
++
++    cmpl-float p1, p1, v1
++
++    if-lez p1, :cond_67
++
++    invoke-virtual {p5}, Landroid/graphics/RectF;->height()F
++
++    move-result p1
++
++    cmpl-float p1, p1, v1
++
++    if-lez p1, :cond_67
++
++    .line 55
++    move-object v2, p0
++
++    move-object v3, p5
++
++    move v4, p6
++
++    move v5, p7
++
++    move/from16 v7, p9
++
++    invoke-static/range {v2 .. v7}, Ldev/flexy/controlcenter/ZestHelper;->drawFastGlassRect(Landroid/graphics/Canvas;Landroid/graphics/RectF;FZIF)V
++
++    .line 57
++    :cond_67
++    return-void
++
++    .line 44
++    :cond_68
++    :goto_68
++    return-void
++.end method
++
++.method public static drawLiveScrim(Landroid/graphics/Canvas;Landroid/view/View;Landroid/graphics/Paint;FFF)V
++    .registers 12
++
++    .line 27
++    if-eqz p0, :cond_50
++
++    if-eqz p1, :cond_50
++
++    if-nez p2, :cond_7
++
++    goto :goto_50
++
++    .line 28
++    :cond_7
++    invoke-static {p4, p5}, Ljava/lang/Math;->max(FF)F
++
++    move-result p4
++
++    invoke-static {p3, p4}, Ljava/lang/Math;->max(FF)F
++
++    move-result p3
++
++    const/high16 p4, 0x3f800000    # 1.0f
++
++    invoke-static {p4, p3}, Ljava/lang/Math;->min(FF)F
++
++    move-result p3
++
++    .line 29
++    const p4, 0x3ba3d70a    # 0.005f
++
++    cmpg-float p4, p3, p4
++
++    if-gtz p4, :cond_1d
++
++    return-void
++
++    .line 30
++    :cond_1d
++    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
++
++    move-result p4
++
++    .line 31
++    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
++
++    move-result p1
++
++    .line 32
++    if-lez p4, :cond_4f
++
++    if-gtz p1, :cond_2a
++
++    goto :goto_4f
++
++    .line 33
++    :cond_2a
++    const/high16 p5, 0x42c40000    # 98.0f
++
++    mul-float/2addr p3, p5
++
++    invoke-static {p3}, Ljava/lang/Math;->round(F)I
++
++    move-result p3
++
++    const/16 p5, 0xff
++
++    invoke-static {p5, p3}, Ljava/lang/Math;->min(II)I
++
++    move-result p3
++
++    const/4 p5, 0x0
++
++    invoke-static {p5, p3}, Ljava/lang/Math;->max(II)I
++
++    move-result p3
++
++    .line 34
++    shl-int/lit8 p3, p3, 0x18
++
++    const p5, 0x6080e
++
++    or-int/2addr p3, p5
++
++    invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setColor(I)V
++
++    .line 35
++    int-to-float v3, p4
++
++    int-to-float v4, p1
++
++    const/4 v1, 0x0
++
++    const/4 v2, 0x0
++
++    move-object v0, p0
++
++    move-object v5, p2
++
++    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
++
++    .line 36
++    return-void
++
++    .line 32
++    :cond_4f
++    :goto_4f
++    return-void
++
++    .line 27
++    :cond_50
++    :goto_50
++    return-void
++.end method
++
++.method public static isOngoingScreenRecord(Landroid/service/notification/StatusBarNotification;Landroid/app/Notification;)Z
++    .registers 13
++
++    .line 77
++    const-string v0, "recording screen"
++
++    const-string v1, "merekam layar"
++
++    const-string v2, "recording_screen"
++
++    const-string v3, "screenrecord"
++
++    const-string v4, "smartcapture"
++
++    const/4 v5, 0x0
++
++    if-eqz p0, :cond_122
++
++    if-nez p1, :cond_11
++
++    goto/16 :goto_122
++
++    .line 79
++    :cond_11
++    nop
++
++    .line 82
++    :try_start_12
++    iget v6, p1, Landroid/app/Notification;->flags:I
++
++    and-int/lit8 v6, v6, 0x62
++
++    if-nez v6, :cond_19
++
++    return v5
++
++    .line 83
++    :cond_19
++    iget v6, p1, Landroid/app/Notification;->flags:I
++
++    and-int/lit8 v6, v6, 0x10
++
++    if-eqz v6, :cond_20
++
++    return v5
++
++    .line 84
++    :cond_20
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getPackageName()Ljava/lang/String;
++
++    move-result-object v6
++    :try_end_24
++    .catchall {:try_start_12 .. :try_end_24} :catchall_120
++
++    const-string v7, ""
++
++    if-eqz v6, :cond_33
++
++    :try_start_28
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getPackageName()Ljava/lang/String;
++
++    move-result-object v6
++
++    sget-object v8, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {v6, v8}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object v6
++
++    goto :goto_34
++
++    :cond_33
++    move-object v6, v7
++
++    .line 85
++    :goto_34
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getKey()Ljava/lang/String;
++
++    move-result-object v8
++
++    if-eqz v8, :cond_45
++
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getKey()Ljava/lang/String;
++
++    move-result-object p0
++
++    sget-object v8, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p0, v8}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p0
++
++    goto :goto_46
++
++    :cond_45
++    move-object p0, v7
++
++    .line 86
++    :goto_46
++    invoke-virtual {p1}, Landroid/app/Notification;->getChannelId()Ljava/lang/String;
++
++    move-result-object v8
++
++    if-eqz v8, :cond_57
++
++    invoke-virtual {p1}, Landroid/app/Notification;->getChannelId()Ljava/lang/String;
++
++    move-result-object v8
++
++    sget-object v9, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {v8, v9}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object v8
++
++    goto :goto_58
++
++    :cond_57
++    move-object v8, v7
++
++    .line 87
++    :goto_58
++    nop
++
++    .line 88
++    nop
++
++    .line 89
++    iget-object p1, p1, Landroid/app/Notification;->extras:Landroid/os/Bundle;
++
++    .line 90
++    if-eqz p1, :cond_87
++
++    .line 91
++    const-string v9, "android.title"
++
++    invoke-virtual {p1, v9}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
++
++    move-result-object v9
++
++    .line 92
++    const-string v10, "android.text"
++
++    invoke-virtual {p1, v10}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
++
++    move-result-object p1
++
++    .line 93
++    if-eqz v9, :cond_77
++
++    invoke-interface {v9}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
++
++    move-result-object v9
++
++    sget-object v10, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {v9, v10}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object v9
++
++    goto :goto_78
++
++    :cond_77
++    move-object v9, v7
++
++    .line 94
++    :goto_78
++    if-eqz p1, :cond_84
++
++    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    sget-object v7, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p1, v7}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object v7
++
++    :cond_84
++    move-object p1, v7
++
++    move-object v7, v9
++
++    goto :goto_88
++
++    .line 90
++    :cond_87
++    move-object p1, v7
++
++    .line 96
++    :goto_88
++    invoke-virtual {v6, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v9
++
++    const/4 v10, 0x1
++
++    if-nez v9, :cond_e8
++
++    invoke-virtual {v6, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v6
++
++    if-nez v6, :cond_e8
++
++    .line 97
++    invoke-virtual {p0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v4
++
++    if-nez v4, :cond_e8
++
++    invoke-virtual {p0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_e8
++
++    const-string v3, "screen_record"
++
++    .line 98
++    invoke-virtual {p0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_e8
++
++    invoke-virtual {p0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_e8
++
++    .line 99
++    invoke-virtual {v8, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_e8
++
++    const-string p0, "tap here to stop recording"
++
++    .line 100
++    invoke-virtual {v7, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_e8
++
++    .line 101
++    invoke-virtual {v7, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_e8
++
++    const-string p0, "perekam layar"
++
++    invoke-virtual {v7, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_e8
++
++    const-string p0, "screen record"
++
++    .line 102
++    invoke-virtual {v7, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_e8
++
++    invoke-virtual {v7, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_e8
++
++    .line 103
++    invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_e8
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_e6
++
++    goto :goto_e8
++
++    :cond_e6
++    move p0, v5
++
++    goto :goto_e9
++
++    :cond_e8
++    :goto_e8
++    move p0, v10
++
++    .line 104
++    :goto_e9
++    if-nez p0, :cond_ec
++
++    return v5
++
++    .line 105
++    :cond_ec
++    const-string p0, "lihat"
++
++    invoke-virtual {p1, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_11c
++
++    const-string p0, "see your"
++
++    invoke-virtual {p1, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_11c
++
++    const-string p0, "video saved"
++
++    .line 106
++    invoke-virtual {v7, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_11c
++
++    const-string p0, "video disimpan"
++
++    invoke-virtual {v7, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_11c
++
++    const-string p0, "tersimpan"
++
++    .line 107
++    invoke-virtual {v7, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_11c
++
++    const-string p0, "disimpan"
++
++    invoke-virtual {v7, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p0
++    :try_end_11a
++    .catchall {:try_start_28 .. :try_end_11a} :catchall_120
++
++    if-eqz p0, :cond_11d
++
++    :cond_11c
++    move v5, v10
++
++    .line 108
++    :cond_11d
++    xor-int/lit8 p0, v5, 0x1
++
++    return p0
++
++    .line 109
++    :catchall_120
++    move-exception p0
++
++    .line 110
++    return v5
++
++    .line 77
++    :cond_122
++    :goto_122
++    return v5
++.end method
++
++.method public static shouldThrottleProgressNotif(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)Z
++    .registers 10
++
++    .line 115
++    const/4 v0, 0x0
++
++    if-eqz p0, :cond_a1
++
++    iget-object v1, p0, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->method:Ljava/lang/reflect/Member;
++
++    if-eqz v1, :cond_a1
++
++    const-string v1, "onNotificationPosted"
++
++    iget-object v2, p0, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->method:Ljava/lang/reflect/Member;
++
++    invoke-interface {v2}, Ljava/lang/reflect/Member;->getName()Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_17
++
++    goto/16 :goto_a1
++
++    .line 116
++    :cond_17
++    iget-object v1, p0, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
++
++    if-eqz v1, :cond_a0
++
++    iget-object v1, p0, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
++
++    array-length v1, v1
++
++    const/4 v2, 0x1
++
++    if-lt v1, v2, :cond_a0
++
++    iget-object v1, p0, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
++
++    aget-object v1, v1, v0
++
++    instance-of v1, v1, Landroid/service/notification/StatusBarNotification;
++
++    if-nez v1, :cond_2b
++
++    goto/16 :goto_a0
++
++    .line 118
++    :cond_2b
++    :try_start_2b
++    iget-object p0, p0, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
++
++    aget-object p0, p0, v0
++
++    check-cast p0, Landroid/service/notification/StatusBarNotification;
++
++    .line 119
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getNotification()Landroid/app/Notification;
++
++    move-result-object v1
++
++    .line 120
++    if-eqz v1, :cond_9c
++
++    iget-object v3, v1, Landroid/app/Notification;->extras:Landroid/os/Bundle;
++
++    if-nez v3, :cond_3c
++
++    goto :goto_9c
++
++    .line 121
++    :cond_3c
++    iget v3, v1, Landroid/app/Notification;->flags:I
++
++    and-int/lit8 v3, v3, 0x2
++
++    if-nez v3, :cond_43
++
++    return v0
++
++    .line 122
++    :cond_43
++    iget-object v3, v1, Landroid/app/Notification;->extras:Landroid/os/Bundle;
++
++    const-string v4, "android.progressMax"
++
++    invoke-virtual {v3, v4, v0}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
++
++    move-result v3
++
++    .line 123
++    iget-object v1, v1, Landroid/app/Notification;->extras:Landroid/os/Bundle;
++
++    const-string v4, "android.progress"
++
++    invoke-virtual {v1, v4, v0}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
++
++    move-result v1
++
++    .line 124
++    if-lez v3, :cond_9b
++
++    if-lt v1, v3, :cond_58
++
++    goto :goto_9b
++
++    .line 125
++    :cond_58
++    invoke-virtual {p0}, Landroid/service/notification/StatusBarNotification;->getKey()Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 126
++    if-nez p0, :cond_5f
++
++    return v0
++
++    .line 127
++    :cond_5f
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v3
++
++    .line 128
++    sget-object v1, Ldev/flexy/controlcenter/ZestHelper;->sProgPostMs:Ljava/util/HashMap;
++
++    monitor-enter v1
++    :try_end_66
++    .catchall {:try_start_2b .. :try_end_66} :catchall_9d
++
++    .line 129
++    :try_start_66
++    sget-object v5, Ldev/flexy/controlcenter/ZestHelper;->sProgPostMs:Ljava/util/HashMap;
++
++    invoke-virtual {v5, p0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v5
++
++    check-cast v5, Ljava/lang/Long;
++
++    .line 130
++    if-eqz v5, :cond_7e
++
++    invoke-virtual {v5}, Ljava/lang/Long;->longValue()J
++
++    move-result-wide v5
++
++    sub-long v5, v3, v5
++
++    const-wide/16 v7, 0x5dc
++
++    cmp-long v5, v5, v7
++
++    if-gez v5, :cond_7e
++
++    monitor-exit v1
++
++    return v2
++
++    .line 131
++    :cond_7e
++    sget-object v2, Ldev/flexy/controlcenter/ZestHelper;->sProgPostMs:Ljava/util/HashMap;
++
++    invoke-virtual {v2}, Ljava/util/HashMap;->size()I
++
++    move-result v2
++
++    const/16 v5, 0x18
++
++    if-lt v2, v5, :cond_8d
++
++    sget-object v2, Ldev/flexy/controlcenter/ZestHelper;->sProgPostMs:Ljava/util/HashMap;
++
++    invoke-virtual {v2}, Ljava/util/HashMap;->clear()V
++
++    .line 132
++    :cond_8d
++    sget-object v2, Ldev/flexy/controlcenter/ZestHelper;->sProgPostMs:Ljava/util/HashMap;
++
++    invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
++
++    move-result-object v3
++
++    invoke-virtual {v2, p0, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    .line 133
++    monitor-exit v1
++
++    goto :goto_9e
++
++    :catchall_98
++    move-exception p0
++
++    monitor-exit v1
++    :try_end_9a
++    .catchall {:try_start_66 .. :try_end_9a} :catchall_98
++
++    :try_start_9a
++    throw p0
++    :try_end_9b
++    .catchall {:try_start_9a .. :try_end_9b} :catchall_9d
++
++    .line 124
++    :cond_9b
++    :goto_9b
++    return v0
++
++    .line 120
++    :cond_9c
++    :goto_9c
++    return v0
++
++    .line 134
++    :catchall_9d
++    move-exception p0
++
++    :goto_9e
++    nop
++
++    .line 135
++    return v0
++
++    .line 116
++    :cond_a0
++    :goto_a0
++    return v0
++
++    .line 115
++    :cond_a1
++    :goto_a1
++    return v0
++.end method
++
++.method public static fixSmartCaptureIcon(Landroid/content/Context;Ljava/lang/String;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
++    .registers 4
++
++    .line 73
++    if-eqz p0, :cond_2d
++
++    if-nez p1, :cond_5
++
++    goto :goto_2d
++
++    .line 74
++    :cond_5
++    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p1
++
++    const-string v0, "smartcapture"
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result p1
++
++    if-nez p1, :cond_14
++
++    return-object p2
++
++    .line 76
++    :cond_14
++    if-eqz p2, :cond_1c
++
++    :try_start_16
++    invoke-static {p0, p2}, Ldev/flexy/controlcenter/ZestHelper;->isDefaultOrBlankIcon(Landroid/content/Context;Landroid/graphics/drawable/Drawable;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_2b
++
++    .line 77
++    :cond_1c
++    new-instance p1, Landroid/graphics/drawable/BitmapDrawable;
++
++    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object p0
++
++    invoke-static {}, Ldev/flexy/controlcenter/ZestHelper;->getFallbackRecordBitmap()Landroid/graphics/Bitmap;
++
++    move-result-object v0
++
++    invoke-direct {p1, p0, v0}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
++    :try_end_29
++    .catchall {:try_start_16 .. :try_end_29} :catchall_2a
++
++    return-object p1
++
++    .line 79
++    :catchall_2a
++    move-exception p0
++
++    :cond_2b
++    nop
++
++    .line 80
++    return-object p2
++
++    .line 73
++    :cond_2d
++    :goto_2d
++    return-object p2
++.end method
++
++.method private static getFallbackRecordBitmap()Landroid/graphics/Bitmap;
++    .registers 8
++
++    .line 19
++    sget-object v0, Ldev/flexy/controlcenter/ZestHelper;->sSmartCaptureBadgeBmp:Landroid/graphics/Bitmap;
++
++    .line 20
++    if-eqz v0, :cond_b
++
++    invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
++
++    move-result v1
++
++    if-nez v1, :cond_b
++
++    return-object v0
++
++    .line 21
++    :cond_b
++    nop
++
++    .line 22
++    sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
++
++    const/16 v1, 0x60
++
++    invoke-static {v1, v1, v0}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
++
++    move-result-object v0
++
++    .line 23
++    new-instance v1, Landroid/graphics/Canvas;
++
++    invoke-direct {v1, v0}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
++
++    .line 24
++    new-instance v2, Landroid/graphics/Path;
++
++    invoke-direct {v2}, Landroid/graphics/Path;-><init>()V
++
++    .line 25
++    nop
++
++    .line 26
++    new-instance v3, Landroid/graphics/RectF;
++
++    const/4 v4, 0x0
++
++    move v5, v4
++
++    const/high16 v4, 0x42c00000    # 96.0f
++
++    invoke-direct {v3, v5, v5, v4, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
++
++    sget-object v5, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
++
++    const v6, 0x41abcd36
++
++    invoke-virtual {v2, v3, v6, v6, v5}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
++
++    .line 27
++    invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
++
++    .line 28
++    new-instance v6, Landroid/graphics/Paint;
++
++    const/4 v7, 0x1
++
++    invoke-direct {v6, v7}, Landroid/graphics/Paint;-><init>(I)V
++
++    .line 29
++    const v2, -0xc4d0
++
++    invoke-virtual {v6, v2}, Landroid/graphics/Paint;->setColor(I)V
++
++    .line 30
++    const/4 v2, 0x0
++
++    const/4 v3, 0x0
++
++    move v5, v4
++
++    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
++
++    .line 31
++    new-instance v2, Landroid/graphics/Paint;
++
++    invoke-direct {v2, v7}, Landroid/graphics/Paint;-><init>(I)V
++
++    .line 32
++    sget-object v3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
++
++    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
++
++    .line 33
++    const v3, 0x40d70a3e    # 6.7200003f
++
++    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
++
++    .line 34
++    const/4 v3, -0x1
++
++    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
++
++    .line 35
++    const v4, 0x41d70a3e    # 26.880001f
++
++    const/high16 v5, 0x42400000    # 48.0f
++
++    invoke-virtual {v1, v5, v5, v4, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
++
++    .line 36
++    new-instance v2, Landroid/graphics/Paint;
++
++    invoke-direct {v2, v7}, Landroid/graphics/Paint;-><init>(I)V
++
++    .line 37
++    sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
++
++    invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
++
++    .line 38
++    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
++
++    .line 39
++    const v3, 0x41570a3e    # 13.440001f
++
++    invoke-virtual {v1, v5, v5, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
++
++    .line 40
++    sput-object v0, Ldev/flexy/controlcenter/ZestHelper;->sSmartCaptureBadgeBmp:Landroid/graphics/Bitmap;
++
++    .line 41
++    return-object v0
++.end method
++
++.method private static isDefaultOrBlankIcon(Landroid/content/Context;Landroid/graphics/drawable/Drawable;)Z
++    .registers 11
++
++    .line 45
++    const/4 v0, 0x1
++
++    if-nez p1, :cond_4
++
++    return v0
++
++    .line 47
++    :cond_4
++    const/4 v1, 0x0
++
++    const/4 v2, 0x0
++
++    if-eqz p0, :cond_10
++
++    :try_start_8
++    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object p0
++
++    goto :goto_11
++
++    .line 67
++    :catchall_d
++    move-exception p0
++
++    goto/16 :goto_7b
++
++    .line 47
++    :cond_10
++    move-object p0, v1
++
++    .line 48
++    :goto_11
++    if-eqz p0, :cond_17
++
++    invoke-virtual {p0}, Landroid/content/pm/PackageManager;->getDefaultActivityIcon()Landroid/graphics/drawable/Drawable;
++
++    move-result-object v1
++
++    .line 49
++    :cond_17
++    if-eqz v1, :cond_2e
++
++    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
++
++    move-result-object p0
++
++    if-eqz p0, :cond_2e
++
++    .line 50
++    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
++
++    move-result-object p0
++
++    invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
++
++    move-result-object v1
++
++    invoke-virtual {p0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_2e
++
++    .line 51
++    return v0
++
++    .line 53
++    :cond_2e
++    invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
++
++    move-result p0
++
++    .line 54
++    if-lez p0, :cond_35
++
++    goto :goto_37
++
++    :cond_35
++    const/16 p0, 0x20
++
++    :goto_37
++    const/16 v1, 0x30
++
++    invoke-static {v1, p0}, Ljava/lang/Math;->min(II)I
++
++    move-result p0
++
++    const/16 v1, 0x18
++
++    invoke-static {v1, p0}, Ljava/lang/Math;->max(II)I
++
++    move-result p0
++
++    .line 55
++    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
++
++    invoke-static {p0, p0, v1}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
++
++    move-result-object v1
++
++    .line 56
++    new-instance v3, Landroid/graphics/Canvas;
++
++    invoke-direct {v3, v1}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
++
++    .line 57
++    invoke-virtual {p1, v2, v2, p0, p0}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
++
++    .line 58
++    invoke-virtual {p1, v3}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
++
++    .line 59
++    nop
++
++    .line 60
++    const/4 p1, 0x2
++
++    move v3, p1
++
++    move v4, v2
++
++    :goto_58
++    add-int/lit8 v5, p0, -0x2
++
++    if-ge v3, v5, :cond_73
++
++    .line 61
++    move v6, p1
++
++    :goto_5d
++    if-ge v6, v5, :cond_70
++
++    .line 62
++    invoke-virtual {v1, v6, v3}, Landroid/graphics/Bitmap;->getPixel(II)I
++
++    move-result v7
++
++    invoke-static {v7}, Landroid/graphics/Color;->alpha(I)I
++
++    move-result v7
++
++    const/16 v8, 0x14
++
++    if-le v7, v8, :cond_6d
++
++    add-int/lit8 v4, v4, 0x1
++
++    .line 61
++    :cond_6d
++    add-int/lit8 v6, v6, 0x3
++
++    goto :goto_5d
++
++    .line 60
++    :cond_70
++    add-int/lit8 v3, v3, 0x3
++
++    goto :goto_58
++
++    .line 65
++    :cond_73
++    invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
++    :try_end_76
++    .catchall {:try_start_8 .. :try_end_76} :catchall_d
++
++    .line 66
++    if-nez v4, :cond_79
++
++    goto :goto_7a
++
++    :cond_79
++    move v0, v2
++
++    :goto_7a
++    return v0
++
++    .line 68
++    :goto_7b
++    return v2
++.end method

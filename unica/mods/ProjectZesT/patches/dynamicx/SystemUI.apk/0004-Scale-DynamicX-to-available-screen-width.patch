@@ -1,0 +1,12 @@
+diff --git a/smali_classes10/o/nt1.smali b/smali_classes10/o/nt1.smali
+--- a/smali_classes10/o/nt1.smali
++++ b/smali_classes10/o/nt1.smali
+@@ -703,5 +703,8 @@
+     :cond_4
+     int-to-float v5, v5
+
+     .line 211
++    const/high16 v9, 0x43d20000    # 420.0f
++    invoke-static {v5, v9}, Ljava/lang/Math;->max(FF)F
++    move-result v5
+     div-float v5, v19, v5

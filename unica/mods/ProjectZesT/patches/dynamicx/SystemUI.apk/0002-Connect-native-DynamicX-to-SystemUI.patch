@@ -543,6 +543,8 @@ index b2b0bd10d..60e6916da 100644
  .method public static notifyUpdateItemNowbarObservers(Lcom/android/systemui/plugins/keyguardstatusview/NowBarItem;)V
      .locals 4
  
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->triggerClockRefresh()V
++
 +    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideNowBarItem(Ljava/lang/Object;)Z
 +
 +    move-result v0
@@ -552,8 +554,6 @@ index b2b0bd10d..60e6916da 100644
 +    return-void
 +
 +    :zest_nb_item_allow
-+
-+    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->triggerClockRefresh()V
 +
      sget-object v0, Lcom/android/systemui/statusbar/phone/ongoingactivity/OngoingActivityDataHelper;->nowbarObservers:Ljava/util/List;
  
@@ -587,7 +587,7 @@ index 453b5e6e3..e879558a8 100644
  .method public final isActiveScreenRecord()Z
      .locals 3
  
-+    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z
 +
 +    move-result v0
 +

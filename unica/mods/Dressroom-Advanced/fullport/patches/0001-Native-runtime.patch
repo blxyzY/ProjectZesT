@@ -23007,13 +23007,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +
 +# static fields
-+.field static final COLUMNS:I = 0x90
++.field static final COLUMNS:I = 0x24
 +
 +.field static final DEFAULT_STRENGTH:F = 0.6f
 +
 +.field private static final EDGE:F = 0.05f
 +
-+.field private static final MAX_ROWS:I = 0x168
++.field private static final MAX_ROWS:I = 0x54
 +
 +.field static final MAX_STRENGTH:F = 3.0f
 +
@@ -23495,7 +23495,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    nop
 +
 +    .line 71
-+    const/16 v10, 0x90
++    const/16 v10, 0x24
 +
 +    if-eqz v8, :cond_80
 +
@@ -23520,7 +23520,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result v10
 +
-+    const/16 v11, 0x168
++    const/16 v11, 0x54
 +
 +    invoke-static {v11, v10}, Ljava/lang/Math;->min(II)I
 +
@@ -23542,7 +23542,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :goto_81
 +    add-int/lit8 v11, v10, 0x1
 +
-+    const/16 v12, 0x91
++    const/16 v12, 0x25
 +
 +    mul-int v13, v12, v11
 +
@@ -23605,9 +23605,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    const/4 v7, 0x0
 +
 +    :goto_b1
-+    const/high16 v18, 0x43100000    # 144.0f
++    const/high16 v18, 0x42100000    # 36.0f
 +
-+    const/16 v16, 0x90
++    const/16 v16, 0x24
 +
 +    if-ge v7, v11, :cond_137
 +
@@ -23629,7 +23629,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    div-float/2addr v3, v4
 +
 +    .line 87
-+    mul-int/lit16 v4, v7, 0x91
++    mul-int/lit16 v4, v7, 0x25
 +
 +    add-int/2addr v4, v1
 +
@@ -23666,7 +23666,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move/from16 v23, v1
 +
-+    const/16 v1, 0x91
++    const/16 v1, 0x25
 +
 +    invoke-static/range {v11 .. v17}, Ldev/denver/dressroomadvanced/DepthMesh;->maskAt([IIIFFII)F
 +
@@ -23709,7 +23709,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move/from16 v15, v16
 +
-+    const/16 v1, 0x91
++    const/16 v1, 0x25
 +
 +    .line 85
 +    :goto_100
@@ -23938,7 +23938,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-object/from16 v8, v28
 +
-+    const/16 v15, 0x90
++    const/16 v15, 0x24
 +
 +    goto :goto_163
 +
@@ -24149,7 +24149,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :goto_231
 +    new-instance v3, Ldev/denver/dressroomadvanced/DepthMesh;
 +
-+    const/16 v15, 0x90
++    const/16 v15, 0x24
 +
 +    invoke-direct {v3, v15, v11, v0}, Ldev/denver/dressroomadvanced/DepthMesh;-><init>(IIF)V
 +
@@ -24230,7 +24230,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 138
 +    if-eqz v4, :cond_27e
 +
-+    mul-int/lit16 v6, v0, 0x91
++    mul-int/lit16 v6, v0, 0x25
 +
 +    add-int/2addr v6, v5
 +
@@ -24254,7 +24254,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    :goto_280
 +    iget-object v6, v3, Ldev/denver/dressroomadvanced/DepthMesh;->weights:[F
 +
-+    mul-int/lit16 v8, v0, 0x91
++    mul-int/lit16 v8, v0, 0x25
 +
 +    add-int/2addr v8, v5
 +
@@ -50430,7 +50430,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {v3, v4}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 +
 +    .line 80
-+    const/4 v4, 0x1
++    const/4 v4, 0x2
 +
 +    invoke-virtual {v0, v1, v2, v4, v3}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;ILandroid/os/Handler;)Z
 +
@@ -132636,7 +132636,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-direct {v3, v4}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 +
 +    .line 416
-+    const/4 v4, 0x1
++    const/4 v4, 0x2
 +
 +    invoke-virtual {p0, v1, v2, v4, v3}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;ILandroid/os/Handler;)Z
 +

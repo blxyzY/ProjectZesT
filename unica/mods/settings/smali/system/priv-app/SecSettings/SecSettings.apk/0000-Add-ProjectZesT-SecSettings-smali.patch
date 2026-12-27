@@ -18327,7 +18327,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestDynamicIsla
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment.smali
-@@ -0,0 +1,2326 @@
+@@ -0,0 +1,2350 @@
 +.class public Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;
 +.super Lcom/android/settings/dashboard/DashboardFragment;
 +.source "ZestDynamicIslandFragment.java"
@@ -19066,6 +19066,30 @@ new file mode 100644
 +    const-string v7, "close_anim_style"
 +
 +    invoke-direct {p0, v7, v5, v0, v3}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindList(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)V
++
++    const-string v0, "Left"
++
++    const-string v3, "Center"
++
++    const-string v4, "Right"
++
++    filled-new-array {v0, v3, v4}, [Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v3, "left"
++
++    const-string v4, "center"
++
++    const-string v5, "right"
++
++    filled-new-array {v3, v4, v5}, [Ljava/lang/String;
++
++    move-result-object v3
++
++    const-string v7, "close_anim_target"
++
++    invoke-direct {p0, v7, v4, v0, v3}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindList(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)V
 +
 +    .line 155
 +    const-string v0, "Swipe Down"
@@ -26864,7 +26888,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    const-wide/16 v1, 0x5dc
++    const-wide/16 v1, 0xbb8
 +
 +    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
@@ -27388,11 +27412,187 @@ new file mode 100644
 +
 +    return p1
 +.end method
+diff --git a/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$7.smali b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$7.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$7.smali
+@@ -0,0 +1,53 @@
++.class Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$7;
++.super Ljava/lang/Object;
++.source "ZestPerformanceFragment.java"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingMethod;
++    value = Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->cleanRamNow()V
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# instance fields
++.field final synthetic this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;)V
++    .registers 2
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x8010
++        }
++        names = {
++            null
++        }
++    .end annotation
++
++    iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$7;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public run()V
++    .registers 2
++
++    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$7;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->-$$Nest$mupdateLiveMonitors(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8.smali b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8.smali
+new file mode 100644
+index 000000000..111111111
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8.smali
+@@ -0,0 +1,60 @@
++.class Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8;
++.super Ljava/lang/Object;
++.source "ZestPerformanceFragment.java"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# instance fields
++.field final synthetic this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++.field final synthetic val$appCtx:Landroid/content/Context;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Landroid/content/Context;)V
++    .registers 3
++
++    iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++    iput-object p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8;->val$appCtx:Landroid/content/Context;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public run()V
++    .registers 6
++
++    :try_start_0
++    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8;->val$appCtx:Landroid/content/Context;
++
++    invoke-static {v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->-$$Nest$mbuildRamSummary(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Landroid/content/Context;)Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-static {v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->-$$Nest$mbuildTempSummary(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Landroid/content/Context;)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-static {v0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->-$$Nest$fgetmHandler(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;)Landroid/os/Handler;
++
++    move-result-object v1
++
++    new-instance v4, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;
++
++    invoke-direct {v4, v0, v2, v3}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Ljava/lang/String;Ljava/lang/String;)V
++
++    invoke-virtual {v1, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :catch_0
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9.smali b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9.smali
+new file mode 100644
+index 000000000..111111111
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9.smali
+@@ -0,0 +1,46 @@
++.class Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;
++.super Ljava/lang/Object;
++.source "ZestPerformanceFragment.java"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# instance fields
++.field final synthetic this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++.field final synthetic val$ram:Ljava/lang/String;
++
++.field final synthetic val$temp:Ljava/lang/String;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Ljava/lang/String;Ljava/lang/String;)V
++    .registers 4
++
++    iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++    iput-object p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;->val$ram:Ljava/lang/String;
++
++    iput-object p3, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;->val$temp:Ljava/lang/String;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public run()V
++    .registers 4
++
++    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
++
++    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;->val$ram:Ljava/lang/String;
++
++    iget-object v2, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$9;->val$temp:Ljava/lang/String;
++
++    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->-$$Nest$mapplyLiveMonitors(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
 diff --git a/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment.smali b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment.smali
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/settings/exclusive/ZestPerformanceFragment.smali
-@@ -0,0 +1,1612 @@
+@@ -0,0 +1,1675 @@
 +.class public Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;
 +.super Lcom/android/settings/dashboard/DashboardFragment;
 +.source "ZestPerformanceFragment.java"
@@ -27409,6 +27609,8 @@ new file mode 100644
 +
 +
 +# instance fields
++.field private final mBgExecutor:Ljava/util/concurrent/ExecutorService;
++
 +.field private final mHandler:Landroid/os/Handler;
 +
 +.field private final mPollTask:Ljava/lang/Runnable;
@@ -27457,6 +27659,34 @@ new file mode 100644
 +    return-void
 +.end method
 +
++.method static bridge synthetic -$$Nest$mapplyLiveMonitors(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Ljava/lang/String;Ljava/lang/String;)V
++    .registers 3
++
++    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->applyLiveMonitors(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$mbuildRamSummary(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Landroid/content/Context;)Ljava/lang/String;
++    .registers 2
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->buildRamSummary(Landroid/content/Context;)Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method static bridge synthetic -$$Nest$mbuildTempSummary(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Landroid/content/Context;)Ljava/lang/String;
++    .registers 2
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->buildTempSummary(Landroid/content/Context;)Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
 +.method static bridge synthetic -$$Nest$smsetProp(Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 2
 +
@@ -27493,6 +27723,12 @@ new file mode 100644
 +    invoke-direct {v0, p0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$1;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;)V
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->mPollTask:Ljava/lang/Runnable;
++
++    invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
++
++    move-result-object v0
++
++    iput-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->mBgExecutor:Ljava/util/concurrent/ExecutorService;
 +
 +    return-void
 +.end method
@@ -28311,9 +28547,9 @@ new file mode 100644
 +    .line 150
 +    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->mHandler:Landroid/os/Handler;
 +
-+    new-instance v1, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$6;
++    new-instance v1, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$7;
 +
-+    invoke-direct {v1, p0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$6;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;)V
++    invoke-direct {v1, p0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$7;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;)V
 +
 +    const-wide/16 v2, 0x2bc
 +
@@ -28826,57 +29062,80 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method private updateLiveMonitors()V
-+    .registers 4
++.method private applyLiveMonitors(Ljava/lang/String;Ljava/lang/String;)V
++    .registers 5
 +
-+    .line 159
-+    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->getContext()Landroid/content/Context;
++    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->isAdded()Z
 +
-+    move-result-object v0
++    move-result v0
 +
-+    .line 160
 +    if-nez v0, :cond_7
 +
 +    return-void
 +
-+    .line 162
 +    :cond_7
-+    const-string v1, "zest_perf_ram_monitor"
++    const-string v0, "zest_perf_ram_monitor"
 +
-+    invoke-virtual {p0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
-+
-+    move-result-object v1
-+
-+    .line 163
-+    if-eqz v1, :cond_16
-+
-+    .line 164
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->buildRamSummary(Landroid/content/Context;)Ljava/lang/String;
-+
-+    move-result-object v2
-+
-+    invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
-+
-+    .line 167
-+    :cond_16
-+    const-string v1, "zest_perf_temp_monitor"
-+
-+    invoke-virtual {p0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
-+
-+    move-result-object v1
-+
-+    .line 168
-+    if-eqz v1, :cond_25
-+
-+    .line 169
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->buildTempSummary(Landroid/content/Context;)Ljava/lang/String;
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
 +
 +    move-result-object v0
 +
-+    invoke-virtual {v1, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
++    if-eqz v0, :cond_14
 +
-+    .line 171
-+    :cond_25
++    if-eqz p1, :cond_14
++
++    invoke-virtual {v0, p1}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
++
++    :cond_14
++    const-string v0, "zest_perf_temp_monitor"
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_21
++
++    if-eqz p2, :cond_21
++
++    invoke-virtual {v0, p2}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
++
++    :cond_21
++    return-void
++.end method
++
++.method private updateLiveMonitors()V
++    .registers 4
++
++    invoke-virtual {p0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->getContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    if-nez v0, :cond_7
++
++    return-void
++
++    :cond_7
++    invoke-virtual {v0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    if-nez v0, :cond_e
++
++    return-void
++
++    :cond_e
++    :try_start_e
++    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->mBgExecutor:Ljava/util/concurrent/ExecutorService;
++
++    new-instance v2, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8;
++
++    invoke-direct {v2, p0, v0}, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment$8;-><init>(Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;Landroid/content/Context;)V
++
++    invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
++    :try_end_18
++    .catch Ljava/lang/Throwable; {:try_start_e .. :try_end_18} :catch_18
++
++    :catch_18
 +    return-void
 +.end method
 +
@@ -28963,6 +29222,10 @@ new file mode 100644
 +    iget-object v1, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->mPollTask:Ljava/lang/Runnable;
 +
 +    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestPerformanceFragment;->mBgExecutor:Ljava/util/concurrent/ExecutorService;
++
++    invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;
 +
 +    .line 78
 +    invoke-super {p0}, Lcom/android/settings/dashboard/DashboardFragment;->onDestroy()V

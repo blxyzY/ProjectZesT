@@ -1,0 +1,42 @@
+diff --git a/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali b/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
+--- a/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
++++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
+@@ -6930,5 +6930,5 @@
+     .line 874
+     :try_start_f6
+-    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->fireClockUnderlyingStopOrPause()V
++    nop
+     :try_end_f9
+     .catchall {:try_start_f6 .. :try_end_f9} :catchall_fa
+@@ -9363,6 +9363,30 @@
+ .method public static shouldHideStatusBarIcon(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
+-    .registers 4
++    .registers 5
+ 
+     const/4 v0, 0x0
+ 
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z
++    move-result v1
++    if-eqz v1, :cond_media_done
++    const-string v1, "plugin_media_enabled"
++    invoke-static {v1}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isPluginEnabled(Ljava/lang/String;)Z
++    move-result v1
++    if-eqz v1, :cond_media_done
++    if-eqz p1, :cond_media_done
++    invoke-virtual {p1}, Landroid/service/notification/StatusBarNotification;->isOngoing()Z
++    move-result v1
++    if-eqz v1, :cond_media_done
++    invoke-virtual {p1}, Landroid/service/notification/StatusBarNotification;->getNotification()Landroid/app/Notification;
++    move-result-object v1
++    if-eqz v1, :cond_media_done
++    iget-object v1, v1, Landroid/app/Notification;->extras:Landroid/os/Bundle;
++    if-eqz v1, :cond_media_done
++    const-string v2, "android.mediaSession"
++    invoke-virtual {v1, v2}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
++    move-result v1
++    if-eqz v1, :cond_media_done
++    const/4 v0, 0x1
++    return v0
++    :cond_media_done
++
+     invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z
