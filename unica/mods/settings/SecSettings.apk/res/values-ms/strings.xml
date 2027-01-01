@@ -15,8 +15,6 @@
     <string name="unica_games_spoof_title">Unlock higher FPS in games</string>
     <string name="unica_galaxy_store_spoof_title">Spoof Apps as S26 Ultra</string>
     <string name="unica_gphotos_title">Unlimited storage on Google Photos</string>
-    <string name="unica_hma_summary">Prevent apps from detecting other installed apps.</string>
-    <string name="unica_hma_title">Hide installed apps</string>
     <string name="unica_hide_dev_title">Hide developer status</string>
     <string name="unica_keybox_clear_title">Delete keybox data</string>
     <string name="unica_keybox_load_title">Import keybox XML file</string>
@@ -56,7 +54,7 @@
     <string name="unica_ss_detection_title">Disable screen capture detection</string>
     <string name="unica_spoof_settings_title">Spoof settings</string>
     <string name="unica_ui_settings_title">UI settings</string>
-    <string name="unica_updates_title">ProjectZesT Update</string>
+    <string name="unica_updates_title">ZesT Update</string>
     <string name="unica_vulkan_summary">This is unstable and might cause issues!</string>
     <string name="unica_vulkan_title">Enable Vulkan renderer</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
@@ -420,7 +418,7 @@
     <string name="zest_di_lock_auth_summary">Auto-detect Fingerprint/Face ID or choose a fixed animation</string>
     <string name="zest_di_lock_fp_size_title">Fingerprint Icon Size</string>
     <string name="zest_di_lock_fp_size_summary">Adjust fingerprint animation icon size in dp</string>
-    <string name="zest_bootanim_title">Custom Boot Animation (.zip)</string>
+    <string name="zest_bootanim_title">Custom Boot Animation</string>
     <string name="zest_bootanim_summary">Import and switch any AOSP bootanimation.zip without root</string>
     <string name="zest_bootanim_status_title">Active Boot Animation</string>
     <string name="zest_bootanim_status_stock">Stock Samsung (QMG)</string>

@@ -256,31 +256,33 @@ if $SOURCE_COMMON_SUPPORT_HDR_EFFECT; then
         DECODE_APK "system" "$HDR_SETTINGS_APK" || return 1
         HDR_SETTINGS_APKTOOL="$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk"
 
-        for HDR_SETTINGS_CLASS in \
-            "com/samsung/android/settings/usefulfeature/videoenhancer/SecBrightenUpVideoPreferenceController.smali" \
-            "com/samsung/android/settings/usefulfeature/videoenhancer/VideoEnhancerPreferenceController.smali"; do
-            HDR_SETTINGS_SMALI="$(find "$HDR_SETTINGS_APKTOOL" -type f \
-                -path "*/$HDR_SETTINGS_CLASS" -printf '%P\n' -quit)"
+        if [ -d "$HDR_SETTINGS_APKTOOL" ]; then
+            for HDR_SETTINGS_CLASS in \
+                "com/samsung/android/settings/usefulfeature/videoenhancer/SecBrightenUpVideoPreferenceController.smali" \
+                "com/samsung/android/settings/usefulfeature/videoenhancer/VideoEnhancerPreferenceController.smali"; do
+                HDR_SETTINGS_SMALI="$(find "$HDR_SETTINGS_APKTOOL" -type f \
+                    -path "*/$HDR_SETTINGS_CLASS" -printf '%P\n' -quit)"
 
-            if [ ! "$HDR_SETTINGS_SMALI" ]; then
-                LOGE "Could not find $HDR_SETTINGS_CLASS in /system/$HDR_SETTINGS_APK"
-                return 1
-            fi
+                if [ ! "$HDR_SETTINGS_SMALI" ]; then
+                    LOGE "Could not find $HDR_SETTINGS_CLASS in /system/$HDR_SETTINGS_APK"
+                    return 1
+                fi
 
-            # Keep decoded-cache reuse idempotent: SMALI_PATCH intentionally
-            # reports no-op replacements as errors.
-            if awk '
-                /^\.method.*getAvailabilityStatus\(\)I/ { inside = 1 }
-                inside { print }
-                inside && /^\.end method/ { exit }
-            ' "$HDR_SETTINGS_APKTOOL/$HDR_SETTINGS_SMALI" | \
-                    grep -q -F "const/4 p0, 0x3"; then
-                LOG "- HDR controller is already disabled in $HDR_SETTINGS_SMALI"
-            else
-                SMALI_PATCH "system" "$HDR_SETTINGS_APK" "$HDR_SETTINGS_SMALI" \
-                    "return" "getAvailabilityStatus()I" "0x3" || return 1
-            fi
-        done
+                # Keep decoded-cache reuse idempotent: SMALI_PATCH intentionally
+                # reports no-op replacements as errors.
+                if awk '
+                    /^\.method.*getAvailabilityStatus\(\)I/ { inside = 1 }
+                    inside { print }
+                    inside && /^\.end method/ { exit }
+                ' "$HDR_SETTINGS_APKTOOL/$HDR_SETTINGS_SMALI" | \
+                        grep -q -F "const/4 p0, 0x3"; then
+                    LOG "- HDR controller is already disabled in $HDR_SETTINGS_SMALI"
+                else
+                    SMALI_PATCH "system" "$HDR_SETTINGS_APK" "$HDR_SETTINGS_SMALI" \
+                        "return" "getAvailabilityStatus()I" "0x3" || return 1
+                fi
+            done
+        fi
 
         unset HDR_SETTINGS_APK HDR_SETTINGS_APKTOOL HDR_SETTINGS_CLASS HDR_SETTINGS_SMALI
 
@@ -305,11 +307,14 @@ fi
 # SEC_PRODUCT_FEATURE_FINGERPRINT_CONFIG_SENSOR
 if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR" ]]; then
     DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-    FP_SETTINGS_UTILS="$(find "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" \
-        -path '*/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils.smali' \
-        -printf '%P\n' -quit)"
-    if [[ -z "$FP_SETTINGS_UTILS" ]]; then
-        ABORT "Failed to locate FingerprintSettingsUtils.smali in SecSettings.apk"
+    FP_SETTINGS_UTILS=""
+    if [ -d "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" ]; then
+        FP_SETTINGS_UTILS="$(find "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" \
+            -path '*/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils.smali' \
+            -printf '%P\n' -quit)"
+        if [[ -z "$FP_SETTINGS_UTILS" ]]; then
+            ABORT "Failed to locate FingerprintSettingsUtils.smali in SecSettings.apk"
+        fi
     fi
     SMALI_PATCH "system" "system/framework/framework.jar" \
         "smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager.smali" "replace" \
@@ -325,10 +330,12 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
         "smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager\$Characteristics.smali" "replaceall" \
         "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
         "$TARGET_FINGERPRINT_CONFIG_SENSOR"
-    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-        "$FP_SETTINGS_UTILS" "replaceall" \
-        "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
-        "$TARGET_FINGERPRINT_CONFIG_SENSOR"
+    if [[ -n "$FP_SETTINGS_UTILS" ]]; then
+        SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "$FP_SETTINGS_UTILS" "replaceall" \
+            "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
+            "$TARGET_FINGERPRINT_CONFIG_SENSOR"
+    fi
 
     if [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$SOURCE_FINGERPRINT_CONFIG_SENSOR")" != "$(GET_FINGERPRINT_SENSOR_TYPE "$TARGET_FINGERPRINT_CONFIG_SENSOR")" ]]; then
         if [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$SOURCE_FINGERPRINT_CONFIG_SENSOR")" == "ultrasonic" ]] && \
@@ -534,25 +541,27 @@ EOF
                         "sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z"
                 fi
 
-                SYSUI_DEVICE_TYPE="$(find "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk" \
-                    -path '*/com/android/systemui/util/DeviceType.smali' \
-                    -printf '%P\n' -quit)"
-                if [[ -z "$SYSUI_DEVICE_TYPE" ]]; then
-                    ABORT "Failed to locate DeviceType.smali in SystemUI.apk"
+                if [ -d "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk" ]; then
+                    SYSUI_DEVICE_TYPE="$(find "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk" \
+                        -path '*/com/android/systemui/util/DeviceType.smali' \
+                        -printf '%P\n' -quit)"
+                    if [[ -z "$SYSUI_DEVICE_TYPE" ]]; then
+                        ABORT "Failed to locate DeviceType.smali in SystemUI.apk"
+                    fi
+                    SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                        "$SYSUI_DEVICE_TYPE" "return" \
+                        "isInDisplayFingerprintSupported()Z" \
+                        "false"
+                    SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                        "$SYSUI_DEVICE_TYPE" "return" \
+                        "isSideFingerprintSupported()Z" \
+                        "true"
+                    SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+                        "$SYSUI_DEVICE_TYPE" "return" \
+                        "isSideFingerprintExclusiveSupported()Z" \
+                        "true"
+                    unset SYSUI_DEVICE_TYPE
                 fi
-                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-                    "$SYSUI_DEVICE_TYPE" "return" \
-                    "isInDisplayFingerprintSupported()Z" \
-                    "false"
-                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-                    "$SYSUI_DEVICE_TYPE" "return" \
-                    "isSideFingerprintSupported()Z" \
-                    "true"
-                SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-                    "$SYSUI_DEVICE_TYPE" "return" \
-                    "isSideFingerprintExclusiveSupported()Z" \
-                    "true"
-                unset SYSUI_DEVICE_TYPE
 
                 if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" == *"navi=1"* ]] && \
                         grep -q "FP_FEATURE_GESTURE_MODE" "$APKTOOL_DIR/system/framework/services.jar/smali/com/android/server/biometrics/SemBiometricFeature.smali"; then

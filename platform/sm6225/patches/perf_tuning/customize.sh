@@ -10,18 +10,7 @@ SET_PROP "system" "pm.dexopt.post-boot" "verify"
 SET_PROP "system" "debug.hwui.renderer" "skiagl"
 SET_PROP "system" "persist.sys.unica.nativeblur" "false"
 
-# System responsiveness, USAP fast app launch, SkiaGL & LMKD PSI tuning (4-6GB RAM / Adreno 610)
-SET_PROP "system" "persist.sys.usap_pool_enabled" "true"
-SET_PROP "system" "ro.config.max_starting_bg" "4"
-SET_PROP "system" "debug.hwui.renderer" "skiagl"
-SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "70"
-SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "400"
-SET_PROP "system" "ro.lmk.swap_free_low_percentage" "20"
-SET_PROP "system" "ro.lmk.kill_timeout_ms" "50"
-SET_PROP "system" "ro.lmk.debug" "false"
-SET_PROP "system" "persist.sys.lmk.reportkills" "false"
-
-# Parallel ART dex2oat compilation across all 8 cores for faster post-flash/OTA boot
+# Parallel ART dex2oat compilation across CPU cores for faster post-flash/OTA boot
 SET_PROP "system" "dalvik.vm.boot-dex2oat-threads" "8"
 SET_PROP "system" "dalvik.vm.image-dex2oat-threads" "8"
 SET_PROP "system" "dalvik.vm.dex2oat-threads" "6"
@@ -31,38 +20,31 @@ SET_PROP "system" "dalvik.vm.dex2oat-threads" "6"
 SET_PROP "system" "persist.traced.enable" "0"
 SET_PROP "product" "traced.relay_producer_port" --delete
 
-# HWUI SkiaGL cache sizing for 1080x2408 FHD+ / Adreno 610 (balanced for 4-6GB RAM)
-SET_PROP "system" "ro.hwui.texture_cache_size" "72"
-SET_PROP "system" "ro.hwui.layer_cache_size" "48"
-SET_PROP "system" "ro.hwui.r_buffer_cache_size" "8"
-SET_PROP "system" "ro.hwui.path_cache_size" "24"
-SET_PROP "system" "ro.hwui.gradient_cache_size" "2"
-SET_PROP "system" "ro.hwui.drop_shadow_cache_size" "6"
-SET_PROP "system" "ro.hwui.text_small_cache_width" "2048"
-SET_PROP "system" "ro.hwui.text_small_cache_height" "1024"
-SET_PROP "system" "ro.hwui.text_large_cache_width" "2048"
-SET_PROP "system" "ro.hwui.text_large_cache_height" "2048"
-
-# SurfaceFlinger smooth 90Hz frame pacing & artifact-free portrait/landscape rotation (Adreno 610)
-# Avoid unsignaled latching which causes half-rendered side lines during orientation transitions
+# Avoid unsignaled latching which causes half-rendered side lines during orientation transitions (Adreno 610)
 SET_PROP "system" "debug.sf.latch_unsignaled" "0"
-SET_PROP "system" "debug.sf.auto_latch_unsignaled" "false"
-SET_PROP "system" "debug.sf.enable_gl_backpressure" "1"
-SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
-SET_PROP "system" "ro.surface_flinger.use_content_detection_for_refresh_rate" "false"
-SET_PROP "system" "ro.surface_flinger.enable_frame_rate_override" "true"
 
-# Touch responsiveness tuning (lower latency input dispatch)
-SET_PROP "system" "persist.vendor.qti.inputopts.enable" "true"
-SET_PROP "system" "ro.input.resampling" "0"
-SET_PROP "system" "touch.pressure.scale" "0.001"
+# Sane LTE/default TCP buffer sizes so ConnectivityService doesn't create 4-8MB cellular bufferbloat stalls in games
+SET_PROP "system" "net.tcp.buffersize.default" "131072,262144,1048576,131072,262144,1048576"
+SET_PROP "system" "net.tcp.buffersize.lte" "262144,524288,2097152,131072,262144,1048576"
 
-# Install boot-completed kernel VM / I/O / schedutil init rc
+# Clean obsolete / noisy stock vendor build.prop entries (legacy HWUI/SF phase offsets & QMI debug spam)
+SET_PROP "vendor" "debug.sf.hw" --delete
+SET_PROP "vendor" "debug.egl.hw" --delete
+SET_PROP "vendor" "debug.mdpcomp.logs" --delete
+SET_PROP "vendor" "persist.vendor.sensors.debug.ssc_qmi_debug" --delete
+SET_PROP "vendor" "debug.sf.early_phase_offset_ns" --delete
+SET_PROP "vendor" "debug.sf.early_app_phase_offset_ns" --delete
+SET_PROP "vendor" "debug.sf.early_gl_phase_offset_ns" --delete
+SET_PROP "vendor" "debug.sf.early_gl_app_phase_offset_ns" --delete
+SET_PROP "vendor" "debug.sf.high_fps_early_phase_offset_ns" --delete
+SET_PROP "vendor" "debug.sf.high_fps_early_gl_phase_offset_ns" --delete
+SET_PROP "vendor" "debug.sf.high_fps_late_app_phase_offset_ns" --delete
+SET_PROP "vendor" "debug.sf.high_fps_late_sf_phase_offset_ns" --delete
+
+# Install boot-completed kernel VM / I/O / schedutil / low-latency TCP init rc
 cp -f "$MODPATH/init.sm6225.perf.rc" "$WORK_DIR/system/system/etc/init/init.sm6225.perf.rc"
 SET_METADATA "system" "system/etc/init/init.sm6225.perf.rc" 0 0 644 "u:object_r:system_file:s0"
 
-# The source enables ART's userfaultfd GC; has no userfaultfd support, odrefresh logs
-# "Userfaultfd GC check failed ... kernel_supports_uffd: false" on every run and falls back to the CC collector.
-# Match the target (A23 stock has it off) so the runtime and odrefresh agree from the start.
+# The source enables ART's userfaultfd GC; kernel 4.19 has no userfaultfd support, so odrefresh logs
+# "Userfaultfd GC check failed ... kernel_supports_uffd: false" on every run and falls back to CC collector.
 SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
-

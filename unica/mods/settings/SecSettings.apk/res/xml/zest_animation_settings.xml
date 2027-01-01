@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="Animation" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_unica"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecPreferenceCategory android:title="Animation">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zlauncher_enabled_title" android:key="zlauncher_enabled" android:summary="@string/zlauncher_enabled_summary" android:defaultValue="true" />
+        <SecPreference android:persistent="false" android:title="@string/zlauncher_anim_style_title" android:key="zlauncher_anim_style" android:summary="@string/zlauncher_anim_style_summary" />
+        <SecPreference android:persistent="false" android:title="@string/zlauncher_speed_title" android:key="zlauncher_speed" android:summary="@string/zlauncher_speed_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zlauncher_unlock_anim_title" android:key="zlauncher_unlock_anim" android:summary="@string/zlauncher_unlock_anim_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zlauncher_stacked_recents_title" android:key="zlauncher_stacked_recents" android:summary="@string/zlauncher_stacked_recents_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zlauncher_no_home_blur_title" android:key="zlauncher_no_home_blur" android:summary="@string/zlauncher_no_home_blur_summary" android:defaultValue="false" />
+    </SecPreferenceCategory>
+</PreferenceScreen>

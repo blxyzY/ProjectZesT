@@ -3,11 +3,8 @@
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
     <com.android.settingslib.widget.LayoutPreference android:layout="@layout/zest_exclusive_hero" android:selectable="false" android:key="zest_exclusive_logo" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecPreference android:icon="@drawable/ic_zest_theme" android:title="@string/zest_theme_title" android:key="zest_exclusive_theme_pref" android:summary="@string/zest_theme_summary" android:fragment="io.mesalabs.unica.settings.exclusive.ZestThemeEditorFragment" />
     <SecPreference android:icon="@drawable/ic_zest_ios_mods" android:title="@string/zest_ios_mods_category_title" android:key="zest_ios_mods_hub" android:summary="@string/zest_set_111" android:fragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" />
     <SecPreference android:icon="@drawable/ic_zest_system_mods" android:title="@string/zest_exclusive_features_category_title" android:key="zest_system_mods_hub" android:summary="@string/zest_set_113" android:fragment="io.mesalabs.unica.settings.exclusive.ZestSystemModsFragment" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <Preference android:title="@string/unica_rom_version_title" android:key="zest_rom_version" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.ROMVersionPreferenceController" />
-    <Preference android:title="@string/unica_device_name_title" android:key="zest_device_name" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.DeviceNamePreferenceController" />
     <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_unica_settings_about" android:title="@string/zest_about_title" android:key="zest_about_settings" android:summary="@string/zest_about_summary" android:fragment="io.mesalabs.unica.settings.about.AboutZesTFragment" settings:controller="io.mesalabs.unica.settings.about.AboutZesTPreferenceController" />
 </PreferenceScreen>

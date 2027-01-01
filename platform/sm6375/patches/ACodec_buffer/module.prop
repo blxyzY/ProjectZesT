@@ -1,4 +1,0 @@
-id=libstagefright ACodec buffer overflow
-name=ACodec buffer
-author=ssch71
-description=Stop screen recorder crashing on the OMX AVC encoder (FORTIFY fread abort in ACodec::reconfigEncoder4OtherApps)

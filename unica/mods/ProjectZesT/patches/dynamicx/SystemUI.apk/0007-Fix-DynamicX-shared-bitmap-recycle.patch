@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Copy shared BitmapDrawable bitmaps in DynamicX Lo/bh1.l0 to prevent shared notification icon recycling
+
+---
+diff --git a/smali_classes10/o/bh1.smali b/smali_classes10/o/bh1.smali
+--- a/smali_classes10/o/bh1.smali	2026-12-31 09:45:24.826751934 +0700
++++ b/smali_classes10/o/bh1.smali	2026-12-31 09:45:24.826751934 +0700
+@@ -767,12 +767,19 @@
+     .line 32
+     invoke-static {v1, p1, p0}, Lo/bh1;->lo(Landroid/graphics/Bitmap;IF)Landroid/graphics/Bitmap;
+ 
+-    .line 33
+-    .line 34
+-    .line 35
+     move-result-object p0
+ 
+-    .line 36
++    if-ne p0, v1, :cond_bh1_owned
++
++    invoke-static {v1}, Lo/bh1;->II(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
++
++    move-result-object p0
++
++    if-ne p0, v1, :cond_bh1_owned
++
++    const/4 p0, 0x0
++
++    :cond_bh1_owned
+     return-object p0
+ 
+     .line 37

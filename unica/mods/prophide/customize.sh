@@ -1,39 +1,28 @@
-# [
-PUB_KEY_ADDR_EXTRACT() {
-    local FILE="$1"
-
-    local HEADER="256" AUTH_SZ="12" PK_OFF="64" PK_SIZE="72"
-
-    # read 8-byte big-endian integer at offset
-    READ_BE64() {
-        local OFF="$1"
-        local HEX
-        HEX="$(dd if="$FILE" bs=1 skip="$OFF" count=8 2> /dev/null | xxd -p -c 8)"
-        printf "%d" "0x$HEX"
-    }
-
-    local SKP CNT
-    SKP="$((HEADER + $(READ_BE64 $AUTH_SZ) + $(READ_BE64 $PK_OFF)))"
-    CNT="$(READ_BE64 $PK_SIZE)"
-
-    echo "$SKP $CNT"
-}
-# ]
-
 VBIMG="$FW_DIR/$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")/avb/vbmeta.img"
 if [ ! -f "$VBIMG" ]; then
-    ABORT "File not found: ${VBIMG//$SRC_DIR\//}"
+    echo "- vbmeta.img not found: ${VBIMG//$SRC_DIR\//}; skipping AVB property spoofing."
+    sed -i '/^rezetprop -n ro\.boot\.vbmeta\./d' \
+        "$WORK_DIR/system/system/bin/prophide.sh"
+else
+    if ! VBMETA_INFO="$(python3 "$MODPATH/read_vbmeta_info.py" "$VBIMG")"; then
+        ABORT "Unable to parse vbmeta image: ${VBIMG//$SRC_DIR\//}"
+        return 1
+    fi
+    read -r AVBSIZE PK_OFFSET PK_SIZE <<< "$VBMETA_INFO"
+    if ! [[ "$AVBSIZE" =~ ^[0-9]+$ && "$PK_OFFSET" =~ ^[0-9]+$ && "$PK_SIZE" =~ ^[0-9]+$ ]]; then
+        ABORT "Invalid vbmeta header values: $VBMETA_INFO"
+        return 1
+    fi
+
+    VBDIGEST="$(dd if="$VBIMG" bs=1 count="$AVBSIZE" 2> /dev/null | openssl dgst -sha256 | awk '{print $NF}')"
+    PKDIGEST="$(dd if="$VBIMG" bs=1 skip="$PK_OFFSET" count="$PK_SIZE" 2> /dev/null | openssl dgst -sha256 | awk '{print $NF}')"
+
+    sed -i \
+        -e "s|VB_SIZE|$AVBSIZE|g" \
+        -e "s|VB_DIGEST|$VBDIGEST|g" \
+        -e "s|PK_DIGEST|$PKDIGEST|g" \
+        "$WORK_DIR/system/system/bin/prophide.sh"
 fi
-
-AVBINFO="$(avbtool info_image --image "$VBIMG")"
-AVBSIZE="$(awk '/Block:/ {sum+=$3} END {print sum}' <<< "$AVBINFO")"
-read -r PK_OFFSET PK_SIZE < <(PUB_KEY_ADDR_EXTRACT "$VBIMG")
-
-sed -i \
-    -e "s|VB_SIZE|$AVBSIZE|g" \
-    -e "s|PK_OFFSET|$PK_OFFSET|g" \
-    -e "s|PK_SIZE|$PK_SIZE|g" \
-    "$WORK_DIR/system/system/bin/prophide.sh"
 
 SEPOLICY="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
 
@@ -65,8 +54,6 @@ cat <<'EOF' >> "$SEPOLICY"
 (allow prophide init (process (transition)))
 (allow prophide init (process (noatsecure rlimitinh siginh)))
 ; block access
-(allow prophide block_device (dir (search read open getattr)))
-(allow prophide block_device (lnk_file (read getattr)))
 (allow prophide block_device (blk_file (read open getattr ioctl)))
 (allow prophide emmcblk_device (blk_file (read open getattr ioctl)))
 ; allow calling init_exec by escalating when needed
@@ -79,10 +66,11 @@ cat <<'EOF' >> "$SEPOLICY"
 (allow prophide prophide_exec (file (entrypoint read open execute getattr map)))
 EOF
 
+
 # Explicitly register SELinux file_contexts and metadata so prophide.sh & rezetprop
 # never fall back to u:object_r:system_file:s0 (which prevents init from starting prophide).
-SET_METADATA "system" "system/bin/prophide.sh" 0 0 755 "u:object_r:prophide_exec:s0"
-SET_METADATA "system" "system/bin/rezetprop" 0 0 755 "u:object_r:init_exec:s0"
+SET_METADATA "system" "system/bin/prophide.sh" 0 2000 755 "u:object_r:prophide_exec:s0"
+SET_METADATA "system" "system/bin/rezetprop" 0 2000 755 "u:object_r:init_exec:s0"
 SET_METADATA "system" "system/etc/init/prophide.rc" 0 0 644 "u:object_r:system_file:s0"
 PLAT_FC="$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
 if [ -f "$PLAT_FC" ]; then
@@ -93,5 +81,4 @@ if [ -f "$PLAT_FC" ]; then
 fi
 unset PLAT_FC
 
-unset VBIMG AVBINFO AVBSIZE PK_OFFSET PK_SIZE SEPOLICY
-unset -f PUB_KEY_ADDR_EXTRACT
+unset VBIMG VBMETA_INFO AVBSIZE PK_OFFSET PK_SIZE VBDIGEST PKDIGEST SEPOLICY

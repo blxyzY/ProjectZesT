@@ -123,7 +123,7 @@ diff --git a/smali_classes3/v5/t.smali b/smali_classes3/v5/t.smali
 index c388251..a8f424a 100644
 --- a/smali_classes3/v5/t.smali
 +++ b/smali_classes3/v5/t.smali
-@@ -33,6 +33,16 @@
+@@ -33,6 +33,20 @@
  
      invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
  
@@ -133,6 +133,10 @@ index c388251..a8f424a 100644
 +
 +    if-eqz v0, :cond_zlauncher_orig
 +
++    iget-object v0, p0, Lv5/t;->a:Lv5/u;
++
++    invoke-static {v0}, Lcom/zest/zlauncher/ZLauncherNative;->onUnlockStarted(Ljava/lang/Object;)V
++
 +    return-void
 +
 +    :cond_zlauncher_orig
@@ -140,6 +144,18 @@ index c388251..a8f424a 100644
      new-instance v0, Ljava/lang/StringBuilder;
  
      const-string v1, "playSpringAnimation "
+diff --git a/smali_classes3/v5/p.smali b/smali_classes3/v5/p.smali
+--- a/smali_classes3/v5/p.smali
++++ b/smali_classes3/v5/p.smali
+@@ -121,6 +121,8 @@
+ 
+     invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+ 
++    invoke-static {p0}, Lcom/zest/zlauncher/ZLauncherNative;->clearUnlockFlag(Ljava/lang/Object;)V
++
+     invoke-virtual {p0}, Lv5/u;->V()Lcom/honeyspace/common/interfaces/performance/AppTransitionAnimationAwait;
+ 
+     move-result-object p0
 diff --git a/smali_classes5/com/sec/android/app/launcher/LauncherApplication.smali b/smali_classes5/com/sec/android/app/launcher/LauncherApplication.smali
 index a7064e4..5ef77a0 100644
 --- a/smali_classes5/com/sec/android/app/launcher/LauncherApplication.smali
@@ -322,3 +338,102 @@ diff --git a/smali_classes3/com/honeyspace/transition/data/close/HighEndClosePar
 +
      return-object p0
  .end method
+diff --git a/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl.smali b/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl.smali
+index 5d31e96..617c725 100644
+--- a/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl.smali
++++ b/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl.smali
+@@ -1084,6 +1084,8 @@
+ .method private final apply(F)V
+     .locals 5
+ 
++    invoke-static {p0, p1}, Lcom/zest/zlauncher/ZLauncherCurvedAnim;->onFrameStart(Ljava/lang/Object;F)V
++
+     invoke-virtual {p0}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->getContainerView()Lcom/honeyspace/transition/anim/floating/view/ContainerView;
+ 
+     move-result-object v0
+@@ -1183,7 +1185,9 @@
+     :cond_6
+     invoke-virtual {p0}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->applyContainer()V
+ 
+     invoke-direct {p0}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->applyForeground()V
+ 
+     invoke-direct {p0}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->applyBackground()V
++
++    invoke-static {p0}, Lcom/zest/zlauncher/ZLauncherCurvedAnim;->onFramePostApply(Ljava/lang/Object;)V
+ 
+@@ -4188,6 +4192,8 @@
+ 
+     invoke-direct/range {v0 .. v10}, Lcom/honeyspace/transition/anim/floating/utils/UpdateInfo;-><init>(Lcom/honeyspace/transition/utils/SurfaceTransaction;Landroid/graphics/PointF;Landroid/graphics/Rect;FFFFZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+ 
++    invoke-static {v0}, Lcom/zest/zlauncher/ZLauncherCurvedAnim;->markTargetUpdateInfo(Ljava/lang/Object;)V
++
+     return-object v0
+ .end method
+ 
+@@ -4451,7 +4457,9 @@
+ .method private final reset()V
+     .locals 10
+ 
++    invoke-static {p0}, Lcom/zest/zlauncher/ZLauncherCurvedAnim;->onReset(Ljava/lang/Object;)V
++
+     invoke-virtual {p0}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->getId()Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes3/com/honeyspace/transition/anim/FlingSpringAnim.smali b/smali_classes3/com/honeyspace/transition/anim/FlingSpringAnim.smali
+index 0000000..1111111 100644
+--- a/smali_classes3/com/honeyspace/transition/anim/FlingSpringAnim.smali
++++ b/smali_classes3/com/honeyspace/transition/anim/FlingSpringAnim.smali
+@@ -317,6 +317,8 @@
+ .method public final start()V
+     .locals 1
+ 
++    invoke-static {p0}, Lcom/zest/zlauncher/ZLauncherCurvedAnim;->beforeFlingSpringStart(Ljava/lang/Object;)V
++
+     iget-object v0, p0, Lcom/honeyspace/transition/anim/FlingSpringAnim;->flingAnim:Landroidx/dynamicanimation/animation/FlingAnimation;
+ 
+     invoke-virtual {v0}, Landroidx/dynamicanimation/animation/DynamicAnimation;->start()V
+diff --git a/smali_classes3/com/honeyspace/transition/anim/floating/utils/UpdateInfo.smali b/smali_classes3/com/honeyspace/transition/anim/floating/utils/UpdateInfo.smali
+index 0000000..1111111 100644
+--- a/smali_classes3/com/honeyspace/transition/anim/floating/utils/UpdateInfo.smali
++++ b/smali_classes3/com/honeyspace/transition/anim/floating/utils/UpdateInfo.smali
+@@ -345,8 +345,10 @@
+ .method public final asMatrix()Landroid/graphics/Matrix;
+-    .locals 2
++    .locals 3
+ 
+     new-instance v0, Landroid/graphics/Matrix;
+ 
+     invoke-direct {v0}, Landroid/graphics/Matrix;-><init>()V
+ 
++    move-object v2, p0
++
+     iget v1, p0, Lcom/honeyspace/transition/anim/floating/utils/UpdateInfo;->scale:F
+@@ -361,5 +363,7 @@
+ 
+     invoke-virtual {v0, v1, p0}, Landroid/graphics/Matrix;->postTranslate(FF)Z
+ 
++    invoke-static {v2, v0}, Lcom/zest/zlauncher/ZLauncherCurvedAnim;->afterAsMatrix(Ljava/lang/Object;Landroid/graphics/Matrix;)V
++
+     return-object v0
+ .end method
+diff --git a/smali_classes3/com/honeyspace/transition/anim/floating/utils/RemoteTargetUpdaterKt.smali b/smali_classes3/com/honeyspace/transition/anim/floating/utils/RemoteTargetUpdaterKt.smali
+index 67b7351..a35d8f8 100644
+--- a/smali_classes3/com/honeyspace/transition/anim/floating/utils/RemoteTargetUpdaterKt.smali
++++ b/smali_classes3/com/honeyspace/transition/anim/floating/utils/RemoteTargetUpdaterKt.smali
+@@ -82,5 +82,7 @@
+ 
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+ 
++    invoke-static {p0, p1}, Lcom/zest/zlauncher/ZLauncherCurvedAnim;->beforeSetUpdate(Ljava/lang/Object;Ljava/lang/Object;)V
++
+     new-instance v0, Lcom/honeyspace/transition/anim/floating/utils/RemoteTargetUpdater;
+ 
+@@ -169,5 +171,7 @@
+ 
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+ 
++    invoke-static {p0, p1}, Lcom/zest/zlauncher/ZLauncherCurvedAnim;->beforeSetUpdate(Ljava/lang/Object;Ljava/lang/Object;)V
++
+     new-instance v0, Lcom/honeyspace/transition/anim/floating/utils/RemoteTargetUpdater;
+ 

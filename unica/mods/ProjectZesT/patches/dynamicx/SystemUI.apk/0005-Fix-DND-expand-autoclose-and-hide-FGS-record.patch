@@ -1,12 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ProjectZesT <zest@local>
-Subject: [PATCH] Suppress notification island in DND, auto-shrink/close expanded island, and hide screen record StatusBar/FGS indicators
+Subject: [PATCH] Suppress notification island in DND, auto-shrink/close expanded island, and hide screen record StatusBar indicators
 
+---
 diff --git a/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali b/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
-index e17acc2..058e09c 100644
+index af2cbd9..7aaaee4 100644
 --- a/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
 +++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/NativeDynamicXBridge.smali
-@@ -9389,6 +9389,17 @@
+@@ -9385,7 +9385,18 @@
+     const/4 v0, 0x1
      return v0
      :cond_media_done
  
@@ -24,7 +26,7 @@ index e17acc2..058e09c 100644
      invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z
  
      move-result v1
-@@ -9489,6 +9500,17 @@
+@@ -9465,6 +9476,17 @@
  
      if-eqz p0, :cond_68
  
@@ -42,19 +44,25 @@ index e17acc2..058e09c 100644
      invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldSuppressNowBarRecord()Z
  
      move-result v1
-@@ -11263,7 +11285,11 @@
+@@ -11192,7 +11214,18 @@
+     if-nez p0, :cond_chk
  
-     if-nez v0, :cond_hide
+     goto :cond_ret
  
--    return v1
+     :cond_chk
 +    invoke-static {p0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->shouldHideStatusBarChipView(Landroid/view/View;)Z
 +
 +    move-result v0
 +
++    if-eqz v0, :cond_zest_chip_fallback
++
++    const/4 v0, 0x1
++
 +    return v0
- 
-     :cond_hide
-     const/16 v0, 0x8
++
++    :cond_zest_chip_fallback
+     :try_start_0
+     invoke-virtual {p0}, Landroid/view/View;->getId()I
 diff --git a/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1.smali b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper$1.smali
 new file mode 100644
 index 0000000..2e2265a
@@ -417,7 +425,7 @@ new file mode 100644
 index 0000000..f1a6103
 --- /dev/null
 +++ b/smali_classes10/io/dynamicmotion/zoryx/xposed/ZesTIslandHelper.smali
-@@ -0,0 +1,2068 @@
+@@ -0,0 +1,2120 @@
 +.class public final Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;
 +.super Ljava/lang/Object;
 +.source "ZesTIslandHelper.java"
@@ -684,9 +692,7 @@ index 0000000..f1a6103
 +
 +    if-eqz v0, :cond_10
 +
-+    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fCollapseLong:Ljava/lang/reflect/Field;
-+
-+    const/4 v1, 0x1
++    const/4 v1, 0x0
 +
 +    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
 +
@@ -696,9 +702,7 @@ index 0000000..f1a6103
 +
 +    if-eqz v0, :cond_1a
 +
-+    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fDockAutoExp:Ljava/lang/reflect/Field;
-+
-+    const/4 v1, 0x0
++    const/4 v1, 0x1
 +
 +    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
 +
@@ -1572,10 +1576,19 @@ index 0000000..f1a6103
 +.method public static isOngoingScreenRecordModel(Ljava/lang/Object;)Z
 +    .registers 3
 +
-+    .line 22
-+    instance-of v0, p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;
++    invoke-static {}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->isMasterEnabled()Z
++
++    move-result v0
 +
 +    const/4 v1, 0x0
++
++    if-nez v0, :cond_zest_sr_en
++
++    return v1
++
++    :cond_zest_sr_en
++    .line 22
++    instance-of v0, p0, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;
 +
 +    if-nez v0, :cond_6
 +
@@ -1887,11 +1900,11 @@ index 0000000..f1a6103
 +
 +    if-eqz v0, :cond_1c
 +
-+    sget-object v0, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->fCollapseLong:Ljava/lang/reflect/Field;
++    nop
 +
-+    const/4 v1, 0x1
++    nop
 +
-+    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
++    nop
 +    :try_end_1a
 +    .catchall {:try_start_6 .. :try_end_1a} :catchall_1b
 +
@@ -1906,7 +1919,7 @@ index 0000000..f1a6103
 +    nop
 +
 +    .line 341
-+    const-wide/16 v0, 0xc80
++    const-wide/16 v0, 0x1770
 +
 +    invoke-static {p0, v0, v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->scheduleNotifExpandIdleClose(Ljava/lang/Object;J)V
 +
@@ -2413,6 +2426,22 @@ index 0000000..f1a6103
 +
 +    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 +
++    move-result v2
++
++    if-nez v2, :cond_3c
++
++    const-string v2, "ongoing_activity_chip"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_3c
++
++    const-string v2, "status_bar_chip"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
 +    move-result v1
 +
 +    if-eqz v1, :cond_48
@@ -2443,6 +2472,37 @@ index 0000000..f1a6103
 +    nop
 +
 +    .line 196
++    return v0
++.end method
++
++.method public static shouldSkipIconLayout(Landroid/view/View;)Z
++    .registers 4
++
++    const/4 v0, 0x0
++
++    instance-of v1, p0, Lcom/android/systemui/statusbar/StatusBarIconView;
++
++    if-nez v1, :cond_6
++
++    return v0
++
++    :cond_6
++    :try_start_6
++    check-cast p0, Lcom/android/systemui/statusbar/StatusBarIconView;
++
++    iget-object v1, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;
++
++    iget-object v2, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mNotification:Landroid/service/notification/StatusBarNotification;
++
++    invoke-static {v1, v2}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarIcon(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
++
++    move-result v0
++    :try_end_10
++    .catchall {:try_start_6 .. :try_end_10} :catchall_11
++
++    return v0
++
++    :catchall_11
 +    return v0
 +.end method
 +
@@ -2668,161 +2728,48 @@ index 88c2b91..87e8ea9 100644
      .line 1
      iget-boolean v0, p0, Lo/xh1;->o1:Z
  
-diff --git a/smali_classes3/com/android/systemui/qs/FgsManagerControllerImpl$UserPackage.smali b/smali_classes3/com/android/systemui/qs/FgsManagerControllerImpl$UserPackage.smali
-index 9cefb60..f3a573c 100644
---- a/smali_classes3/com/android/systemui/qs/FgsManagerControllerImpl$UserPackage.smali
-+++ b/smali_classes3/com/android/systemui/qs/FgsManagerControllerImpl$UserPackage.smali
-@@ -62,6 +62,21 @@
- 
-     iput-object p1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControl:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
- 
-+    invoke-static {p3}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
-+
-+    move-result p1
-+
-+    if-eqz p1, :cond_zest_fgs_init
-+
-+    sget-object p1, Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;->HIDE_ENTRY:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
-+
-+    iput-object p1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControl:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
-+
-+    const/4 p1, 0x1
-+
-+    iput-boolean p1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControlInitialized:Z
-+
-+    :cond_zest_fgs_init
-     return-void
- .end method
- 
-@@ -186,6 +201,19 @@
- .method public final getUiControl()Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
-     .locals 1
- 
-+    iget-object v0, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->packageName:Ljava/lang/String;
-+
-+    invoke-static {v0}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_zest_fgs_get
-+
-+    sget-object p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;->HIDE_ENTRY:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
-+
-+    return-object p0
-+
-+    :cond_zest_fgs_get
-     iget-boolean v0, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControlInitialized:Z
- 
-     if-nez v0, :cond_7
-@@ -361,6 +389,19 @@
-     iput-object v1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControl:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
- 
-     :cond_7f
-+    iget-object v1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->packageName:Ljava/lang/String;
-+
-+    invoke-static {v1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isScreenRecordPkg(Ljava/lang/String;)Z
-+
-+    move-result v1
-+
-+    if-eqz v1, :cond_zest_fgs_upd
-+
-+    sget-object v1, Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;->HIDE_ENTRY:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
-+
-+    iput-object v1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControl:Lcom/android/systemui/qs/FgsManagerControllerImpl$UIControl;
-+
-+    :cond_zest_fgs_upd
-     const/4 v1, 0x1
- 
-     iput-boolean v1, p0, Lcom/android/systemui/qs/FgsManagerControllerImpl$UserPackage;->uiControlInitialized:Z
-diff --git a/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali b/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
---- a/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
-+++ b/smali_classes3/com/android/systemui/statusbar/StatusBarIconView.smali
-@@ -1210,6 +1210,25 @@
-     invoke-virtual {p0, p1, p2}, Landroid/widget/ImageView;->setMeasuredDimension(II)V
- 
-     :cond_1c
-     :goto_1c
-+    iget-object p1, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;
-+
-+    iget-object p2, p0, Lcom/android/systemui/statusbar/StatusBarIconView;->mNotification:Landroid/service/notification/StatusBarNotification;
-+
-+    invoke-static {p1, p2}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarIcon(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
-+
-+    move-result p1
-+
-+    if-eqz p1, :cond_zest_sbv_meas_ok
-+
-+    const/4 p1, 0x0
-+
-+    invoke-virtual {p0, p1, p1}, Landroid/widget/ImageView;->setMeasuredDimension(II)V
-+
-+    const/16 p1, 0x8
-+
-+    invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setVisibility(I)V
-+
-+    :cond_zest_sbv_meas_ok
-     return-void
- .end method
 diff --git a/smali_classes3/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor$filteredNotifSet$1$1$2.smali b/smali_classes3/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor$filteredNotifSet$1$1$2.smali
 --- a/smali_classes3/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor$filteredNotifSet$1$1$2.smali
 +++ b/smali_classes3/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor$filteredNotifSet$1$1$2.smali
-@@ -280,6 +280,15 @@
-     goto :goto_b7
+@@ -255,6 +255,16 @@
+     goto :goto_2
  
-     :cond_b6
+     :cond_c
 +    invoke-static {p1}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->isOngoingScreenRecordModel(Ljava/lang/Object;)Z
 +
 +    move-result p0
 +
 +    if-eqz p0, :cond_zest_not_sr_model
 +
-+    goto :goto_b7
++    goto :goto_2
 +
 +    :cond_zest_not_sr_model
-     move v0, v1
++
+     iget-boolean p0, p1, Lcom/android/systemui/statusbar/notification/shared/ActiveNotificationModel;->isOngoingActivity:Z
  
-     :cond_b7
+     if-eqz p0, :cond_d
 diff --git a/smali_classes3/com/android/systemui/statusbar/phone/NotificationIconContainer.smali b/smali_classes3/com/android/systemui/statusbar/phone/NotificationIconContainer.smali
 --- a/smali_classes3/com/android/systemui/statusbar/phone/NotificationIconContainer.smali
 +++ b/smali_classes3/com/android/systemui/statusbar/phone/NotificationIconContainer.smali
-@@ -297,5 +297,40 @@
+@@ -295,6 +295,21 @@
+ 
      check-cast v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;
  
-+    instance-of v11, v9, Lcom/android/systemui/statusbar/StatusBarIconView;
-+
-+    if-eqz v11, :cond_zest_nic_show
-+
-+    move-object v11, v9
-+
-+    check-cast v11, Lcom/android/systemui/statusbar/StatusBarIconView;
-+
-+    iget-object v12, v11, Lcom/android/systemui/statusbar/StatusBarIconView;->mSlot:Ljava/lang/String;
-+
-+    iget-object v11, v11, Lcom/android/systemui/statusbar/StatusBarIconView;->mNotification:Landroid/service/notification/StatusBarNotification;
-+
-+    invoke-static {v12, v11}, Lio/dynamicmotion/zoryx/xposed/NativeDynamicXBridge;->shouldHideStatusBarIcon(Ljava/lang/String;Landroid/service/notification/StatusBarNotification;)Z
++    invoke-static {v9}, Lio/dynamicmotion/zoryx/xposed/ZesTIslandHelper;->shouldSkipIconLayout(Landroid/view/View;)Z
 +
 +    move-result v11
 +
-+    if-eqz v11, :cond_zest_nic_show
++    if-eqz v11, :cond_zest_icon_vis
 +
-+    const/4 v11, 0x1
++    iput v7, v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;->visibleState:I
 +
-+    iput-boolean v11, v10, Lcom/android/systemui/statusbar/notification/stack/ViewState;->hidden:Z
-+
-+    const/4 v11, 0x0
-+
-+    iput v11, v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;->iconAppearAmount:F
-+
-+    const/4 v11, 0x2
-+
-+    iput v11, v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;->visibleState:I
++    invoke-virtual {v10, v0}, Lcom/android/systemui/statusbar/notification/stack/ViewState;->setXTranslation(F)V
 +
 +    add-int/lit8 v6, v6, 0x1
 +
-+    goto :goto_34
++    goto :goto_1
 +
-+    :cond_zest_nic_show
++    :cond_zest_icon_vis
      iget v11, v10, Lcom/android/systemui/statusbar/phone/NotificationIconContainer$IconState;->iconAppearAmount:F
  
      const/high16 v12, 0x3f800000    # 1.0f

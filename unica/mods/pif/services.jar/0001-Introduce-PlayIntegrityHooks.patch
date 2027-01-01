@@ -1,17 +1,23 @@
-From 7cf693c9e91909663c730e89273661e9d34187bd Mon Sep 17 00:00:00 2001
+From 54c77790b5f04f0a5dc8a77dff8350b682e4a20d Mon Sep 17 00:00:00 2001
 From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Thu, 2 Oct 2025 20:48:54 +0200
+Date: Sat, 26 Dec 2026 23:11:29 +0300
 Subject: [PATCH] Introduce PlayIntegrityHooks
 
+Port ActivityTaskManagerService task permission bypass for PlayIntegrityHooks from ProjectDozG.
+
+Co-authored-by: Dai-doz <leduydai181212@gmail.com>
+
+Assisted-by: LLM
+Signed-off-by: Langsdorff <131063968+clangsdorff@users.noreply.github.com>
 ---
- .../wm/ActivityTaskManagerService.smali       | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ .../wm/ActivityTaskManagerService.smali       | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/smali_classes2/com/android/server/wm/ActivityTaskManagerService.smali b/smali_classes2/com/android/server/wm/ActivityTaskManagerService.smali
-index cb42b1a..39aeb2c 100644
+index 7dcc723..77ee5fe 100644
 --- a/smali_classes2/com/android/server/wm/ActivityTaskManagerService.smali
 +++ b/smali_classes2/com/android/server/wm/ActivityTaskManagerService.smali
-@@ -8377,10 +8377,19 @@
+@@ -8345,10 +8345,20 @@
  .method public final getFocusedRootTaskInfo()Landroid/app/ActivityTaskManager$RootTaskInfo;
      .locals 5
  
@@ -21,17 +27,18 @@ index cb42b1a..39aeb2c 100644
 +
 +    move-result v0
 +
-+    if-nez v0, :unica_pif_focused_permission_done
++    if-nez v0, :cond_pif_root_task
 +
      const-string/jumbo v0, "getFocusedRootTaskInfo()"
  
      invoke-static {v0}, Lcom/android/server/wm/ActivityTaskManagerService;->enforceTaskPermission(Ljava/lang/String;)V
  
-+    :unica_pif_focused_permission_done
++    :cond_pif_root_task
++
      invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
  
      move-result-wide v0
-@@ -17546,10 +17555,19 @@
+@@ -16767,10 +16777,20 @@
  .method public final registerTaskStackListener(Landroid/app/ITaskStackListener;)V
      .locals 2
  
@@ -41,15 +48,17 @@ index cb42b1a..39aeb2c 100644
 +
 +    move-result v0
 +
-+    if-nez v0, :unica_pif_listener_permission_done
++    if-nez v0, :cond_pif_task_listener
 +
      const-string/jumbo v0, "registerTaskStackListener()"
  
      invoke-static {v0}, Lcom/android/server/wm/ActivityTaskManagerService;->enforceTaskPermission(Ljava/lang/String;)V
  
-+    :unica_pif_listener_permission_done
++    :cond_pif_task_listener
++
      iget-object p0, p0, Lcom/android/server/wm/ActivityTaskManagerService;->mTaskChangeNotificationController:Lcom/android/server/wm/TaskChangeNotificationController;
  
      invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 -- 
-2.51.0
+2.56.0
+

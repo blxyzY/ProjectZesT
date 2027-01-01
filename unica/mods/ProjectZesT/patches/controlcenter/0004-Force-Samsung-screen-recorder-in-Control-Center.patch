@@ -1,0 +1,107 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Force Samsung screen recorder in Control Center when installed
+
+diff --git a/smali_classes6/dev/flexy/controlcenter/CtlControls.smali b/smali_classes6/dev/flexy/controlcenter/CtlControls.smali
+--- a/smali_classes6/dev/flexy/controlcenter/CtlControls.smali
++++ b/smali_classes6/dev/flexy/controlcenter/CtlControls.smali
+@@ -460,9 +460,17 @@
+     .line 343
+     const-string v0, "custom(com.samsung.android.app.smartcapture/com.samsung.android.app.screenrecorder.view.RecordScreenTile)"
+ 
++    invoke-static {v0}, Ldev/flexy/controlcenter/CtlTiles;->installed(Ljava/lang/String;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_add_aosp_rec
++
+     invoke-virtual {v1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+ 
+-    .line 344
++    goto :goto_0
++
++    :cond_add_aosp_rec
+     const-string v0, "screenrecord"
+ 
+     invoke-virtual {v1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+@@ -2150,6 +2158,29 @@
+ 
+     .line 303
+     :goto_0
++    const-string v2, "custom(com.samsung.android.app.smartcapture/com.samsung.android.app.screenrecorder.view.RecordScreenTile)"
++
++    invoke-static {v2}, Ldev/flexy/controlcenter/CtlTiles;->installed(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_try_param
++
++    invoke-static {v2}, Ldev/flexy/controlcenter/CtlTiles;->click(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    invoke-static {p2, v0}, Ldev/flexy/controlcenter/ZestCcExtras;->toggleSamsungScreenRecorder(Landroid/view/View;Z)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_3
++
++    goto :goto_0_ok
++
++    :cond_try_param
+     invoke-static {p1}, Ldev/flexy/controlcenter/CtlTiles;->click(Ljava/lang/String;)Z
+ 
+     move-result v1
+@@ -2181,6 +2212,7 @@
+ 
+     .line 305
+     :cond_0
++    :goto_0_ok
+     if-eqz v0, :cond_1
+ 
+     sget-object v0, Ldev/flexy/controlcenter/CtlControls;->RECORD_MAIN:Landroid/os/Handler;
+@@ -2718,14 +2750,19 @@
+     .line 298
+     const-string v0, "custom(com.samsung.android.app.smartcapture/com.samsung.android.app.screenrecorder.view.RecordScreenTile)"
+ 
+-    invoke-static {v0}, Ldev/flexy/controlcenter/CtlTiles;->installed(Ljava/lang/String;)Z
++    invoke-static {}, Ldev/flexy/controlcenter/Controls;->context()Landroid/content/Context;
+ 
+-    move-result v0
++    move-result-object v1
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v1, :cond_use_sam
+ 
+-    const-string v0, "custom(com.samsung.android.app.smartcapture/com.samsung.android.app.screenrecorder.view.RecordScreenTile)"
++    invoke-static {v0}, Ldev/flexy/controlcenter/CtlTiles;->installed(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
+ 
++    :cond_use_sam
+     move-object v1, v0
+ 
+     .line 300
+diff --git a/smali_classes6/dev/flexy/controlcenter/CtlTiles.smali b/smali_classes6/dev/flexy/controlcenter/CtlTiles.smali
+--- a/smali_classes6/dev/flexy/controlcenter/CtlTiles.smali
++++ b/smali_classes6/dev/flexy/controlcenter/CtlTiles.smali
+@@ -1592,15 +1592,6 @@
+ 
+     .line 269
+     :cond_3
+-    sget-wide v2, Ldev/flexy/controlcenter/CtlTiles;->scannedAt:J
+-
+-    const-wide/16 v4, 0x0
+-
+-    cmp-long v2, v2, v4
+-
+-    if-nez v2, :cond_0
+-
+-    .line 270
+     invoke-static {p0}, Ldev/flexy/controlcenter/EditTiles;->componentOf(Ljava/lang/String;)Landroid/content/ComponentName;
+ 
+     move-result-object v2

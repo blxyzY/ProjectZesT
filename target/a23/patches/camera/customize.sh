@@ -69,33 +69,16 @@ BLOBS_LIST="
 
 for blob in $BLOBS_LIST
 do
-cp -a --preserve=all "$FW_DIR/${MODEL}_${REGION}$blob" "$WORK_DIR$blob"
+    if [ -f "$FW_DIR/${MODEL}_${REGION}$blob" ]; then
+        cp -a --preserve=all "$FW_DIR/${MODEL}_${REGION}$blob" "$WORK_DIR$blob"
+        REL="${blob#/system/}"
+        FC_PATH="/$REL"
+        FC_ESCAPED="${FC_PATH//./\\.}"
+        if ! grep -q "^${FC_ESCAPED} " "$WORK_DIR/configs/file_context-system"; then
+            echo "${FC_ESCAPED} u:object_r:system_file:s0" >> "$WORK_DIR/configs/file_context-system"
+        fi
+        if ! grep -q "^${REL} " "$WORK_DIR/configs/fs_config-system"; then
+            echo "${REL} 0 0 644 capabilities=0x0" >> "$WORK_DIR/configs/fs_config-system"
+        fi
+    fi
 done
-
-if ! grep -q "libhigh_dynamic_range.arcsoft" "$WORK_DIR/configs/file_context-system"; then
-{
-    echo "/system/lib64/libEventDetector\.camera\.samsung\.so u:object_r:system_file:s0"
-    echo "/system/lib64/libImageCropper.camera.samsung.so u:object_r:system_file:s0"
-    echo "/system/lib64/libMyFilter.camera.samsung.so u:object_r:system_file:s0"
-    echo "/system/lib64/libPortraitDistortionCorrection.arcsoft.so u:object_r:system_file:s0"
-    echo "/system/lib64/libPortraitDistortionCorrectionCali.arcsoft.so u:object_r:system_file:s0"
-    echo "/system/lib64/libhigh_dynamic_range.arcsoft.so u:object_r:system_file:s0"
-    echo "/system/lib64/liblow_light_hdr.arcsoft.so u:object_r:system_file:s0"
-    echo "/system/lib64/libtensorflowLite.myfilter.camera.samsung.so u:object_r:system_file:s0"
-    echo "/system/lib64/libtensorflowlite_inference_api.myfilter.camera.samsung.so u:object_r:system_file:s0"
-} >> "$WORK_DIR/configs/file_context-system"
-fi
-
-if ! grep -q "libhigh_dynamic_range.arcsoft" "$WORK_DIR/configs/fs_config-system"; then
-{
-    echo "system/lib64/libEventDetector.camera.samsung.so 0 0 644 capabilities=0x0"
-    echo "system/lib64/libImageCropper.camera.samsung.so 0 0 644 capabilities=0x0"
-    echo "system/lib64/libMyFilter.camera.samsung.so 0 0 644 capabilities=0x0"
-    echo "system/lib64/libPortraitDistortionCorrection.arcsoft.so 0 0 644 capabilities=0x0"
-    echo "system/lib64/libPortraitDistortionCorrectionCali.arcsoft.so 0 0 644 capabilities=0x0"
-    echo "system/lib64/libhigh_dynamic_range.arcsoft.so 0 0 644 capabilities=0x0"
-    echo "system/lib64/liblow_light_hdr.arcsoft.so 0 0 644 capabilities=0x0"
-    echo "system/lib64/libtensorflowLite.myfilter.camera.samsung.so 0 0 644 capabilities=0x0"
-    echo "system/lib64/libtensorflowlite_inference_api.myfilter.camera.samsung.so 0 0 644 capabilities=0x0"
-} >> "$WORK_DIR/configs/fs_config-system"
-fi

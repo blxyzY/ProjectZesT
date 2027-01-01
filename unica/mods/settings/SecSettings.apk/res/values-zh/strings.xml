@@ -15,8 +15,6 @@
     <string name="unica_games_spoof_title">解锁游戏FPS</string>
     <string name="unica_galaxy_store_spoof_title">将应用伪装为 S26 Ultra</string>
     <string name="unica_gphotos_title">Google相册无限备份</string>
-    <string name="unica_hma_summary">防止应用检测到其他已安装的应用程序。</string>
-    <string name="unica_hma_title">隐藏已安装的应用</string>
     <string name="unica_hide_dev_title">隐藏开发者选项</string>
     <string name="unica_keybox_clear_title">删除keybox数据</string>
     <string name="unica_keybox_load_title">导入keybox.xml文件</string>
@@ -56,7 +54,7 @@
     <string name="unica_ss_detection_title">禁用屏幕截图检测</string>
     <string name="unica_spoof_settings_title">伪装设置</string>
     <string name="unica_ui_settings_title">界面设置</string>
-    <string name="unica_updates_title">ProjectZesT Update</string>
+    <string name="unica_updates_title">ZesT Update</string>
     <string name="unica_vulkan_summary">此功能不稳定，可能会导致问题！</string>
     <string name="unica_vulkan_title">启用 Vulkan 渲染器</string>
     <string name="zest_exclusive_title">Zest Ekslusif Feature</string>
@@ -420,7 +418,7 @@
     <string name="zest_di_lock_auth_summary">自动检测指纹/人脸识别，或选择固定动画</string>
     <string name="zest_di_lock_fp_size_title">指纹图标大小</string>
     <string name="zest_di_lock_fp_size_summary">以 dp 为单位调整指纹动画图标大小</string>
-    <string name="zest_bootanim_title">自定义开机动画（.zip）</string>
+    <string name="zest_bootanim_title">自定义开机动画</string>
     <string name="zest_bootanim_summary">无需 Root 即可导入并切换任意 AOSP bootanimation.zip</string>
     <string name="zest_bootanim_status_title">当前开机动画</string>
     <string name="zest_bootanim_status_stock">三星原厂（QMG）</string>

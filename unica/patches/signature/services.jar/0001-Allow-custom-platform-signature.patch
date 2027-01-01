@@ -1,7 +1,20 @@
-Subject: [PATCH] Allow custom platform signature on Android 16
+From 4ac964d6a20f2a52e71e6eb90b30851d9c9ca53f Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Date: Tue, 26 Aug 2025 00:06:07 +0200
+Subject: [PATCH] Allow custom platform signature
+
+Based off: https://github.com/EverestOS-AOSP/frameworks_base/commit/9d302efb52770dfb85e19c51ad31f781c7844ca3
+
+UN1CA: this patch is not complete! Please check unica/patches/signature/customize.sh for more info.
+Signed-off-by: Langsdorff <131063968+clangsdorff@users.noreply.github.com>
+---
+ .../server/pm/InstallPackageHelper.smali      | 74 ++++++++++++++++++-
+ .../pm/PackageManagerServiceUtils.smali       | 10 +++
+ .../android/server/pm/ScanPackageUtils.smali  | 74 +++++++++++++++++--
+ 3 files changed, 149 insertions(+), 9 deletions(-)
 
 diff --git a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
-index 8bd844f2..ae19591f 100644
+index 8e68c5d..5b4299f 100644
 --- a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
 +++ b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
 @@ -12,6 +12,8 @@
@@ -32,8 +45,8 @@ index 8bd844f2..ae19591f 100644
      sget-boolean p1, Lcom/samsung/android/rune/PMRune;->PM_BADGE_ON_MONETIZED_APP_SUPPORTED:Z
  
      if-eqz p1, :cond_0
-@@ -163,4 +177,32 @@
-     return-void
+@@ -283,6 +297,34 @@
+     return p0
  .end method
  
 +.method public static createSignatures([Ljava/lang/String;)[Landroid/content/pm/Signature;
@@ -64,42 +77,30 @@ index 8bd844f2..ae19591f 100644
 +    return-object v1
 +.end method
 +
- .method public static hasLauncherEntry(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;)Z
-@@ -22501,7 +22543,9 @@
+ .method public static isAdminApplication(Lcom/android/server/pm/pkg/AndroidPackage;)Z
+     .locals 5
+ 
+@@ -22598,7 +22640,9 @@
  
      const/4 v9, 0x1
  
 -    invoke-static {v1, v10, v2, v9}, Lcom/android/server/pm/ScanPackageUtils;->applyPolicy(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z)V
-+    iget-object v3, v15, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
++    iget-object v5, v15, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
 +
-+    invoke-static {v1, v10, v2, v9, v3}, Lcom/android/server/pm/ScanPackageUtils;->applyPolicy(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z[Landroid/content/pm/Signature;)V
++    invoke-static {v1, v10, v2, v9, v5}, Lcom/android/server/pm/ScanPackageUtils;->applyPolicy(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z[Landroid/content/pm/Signature;)V
  
      iget-object v2, v15, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
  
-@@ -23051,6 +23095,22 @@
+@@ -23148,6 +23192,8 @@
      move/from16 v4, v16
  
      invoke-static/range {v0 .. v5}, Lcom/android/server/pm/ScanPackageUtils;->collectCertificatesLI(Lcom/android/server/pm/PackageSetting;Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Lcom/android/server/pm/Settings$VersionInfo;ZZZ)V
 +
-+    iget-object v2, v15, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
-+
-+    iget-object v2, v2, Lcom/android/server/pm/PackageManagerService;->mPlatformPackage:Lcom/android/server/pm/pkg/AndroidPackage;
-+
-+    iget-object v5, v15, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
-+
-+    invoke-interface {v1}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
-+
-+    move-result-object v14
-+
-+    invoke-virtual {v14}, Landroid/content/pm/SigningDetails;->getSignatures()[Landroid/content/pm/Signature;
-+
-+    move-result-object v14
-+
-+    invoke-static {v1, v2, v5, v14}, Lcom/android/server/pm/ScanPackageUtils;->setCustomSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Lcom/android/server/pm/pkg/AndroidPackage;[Landroid/content/pm/Signature;[Landroid/content/pm/Signature;)V
++    invoke-virtual {v15, v1}, Lcom/android/server/pm/InstallPackageHelper;->setCustomPlatformSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;)V
      :try_end_10
      .catch Lcom/android/server/pm/PackageManagerException; {:try_start_10 .. :try_end_10} :catch_1
      .catchall {:try_start_10 .. :try_end_10} :catchall_4
-@@ -23995,7 +24055,9 @@
+@@ -24092,7 +24138,9 @@
  
      iget-object v2, v2, Lcom/android/server/pm/PackageManagerService;->mPlatformPackage:Lcom/android/server/pm/pkg/AndroidPackage;
  
@@ -110,8 +111,34 @@ index 8bd844f2..ae19591f 100644
  
      iget-object v2, v15, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
  
+@@ -24227,3 +24275,25 @@
+ 
+     throw v0
+ .end method
++
++.method public final setCustomPlatformSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;)V
++    .locals 3
++
++    iget-object v0, p0, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
++
++    iget-object v0, v0, Lcom/android/server/pm/PackageManagerService;->mPlatformPackage:Lcom/android/server/pm/pkg/AndroidPackage;
++
++    iget-object v1, p0, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
++
++    invoke-interface {p1}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
++
++    move-result-object v2
++
++    invoke-virtual {v2}, Landroid/content/pm/SigningDetails;->getSignatures()[Landroid/content/pm/Signature;
++
++    move-result-object v2
++
++    invoke-static {p1, v0, v1, v2}, Lcom/android/server/pm/ScanPackageUtils;->setCustomSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Lcom/android/server/pm/pkg/AndroidPackage;[Landroid/content/pm/Signature;[Landroid/content/pm/Signature;)V
++
++    return-void
++.end method
 diff --git a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali b/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
-index 3062ae84..ed027fa8 100644
+index 2721167..bc2795b 100644
 --- a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
 +++ b/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
 @@ -619,6 +619,16 @@
@@ -132,7 +159,7 @@ index 3062ae84..ed027fa8 100644
      .locals 2
  
 diff --git a/smali_classes2/com/android/server/pm/ScanPackageUtils.smali b/smali_classes2/com/android/server/pm/ScanPackageUtils.smali
-index 17567247..1fa651b2 100644
+index adefff2..98804e5 100644
 --- a/smali_classes2/com/android/server/pm/ScanPackageUtils.smali
 +++ b/smali_classes2/com/android/server/pm/ScanPackageUtils.smali
 @@ -159,7 +159,7 @@
@@ -199,7 +226,7 @@ index 17567247..1fa651b2 100644
      invoke-static {p0, v0, p3}, Lcom/android/server/pm/parsing/library/PackageBackwardCompatibility;->modifySharedLibraries(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;ZZ)V
  
      return-void
-@@ -4871,6 +4886,35 @@
+@@ -4871,6 +4886,31 @@
      throw v0
  .end method
  
@@ -223,10 +250,6 @@ index 17567247..1fa651b2 100644
 +
 +    invoke-interface {p0, p1}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->setSigningDetails(Landroid/content/pm/SigningDetails;)Lcom/android/internal/pm/parsing/pkg/ParsedPackage;
 +
-+    const/4 p1, 0x1
-+
-+    invoke-interface {p0, p1}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->setSignedWithPlatformKey(Z)Lcom/android/internal/pm/parsing/pkg/ParsedPackage;
-+
 +    :cond_1
 +    :goto_0
 +    return-void
@@ -235,7 +258,7 @@ index 17567247..1fa651b2 100644
  .method public static setInstantAppForUser(Lcom/android/server/pm/PackageManagerServiceInjector;Lcom/android/server/pm/PackageSetting;IZZ)V
      .locals 6
  
-@@ -5003,3 +5047,23 @@
+@@ -5003,3 +5043,23 @@
      :goto_2
      return-void
  .end method
@@ -259,3 +282,5 @@ index 17567247..1fa651b2 100644
 +    :goto_0
 +    return p0
 +.end method
+-- 
+2.56.0
