@@ -37,6 +37,37 @@ on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 500
     write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 20000
 
-    # Foreground UI / animation scheduling boost
+    # Foreground UI / animation scheduling boost + baseline input boost (prevents skipped frames & slow Looper)
     write /dev/stune/top-app/schedtune.boost 10
     write /dev/stune/top-app/schedtune.prefer_idle 1
+    write /sys/devices/system/cpu/cpu_boost/input_boost_freq "0:1190400 1:1190400 2:1190400 3:1190400 4:1344000 5:1344000 6:1344000 7:1344000"
+    write /sys/devices/system/cpu/cpu_boost/input_boost_ms 60
+    write /sys/devices/system/cpu/cpu_boost/sched_boost_on_input 0
+
+    # Low-latency cellular / gaming TCP & MTU tuning (eliminates LTE bufferbloat / MLBB stalls on rmnet_data)
+    write /proc/sys/net/ipv4/tcp_congestion_control cubic
+    write /proc/sys/net/ipv4/tcp_mtu_probing 1
+    write /proc/sys/net/ipv4/tcp_notsent_lowat 16384
+    write /proc/sys/net/ipv4/tcp_low_latency 1
+    write /proc/sys/net/ipv4/tcp_fastopen 3
+    write /proc/sys/net/ipv4/tcp_sack 1
+    write /proc/sys/net/ipv4/tcp_timestamps 1
+    write /proc/sys/net/core/rmem_max 2097152
+    write /proc/sys/net/core/wmem_max 2097152
+    write /proc/sys/net/ipv4/tcp_rmem "4096 87380 2097152"
+    write /proc/sys/net/ipv4/tcp_wmem "4096 65536 1048576"
+
+# ZesT Exclusive: Touch Responsive (real hardware Samsung TSP game mode + SM6225 CPU input boost)
+on property:persist.sys.zest.touch_responsive=1 && property:sys.boot_completed=1
+    write /sys/class/sec/tsp/cmd "set_game_mode,1"
+    write /sys/devices/system/cpu/cpu_boost/input_boost_freq "0:1516800 1:1516800 2:1516800 3:1516800 4:1766400 5:1766400 6:1766400 7:1766400"
+    write /sys/devices/system/cpu/cpu_boost/input_boost_ms 120
+    write /sys/devices/system/cpu/cpu_boost/sched_boost_on_input 1
+    write /dev/stune/top-app/schedtune.boost 15
+
+on property:persist.sys.zest.touch_responsive=0 && property:sys.boot_completed=1
+    write /sys/class/sec/tsp/cmd "set_game_mode,0"
+    write /sys/devices/system/cpu/cpu_boost/input_boost_freq "0:1190400 1:1190400 2:1190400 3:1190400 4:1344000 5:1344000 6:1344000 7:1344000"
+    write /sys/devices/system/cpu/cpu_boost/input_boost_ms 60
+    write /sys/devices/system/cpu/cpu_boost/sched_boost_on_input 0
+    write /dev/stune/top-app/schedtune.boost 10

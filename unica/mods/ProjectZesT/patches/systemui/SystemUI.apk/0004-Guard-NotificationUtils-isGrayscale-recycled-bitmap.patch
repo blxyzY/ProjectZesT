@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Guard NotificationUtils.isGrayscale against recycled or invalid icon bitmaps
+
+---
+diff --git a/smali_classes3/com/android/systemui/statusbar/notification/NotificationUtils.smali b/smali_classes3/com/android/systemui/statusbar/notification/NotificationUtils.smali
+--- a/smali_classes3/com/android/systemui/statusbar/notification/NotificationUtils.smali	2026-12-31 09:45:24.857752400 +0700
++++ b/smali_classes3/com/android/systemui/statusbar/notification/NotificationUtils.smali	2026-12-31 09:45:24.858752415 +0700
+@@ -234,9 +234,12 @@
+ 
+     move-result-object v1
+ 
++    :try_start_0
+     invoke-virtual {p1, v1}, Lcom/android/internal/util/ContrastColorUtil;->isGrayscaleIcon(Landroid/graphics/drawable/Drawable;)Z
+ 
+     move-result p1
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+ 
+     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+ 
+@@ -245,6 +248,13 @@
+     invoke-virtual {p0, v0, v1}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
+ 
+     return p1
++
++    :catchall_0
++    move-exception v0
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+ .method public static logKey(Lcom/android/systemui/statusbar/notification/collection/PipelineEntry;)Ljava/lang/String;

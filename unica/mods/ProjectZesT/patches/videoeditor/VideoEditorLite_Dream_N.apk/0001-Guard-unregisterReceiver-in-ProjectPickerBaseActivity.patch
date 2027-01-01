@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@unica>
+Date: Thu, 31 Dec 2026 01:36:00 +0700
+Subject: [PATCH] Guard unregisterReceiver in ProjectPickerBaseActivity.onDestroy
+
+Prevent IllegalArgumentException (Receiver not registered) crash when
+ProjectPickerBaseActivity finishes early before receivers are registered.
+---
+ .../singleedit/activity/ProjectPickerBaseActivity.smali  | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/smali_classes2/com/sec/android/app/vepreload/singleedit/activity/ProjectPickerBaseActivity.smali b/smali_classes2/com/sec/android/app/vepreload/singleedit/activity/ProjectPickerBaseActivity.smali
+index 11111111..22222222 100644
+--- a/smali_classes2/com/sec/android/app/vepreload/singleedit/activity/ProjectPickerBaseActivity.smali
++++ b/smali_classes2/com/sec/android/app/vepreload/singleedit/activity/ProjectPickerBaseActivity.smali
+@@ -3372,15 +3372,23 @@
+ 
+     if-eqz v0, :cond_6
+ 
++    :try_start_0
+     invoke-virtual {p0, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
++    :try_end_0
++    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
+ 
++    :catch_0
+     :cond_6
+     iget-object v0, p0, Lcom/sec/android/app/vepreload/singleedit/activity/ProjectPickerBaseActivity;->projectDeletedReceiver:Landroid/content/BroadcastReceiver;
+ 
+     if-eqz v0, :cond_7
+ 
++    :try_start_1
+     invoke-virtual {p0, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
++    :try_end_1
++    .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_1} :catch_1
+ 
++    :catch_1
+     :cond_7
+     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+ 
+-- 
+2.43.0

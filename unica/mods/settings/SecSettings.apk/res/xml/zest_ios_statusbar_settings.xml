@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/unica_status_icons_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_unica"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecPreferenceCategory android:title="@string/unica_status_icons_title">
+        <SecSwitchPreference android:icon="@drawable/ic_zest_status_icons" android:title="@string/unica_status_icons_title" android:key="unica_status_icons" android:summary="@string/unica_status_icons_summary" settings:controller="io.mesalabs.unica.statusicons.StatusIconsPreferenceController" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zlauncher_show_battery_pct_title" android:key="zlauncher_show_battery_pct" android:summary="@string/zlauncher_show_battery_pct_summary" android:defaultValue="true" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="Position &amp; Size">
+        <SecPreference android:persistent="false" android:title="Horizontal Offset (Left / Right)" android:key="zest_sb_offset_x" android:summary="0 dp" />
+        <SecPreference android:persistent="false" android:title="Vertical Offset (Up / Down)" android:key="zest_sb_offset_y" android:summary="0 dp" />
+        <SecPreference android:persistent="false" android:title="Status Bar Size (Resize)" android:key="zest_sb_scale" android:summary="100%" />
+        <SecPreference android:persistent="false" android:title="Reset Position &amp; Size" android:key="zest_sb_reset" android:summary="Restore default status bar position and scale" />
+    </SecPreferenceCategory>
+</PreferenceScreen>

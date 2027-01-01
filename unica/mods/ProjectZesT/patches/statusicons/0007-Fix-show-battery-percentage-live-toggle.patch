@@ -1,0 +1,239 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Fix live Show Battery Percentage toggle and observer in SystemUI
+
+diff --git a/smali_classes6/dev/flexy/pixelstatusicons/BattFb.smali b/smali_classes6/dev/flexy/pixelstatusicons/BattFb.smali
+--- a/smali_classes6/dev/flexy/pixelstatusicons/BattFb.smali
++++ b/smali_classes6/dev/flexy/pixelstatusicons/BattFb.smali
+@@ -5,13 +5,32 @@
+ # static fields
+ .field public static cls:Ljava/lang/Class;
+ 
++.field private static final sViews:Ljava/util/WeakHashMap;
++
+ 
+ # direct methods
++.method static constructor <clinit>()V
++    .locals 1
++
++    new-instance v0, Ljava/util/WeakHashMap;
++
++    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
++
++    sput-object v0, Ldev/flexy/pixelstatusicons/BattFb;->sViews:Ljava/util/WeakHashMap;
++
++    return-void
++.end method
+ 
+ .method public static apply(Landroid/view/View;)V
+     .locals 8
+ 
+     :try_start_0
++    sget-object v0, Ldev/flexy/pixelstatusicons/BattFb;->sViews:Ljava/util/WeakHashMap;
++
++    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++
++    invoke-virtual {v0, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
+     invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+ 
+     const v0, 0x7f7f0a03
+@@ -93,6 +112,81 @@
+ 
+     :catchall_0
+     move-exception v0
++
++    return-void
++.end method
++
++.method public static invalidateAll()V
++    .locals 5
++
++    :try_start_0
++    sget-object v0, Ldev/flexy/pixelstatusicons/BattFb;->sViews:Ljava/util/WeakHashMap;
++
++    invoke-virtual {v0}, Ljava/util/WeakHashMap;->keySet()Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
++
++    move-result-object v0
++
++    :cond_0
++    :goto_0
++    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_2
++
++    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/view/View;
++
++    if-eqz v1, :cond_0
++
++    invoke-static {v1}, Ldev/flexy/pixelstatusicons/NativeIconsBridge;->onScaleBatteryMeterView(Ljava/lang/Object;)V
++
++    invoke-virtual {v1}, Landroid/view/View;->postInvalidate()V
++
++    invoke-virtual {v1}, Landroid/view/View;->requestLayout()V
++
++    instance-of v2, v1, Landroid/view/ViewGroup;
++
++    if-eqz v2, :cond_0
++
++    check-cast v1, Landroid/view/ViewGroup;
++
++    invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
++
++    move-result v2
++
++    const/4 v3, 0x0
++
++    :goto_1
++    if-ge v3, v2, :cond_0
++
++    invoke-virtual {v1, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
++
++    move-result-object v4
++
++    if-eqz v4, :cond_1
++
++    invoke-virtual {v4}, Landroid/view/View;->postInvalidate()V
++
++    :cond_1
++    add-int/lit8 v3, v3, 0x1
++
++    goto :goto_1
++
++    :cond_2
++    return-void
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    move-exception v0
+ 
+     return-void
+ .end method
+diff --git a/smali_classes6/dev/flexy/pixelstatusicons/BatteryMode.smali b/smali_classes6/dev/flexy/pixelstatusicons/BatteryMode.smali
+--- a/smali_classes6/dev/flexy/pixelstatusicons/BatteryMode.smali
++++ b/smali_classes6/dev/flexy/pixelstatusicons/BatteryMode.smali
+@@ -86,3 +86,13 @@
+ 
+     return v0
+ .end method
++
++.method public static invalidate()V
++    .locals 2
++
++    const-wide/16 v0, 0x0
++
++    sput-wide v0, Ldev/flexy/pixelstatusicons/BatteryMode;->sCachedAt:J
++
++    return-void
++.end method
+diff --git a/smali_classes6/dev/flexy/pixelstatusicons/BatteryModeStore.smali b/smali_classes6/dev/flexy/pixelstatusicons/BatteryModeStore.smali
+--- a/smali_classes6/dev/flexy/pixelstatusicons/BatteryModeStore.smali
++++ b/smali_classes6/dev/flexy/pixelstatusicons/BatteryModeStore.smali
+@@ -15,6 +15,21 @@
+ .method public static read(Landroid/content/ContentResolver;)I
+     .locals 4
+ 
++    const-string v2, "zlauncher_show_battery_pct"
++
++    const/4 v3, 0x1
++
++    invoke-static {p0, v2, v3}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v2
++
++    if-nez v2, :cond_zpct_check_bg
++
++    const/4 v0, 0x2
++
++    return v0
++
++    :cond_zpct_check_bg
+     const-string v0, "show_battery_background"
+ 
+     const/4 v1, 0x1
+@@ -37,21 +52,6 @@
+     return v2
+ 
+     :cond_1
+-    const-string v2, "zlauncher_show_battery_pct"
+-
+-    const/4 v3, 0x1
+-
+-    invoke-static {p0, v2, v3}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+-
+-    move-result v2
+-
+-    if-nez v2, :cond_zpct_on
+-
+-    const/4 v0, 0x2
+-
+-    return v0
+-
+-    :cond_zpct_on
+     const-string v2, "pix_icon_only"
+ 
+     const/4 v3, 0x0
+diff --git a/smali_classes6/dev/flexy/pixelstatusicons/ModeObserver.smali b/smali_classes6/dev/flexy/pixelstatusicons/ModeObserver.smali
+--- a/smali_classes6/dev/flexy/pixelstatusicons/ModeObserver.smali
++++ b/smali_classes6/dev/flexy/pixelstatusicons/ModeObserver.smali
+@@ -26,6 +26,8 @@
+ .method public onChange(Z)V
+     .locals 1
+ 
++    invoke-static {}, Ldev/flexy/pixelstatusicons/BatteryMode;->invalidate()V
++
+     invoke-static {}, Ldev/flexy/pixelstatusicons/ModeState;->bump()V
+ 
+     iget-object v0, p0, Ldev/flexy/pixelstatusicons/ModeObserver;->h:Landroid/os/Handler;
+@@ -38,6 +40,8 @@
+ .method public run()V
+     .locals 0
+ 
++    invoke-static {}, Ldev/flexy/pixelstatusicons/BatteryMode;->invalidate()V
++
+     invoke-static {}, Ldev/flexy/pixelstatusicons/ModeState;->bump()V
+ 
+     return-void
+diff --git a/smali_classes6/dev/flexy/pixelstatusicons/ModeState.smali b/smali_classes6/dev/flexy/pixelstatusicons/ModeState.smali
+--- a/smali_classes6/dev/flexy/pixelstatusicons/ModeState.smali
++++ b/smali_classes6/dev/flexy/pixelstatusicons/ModeState.smali
+@@ -22,6 +22,10 @@
+     .locals 5
+ 
+     :try_start_0
++    invoke-static {}, Ldev/flexy/pixelstatusicons/BatteryMode;->invalidate()V
++
++    invoke-static {}, Ldev/flexy/pixelstatusicons/BattFb;->invalidateAll()V
++
+     sget-object v0, Ldev/flexy/pixelstatusicons/ModeState;->state:Ljava/lang/Object;
+ 
+     if-eqz v0, :cond_0
+@@ -127,6 +131,17 @@
+ 
+     invoke-virtual {v1, v4, v5, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+ 
++    const-string v4, "zlauncher_show_battery_pct"
++
++    invoke-static {v4}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v4
++
++    if-eqz v4, :cond_skip_zpct
++
++    invoke-virtual {v1, v4, v5, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
++
++    :cond_skip_zpct
+     new-instance v4, Ldev/flexy/pixelstatusicons/PsReceiver;
+ 
+     invoke-direct {v4}, Ldev/flexy/pixelstatusicons/PsReceiver;-><init>()V

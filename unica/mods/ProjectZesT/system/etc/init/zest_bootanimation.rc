@@ -16,7 +16,7 @@ on post-fs-data
 
 # Switch from stock Samsung bootanim to native bootanimation_zip right after post-fs-data
 # finishes so /data/misc/bootanim/rezoss.zip and SELinux labels are guaranteed ready.
-on property:persist.sys.zest.custom_bootanim=1 && property:vold.post_fs_data_done=1
+on property:persist.sys.zest.custom_bootanim=1 && property:vold.post_fs_data_done=1 && property:service.bootanim.exit=0
     stop bootanim
     start rezoss_bootanim
 

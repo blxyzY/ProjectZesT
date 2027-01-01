@@ -185,32 +185,6 @@ ADD_TO_WORK_DIR "m3qxxx" "system" \
 # Remove split parts, only the joined APK must remain in the image
 rm -f "$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk."[0-9][0-9]
 
-# Patch SmartSuggestions DEX (Contents Visibility, Now Nudge, Developer Mode) & sign
-_SS_APK="$WORK_DIR/system/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
-if [ -f "$_SS_APK" ] && unzip -l "$_SS_APK" classes15.dex >/dev/null 2>&1; then
-    LOG "- Patching SmartSuggestions DEX (Contents Visibility, Now Nudge, Developer Mode)"
-    _SS_TMP="$TMP_DIR/zest_smartsuggestions_dex"
-    _SS_CERT_PREFIX="aosp"
-    $ROM_IS_OFFICIAL && _SS_CERT_PREFIX="unica"
-    EVAL "rm -rf \"$_SS_TMP\" && mkdir -p \"$_SS_TMP\""
-    EVAL "unzip -q -p \"$_SS_APK\" classes12.dex > \"$_SS_TMP/classes12.dex\""
-    EVAL "unzip -q -p \"$_SS_APK\" classes3.dex > \"$_SS_TMP/classes3.dex\""
-    EVAL "unzip -q -p \"$_SS_APK\" classes15.dex > \"$_SS_TMP/classes15.dex\""
-    EVAL "unzip -q -p \"$_SS_APK\" classes16.dex > \"$_SS_TMP/classes16.dex\""
-    EVAL "unzip -q -p \"$_SS_APK\" AndroidManifest.xml > \"$_SS_TMP/AndroidManifest.xml\""
-    if [ -s "$_SS_TMP/classes15.dex" ]; then
-        EVAL "python3 \"$MODPATH/smartsuggestions/patch_contents_visibility_dex.py\" \"$_SS_TMP/classes15.dex\""
-        EVAL "python3 \"$MODPATH/smartsuggestions/patch_now_nudge_dex.py\" \"$_SS_TMP/classes16.dex\""
-        EVAL "python3 \"$MODPATH/smartsuggestions/patch_smartsuggestions_dev_mode.py\" \"$_SS_TMP/classes12.dex\" \"$_SS_TMP/classes3.dex\" \"$_SS_TMP/classes15.dex\" \"$_SS_TMP/AndroidManifest.xml\""
-        EVAL "cp -a \"$_SS_APK\" \"$_SS_TMP/SamsungSmartSuggestions.apk\""
-        EVAL "cd \"$_SS_TMP\" && zip -q -0 \"SamsungSmartSuggestions.apk\" classes12.dex classes3.dex classes15.dex classes16.dex AndroidManifest.xml"
-        EVAL "signapk \"$SRC_DIR/security/${_SS_CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${_SS_CERT_PREFIX}_platform.pk8\" \"$_SS_TMP/SamsungSmartSuggestions.apk\" \"$_SS_TMP/SamsungSmartSuggestions.signed.apk\""
-        EVAL "mv -f \"$_SS_TMP/SamsungSmartSuggestions.signed.apk\" \"$_SS_APK\""
-    fi
-    EVAL "rm -rf \"$_SS_TMP\""
-    unset _SS_TMP _SS_CERT_PREFIX
-fi
-unset _SS_APK
 
 # HACK [
 # Samsung has released an update for the Smart suggestions app in March 2026.
@@ -323,19 +297,5 @@ for _PRELOAD_APP in ClockPackage VoiceNote; do
 done
 unset _PRELOAD_APP
 
-LOG_STEP_OUT
-
-# Adds OfflineLanguageModel
-LOG_STEP_IN "- Adding OfflineLanguageModel"
-
-ADD_TO_WORK_DIR "m3qxxx" "system" \
-    "etc/permissions/privapp_whitelist_com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m3qxxx" "system" \
-    "etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m3qxxx" "system" \
-    "priv-app/OfflineLanguageModel_stub/OfflineLanguageModel_stub.apk" 0 0 644 "u:object_r:system_file:s0"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_GENAI_SUPPORT_OFFLINE_LANGUAGEMODEL" "TRUE"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_CONFIG_INTERPRETER" "1"
-SET_PROP "system" "persist.sys.unica.galaxy_store_spoof" "true"
 LOG_STEP_OUT
 

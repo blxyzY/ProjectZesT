@@ -1,0 +1,97 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ProjectZesT <zest@local>
+Subject: [PATCH] Fix landscape Notification label position in NotifCenter
+
+diff --git a/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
+--- a/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
++++ b/smali_classes6/dev/flexy/controlcenter/NotifCenter.smali
+@@ -17121,7 +17121,7 @@
+     iget-boolean v1, p0, Ldev/flexy/controlcenter/NotifCenter;->landSplit:Z
+ 
+     if-eqz v1, :cond_zest_port_seg
+ 
+-    const/high16 v1, 0x42c80000    # 100.0f
++    const/high16 v1, 0x42300000    # 44.0f
+ 
+     goto :goto_zest_seg_y
+ 
+@@ -17150,19 +17150,17 @@
+     invoke-direct/range {v3 .. v9}, Ldev/flexy/controlcenter/NotifCenter;->add(ILjava/lang/String;IFFLdev/flexy/controlcenter/NotifCenter$Item;)F
+ 
++    move-result v7
++
+     iget-boolean v1, p0, Ldev/flexy/controlcenter/NotifCenter;->landSplit:Z
+ 
+-    if-eqz v1, :cond_zest_port_med
+-
+-    const/high16 v1, 0x42300000    # 44.0f
+-
+-    goto :goto_zest_med_y
+-
+-    :cond_zest_port_med
+-    const v1, 0x43569eb8    # 214.62f
+-
+-    :goto_zest_med_y
+-    invoke-direct {p0, v1}, Ldev/flexy/controlcenter/NotifCenter;->sy(F)F
+-
+-    move-result v7
++    if-nez v1, :goto_zest_med_y
++
++    const v1, 0x43569eb8    # 214.62f
++
++    invoke-direct {p0, v1}, Ldev/flexy/controlcenter/NotifCenter;->sy(F)F
++
++    move-result v7
++
++    :goto_zest_med_y
+ 
+     goto :goto_9e
+ 
+@@ -32523,46 +32521,9 @@
+ .method private drawSegSplitAware(Landroid/graphics/Canvas;FF)V
+-    .registers 7
+-
+-    iget-boolean v0, p0, Ldev/flexy/controlcenter/NotifCenter;->landSplit:Z
+-
+-    if-nez v0, :cond_0
+-
+-    invoke-direct {p0, p1, p2, p3}, Ldev/flexy/controlcenter/NotifCenter;->drawSeg(Landroid/graphics/Canvas;FF)V
+-
+-    return-void
+-
+-    :cond_0
+-    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+-
+-    move-result v0
+-
+-    const/4 v1, 0x0
+-
+-    iget v2, p0, Ldev/flexy/controlcenter/NotifCenter;->scrollY:F
+-
+-    invoke-virtual {p1, v1, v2}, Landroid/graphics/Canvas;->translate(FF)V
+-
+-    iget v1, p0, Ldev/flexy/controlcenter/NotifCenter;->landLeftL:F
+-
+-    iput v1, p0, Ldev/flexy/controlcenter/NotifCenter;->left:F
+-
+-    iget v1, p0, Ldev/flexy/controlcenter/NotifCenter;->landLeftR:F
+-
+-    iput v1, p0, Ldev/flexy/controlcenter/NotifCenter;->right:F
+-
+-    invoke-direct {p0, p1, p2, p3}, Ldev/flexy/controlcenter/NotifCenter;->drawSeg(Landroid/graphics/Canvas;FF)V
+-
+-    iget v1, p0, Ldev/flexy/controlcenter/NotifCenter;->landRightL:F
+-
+-    iput v1, p0, Ldev/flexy/controlcenter/NotifCenter;->left:F
+-
+-    iget v1, p0, Ldev/flexy/controlcenter/NotifCenter;->landRightR:F
+-
+-    iput v1, p0, Ldev/flexy/controlcenter/NotifCenter;->right:F
+-
+-    invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
++    .registers 4
++
++    invoke-direct {p0, p1, p2, p3}, Ldev/flexy/controlcenter/NotifCenter;->drawSeg(Landroid/graphics/Canvas;FF)V
+ 
+     return-void
+ .end method

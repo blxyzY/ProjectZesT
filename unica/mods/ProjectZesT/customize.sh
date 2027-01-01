@@ -3,16 +3,10 @@ declare -F REGISTER_TMP_CLEANUP >/dev/null || REGISTER_TMP_CLEANUP() { :; }
 SKIPUNZIP=1
 
 # ==============================================================================
-#  ProjectZesT iOS Emoji & Live Samsung FlipFont
+#  ProjectZesT System Assets (Bootanim, Bootsound, BG Limiter, SysApps)
 # ==============================================================================
-LOG "- Installing iOS Emoji and native Samsung FlipFont APKs (SF Pro / SF Pro Rounded)"
+LOG "- Installing ProjectZesT system assets"
 ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/etc/zest_fonts/iOSColorEmoji.ttf" 0 0 644 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/etc/zest_fonts/iOSFont.ttf" 0 0 644 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/etc/init/init.zest.fonts.rc" 0 0 644 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/etc/init/init.zest.ram.rc" 0 0 644 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/app/SFPro/SFPro.apk" 0 0 644 "u:object_r:system_file:s0"
-SET_METADATA "system" "system/etc/sysconfig/preinstalled-packages-com.monotype.android.font.sfpro.xml" 0 0 644 "u:object_r:system_file:s0"
 
 if ! grep -q '(allow init system_file (file (mounton)))' "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"; then
     echo '(allow init system_file (file (mounton)))' >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
@@ -33,6 +27,8 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/controlcenter/0002-Connect-native-Control-Center-to-SystemUI.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/controlcenter/0003-Connect-Control-Center-2.61-NotifCenter-to-SystemUI.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/controlcenter/0004-Force-Samsung-screen-recorder-in-Control-Center.patch" || return 1
 SET_PROP "system" "ro.unica.control_center" "true"
 
 # ==============================================================================
@@ -64,6 +60,12 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/statusicons/0003-Add-Kotlin-Intrinsics-and-RangesKt-helpers.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/statusicons/0004-Update-native-iOS-27-status-icons-overrides.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/statusicons/0006-Add-status-bar-position-and-resize-tweak.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/statusicons/0007-Fix-show-battery-percentage-live-toggle.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/statusicons/0008-Scope-battery-percentage-to-iOS-status-bar.patch" || return 1
 
 # Improve status bar icons: force iOS SF Pro Rounded font (keep ALL iOS statusbar icons including hotspot)
 SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
@@ -101,7 +103,7 @@ APPLY_PATCH "system" "priv-app/SecSettings/SecSettings.apk" \
 SET_PROP "system" "ro.unica.ios_volume" "true"
 
 # ==============================================================================
-# zLauncher Native Animations & DynamicX Close-to-Island
+# zLauncher Native Animations
 # ==============================================================================
 DECODE_APK "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" || return 1
 if compgen -G "$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk/smali*/com/zest/zlauncher/ZLauncherNative.smali" > /dev/null; then
@@ -113,9 +115,6 @@ APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
     "$MODPATH/patches/zlauncher/TouchWizHome_2017.apk/0001-Add-native-zLauncher-engine.patch" || return 1
 APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
     "$MODPATH/patches/zlauncher/TouchWizHome_2017.apk/0002-Connect-native-zLauncher-to-TouchWizHome.patch" || return 1
-LOG "- Connecting DynamicX close-to-island animation into TouchWizHome_2017.apk"
-APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
-    "$MODPATH/patches/dynamicx/TouchWizHome_2017.apk/0001-Connect-DynamicX-to-TouchWizHome.patch" || return 1
 SET_PROP "system" "ro.unica.zlauncher" "true"
 
 # =============================================================================
@@ -269,56 +268,31 @@ APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/dynamicx/SystemUI.apk/0004-Scale-DynamicX-to-available-screen-width.patch" || return 1
 APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/dynamicx/SystemUI.apk/0005-Fix-DND-expand-autoclose-and-hide-FGS-record.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/dynamicx/SystemUI.apk/0006-Fix-DynamicX-720p-density-scaling.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/dynamicx/SystemUI.apk/0007-Fix-DynamicX-shared-bitmap-recycle.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
     "$MODPATH/patches/systemui/SystemUI.apk/0003-Hide-Silent-notification-section-header.patch" || return 1
+APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/patches/systemui/SystemUI.apk/0004-Guard-NotificationUtils-isGrayscale-recycled-bitmap.patch" || return 1
 unset _DX_SYSUI
 
 # ==============================================================================
-#  4GB / 6GB RAM & LMKD / SLMK / Dalvik Optimization (from 12GB+ flagship base)
+#  Game Booster Live Telemetry Fix (NaN guard + live GPU/CPU/FPS/Temp fallback)
 # ==============================================================================
-LOG "- Applying 4GB / 6GB RAM, LMKD, SLMK, and Dalvik memory optimizations"
-# Reduce Dalvik odex/vdex madvise pinning & cap per-app heap growth on 4GB / 6GB RAM
-SET_PROP "system" "dalvik.vm.madvise.odexfile.size" "16777216"
-SET_PROP "system" "dalvik.vm.madvise.vdexfile.size" "16777216"
-SET_PROP "system" "dalvik.vm.heapgrowthlimit" "256m"
-SET_PROP "system" "dalvik.vm.heaptargetutilization" "0.75"
-SET_PROP "system" "persist.device_config.runtime_native_boot.iorap_readahead_enable" "false"
-
-# Tune LMKD for responsive reclaim on 4GB / 6GB RAM without killing Play Store / installers
-SET_PROP "system" "ro.lmk.use_psi" "true"
-SET_PROP "system" "ro.lmk.kill_heaviest_task" "true"
-SET_PROP "system" "ro.lmk.psi_partial_stall_ms" "70"
-SET_PROP "system" "ro.lmk.psi_complete_stall_ms" "400"
-SET_PROP "system" "ro.lmk.swap_free_low_percentage" "20"
-
-# Keep enough background/empty slots so Play Store (com.android.vending) & PackageInstaller
-# are never killed right when a download finishes and commits an install session.
-SET_PROP "system" "ro.sys.fw.bg_apps_limit" "24"
-SET_PROP "system" "persist.sys.fw.bservice_enable" "false"
-SET_PROP "system" "persist.sys.fw.bservice_limit" "12"
-SET_PROP "system" "persist.sys.fw.bservice_age" "30000"
-SET_PROP "system" "ro.config.fha_enable" "true"
-SET_PROP "system" "ro.config.dha_cached_max" "12"
-SET_PROP "system" "ro.config.dha_empty_max" "18"
+if [ -f "$WORK_DIR/system/system/priv-app/GameTools_Dream/GameTools_Dream.apk" ]; then
+    LOG "- Patching GameTools_Dream.apk for live FPS, RAM, CPU, and GPU monitoring"
+    DECODE_APK "system" "system/priv-app/GameTools_Dream/GameTools_Dream.apk" || return 1
+    APPLY_PATCH "system" "system/priv-app/GameTools_Dream/GameTools_Dream.apk" \
+        "$MODPATH/patches/gametools/GameTools_Dream.apk/0001-Fix-GameBooster-NaN-and-live-telemetry.patch" || return 1
+fi
 
 # Disable Incremental FS (incfs) streaming installs: Android 14 kernel + Android 17 framework
 # incfs mismatch causes Play Store installs to fail at 100% and force redownload.
 SET_PROP "system" "ro.incremental.enable" "0"
 SET_PROP "vendor" "ro.incremental.enable" "0"
-
-# Tune Samsung SLMK / DHA & Chimera for 4GB (1st tier) and 6GB (2nd tier)
-SET_PROP "vendor" "ro.slmk.dha_cached_min" "4"
-SET_PROP "vendor" "ro.slmk.dha_cached_max" "10"
-SET_PROP "vendor" "ro.slmk.dha_empty_min" "6"
-SET_PROP "vendor" "ro.slmk.dha_empty_max" "16"
-SET_PROP "vendor" "ro.slmk.2nd.dha_cached_max" "14"
-SET_PROP "vendor" "ro.slmk.2nd.dha_empty_max" "18"
-SET_PROP "vendor" "ro.slmk.3rd.dha_cached_max" "16"
-SET_PROP "vendor" "ro.slmk.max_snapshot_num" "1"
-SET_PROP "vendor" "ro.slmk.chimera.protect_activitytime_ms" "180000"
-SET_PROP "vendor" "ro.slmk.swap_free_low_percentage" "20"
-SET_PROP "vendor" "ro.slmk.2nd.swap_free_low_percentage" "20"
-SET_PROP "vendor" "ro.zram.mark_idle_delay_mins" "15"
-SET_PROP "vendor" "ro.zram.first_wb_delay_mins" "180"
 
 # ==============================================================================
 #  Mountless AOSP Boot Animation (.zip) Support + Exclusive Settings Access
@@ -383,23 +357,28 @@ SET_METADATA "system" \
 SET_PROP "system" "ro.control_privapp_permissions" "log"
 
 # ==============================================================================
-#  Performance & Thermal Monitor (RAM, CPU/GPU Temp, Stable Ping, Cooling, Thermal)
+#  Background User-App Limiter (>5 non-system apps -> force-stop oldest) & Sensor Access
 # ==============================================================================
-LOG "- Adding ZesT Performance, Stable Ping, Touch Responsive, Cooling & Thermal scripts"
+LOG "- Adding lightweight background user-app limiter (max 5) and thermal/GPU sensor access"
 SET_METADATA "system" \
-    "system/etc/init/zest_perf.rc" 0 0 644 "u:object_r:system_file:s0"
+    "system/etc/init/zest_bg_limiter.rc" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" \
-    "system/etc/unica/zest_perf.sh" 0 2000 755 "u:object_r:system_file:s0"
+    "system/etc/unica/zest_bg_limiter.sh" 0 2000 755 "u:object_r:system_file:s0"
 
-# Allow Game Booster / GOS / SDHMS (priv_app & system_app) to read thermal & battery sysfs sensors cleanly
+# Allow Settings / Game Booster / GOS (priv_app & system_app) to read thermal, battery & GPU sensors cleanly,
+# and allow init to launch zest_bg_limiter in shell domain.
 _PERF_CIL="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
 for _RULE in \
+    '(allow init shell (process (transition noatsecure rlimitinh siginh)))' \
+    '(allow shell system_file (file (read open getattr execute execute_no_trans)))' \
     '(allow priv_app sysfs_thermal (dir (getattr open read search)))' \
     '(allow priv_app sysfs_thermal (file (getattr open read)))' \
     '(allow system_app sysfs_thermal (dir (getattr open read search)))' \
     '(allow system_app sysfs_thermal (file (getattr open read)))' \
     '(allow priv_app sysfs_batteryinfo (dir (getattr open read search)))' \
-    '(allow priv_app sysfs_batteryinfo (file (getattr open read)))'; do
+    '(allow priv_app sysfs_batteryinfo (file (getattr open read)))' \
+    '(allow priv_app sysfs_kgsl (dir (getattr open read search)))' \
+    '(allow priv_app sysfs_kgsl (file (getattr open read)))'; do
     if [ -f "$_PERF_CIL" ] && ! grep -q -F "$_RULE" "$_PERF_CIL"; then
         printf '%s\n' "$_RULE" >> "$_PERF_CIL"
     fi
@@ -416,6 +395,16 @@ if [ -d "$WORK_DIR/system/system/priv-app/SmartManagerCN" ] && [ ! -d "$WORK_DIR
 elif [ -d "$WORK_DIR/system/system/priv-app/SmartManager_v5" ]; then
     LOG "- Syncing SmartManager floating_feature to com.samsung.android.lool"
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SMARTMANAGER_CONFIG_PACKAGE_NAME" "com.samsung.android.lool"
+fi
+
+# ==============================================================================
+#  Fix Video Editor (VideoEditorLite_Dream_N) unregisterReceiver onDestroy crash
+# ==============================================================================
+if [ -f "$WORK_DIR/system/system/app/VideoEditorLite_Dream_N/VideoEditorLite_Dream_N.apk" ]; then
+    LOG "- Patching VideoEditorLite_Dream_N.apk to guard unregisterReceiver in onDestroy"
+    DECODE_APK "system" "system/app/VideoEditorLite_Dream_N/VideoEditorLite_Dream_N.apk" || return 1
+    APPLY_PATCH "system" "system/app/VideoEditorLite_Dream_N/VideoEditorLite_Dream_N.apk" \
+        "$MODPATH/patches/videoeditor/VideoEditorLite_Dream_N.apk/0001-Guard-unregisterReceiver-in-ProjectPickerBaseActivity.patch" || return 1
 fi
 
 

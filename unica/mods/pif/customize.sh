@@ -10,7 +10,6 @@ for _f in "$APKTOOL_DIR/system/framework/framework.jar"/smali*/android/os/Build\
     [ -f "$_f" ] && sed -i -E 's/^(\.field public static )final (([a-z]+ )?(RELEASE|INCREMENTAL|SECURITY_PATCH|DEVICE_INITIAL_SDK_INT):)/\1\2/' "$_f"
 done
 unset _f
-
 SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali/android/app/Instrumentation.smali" "replace" \
     'newApplication(Ljava/lang/Class;Landroid/content/Context;)Landroid/app/Application;' \
@@ -26,9 +25,12 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
 APPLY_PATCH "system" "system/framework/services.jar" \
     "$MODPATH/services.jar/0001-Introduce-PlayIntegrityHooks.patch"
 
-if ! compgen -G "$APKTOOL_DIR/system/framework/framework.jar/smali*/io/mesalabs/unica/KeyboxImitationHooks.smali" > /dev/null; then
-    PIF_SMALI="$(find "$APKTOOL_DIR/system/framework/framework.jar" -maxdepth 5 -path "*/io/mesalabs/unica/PlayIntegrityHooks.smali" -printf "%P\n" | head -n 1)"
+if ! find "$APKTOOL_DIR/system/framework/framework.jar" \
+        -path '*/io/mesalabs/unica/KeyboxImitationHooks.smali' -print -quit | grep -q .; then
+    PIF_HOOKS="$(find "$APKTOOL_DIR/system/framework/framework.jar" \
+        -path '*/io/mesalabs/unica/PlayIntegrityHooks.smali' | sed "s|$APKTOOL_DIR/system/framework/framework.jar/||" | head -n 1)"
     SMALI_PATCH "system" "system/framework/framework.jar" \
-        "${PIF_SMALI:-smali_classes7/io/mesalabs/unica/PlayIntegrityHooks.smali}" "return" \
+        "$PIF_HOOKS" "return" \
         'shouldBlockKeyAttestation()Z' 'true'
+    unset PIF_HOOKS
 fi
